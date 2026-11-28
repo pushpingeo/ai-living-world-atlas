@@ -5,3 +5,4 @@ out/
 .cache/
 worker/.wrangler/
 worker/.dev.vars
+.pytest_cache/

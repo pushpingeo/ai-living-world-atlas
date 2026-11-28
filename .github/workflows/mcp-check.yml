@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
+  PIP_CONSTRAINT: constraints.txt
 jobs:
   check:
     runs-on: ubuntu-latest

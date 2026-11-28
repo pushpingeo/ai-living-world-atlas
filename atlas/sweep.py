@@ -15,6 +15,10 @@ An endpoint is retired after failing on 3 checks spanning at least 14 days (30 w
 which can also be a block on our runner rather than a dead server). A retired endpoint that resolves again
 comes back. Robots.txt refusals don't count as failures.
 
+Two guards on retiring (28 Nov). If more endpoints come due to retire in one run than --retire-cap, none are
+retired: they stay failing, REPORT.md says so, RETIRE_HELD is written and the workflow fails after publishing the
+state. And a curated record's endpoint is never retired by the sweep; it is listed in REPORT.md for a person to look at.
+
 Outputs: state.parquet (one row per endpoint), changes.parquet (current title/description overrides),
 retag.parquet (datasets whose text changed this run, ready for tag_batch), REPORT.md and history.csv.
 """
@@ -43,6 +47,12 @@ from .record import norm_url
 
 DUE_OK, DUE_FAIL, DUE_RETIRED = 7, 3, 28
 RETIRE_CHECKS, RETIRE_DAYS, RETIRE_DAYS_HOST = 3, 14, 30
+# Most endpoints one run may retire. Both sweep bugs so far (curated endpoints never matching, 26 Nov; one organisation's
+# blip marking a shared host down, 27 Nov) would have shown up as a burst of retirements on a green run. The state on
+# 28 Nov projects about 2,100 on the busiest night (11-12 Dec, the backlog from the first full pass), so 3,000 lets
+# the expected ones through. Over the cap nothing is retired and the run fails: raise RETIRE_CAP in runs/sweep.env for
+# one run once someone has looked.
+RETIRE_CAP = 3000
 HOST_DOWN_MIN, HOST_DOWN_SHARE = 20, 0.8   # a host is "down" when 80%+ of 20+ services checked on it failed
 # second look at the end of a run: up to 3,000 failed services (40 per host), one at a time per host, 90 s timeout,
 # with the last 20 minutes of the run kept for it
@@ -257,8 +267,11 @@ async def run_checks(services, deadline: float, week: int, data_checks: bool = T
     return results, dict(stats)
 
 
-def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date):
-    """Fold today's results into the per-endpoint state. Returns (state, today's per-endpoint outcomes, retag ids)."""
+def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retire_cap: int | None = RETIRE_CAP):
+    """Fold today's results into the per-endpoint state.
+    Returns (state, today's per-endpoint outcomes, retag ids, hosts down, retiring summary).
+    The summary: {"due": endpoints that met the retirement rule today, "cap", "held": True when due > cap and so
+    none were retired, "curated": [(uid, dataset_id, service_url, first_fail)] curated endpoints that met the rule}."""
     t = today.isoformat()
     if "match_key" not in pop.columns:
         pop = pop.assign(match_key=pop["uid"])
@@ -296,6 +309,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date):
         svc_matched[k] = sum(u in found for u in uids)
 
     retag, outcomes = set(), []
+    to_retire, curated_due = [], []
     rec = st.to_dict("records")
     for r in rec:
         k = (r["service_url"], r["protocol"])
@@ -330,7 +344,10 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date):
             span = (today - date.fromisoformat(r["first_fail"])).days
             need = RETIRE_DAYS_HOST if s == "host-down" else RETIRE_DAYS
             if not r["retired"] and r["fails_in_row"] >= RETIRE_CHECKS and span >= need:
-                r["retired"], r["retired_at"] = True, t
+                if r["match_key"] != r["uid"]:  # curated: a person wrote the record, a person retires it
+                    curated_due.append((r["uid"], r["dataset_id"], r["service_url"], r["first_fail"]))
+                else:
+                    to_retire.append(r)
         L = found.get(r["match_key"])
         du = L.uid if L is not None else r["uid"]
         if du in data_by_uid:
@@ -358,8 +375,13 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date):
                 r.update(cur_title=ct, cur_abstract=ca)
                 retag.add(r["dataset_id"])
         outcomes.append((r["uid"], r["status"]))
+    held = retire_cap is not None and len(to_retire) > retire_cap
+    if not held:
+        for r in to_retire:
+            r["retired"], r["retired_at"] = True, t
     st = pd.DataFrame(rec)
-    return st, outcomes, retag, down
+    retiring = {"due": len(to_retire), "cap": retire_cap, "held": held, "curated": curated_due}
+    return st, outcomes, retag, down, retiring
 
 
 def patched_datasets(datasets: str, changes: pd.DataFrame, ids: set | None = None) -> pd.DataFrame:
@@ -389,7 +411,9 @@ def patched_datasets(datasets: str, changes: pd.DataFrame, ids: set | None = Non
     return ds[hit]
 
 
-def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today, secs, stats, n_due) -> tuple[str, dict]:
+def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today, secs, stats, n_due,
+           retiring: dict | None = None) -> tuple[str, dict]:
+    retiring = retiring or {"due": 0, "cap": None, "held": False, "curated": []}
     oc = Counter(s for _, s in outcomes)
     checked = st[st["last_checked"].notna() & (st["last_checked"] != "")]
     live = checked[~checked["retired"]]
@@ -423,6 +447,15 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         f"- By protocol: " + ", ".join(f"{k} {v:.1%}" for k, v in sorted(by_proto.items())),
         f"- Data checks on record (one sampled layer per service per visit): " + ", ".join(f"{k} {v:,}" for k, v in dc.items()),
         f"- Retired: {h['retired_total']:,} endpoints ({newly:,} today); revived today: {revived:,}",
+        *([f"- **Retirements held: {retiring['due']:,} endpoints came due to retire today, over the cap of "
+           f"{retiring['cap']:,}. None were retired and this run fails on purpose.** Look at the failing hosts below; "
+           f"if they are really gone, set RETIRE_CAP above {retiring['due']:,} in runs/sweep.env for one run."]
+          if retiring["held"] else []),
+        *([f"- **Curated endpoints failing long enough to retire: {len(retiring['curated'])}.** The sweep never "
+           f"retires a curated record; each needs a look: "
+           + "; ".join(f"{d} {u} (failing since {ff})" for _, d, u, ff in retiring["curated"][:20])
+           + (f"; and {len(retiring['curated']) - 20} more" if len(retiring["curated"]) > 20 else "")]
+          if retiring["curated"] else []),
         f"- Failing but not yet retired: {len(fails):,}",
         f"- Hosts down today (80%+ of 20+ services failed): {', '.join(sorted(down)) or 'none'}",
         f"- Publisher text changes today: {retag_n:,} datasets. {retag_note}",
@@ -444,6 +477,7 @@ def main():
     ap.add_argument("--minutes", type=float, default=240)
     ap.add_argument("--max-services", type=int, default=45_000)
     ap.add_argument("--retag-cap", type=int, default=50_000, help="above this many changed datasets, don't re-tag (ask first)")
+    ap.add_argument("--retire-cap", type=int, default=RETIRE_CAP, help="above this many retirements in one run, retire none and say so")
     ap.add_argument("--today", default="")
     ap.add_argument("--started", default="", help="run start time for history.csv (default: when this script started)")
     ap.add_argument("--only-host", default="", help="testing: only services on hosts containing this text")
@@ -462,7 +496,7 @@ def main():
     week = (today - date(2026, 1, 5)).days // 7
     results, stats = asyncio.run(run_checks(services, t0 + a.minutes * 60, week))
     print(f"checked {len(results):,} services", flush=True)
-    st, outcomes, retag, down = apply(pop, st, results, today)
+    st, outcomes, retag, down, retiring = apply(pop, st, results, today, a.retire_cap)
 
     changes = st[st["cur_title"].notna() | st["cur_abstract"].notna()][
         ["uid", "dataset_id", "orig_title", "orig_abstract", "cur_title", "cur_abstract", "text_changed"]]
@@ -477,8 +511,11 @@ def main():
             note = f"{len(rt):,} is over the re-tag cap of {a.retag_cap:,}: not re-tagged, needs a look."
     st[STATE_COLS].to_parquet(out / "state.parquet", compression="zstd")
     md, h = report(st, outcomes, results, down, len(rt) if rt is not None else 0, note, today,
-                   time.monotonic() - t0, stats, len(services))
+                   time.monotonic() - t0, stats, len(services), retiring)
     (out / "REPORT.md").write_text(md)
+    if retiring["held"]:  # the workflow publishes the state first, then fails on this file
+        (out / "RETIRE_HELD").write_text(f"{retiring['due']} due to retire, cap {retiring['cap']}\n")
+    h = {**h, "retire_due": retiring["due"], "retire_held": int(retiring["held"]), "curated_due": len(retiring["curated"])}
     # one line per run, not per date: a delayed scheduled run can land on the same UTC day as a manual one, and both
     # are worth keeping. "started" (UTC) tells them apart; it also shows how late GitHub started a scheduled run.
     h = {**h, "trigger": os.environ.get("GITHUB_EVENT_NAME", ""), "started": a.started or time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(time.time() - (time.monotonic() - t0)))}

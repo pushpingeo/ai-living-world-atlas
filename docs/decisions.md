@@ -801,3 +801,55 @@ page) on 27 Nov, as it did on spike run 2 the day before; its robots.txt already
 endpoints of `043582eb571bb87f` now carry `manual_check`, like the Geoscience Australia elevation records, so the sweep
 leaves them out and the spike doesn't drop the record when FEMA refuses the runner. Tobler's one small query per site
 is unchanged. TCEQ's records answer "robots" and were already safe.
+
+## 2026-11-28 (evening): the first four items of the sustainability review
+
+The 27 Nov review found that nothing catches a wrong result on a green run. Its first four items, done together.
+Item 2 went first because the sweep's first retirements are due about 2 Dec.
+
+**A cap on retirements (atlas/sweep.py).** If more than `RETIRE_CAP` endpoints meet the retirement rule in one run,
+none are retired: they stay failing, REPORT.md says how many came due, `RETIRE_HELD` is written, and the workflow fails
+in its last step, after the state and report are published. The default is 3,000. The state on 28 Nov (11,820 failing,
+none retired) projects 47 on 2 Dec rising to about 2,100 on 11 and 12 Dec, the backlog from the first full pass, if
+everything failing now stays failing. Both sweep bugs so far would have shown as a burst: 26 Nov's would have retired
+51 curated endpoints, 27 Nov's marked 859 services down in a night. A count alone wouldn't have caught the 51, so:
+**the sweep never retires a curated record's endpoint.** It lists those in REPORT.md instead. A person wrote the
+record and a person should retire it. Alternative considered: a cap per host. Rejected: a whole host dying is the
+commonest real retirement (inspire.govconnect.de has 2,220 failing endpoints). To let a large real batch through, set
+`RETIRE_CAP` in runs/sweep.env for one run, then empty it again. history.csv gains `retire_due`, `retire_held` and
+`curated_due`.
+
+**A dated copy of the liveness state (backup workflow).** results/liveness is one force-pushed copy. After every sweep
+the backup workflow saves state.parquet (about 16 MB) to the `liveness-backup` release, named by sweep date and content
+hash, keeping the newest 30, and to R2 `atlas-backup/liveness/`, keeping all (about 6 GB a year, pennies). To restore,
+push a saved copy back as state.parquet on results/liveness.
+
+**Tests (tests/, `python -m pytest tests`, workflow `tests`).** No network, no secrets, a few seconds.
+- `test_publish.py`: atlas/combine.py on a fixture of 221 real datasets (under 1 MB; built by
+  `tests/make_publish_fixture.py`, which keeps a few datasets for each change the publish step makes; `WHY.json` says
+  why each is there) against its recorded output, `tests/golden/publish.json`. Any difference fails. A meant change is
+  accepted with `UPDATE_GOLDEN=1` and shows as a diff of the golden file in the commit. Nine plain-word checks sit
+  beside it (NC and ND licences aren't open, retired endpoints come out, no blank titles...) so a golden file accepted
+  in a hurry can't hide a broken rule. The fixture covers 98 distinct results of the 166 rules in
+  licence_overrides.yaml: the rest match nothing published or give the same result as another rule. The real state had
+  no retired endpoints, so four are retired by hand in the fixture.
+- `test_sweep_retire.py`: the retiring rule, the cap, the curated guard, revival.
+- `test_cells.py`: the cell keys. It runs the Worker's own spatial-index block (read out of worker/src/index.js by
+  `tests/cells_driver.mjs`, not copied) and atlas/api_data.py on 3,055 extents and areas, and checks both put an extent
+  in the same cells and that a dataset meeting a search area is always found by the SQL the Worker writes for it.
+- **The pages workflow runs the tests before it builds the viewer**, so a failing test stops a publish (and the MCP
+  deploy that follows it). The cost: a vocab edit that changes a fixture dataset needs the golden file updated in the
+  same push.
+
+**Pinned dependencies.** `constraints.txt` holds exact versions of every Python package any workflow installs
+(resolved 28 Nov for Python 3.12); each workflow sets `PIP_CONSTRAINT: constraints.txt`, so every `pip install` in it
+obeys without changing the install lines. requirements.txt still says what the code needs. wrangler is pinned to
+4.169.0 where it was `wrangler@4`. Alternative considered: a full lock file with hashes; more to maintain than this
+needs, and the extra packages (osmium, pyogrio, rasterio) are installed ad hoc in single workflows.
+
+**OSM copy: a refused plan job plans from a kept plan.** Both of 28 Nov's first weekly runs (started by GitHub about
+nine hours late) failed in the plan job with curl exit 7: Geofabrik refused the runner, as on 27 Nov. The index only
+says which extracts exist, so each run that gets it now keeps its plan on results/osm (`plan-<market>.json`, with the
+market's roots and skip list), and a refused plan job reuses it (`osm/kept_plan.py`), unless the market's definition
+has changed since. The build jobs run on other runners with their own backoff. A market has no kept plan until its
+next good run.

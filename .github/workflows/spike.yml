@@ -20,6 +20,9 @@ permissions:
 concurrency:
   group: spike-${{ github.sha }}
   cancel-in-progress: false
+env:
+  # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
+  PIP_CONSTRAINT: constraints.txt
 jobs:
   plan:
     runs-on: ubuntu-latest

@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
   actions: read
+env:
+  # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
+  PIP_CONSTRAINT: constraints.txt
 jobs:
   merge:
     runs-on: ubuntu-latest

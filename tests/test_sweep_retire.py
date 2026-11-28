@@ -1,0 +1,87 @@
+"""The sweep's retiring rules: 3 failed checks over 14+ days, a cap per run, and curated endpoints never retired.
+
+Run: python -m pytest tests
+"""
+from datetime import date
+from types import SimpleNamespace
+
+import pandas as pd
+
+from atlas import sweep
+
+TODAY = date(2026, 12, 1)
+POP_COLS = ["uid", "dataset_id", "service_url", "protocol", "match_key", "orig_title", "orig_abstract"]
+
+
+def world(n, first_fail="2026-11-17", fails=2, curated=()):
+    """n endpoints, one per service, each on its own host, each already failing `fails` times since `first_fail`."""
+    pop, st = [], []
+    for i in range(n):
+        uid, svc = f"u{i}", f"https://host{i}.example/arcgis/rest/services/S{i}/MapServer"
+        mk = f"url:{svc}/0" if i in curated else uid
+        pop.append((uid, f"d{i}", svc, "arcgis-mapserver", mk, "t", "a"))
+        row = dict.fromkeys(sweep.STATE_COLS)
+        row.update(uid=uid, dataset_id=f"d{i}", service_url=svc, protocol="arcgis-mapserver", status="fail",
+                   last_checked="2026-11-28", fails_in_row=fails, first_fail=first_fail, retired=False)
+        st.append(row)
+    return pd.DataFrame(pop, columns=POP_COLS), pd.DataFrame(st, columns=sweep.STATE_COLS)
+
+
+def all_fail(pop):
+    return {(s, p): ("fail", "timeout", [], None, None) for s, p in zip(pop["service_url"], pop["protocol"])}
+
+
+def test_retires_after_three_fails_over_fourteen_days():
+    pop, st = world(5)
+    out, _, _, _, r = sweep.apply(pop, st, all_fail(pop), TODAY)
+    assert out["retired"].all() and (out["retired_at"] == "2026-12-01").all()
+    assert r == {"due": 5, "cap": sweep.RETIRE_CAP, "held": False, "curated": []}
+
+
+def test_not_retired_before_fourteen_days_or_three_checks():
+    pop, st = world(3, first_fail="2026-11-20")          # 11 days
+    assert not sweep.apply(pop, st, all_fail(pop), TODAY)[0]["retired"].any()
+    pop, st = world(3, fails=1)                          # second failed check only
+    assert not sweep.apply(pop, st, all_fail(pop), TODAY)[0]["retired"].any()
+
+
+def test_over_the_cap_nothing_is_retired_but_the_failures_are_still_counted():
+    pop, st = world(6)
+    out, _, _, _, r = sweep.apply(pop, st, all_fail(pop), TODAY, retire_cap=5)
+    assert not out["retired"].any() and out["retired_at"].isna().all()
+    assert (out["fails_in_row"] == 3).all() and (out["status"] == "fail").all()
+    assert r["held"] and r["due"] == 6
+
+
+def test_at_the_cap_they_are_retired():
+    pop, st = world(5)
+    out, _, _, _, r = sweep.apply(pop, st, all_fail(pop), TODAY, retire_cap=5)
+    assert out["retired"].all() and not r["held"]
+
+
+def test_a_curated_endpoint_is_listed_not_retired_and_doesnt_count_towards_the_cap():
+    pop, st = world(4, curated={0})
+    out, _, _, _, r = sweep.apply(pop, st, all_fail(pop), TODAY, retire_cap=3)
+    by = out.set_index("uid")["retired"]
+    assert not by["u0"] and by[["u1", "u2", "u3"]].all()
+    assert not r["held"] and r["due"] == 3
+    assert [c[0] for c in r["curated"]] == ["u0"]
+
+
+def test_a_retired_endpoint_that_answers_comes_back():
+    pop, st = world(1)
+    st.loc[0, ["retired", "retired_at"]] = [True, "2026-11-30"]
+    layer = SimpleNamespace(uid="u0", layer_url=pop.loc[0, "service_url"] + "/0", title="t", abstract="a")
+    res = {(pop.loc[0, "service_url"], "arcgis-mapserver"): ("ok", "", [layer], None, None)}
+    out = sweep.apply(pop, st, res, TODAY)[0]
+    assert not out.loc[0, "retired"] and out.loc[0, "fails_in_row"] == 0 and out.loc[0, "detail"].startswith("revived")
+
+
+def test_the_report_says_when_retirements_were_held_and_names_curated_ones():
+    pop, st = world(6, curated={0})
+    res = all_fail(pop)
+    out, outcomes, _, down, r = sweep.apply(pop, st, res, TODAY, retire_cap=2)
+    md, h = sweep.report(out, outcomes, res, down, 0, "", TODAY, 60, {}, len(res), r)
+    assert "Retirements held: 5 endpoints" in md and "cap of 2" in md
+    assert "Curated endpoints failing long enough to retire: 1" in md and "d0" in md
+    assert h["retired_today"] == 0

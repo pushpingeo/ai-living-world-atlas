@@ -2,6 +2,10 @@ name: backup
 # Tags cost money to rebuild; crawls only cost time. After every tagging run, keep a dated, never-overwritten copy of
 # every results/tags-* set (plus its COST.md) as files on the "tags-backup" GitHub release, and a second copy in
 # Cloudflare R2 (bucket atlas-backup) when the Cloudflare token allows it.
+# The liveness state (results/liveness state.parquet) is backed up too: that branch holds one copy, force-pushed by
+# every sweep, and it carries each endpoint's failure count and retirement. One dated copy per sweep goes to the
+# "liveness-backup" release (the newest 30 are kept) and to R2 under liveness/ (all kept; about 16 MB each).
+# To restore: download a copy, and push it as state.parquet on results/liveness in place of the current one.
 on:
   workflow_run:
     workflows: [tag, sweep]
@@ -54,15 +58,37 @@ jobs:
             gh release upload tags-backup "$f" "${f%.parquet}.COST.md" 2>/dev/null || gh release upload tags-backup "$f"
             echo "github: $n saved as $(basename $f)" >> /tmp/report.txt
           done
+      - name: Liveness state to its own release (one per sweep, newest 30 kept)
+        run: |
+          mkdir -p /tmp/bks
+          git fetch -q origin results/liveness || { echo "liveness: no results/liveness branch" >> /tmp/report.txt; exit 0; }
+          git show FETCH_HEAD:state.parquet > /tmp/s.parquet 2>/dev/null || true
+          [ -s /tmp/s.parquet ] || { echo "liveness: no state.parquet" >> /tmp/report.txt; exit 0; }
+          day=$(git show FETCH_HEAD:history.csv | tail -1 | cut -d, -f1); h=$(sha256sum /tmp/s.parquet | cut -c1-12)
+          echo "$day" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || day=$(date -u +%F)
+          f="/tmp/bks/liveness-state-$day-$h.parquet"; cp /tmp/s.parquet "$f"
+          gh release view liveness-backup >/dev/null 2>&1 || gh release create liveness-backup --prerelease --title "Liveness state backups" \
+            --notes "Dated copies of the liveness sweep's state (results/liveness state.parquet), one per sweep. The newest 30 are kept here; all are kept in R2. File names end with a content hash."
+          have=$(gh release view liveness-backup --json assets -q '.assets[].name')
+          if echo "$have" | grep -q -- "-$h.parquet$"; then echo "github: liveness state unchanged ($h)" >> /tmp/report.txt
+          else gh release upload liveness-backup "$f"; echo "github: liveness state saved as $(basename $f)" >> /tmp/report.txt; fi
+          # names sort by date: drop all but the newest 30
+          gh release view liveness-backup --json assets -q '.assets[].name' | sort | head -n -30 | while read -r old; do
+            gh release delete-asset liveness-backup "$old" -y && echo "github: dropped $old" >> /tmp/report.txt
+          done
       - name: Copy to Cloudflare R2
         continue-on-error: true
         run: |
-          npm i -g wrangler@4 >/dev/null
+          npm i -g wrangler@4.169.0 >/dev/null
           if ! wrangler r2 bucket list >/dev/null 2>&1; then echo "r2: not available with this token (needs Workers R2 Storage: Edit)" >> /tmp/report.txt; exit 0; fi
           wrangler r2 bucket list | grep -q atlas-backup || wrangler r2 bucket create atlas-backup
           for f in /tmp/bk/*; do
             k=$(basename "$f" | sed -E 's/-[0-9]{8}T[0-9]{4}Z-/-/')   # name by content hash: same content, same key
             wrangler r2 object put "atlas-backup/tags/$k" --file "$f" --remote >/dev/null && echo "r2: $k" >> /tmp/report.txt
+          done
+          for f in /tmp/bks/*.parquet; do
+            [ -e "$f" ] || continue; k=$(basename "$f")
+            wrangler r2 object put "atlas-backup/liveness/$k" --file "$f" --remote >/dev/null && echo "r2: liveness/$k" >> /tmp/report.txt
           done
       - name: Publish report
         if: always()

@@ -21,6 +21,9 @@ permissions:
 concurrency:
   group: sweep
   cancel-in-progress: false
+env:
+  # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
+  PIP_CONSTRAINT: constraints.txt
 jobs:
   due:
     runs-on: ubuntu-latest
@@ -64,6 +67,7 @@ jobs:
           python -m atlas.sweep --datasets /tmp/pub/datasets.parquet --layers /tmp/pub/layers.parquet \
             --state /tmp/prev/state.parquet --history /tmp/prev/history.csv --out out \
             --minutes "${MINUTES:-240}" --max-services "${MAX_SERVICES:-45000}" --retag-cap "${RETAG_CAP:-50000}" \
+            ${RETIRE_CAP:+--retire-cap "$RETIRE_CAP"} \
             ${ONLY_HOST:+--only-host "$ONLY_HOST"} 2>&1 | tee out-sweep.log
       - name: Re-tag datasets whose text changed (Haiku, Batch API)
         env:
@@ -119,3 +123,9 @@ jobs:
       - name: Summary
         if: always()
         run: cat /tmp/results/REPORT.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
+      # Last, so the state (with nothing retired) and the report are already published. GitHub emails Rob on a failed run.
+      - name: Fail if retirements were held at the cap
+        run: |
+          if [ -s /tmp/results/RETIRE_HELD ]; then
+            echo "::error::Retirements held: $(cat /tmp/results/RETIRE_HELD). Nothing was retired. See REPORT.md on results/liveness."; exit 1
+          fi

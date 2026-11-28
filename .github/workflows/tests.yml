@@ -1,0 +1,27 @@
+name: tests
+# The tests under tests/ (python -m pytest tests): the publish step on a small fixture against its recorded output, the
+# sweep's retiring rules, the OSM copy's kept plan, and the search cell keys in Python against the Worker's JavaScript.
+# Nothing here uses the network or a secret. The pages workflow runs the same tests before it builds the viewer, so a
+# failing test stops a publish.
+on:
+  push:
+    branches: [main]
+    paths: ['atlas/**', 'osm/**', 'worker/**', 'vocab/**', 'tests/**', 'requirements.txt', 'constraints.txt', '.github/workflows/tests.yml']
+  workflow_dispatch:
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q -r requirements.txt pytest
+      - run: python -m pytest tests -q

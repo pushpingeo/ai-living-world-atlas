@@ -1,0 +1,48 @@
+# Exact versions of every Python package the workflows install, for Python 3.12 on the runners. Each workflow sets
+# PIP_CONSTRAINT to this file, so every pip install in it gets these versions. requirements.txt still says what
+# the code needs; this says which versions were last seen working (resolved 28 Nov 2026).
+# To update: uv pip compile <(printf '%s\n' '-r requirements.txt' pyogrio openpyxl access-parser osmium rasterio lerc pytest) \
+#   --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-header -o constraints.txt   (keep this comment)
+# then push: the tests workflow installs with it and runs the tests.
+access-parser==0.0.6
+affine==3.0.1
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+construct==2.10.70
+defusedxml==0.7.1
+duckdb==2.0.1
+et-xmlfile==2.0.0
+frozenlist==1.8.0
+geopandas==1.2.0
+idna==3.20
+iniconfig==2.3.1
+lerc==4.0.1
+multidict==7.2.1
+numpy==2.5.5
+openpyxl==3.1.5
+osmium==4.3.2
+packaging==26.4
+pandas==3.1.1
+pluggy==1.7.0
+propcache==0.5.4
+pyarrow==26.0.1
+pygments==2.21.0
+pyogrio==0.13.0
+pyparsing==3.3.3
+pyproj==3.8.0
+pytest==9.2.0
+python-dateutil==4.0.0
+pyyaml==6.0.4
+rasterio==1.5.2
+requests==2.34.2
+shapely==2.2.0
+tabulate==0.10.0
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+yarl==1.25.1

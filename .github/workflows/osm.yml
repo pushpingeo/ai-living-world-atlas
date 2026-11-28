@@ -29,6 +29,8 @@ concurrency:
   group: osm
   cancel-in-progress: false
 env:
+  # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
+  PIP_CONSTRAINT: constraints.txt
   UA: "AI Living World Atlas OSM copy builder (github.com/pushpingeo/ai-living-world-atlas)"
   BUCKET: atlas-data
   PUBLIC_BASE: https://data.asktobler.com/osm/
@@ -87,7 +89,7 @@ jobs:
         if: steps.p.outputs.go == 'yes' && env.PUBLISH == 'yes'
         run: |
           echo "probe $(date -u +%FT%TZ) atlas run ${GITHUB_RUN_ID}" > probe.txt
-          npx -y wrangler@4 r2 object put "$BUCKET/osm/_probe-atlas.txt" --file probe.txt --remote --content-type text/plain \
+          npx -y wrangler@4.169.0 r2 object put "$BUCKET/osm/_probe-atlas.txt" --file probe.txt --remote --content-type text/plain \
             || { echo "::error::The Cloudflare token can't write to R2 bucket $BUCKET"; exit 1; }
           S3ENV=$(osm/r2-s3-env.sh) || exit 1; eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
           aws s3 cp probe.txt "s3://$BUCKET/osm/_probe-atlas-s3.txt" --endpoint-url "$R2_ENDPOINT" --only-show-errors \
@@ -104,8 +106,19 @@ jobs:
         run: |
           set -euo pipefail
           pip install -q shapely
-          curl -sfL -A "$UA" --retry 5 --retry-delay 20 --retry-all-errors -o osm/index-v1.json https://download.geofabrik.de/index-v1.json
-          cd osm && python3 plan.py --market "$MARKET" --index index-v1.json --out regions.json --shards "$SHARDS"
+          # Geofabrik refuses some runner addresses outright (curl exit 7: 27 Nov, and both weekly runs on 28 Nov). The
+          # index only says which extracts exist, and that list hardly changes, so a refused runner plans from the last
+          # plan kept on results/osm (plan-<market>.json, saved by every run that got the index). The build jobs run on
+          # other runners and have their own backoff.
+          if curl -sfL -A "$UA" --retry 3 --retry-delay 20 --retry-all-errors -o osm/index-v1.json "${GEOFABRIK_INDEX:-https://download.geofabrik.de/index-v1.json}"; then
+            (cd osm && python3 plan.py --market "$MARKET" --index index-v1.json --out regions.json --shards "$SHARDS")
+          else
+            git fetch -q --depth 1 origin results/osm && git show "FETCH_HEAD:plan-$MARKET.json" > /tmp/kept-plan.json \
+              || { echo "::error::Geofabrik refused the index request and there is no kept plan for $MARKET. Rerun the failed job (a fresh runner usually gets through)."; exit 7; }
+            python3 osm/kept_plan.py /tmp/kept-plan.json osm/regions.json --market "$MARKET" --shards "$SHARDS"
+            echo "::warning::Geofabrik refused this runner's index request: planned from the plan kept on results/osm ($(python3 -c "import json;print(json.load(open('osm/regions.json')).get('planned_from',''))"))"
+          fi
+          cd osm
           echo "shards=$(python3 -c "import json;print(json.dumps(sorted({r['shard'] for r in json.load(open('regions.json'))['regions']})))")" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         if: steps.p.outputs.go == 'yes'
@@ -234,7 +247,7 @@ jobs:
         run: |
           python3 -c "import json,sys; m=json.load(open('/tmp/manifest.json')); sys.exit(0 if m['regions'] else 1)" \
             || { echo "::error::no extract built; the previous manifest stays"; exit 1; }
-          npx -y wrangler@4 r2 object put "$BUCKET/osm/$M.json" --file /tmp/manifest.json --remote \
+          npx -y wrangler@4.169.0 r2 object put "$BUCKET/osm/$M.json" --file /tmp/manifest.json --remote \
             --content-type application/json --cache-control "public, max-age=300"
           echo "published=1" >> $GITHUB_OUTPUT
       - name: Report to results/osm
@@ -248,6 +261,9 @@ jobs:
           if git fetch -q --depth 1 origin results/osm 2>/dev/null; then git worktree add -q /tmp/rb FETCH_HEAD
           else git worktree add -q --detach /tmp/rb && git -C /tmp/rb checkout -q --orphan results/osm && git -C /tmp/rb rm -rfq . ; fi
           cp "/tmp/report-$M.json" /tmp/rb/ && cp /tmp/manifest.json "/tmp/rb/manifest-$M.json"
+          # keep the plan for a later run whose runner Geofabrik refuses (only a plan made from a fresh index)
+          python3 -c "import json,sys;sys.exit(0 if 'planned_from' not in json.load(open('art/plan/regions.json')) else 1)" \
+            && python3 osm/kept_plan.py --keep art/plan/regions.json "/tmp/rb/plan-$M.json" --market "$M" || true
           [ -s "/tmp/record-$M.yaml" ] && cp "/tmp/record-$M.yaml" /tmp/rb/ || true
           cd /tmp/rb
           echo "$M release $R, run ${GITHUB_RUN_ID}, publish=$PUBLISH, $(date -u +%FT%TZ)" >> RUNS.txt
