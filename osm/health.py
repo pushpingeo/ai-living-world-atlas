@@ -4,9 +4,11 @@ Prints a markdown section for results/liveness/REPORT.md:
 - the bucket's lifecycle rules, read from the Cloudflare API (so the report shows what is actually set);
 - per market, how old the live manifest is and the oldest release folder it points into.
 
-Why: the R2 rule "osm-old-releases" deletes objects under osm/20 thirty days after upload (Rob, 25 Nov 2026). A manifest
-can point into an older release for up to 14 days (`carried`), then waits up to 7 days for the next weekly run. If weekly
-publishing stops, the rule would in time delete files a live manifest still points to. This check warns well before.
+Why: the R2 rule "osm-old-releases" deletes objects under osm/20 some days after upload. The copy is rebuilt every
+three months (28 Nov 2026; weekly before), so a release is live for about 92 days, and an extract a run couldn't build
+keeps pointing into the release before it (`carried`, up to 100 days old) for another 92. The rule must therefore be
+at least RULE_MIN_DAYS. If publishing stops, the rule would in time delete files a live manifest still points to.
+This check warns well before, and warns if the rule is shorter than that.
 
 Never fails the sweep: every problem becomes a line in the report.
     python3 osm/health.py >> out/REPORT.md
@@ -19,8 +21,9 @@ from datetime import date, datetime, timezone
 
 BASE = "https://data.asktobler.com/osm/"
 BUCKET = "atlas-data"
-MANIFEST_WARN_DAYS = 10   # weekly runs: a manifest older than this means a run or two were missed
-RELEASE_WARN_DAYS = 23    # the lifecycle rule deletes at 30: warn a week ahead
+RULE_MIN_DAYS = 200       # shortest safe lifecycle rule for a three-monthly copy (see above)
+MANIFEST_WARN_DAYS = 100  # three-monthly runs are at most 92 days apart: older than this means a run was missed
+RELEASE_WARN_DAYS = 170   # warn a month before a 200-day rule deletes files a manifest still points to
 MARKETS = ("uk", "nl", "au", "us")
 
 
@@ -57,12 +60,16 @@ def lifecycle_lines():
         out.append(f"  - `{r.get('id', '?')}`: prefix `{prefix or '(whole bucket)'}`, {what}, "
                    f"{'enabled' if r.get('enabled') else '**disabled**'}")
         if delete and r.get("enabled"):
-            if prefix == "osm/20" and cond.get("maxAge") == 30 * 86400:
+            if prefix == "osm/20" and int(cond.get("maxAge") or 0) >= RULE_MIN_DAYS * 86400:
                 found = True
+            elif prefix == "osm/20":
+                found = True
+                out.append(f"    - **Warning: this rule deletes release files before the next three-monthly run can replace "
+                           f"them. It needs to be at least {RULE_MIN_DAYS} days.**")
             elif prefix == "" or "osm/".startswith(prefix) or (prefix.startswith("osm/") and not prefix.startswith("osm/20")):
                 out.append("    - **Warning: this rule can delete manifests or other live files**")
     if not found:
-        out.append("  - **Warning: the expected rule (prefix `osm/20`, delete after 30 days, enabled) was not found**")
+        out.append(f"  - Note: no rule deletes old releases (prefix `osm/20`); nothing is at risk, but old releases pile up")
     return out
 
 
@@ -95,12 +102,12 @@ def manifest_lines(today):
             a = age_days(built, today)
             line += f", manifest {a} days old"
             if a > MANIFEST_WARN_DAYS:
-                warn.append(f"manifest older than {MANIFEST_WARN_DAYS} days: is the weekly run working?")
+                warn.append(f"manifest older than {MANIFEST_WARN_DAYS} days: was a three-monthly run missed?")
         if oldest:
             a = age_days(oldest, today)
             line += f", oldest release pointed to {oldest} ({a} days)"
             if a > RELEASE_WARN_DAYS:
-                warn.append(f"files it points to are deleted by the lifecycle rule at 30 days")
+                warn.append("files it points to are getting close to the lifecycle rule's age")
         if man.get("carried"):
             line += f", {len(man['carried'])} carried"
         out.append(line + "".join(f" **Warning: {w}**" for w in warn))

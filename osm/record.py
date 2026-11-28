@@ -67,7 +67,7 @@ def entry(market, spec, manifest, report, url):
         "is FlatGeobuf with a packed Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range "
         "requests, and GeoParquet 1.1 with a bbox column for DuckDB or QGIS. Start from the manifest (this endpoint): it "
         "lists every extract with its bounding box, data date and file paths (relative to the manifest), and the outline "
-        "the copy covers, drawn about 1 km inside the extracts so it never claims ground it doesn't hold. Rebuilt weekly "
+        "the copy covers, drawn about 1 km inside the extracts so it never claims ground it doesn't hold. Rebuilt every three months "
         "from Geofabrik. OpenStreetMap is mapped by volunteers: coverage is good for roads, railways and power lines, and "
         "uneven for buildings and land use. A feature missing here may exist on the ground."
     )
@@ -87,7 +87,7 @@ def entry(market, spec, manifest, report, url):
         "completeness_note": "complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.",
         "attribution": "© OpenStreetMap contributors",
         "terms": "Open Database License 1.0: attribute OpenStreetMap contributors; a database made from it and shared must be shared under the ODbL too. Maps and other produced works need only the attribution.",
-        "refresh": "weekly",
+        "refresh": "quarterly",
     }
     if outline:
         info["coverage_outline"] = outline

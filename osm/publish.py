@@ -10,7 +10,7 @@ claims ground the copy doesn't hold: a site near its edge goes to Overpass inste
         [--previous live-manifest.json]
 
 --previous (25 Nov): the manifest that's live now. An extract this run didn't build (Geofabrik refused the download, or the
-upload failed) keeps its entry from there, files and data date included, if that release is under 14 days old, so one bad
+upload failed) keeps its entry from there, files and data date included, if that release is under 100 days old, so one bad
 download doesn't drop a county from the copy. Its files stay where they are (paths carry their release folder). Each
 region keeps its own data_as_of, and the manifest lists what was carried.
 """
@@ -21,7 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import load_spec
 from shapely.geometry import shape, mapping
 
-CARRY_DAYS = 14  # release folders are deleted by the bucket's lifecycle rule 30 days after upload (osm/20, 25 Nov)
+# Built every three months since 28 Nov 2026. A carried extract points into the previous release, about 92 days old
+# at most, and must then last until the next run, another 92: the bucket's lifecycle rule (prefix osm/20) is 200 days.
+CARRY_DAYS = 100
 TOL = 0.01  # degrees, about 1 km: simplify, then shrink by as much (0.002 made a 580 kB UK manifest)
 
 
@@ -87,7 +89,7 @@ def main(argv=None):
         outline = rounded(u)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dates = sorted(x["data_as_of"] for x in built if x["data_as_of"])
-    manifest = {"about": "A copy of OpenStreetMap (ODbL 1.0, © OpenStreetMap contributors) for site checks, hosted by the AI Living World Atlas and built weekly from Geofabrik extracts by osm/ in github.com/pushpingeo/ai-living-world-atlas. Files are FlatGeobuf with a spatial index; GeoParquet copies sit beside them where built (files.<group>.parquet).",
+    manifest = {"about": "A copy of OpenStreetMap (ODbL 1.0, © OpenStreetMap contributors) for site checks, hosted by the AI Living World Atlas and rebuilt every three months from Geofabrik extracts by osm/ in github.com/pushpingeo/ai-living-world-atlas. Files are FlatGeobuf with a spatial index; GeoParquet copies sit beside them where built (files.<group>.parquet).",
                 "version": 1, "spec_version": load_spec()["version"], "market": plan["market"],
                 "kind_groups": {k: v["group"] for k, v in load_spec()["kinds"].items()}, "release": a.release, "built_at": now, "base": a.base,
                 "data_as_of": {"oldest": dates[0] if dates else None, "newest": dates[-1] if dates else None},

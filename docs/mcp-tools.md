@@ -51,9 +51,9 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 - `<release>` is the build day, `YYYY-MM-DD` (UTC). `<extract id>` is Geofabrik's id and may contain a slash
   (`us/texas`). Groups: `transport`, `utilities`, `water`, `landuse`, `community`, `buildings`.
 - The manifest is uploaded **last**, after every file of the release, so a reader never sees half a release. A
-  release folder is never written into once it exists (the build refuses), and older releases are kept at least two
-  weeks, because a manifest may still point into them (see `carried`). In practice the bucket's lifecycle rule deletes
-  release folders (`osm/20…`) 30 days after upload; manifests are outside the rule (25 Nov).
+  release folder is never written into once it exists (the build refuses), and an older release is kept for as
+  long as a manifest may still point into it (see `carried`). The bucket's lifecycle rule deletes release folders
+  (`osm/20…`) 200 days after upload; manifests are outside the rule (28 Nov; it was 30 days while the copy was weekly).
 - Features in both formats: `osm_type` (`node` | `way` | `relation`), `osm_id`, `tags` (JSON text holding only the spec's
   `keep_tags`), geometry in WGS84 (points, lines, polygons and multipolygons mixed; FlatGeobuf geometry type Unknown).
   Closed ways and multipolygon relations of area kinds are whole polygons; line kinds stay lines.
@@ -74,7 +74,7 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 | **`outline`** | GeoJSON Polygon or MultiPolygon the copy covers: the union of the built extracts, simplified and drawn about 1 km inside, so it never claims ground it doesn't hold. A search box must be inside it to use the copy |
 | **`regions[]`** | One per built extract: `id`, `name`, **`data_as_of`**, **`bbox`** [w, s, e, n], **`files`** |
 | **`regions[].files.<group>`** | **`path`** (to the `.fgb`), **`features`** (0 means skip), `bytes`, and `parquet` (path to the `.parquet`, when built; added 25 Nov) |
-| `carried` | Extract ids this run couldn't build that kept their entry from the previous manifest (release under 14 days old). Their `files` paths point into that older release folder, and their own `data_as_of` stays. Added by Tobler's workflow on 25 Nov, kept |
+| `carried` | Extract ids this run couldn't build that kept their entry from the previous manifest (release under 100 days old; 14 before 28 Nov). Their `files` paths point into that older release folder, and their own `data_as_of` stays. Added by Tobler's workflow on 25 Nov, kept |
 | `missing` | Extract ids planned but neither built nor carried (they're outside `outline`) |
 
 **Atlas records.** One per market copy, `osm-copy-<market>` in `vocab/seeds/osm.yaml` (wave `spike-osm`): publisher
@@ -86,10 +86,23 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (28 Nov evening, **the OpenStreetMap copy is rebuilt every three months, not weekly; B roads live for the UK**)
+  No change to the layout, the manifest's fields or the files. Rob's decision: the site checks need the kinds, not last
+  week's edits.
+  - **Schedule:** 1 February, May, August and November for the UK, the 2nd for NL (then AU on the 3rd and the US on the
+    4th once they publish). Next: 1 and 2 February 2027. A release between runs, for a new kind say, is started by hand:
+    ask here.
+  - **What Tobler will see:** `data_as_of` up to about three months old, so the data date Tobler shows matters more
+    than it did. `carried` entries may now point into a release up to 100 days old. The manifest's `about` and the
+    record's abstract say "every three months", and the record's `info.refresh` is `quarterly` (was `weekly`).
+    The comment at the top of Tobler's `js/osmsnapshot.js` and the 25 Nov request still say weekly.
+  - **`b road`** (`highway=secondary`, transport group) is in the UK release `2026-11-28`. NL's live release
+    (`2026-11-27`) predates the kind: an NL site check that asks for B roads gets none from the copy until NL is rebuilt
+    (see the handover for when).
 - (27 Nov afternoon, **NL OpenStreetMap copy published; FEMA NFHL checked by hand**) Additive, no format change.
   - `https://data.asktobler.com/osm/nl.json` is live: release `2026-11-27`, 12 of 12 extracts, none carried or missing,
     data as of 26 Nov 21:21 UTC. Atlas record `osm-copy-nl`, dataset id `227eacf1e3842a0f` (concepts road, rail,
-    port-airport, power-line). Rebuilt and published weekly from Saturday 28 Nov (07:11 UTC cron), as the UK is.
+    port-airport, power-line). Rebuilt and published weekly from Saturday 28 Nov (07:11 UTC cron), as the UK is (every three months since 28 Nov: see above).
     Tobler can switch its NL site checks from Overpass to the copy. In searches it still ranks low (not in the top 10
     for "OpenStreetMap" near Amsterdam), as the UK record does, until best-in-class ranking is built.
   - FEMA NFHL (`043582eb571bb87f`): both endpoints now carry `manual_check` (already used by the Geoscience Australia

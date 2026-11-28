@@ -853,3 +853,24 @@ says which extracts exist, so each run that gets it now keeps its plan on result
 market's roots and skip list), and a refused plan job reuses it (`osm/kept_plan.py`), unless the market's definition
 has changed since. The build jobs run on other runners with their own backoff. A market has no kept plan until its
 next good run.
+
+## 2026-11-28 (evening): the OpenStreetMap copy is rebuilt every three months
+
+Rob: the site checks need the kinds (B roads were the reason for wanting a new build), not last week's edits; once
+every three months is enough. Weekly also meant four markets leaning on Geofabrik, which refuses runners often
+enough that both first weekly runs failed.
+
+- **Schedule:** 05:41 UTC on the 1st (uk), 2nd (nl), 3rd (au) and 4th (us) of February, May, August and November;
+  markets listed in `runs/osm-quarterly.env` (renamed from osm-weekly.env). Fixed dates, not "first Saturday": cron
+  can't say that, and one market a day keeps them apart. A release between runs is a dispatch with `publish=yes`.
+- **The lifecycle rule had to change with it, from 30 days to 200** (Rob, in Cloudflare). Releases are now live for up
+  to 92 days, and an extract a run can't build is carried from the release before, which must then last another 92.
+  `CARRY_DAYS` goes from 14 to 100, so 100 + 92 fits under 200 with a week to spare. At 30 days the rule would have
+  deleted the live UK files on 26 Dec. Cost: about two releases kept per market instead of four weekly ones.
+- **Health check** (`osm/health.py`): warns if the rule under `osm/20` is shorter than 200 days, if a manifest is over
+  100 days old, or if it points to files over 170 days old.
+- **Wording:** the manifest's `about`, the record's abstract and `info.refresh` (`quarterly`) change at each market's
+  next publish. Contract note in docs/mcp-tools.md.
+- `tests/test_osm_schedule.py` checks that each cron picks a market and that the three numbers above fit together.
+- `runs/osm.env` still names osm-weekly.env in a comment: editing that file starts a build, so fix it the next time
+  the file is used.

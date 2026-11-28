@@ -6,8 +6,8 @@ name: osm
 # osm/<market>.json LAST, so a reader never sees half a release. Layout and manifest format: docs/mcp-tools.md
 # ("Hosted OpenStreetMap copy"). The report goes to results/osm; the market's atlas record to vocab/seeds/osm.yaml.
 #
-# Runs: edit runs/osm.env and push (PUBLISH=no builds and reports only), or by hand. Weekly per market once the market
-# is listed in runs/osm-weekly.env (the crons below, one market each, spaced so they don't queue on each other).
+# Runs: edit runs/osm.env and push (PUBLISH=no builds and reports only), or by hand. Every three months per market once the market
+# is listed in runs/osm-quarterly.env (the crons below, one market each, spaced so they don't queue on each other).
 # Jobs: up to MAX_PARALLEL (default 6) build jobs at once, inside the free plan's 20; the crawl waves share that limit.
 on:
   push:
@@ -18,10 +18,12 @@ on:
       market: { description: "uk, nl, au or us", default: "uk" }
       publish: { description: "upload to atlas-data (yes/no)", default: "no" }
   schedule:
-    - cron: '41 5 * * 6'   # Saturday: uk
-    - cron: '11 7 * * 6'   # Saturday: nl
-    - cron: '41 8 * * 6'   # Saturday: au
-    - cron: '41 5 * * 0'   # Sunday: us (the big one; nothing else scheduled near it but the sweep's single job)
+    # Every three months, one market a day so they don't queue on each other or lean on Geofabrik (weekly until 28 Nov).
+    # GitHub starts scheduled runs late (28 Nov: nine hours); the day matters, not the hour.
+    - cron: '41 5 1 2,5,8,11 *'   # uk
+    - cron: '41 5 2 2,5,8,11 *'   # nl
+    - cron: '41 5 3 2,5,8,11 *'   # au
+    - cron: '41 5 4 2,5,8,11 *'   # us (the big one)
 permissions:
   contents: write
   actions: write   # to start spike-osm, pages and deploy-mcp after a record change
@@ -60,11 +62,11 @@ jobs:
           case "${{ github.event_name }}" in
             schedule)
               case "${{ github.event.schedule }}" in
-                '41 5 * * 6') MARKET=uk;; '11 7 * * 6') MARKET=nl;; '41 8 * * 6') MARKET=au;; '41 5 * * 0') MARKET=us;; *) MARKET=;;
+                '41 5 1 2,5,8,11 *') MARKET=uk;; '41 5 2 2,5,8,11 *') MARKET=nl;; '41 5 3 2,5,8,11 *') MARKET=au;; '41 5 4 2,5,8,11 *') MARKET=us;; *) MARKET=;;
               esac
               PUBLISH=yes; PARQUET=yes; SHARDS=6; MAXP=6
-              if ! echo " $(val MARKETS runs/osm-weekly.env) " | grep -q " $MARKET "; then
-                echo "$MARKET isn't in runs/osm-weekly.env MARKETS: nothing to do"; echo "go=no" >> $GITHUB_OUTPUT; exit 0
+              if ! echo " $(val MARKETS runs/osm-quarterly.env) " | grep -q " $MARKET "; then
+                echo "$MARKET isn't in runs/osm-quarterly.env MARKETS: nothing to do"; echo "go=no" >> $GITHUB_OUTPUT; exit 0
               fi ;;
             workflow_dispatch)
               MARKET="${{ github.event.inputs.market }}"; PUBLISH="${{ github.event.inputs.publish }}"; PARQUET=yes; SHARDS=6; MAXP=6 ;;
@@ -228,7 +230,7 @@ jobs:
         with: { path: art }
       - name: Manifest and report
         run: |
-          # The live manifest, so an extract this run couldn't build keeps its last release (up to 14 days old).
+          # The live manifest, so an extract this run couldn't build keeps its last release (up to 100 days old).
           curl -sfL --retry 3 -o /tmp/live.json "${PUBLIC_BASE}$M.json" || { echo "no live manifest for $M yet"; rm -f /tmp/live.json; }
           python3 osm/publish.py --regions art/plan/regions.json --stats-dir art --release "$R" --previous /tmp/live.json \
             --out /tmp/manifest.json --report "/tmp/report-$M.json" || echo "::warning::some extracts didn't build (see missing in the report)"
