@@ -638,8 +638,8 @@ rules:
     licence: The James Hutton Institute Open Data Licence (a bespoke licence built on OGL v2.0). It grants "a worldwide,
       royalty-free, non-exclusive licence to use the Data for any purpose, including both commercial and non-commercial uses".
     open: true
-    attribution: '[name of dataset] copyright and database right The James Hutton Institute [date of last revision of
-      dataset]. Used with the permission of The James Hutton Institute. All rights reserved.'
+    attribution: 'Land Capability for Agriculture (1:250,000) copyright and database right The James Hutton Institute. Used
+      with the permission of The James Hutton Institute. All rights reserved.'
     terms: The licence is an end-user agreement accepted on download; the Institute asks users to tell it how the data is
       used (Head of Research Support, Invergowrie, Dundee DD2 5DA).
     source: SpatialData.gov.scot ISO record 24c6df5a-6b04-43f8-839f-0d45cc2802e3 (use limitation), read 23 Nov 2026 by probe
