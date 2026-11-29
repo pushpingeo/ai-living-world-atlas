@@ -1,5 +1,3 @@
-# 29 Nov night: native_crs in get_dataset endpoint details, after the publish
-{"label": "Edinburgh conservation areas (ArcGIS + WFS + WMS): 27700, none on WMS", "tool": "get_dataset", "args": {"id": "6813c56ceb48c44c"}}
-{"label": "NRW landscape character areas: stored in 3857", "tool": "get_dataset", "args": {"id": "ba39d6010ddcf505"}}
-{"label": "Canmore points, WMS only: no native_crs", "tool": "get_dataset", "args": {"id": "4fc3e7efe6e83c69"}}
-{"label": "England SAC, curated: none until the merged run", "tool": "get_dataset", "args": {"id": "a9cad137cd6e2466"}}
+# 29 Nov night: the Oracle campus box in Linlithgow (Tobler, 26 Nov): Runnymede's layers should now be flagged
+{"label": "Linlithgow site box: Runnymede flagged?", "tool": "find_datasets", "args": {"bbox": [-3.612, 55.966, -3.588, 55.980], "limit": 100}}
+{"label": "native_crs still there after the second publish", "tool": "get_dataset", "args": {"id": "907c78bb7241f6ce"}}
