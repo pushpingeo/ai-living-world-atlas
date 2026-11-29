@@ -1,0 +1,35 @@
+# Written 29 Nov 2026 (Rob's call). Scotland's Local Landscape Areas, amalgamated from the 32 councils by the Improvement
+# Service and published on the Spatial Hub under OGL v3 (dataset page, probe round 60: "Licence: Open", schema:license
+# OGL v3). The data is open; only access needs a login. The files workflow downloads it with Rob's Spatial Hub API key,
+# held as the Actions secret SCOT_DATA_HUB and filled into source_url at download time (${SCOT_DATA_HUB}). The key is
+# personal to Rob's account: use it only for this download, never for live requests from Tobler, and never write the
+# filled-in URL anywhere (logs, files, probe). Refreshed monthly (runs/files-monthly.env); the source changes a few times a year.
+id: scot-local-landscape-areas
+title: Local Landscape Areas, Scotland (councils' local landscape designations, via the Spatial Hub)
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Landscape Areas - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/local_landscape_areas-is
+source: local-landscape-areas.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_llandd/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_llandd:pub_llandd&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+citation: Local Landscape Areas - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download (source last updated 26 October 2026)
+simplify_deg: 0.00005
+data_date: download
+endpoint_info:
+  nation: Scotland
+  completeness: complete
+  completeness_note: every council's local landscape designations as amalgamated by the Spatial Hub; names and policy
+    wording differ by council (Special Landscape Area, Local Landscape Area, Area of Great Landscape Value)
+concepts_hint:
+- protected-area
+- uk-landscape-designation
+- uk-screening-pack
+abstract: >-
+  Areas Scotland's councils designate in their local development plans for the quality of their scenery, below the
+  national designations (National Scenic Areas, national parks). Councils name them differently: Special Landscape
+  Areas, Local Landscape Areas, and in older plans Areas of Great Landscape Value. Planning policy protects their special
+  qualities, so development in or near one usually needs a landscape and visual assessment. The Spatial Hub gathers
+  every council's areas into one national layer, dissolved by name and council. A record for UK site screening, hosted
+  by the atlas because the Spatial Hub's own service needs a login.

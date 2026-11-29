@@ -35,12 +35,24 @@ jobs:
           f=runs/files.env; [ "${{ github.event_name }}" = schedule ] && f=runs/files-monthly.env
           grep '^SPECS=' "$f" >> "$GITHUB_ENV"; echo "from $f: $(grep '^SPECS=' "$f")"
       - name: Download and convert
+        env:
+          # Spatial Hub API key (Rob's account), filled into a source_url that says ${SCOT_DATA_HUB}. Only for downloads;
+          # never echo the filled-in URL (GitHub masks the key itself, but keep it out of files and logs regardless).
+          SCOT_DATA_HUB: ${{ secrets.SCOT_DATA_HUB }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/src
           for spec in $SPECS; do
             url=$(python3 -c "import yaml,sys; print(yaml.safe_load(open('$spec')).get('source_url') or '')")
             [ -z "$url" ] && { echo "::error::$spec has no source_url"; exit 1; }
+            # ${NAME} in a source_url is filled from these secrets only; a missing one stops the run
+            url=$(URL="$url" python3 -c 'import os, re, sys
+          u = os.environ["URL"]
+          def fill(m):
+              v = os.environ.get(m.group(1), "")
+              if not v: sys.exit(f"secret {m.group(1)} is not set")
+              return v
+          print(re.sub(r"\$\{(SCOT_DATA_HUB)\}", fill, u))')
             # saved under the file name the spec's source expects (the zip's name, before any "!member")
             name=$(python3 -c "import yaml; print(yaml.safe_load(open('$spec'))['source'].split('!')[0])")
             curl -sSfL -m 600 -A "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)" -o "/tmp/src/$name" "$url"
