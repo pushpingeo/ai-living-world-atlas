@@ -18,10 +18,15 @@ release: monthly download (source last updated 26 October 2026)
 simplify_deg: 0.00005
 data_date: download
 endpoint_info:
+  name_field: site_name
+  code_field: policy_ref
+  link_field: url
   nation: Scotland
-  completeness: complete
-  completeness_note: every council's local landscape designations as amalgamated by the Spatial Hub; names and policy
-    wording differ by council (Special Landscape Area, Local Landscape Area, Area of Great Landscape Value)
+  completeness: partial
+  completeness_note: 26 of 32 councils (download of 29 Nov 2026). None from Aberdeen City, Angus, Dundee City, East
+    Renfrewshire, Renfrewshire or Na h-Eileanan Siar; some may have no local designation, others may not have sent theirs
+    to the Spatial Hub, so for those councils this is "not checked", not "none". Names and policy wording differ by
+    council (Special Landscape Area, Local Landscape Area, Area of Great Landscape Value); local_authority names the council
 concepts_hint:
 - protected-area
 - uk-landscape-designation
