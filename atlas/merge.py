@@ -117,7 +117,7 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", default="out")
     ap.add_argument("--concat", action="store_true", help="stream shards together without regrouping (very large waves)")
-    ap.add_argument("--previous", help="the wave's last layers.parquet: curated endpoints that passed there and fail "
+    ap.add_argument("--previous", action="append", default=[], help="the wave's last layers.parquet: curated endpoints that passed there and fail "
                     "their check now are carried (atlas.spike.carry_curated)")
     args = ap.parse_args()
     out = Path(args.out)
@@ -150,7 +150,7 @@ def main():
             logs.append(f"--- {d.name}\n" + (d / "run.log").read_text())
     rows = pd.concat(frames, ignore_index=True).drop_duplicates("uid").to_dict("records") if frames else []
     write_outputs(out, rows, svc, roots, portals, http, logs,
-                  SimpleNamespace(countries=[args.name.upper()], seeds=[]), minutes * 60, previous=previous_passing(args.previous))
+                  SimpleNamespace(countries=[args.name.upper()], seeds=[]), minutes * 60, previous=set().union(*map(previous_passing, args.previous)) if args.previous else None)
     print((out / "REPORT.md").read_text()[:1500])
 
 

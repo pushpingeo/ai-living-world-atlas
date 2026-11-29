@@ -99,7 +99,7 @@ def build(seeds_dir, datasets_dir, state=None, checks=None) -> pd.DataFrame:
             "licence_open": "" if ds is None else bool(ds.open_licence),
             "licence": " ".join(str(r.get("licence") or "").split())[:200],
             "protocols": ";".join(sorted({e["protocol"] for e in r.get("endpoints") or []})),
-            "status": s.get("status", "not published" if not did else ""), "last_ok": s.get("last_ok", ""),
+            "status": s.get("status", "not in these waves" if not did else ""), "last_ok": s.get("last_ok", ""),
             "last_count": s.get("last_count", ""), "data_date": info.get("data_date", ""),
         })
     return pd.DataFrame(out, columns=COLS).sort_values(["country", "seed_file", "seed_id"]).reset_index(drop=True)
@@ -115,7 +115,7 @@ def main():
     a = ap.parse_args()
     df = build(a.seeds, a.datasets, a.state, a.checks)
     df.to_csv(a.out, index=False)
-    print(f"{len(df)} curated records; {(df.record_id == '').sum()} not published; "
+    print(f"{len(df)} curated records; {(df.record_id == '').sum()} not in these waves; "
           f"{(df.tobler_checks != '').sum()} used by a Tobler check; status: {df.status.value_counts().to_dict()}")
 
 

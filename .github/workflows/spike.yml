@@ -138,16 +138,28 @@ jobs:
           ls shards
           set -a; . "${{ needs.plan.outputs.file }}"; set +a
           # the wave's last results, so a curated record whose host is down today keeps its place (atlas.spike.carry_curated)
-          prev=""
-          if git fetch -q --depth 1 origin "results/spike-${{ needs.plan.outputs.name }}" 2>/dev/null \
-             && python -m atlas.parts get FETCH_HEAD layers /tmp/prev-layers.parquet uid,layer_name,q_pass; then
-            prev="--previous /tmp/prev-layers.parquet"
-          else
-            echo "no earlier results for this wave: nothing to carry"
-          fi
+          # PREVIOUS (run file) names other waves to carry from too: spike-curated's first run takes the old curated waves'
+          prev=""; i=0
+          for w in "spike-${{ needs.plan.outputs.name }}" ${PREVIOUS:-}; do
+            i=$((i+1))
+            if git fetch -q --depth 1 origin "results/$w" 2>/dev/null \
+               && python -m atlas.parts get FETCH_HEAD layers /tmp/prev-layers-$i.parquet uid,layer_name,q_pass; then
+              prev="$prev --previous /tmp/prev-layers-$i.parquet"
+            else
+              echo "no earlier results for $w: nothing to carry from it"
+            fi
+          done
           python -m atlas.merge --name "${{ needs.plan.outputs.name }}" --out out ${CONCAT:+--concat} $prev shards/*
           for d in shards/*; do cp "$d/crawl.log" "out/crawl-$(basename $d).log" 2>/dev/null || true; done
           cp shards/shard-0/harvest.log out/ 2>/dev/null || true
+          if [ "${{ needs.plan.outputs.name }}" = "curated" ]; then
+            # the curated register (atlas/curated_register.py): this run's records, last night's sweep, Tobler's checks
+            mkdir -p /tmp/reg && cp out/datasets.parquet /tmp/reg/
+            git fetch -q --depth 1 origin results/liveness && git show FETCH_HEAD:state.parquet > /tmp/state.parquet || true
+            curl -sSfL -o /tmp/checks.json https://raw.githubusercontent.com/pushpingeo/tobler/main/catalogue/checks.json || true
+            python -m atlas.curated_register --datasets /tmp/reg --state /tmp/state.parquet --checks /tmp/checks.json \
+              --out out/curated-register.csv || echo "register not built"
+          fi
           python -m atlas.parts split out   # GitHub rejects files over 100 MB
       - name: Publish results to branch
         if: always()

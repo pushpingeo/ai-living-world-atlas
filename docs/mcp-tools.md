@@ -86,6 +86,22 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (29 Nov afternoon, **planned, not yet live: Tobler's 22 crawled sources become curated records; the curated waves
+  merge**) Nothing should change for Tobler: ids, keywords, fields and tool shapes stay the same. Noting it before it runs
+  (about 2 Dec), as the contract asks.
+  - 22 of the atlas ids in `catalogue/checks.json` were crawled datasets, whose ids aren't fixed (a regroup can change
+    one, a retirement can drop it). They become curated records with **the same ids** (`vocab/seeds/tobler-sources.yaml`,
+    pinned in `vocab/record_ids.yaml`): EMODnet installations, UK telecom cables, WDPA (marine), wind farms; Crown
+    Estate and Crown Estate Scotland leases, cables and pipelines; UNEP-WCMC MARPOL areas, coral reefs, IMMAs; GEM
+    active faults; Native Land territories; EEA CDDA, Natura 2000 SAC and SPA; NOAA NMFS critical habitat. Each keeps its
+    endpoints, title, description and licence text. New keyword on all 22: `tobler-source`.
+  - What changes underneath: their endpoint uids (curated layers are named `<record>:<n>`), so the sweep starts their
+    history afresh, and they are checked every night and never retired.
+  - The ten small curated waves (`spike-ukprotected` ... `spike-values`) become one, `spike-curated`. Wave names appear
+    only in these notes; nothing Tobler reads names a wave.
+  - **Licences not yet read by hand** for several of the 22 (Crown Estate England/Wales/NI, UNEP-WCMC, EEA, NOAA): they
+    carry the publisher's text as before. Worth knowing before commercial use; the atlas will read them.
+
 - (29 Nov morning, **done: England's SAC layer moved from 0 to 1**, Tobler's request of 28 Nov from the Wirral run)
   Nothing changes for Tobler: `uk-ne-sac` keeps its id `a9cad137cd6e2466` and its fields (`SAC_NAME`, `SAC_CODE`).
   - Natural England republished the service on 27 Nov at 17:42 UTC with the layer at id 1 (1,919 features, data dated
