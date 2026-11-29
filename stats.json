@@ -1,0 +1,123 @@
+{
+ "minutes": 0.3,
+ "http": {
+  "requests": 36,
+  "errors": 0,
+  "robots_blocked": 0
+ },
+ "portals": {
+  "total": 0,
+  "ok": 0,
+  "records_with_service_links": 0
+ },
+ "arcgis_roots": {
+  "total": 0,
+  "reachable": 0
+ },
+ "services": {
+  "attempted": 0,
+  "ok": 0,
+  "skipped_time": 0,
+  "by_type": {},
+  "top_errors": []
+ },
+ "layers": {
+  "total": 37,
+  "by_service_type": {
+   "landing": 17,
+   "arcgis-featureserver": 10,
+   "wfs": 5,
+   "arcgis-mapserver": 4,
+   "wms": 1
+  },
+  "with_bbox": 37,
+  "with_abstract_50": 37,
+  "with_licence_text": 37,
+  "with_open_licence": 14,
+  "with_keywords": 37,
+  "joined_to_catalogue": 0,
+  "codelike_titles": 0,
+  "junk_flagged": 0,
+  "declared_iso_theme": 3,
+  "declared_theme_how": {
+   "none": 34,
+   "keyword": 3
+  },
+  "publisher_type": {
+   "public-body": 25,
+   "local-gov": 12
+  },
+  "detail_source": {
+   "none": 32,
+   "stated": 5
+  },
+  "extent_source": {
+   "curated": 37
+  },
+  "extent_flags": {},
+  "cors_ok": 0,
+  "detail_level": {
+   "unknown": 32,
+   "1:100k": 3,
+   "1:2M": 2
+  },
+  "coverage_level": {
+   "national": 17,
+   "local": 12,
+   "regional": 8
+  },
+  "detail_level_passing": {
+   "unknown": 32,
+   "1:100k": 3,
+   "1:2M": 2
+  }
+ },
+ "checks": {
+  "by_status": {
+   "ok": 36,
+   "unchecked": 1
+  },
+  "live_rate_of_checked": 1.0,
+  "returns_data_or_empty_rate": 1.0
+ },
+ "quality": {
+  "pass": 37,
+  "pass_rate": 1.0,
+  "score_median": 92.0,
+  "score_bands": {
+   "[80, 101)": 37
+  }
+ },
+ "dedupe": {
+  "distinct_title_publisher": 17,
+  "distinct_among_passing": 17
+ },
+ "file_mb": 0.07,
+ "datasets": {
+  "total": 17,
+  "passing": 17,
+  "endpoints_per_dataset": {
+   "2": 15,
+   "3": 1,
+   "4": 1
+  },
+  "multi_protocol": 17,
+  "match_rules": {
+   "catalogue": 14,
+   "arcgis-ogc": 4
+  },
+  "role": {
+   "data": 17
+  },
+  "role_passing": {
+   "data": 17
+  },
+  "capabilities": {
+   "query": 16,
+   "download": 3,
+   "feature-info": 1,
+   "render": 1
+  },
+  "detail_known_passing": 2
+ }
+}
