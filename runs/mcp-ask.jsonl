@@ -1,3 +1,3 @@
-# 29 Nov night: the Oracle campus box in Linlithgow (Tobler, 26 Nov): Runnymede's layers should now be flagged
-{"label": "Linlithgow site box: Runnymede flagged?", "tool": "find_datasets", "args": {"bbox": [-3.612, 55.966, -3.588, 55.980], "limit": 100}}
-{"label": "native_crs still there after the second publish", "tool": "get_dataset", "args": {"id": "907c78bb7241f6ce"}}
+# 29 Nov night: one of Runnymede's layers carries the new flag
+{"label": "Runnymede conservation areas: too-big-local", "tool": "get_dataset", "args": {"id": "6f061be95e668621"}}
+{"label": "Linlithgow site box, text Runnymede: flagged in the list", "tool": "find_datasets", "args": {"bbox": [-3.612, 55.966, -3.588, 55.980], "text": "Air Quality Management Areas", "limit": 20}}
