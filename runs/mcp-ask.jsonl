@@ -1,4 +1,5 @@
-# 29 Nov midday (run 2): Local Landscape Areas by their landing id; Hutton credit after the deploy
-{"label": "Local Landscape Areas record", "tool": "get_dataset", "args": {"id": "23e9f9f5e575b7f3"}}
-{"label": "Local Landscape Areas round Linlithgow", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.60, "lat": 55.975, "radius_km": 3, "include_geometry": false}}
-{"label": "Hutton LCA credit", "tool": "get_dataset", "args": {"id": "339b7b656d0df917"}}
+# 29 Nov night: native_crs in get_dataset endpoint details, after the publish
+{"label": "Edinburgh conservation areas (ArcGIS + WFS + WMS): 27700, none on WMS", "tool": "get_dataset", "args": {"id": "6813c56ceb48c44c"}}
+{"label": "NRW landscape character areas: stored in 3857", "tool": "get_dataset", "args": {"id": "ba39d6010ddcf505"}}
+{"label": "Canmore points, WMS only: no native_crs", "tool": "get_dataset", "args": {"id": "4fc3e7efe6e83c69"}}
+{"label": "England SAC, curated: none until the merged run", "tool": "get_dataset", "args": {"id": "a9cad137cd6e2466"}}
