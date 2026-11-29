@@ -130,7 +130,7 @@ back on `results/*` branches.
 
 | When | Check |
 |---|---|
-| 30 Nov | Curated "not answering" down from 10 to about 6 (2 more clear when the merged wave runs with the new landing pages): the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
+| 30 Nov | Curated "not answering" down from 10 to about 6 (the four landing pages clear when the merged wave publishes them, leaving only Victoria): the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
 | 1 Dec | Victoria EPA priority sites WFS (504 on 29 Nov): if still failing, look at the host |
 | 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
 | 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
