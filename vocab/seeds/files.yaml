@@ -724,3 +724,42 @@ sources:
       data_date_source: date of the atlas's copy; each project's own entry-date and start-date are in its properties
   - protocol: landing
     url: https://www.planning.data.gov.uk/dataset/infrastructure-project
+- kind: record
+  id: scot-local-landscape-areas
+  title: Local Landscape Areas, Scotland (councils' local landscape designations, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Areas Scotland''s councils designate in their local development plans for the quality of their scenery, below
+    the national designations (National Scenic Areas, national parks). Councils name them differently: Special Landscape Areas,
+    Local Landscape Areas, and in older plans Areas of Great Landscape Value. Planning policy protects their special qualities,
+    so development in or near one usually needs a landscape and visual assessment. The Spatial Hub gathers every council''s
+    areas into one national layer, dissolved by name and council. A record for UK site screening, hosted by the atlas because
+    the Spatial Hub''s own service needs a login. Release: monthly download (source last updated 26 October 2026). 690 features.
+    Hosted by the atlas as a copy of the publisher''s download; cite as: Local Landscape Areas - Scotland, Spatial Hub Scotland
+    (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Landscape Areas - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/local_landscape_areas-is
+  bbox:
+  - -6.8015
+  - 54.6325
+  - -0.7586
+  - 60.8425
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - uk-landscape-designation
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-local-landscape-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: complete
+      completeness_note: every council's local landscape designations as amalgamated by the Spatial Hub; names and policy
+        wording differ by council (Special Landscape Area, Local Landscape Area, Area of Great Landscape Value)
+      data_date: '2026-11-29'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/local_landscape_areas-is
