@@ -1053,6 +1053,36 @@ published; 92 used by a Tobler check. Not yet built by a workflow (that waits on
   Proposal: make them curated records (same endpoints, fixed ids, pinned in `vocab/record_ids.yaml` to the ids Tobler
   already uses), so Tobler's checks all point at the tier that's never retired. Rob's call.
 
+## 2026-11-29 (afternoon, later): Rob's two calls, and the work for them
+
+Rob, 29 Nov: yes to one curated wave and to curating the crawled datasets Tobler's checks name, in the order proposed
+(carry-forward rule first, the merge after the sweeps have come back clean, ~2 Dec).
+
+- **Carry-forward** (`atlas.spike.carry_curated`, `atlas/merge.py --previous`, spike.yml). A curated endpoint that fails
+  its check on a spike run but passed on the wave's last run passes again (`q_pass_rule: carried`, `check_status` stays
+  `fail`, the run log lists them). The merge reads the wave's last layers from its results branch; `PREVIOUS` in a run
+  file adds other waves (for spike-curated's first run, the old curated waves: curated uids are the same in both). A new
+  curated record still has to pass. Why: with every endpoint of a record on a down host, the record dropped from the
+  wave and, its first endpoint gone, would have come back with a new id. Tested end to end on spike-ukpollution's real
+  results: SEPA authorisations with every endpoint forced to fail drops without the carry and keeps its id with it.
+- **Landing pages repointed** (probe rounds 61-62 checked each from GitHub's runners): NSW record of notices to the
+  `-iar` page (200), DAERA trade consents to the DAERA publication page (200; the old landing was the FeatureServer's
+  HTML, 403), PDOK WKPB to the API's own page (data.overheid.nl's page 404s to the runners), LandMark to its front page
+  (/data is gone, 404 even with a slash; id `c5bf5efd023d90cc` pinned, as that was its only endpoint). The data
+  endpoints of all four were answering throughout. Takes effect at the next run of each wave.
+- **The 22 crawled sources** are seeded in `vocab/seeds/tobler-sources.yaml`, from the published waves by a one-off
+  script: same endpoints (with their info), title, description, licence text, extent, concepts from their tags plus the
+  keyword `tobler-source`, ids pinned. A local dry run built all 22 ids (the hosts the workspace can reach passed their
+  checks; EEA, EMODnet and UNEP-WCMC can't be reached from here). At publish the curated record replaces the crawled
+  copy because curated waves come first and combine keeps the first of a dataset id. If one fails its check on its first
+  curated run it simply isn't in the wave, and the crawled copy, same id, is still published.
+  - Licences not read by hand yet: Crown Estate (England/Wales/NI) Open and Public Data Licences (GIS) v1.1;
+    UNEP-WCMC (MARPOL areas, coral reefs, IMMAs); EEA Natura 2000 and CDDA ("(c) EEA"); NOAA NMFS (none stated). Queue.
+  - Geometry for EMODnet's four set by hand (their WFS capabilities don't say).
+- **Fixed on the way**: a seed's `geometry_type: line` (2 records) wasn't counted by `api_data` (it knew only "polyline").
+- Not done here: the merged run itself (held to ~2 Dec), nation/completeness for the 22, a tag run for the merged wave
+  (optional: every `tags-*` branch is read at publish and the ids don't change).
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

@@ -130,13 +130,14 @@ back on `results/*` branches.
 
 | When | Check |
 |---|---|
-| 30 Nov | Curated "not answering" down from 10 to about 6: the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
+| 30 Nov | Curated "not answering" down from 10 to about 6 (2 more clear when the merged wave runs with the new landing pages): the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
 | 1 Dec | Victoria EPA priority sites WFS (504 on 29 Nov): if still failing, look at the host |
 | 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
 | 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
 | 30 Nov | After tonight's publish: Hutton LCA's credit names the dataset, and the Local Landscape Areas record carries its OGL credit (`get_dataset 339b7b656d0df917`, `23e9f9f5e575b7f3`) |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
 | 30 Nov | UK `2026-11-29`: range reads done (probe round 61). Still to do: a B-road count |
+| ~2 Dec | **Run spike-curated** if the 30 Nov and 1 Dec sweeps are clean (queue item 3 has the steps) |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh (EA files, NSIP, and Scotland's Local Landscape Areas through the `SCOT_DATA_HUB` secret). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
@@ -155,16 +156,24 @@ In order. Pick from the top unless Rob says otherwise.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
 2. ~~**Small jobs from Rob's calls**~~ done 29 Nov (decisions.md): terms read, BGS artificial ground record (not open,
    point checks only), Scotland's Local Landscape Areas hosted from the Spatial Hub, FEMA/TCEQ noted. Live-checked.
-3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Register built 29 Nov
-   (`atlas/curated_register.py`, snapshot `docs/curated-register-2026-11-29.csv`); the rest waits on Rob's calls below.
-   - **Repoint four landing pages** the sweep reports: PDOK WKPB article, NSW record of notices, LandMark /data, DAERA
-     trade consents (403). Needs a web lookup approved in chat.
-   - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
-     in place of the 11 small waves. Record ids are fixed by endpoint, and Tobler reads ids and keywords, not wave
-     names, so this should be invisible to Tobler; confirm against mcp-tools.md and the golden test first.
-   - Register still lacks "last licence read" (only in seed comments today); build it in the wave's run once merged.
+3. **Curated records as one tier** (Rob's yes to both calls, 29 Nov). Built 29 Nov: register
+   (`atlas/curated_register.py`), carry-forward (`atlas.spike.carry_curated`), the 22 Tobler sources
+   (`vocab/seeds/tobler-sources.yaml`, ids pinned), four landing pages repointed, spike.yml ready (`PREVIOUS`, register
+   step). Left, in order:
+   - **The merged run, ~2 Dec, after two clean sweeps.** Create `runs/spike-curated.env` (pushing it starts the run):
+     `NAME=curated`, `COUNTRIES=`, `SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml
+     vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml
+     vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml
+     vocab/seeds/tobler-sources.yaml"`, `MINUTES=40`, `SHARDS=1`, `RUN=1`, `PREVIOUS="spike-ukprotected spike-ukpack
+     spike-ukground spike-ukpollution spike-ukwaterpeat spike-uscontamination spike-nlpollution spike-aupollution
+     spike-zones spike-values"`. Then check on results/spike-curated: every old curated id present (compare with
+     `docs/curated-register-2026-11-29.csv`), the 22 pinned ids present, the "carried" line in run.log, curated-register.csv.
+     Then in `runs/published.txt` replace those ten lines with one `spike-curated` (same place, after `spike-osm`); that
+     publishes. Then `mcp-check`, and `mcp-ask` `get_dataset` on two of the 22 (e.g. `4d4f3f1290943689`,
+     `2764f9d94e700980`). Keep the old run files and branches (never delete branches).
+   - Licence reads for the 22 (list in decisions.md, 29 Nov afternoon); nation and completeness for them.
    - A refresh rule: a quarterly job that re-reads each curated layer's count, fields and licence text and reports the
-     differences (the sweep only checks they answer).
+     differences (the sweep only checks they answer). "Last licence read" for the register comes with it.
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
 4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
    registry stage 2 (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
@@ -190,14 +199,8 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-Put to Rob as a batch of select-one questions, not one at a time.
-
-1. **One curated wave?** Merge the 10 small curated waves into `spike-curated` (keep `spike-osm` apart: the osm
-   workflow rewrites its seed and reruns it). Ids and keywords don't change; wave names only appear in docs. Costs one
-   rerun and a tag run of ~250 datasets (pennies). Then the register is built by that wave's run.
-2. **Make Tobler's 22 crawled sources curated?** 22 of the 114 atlas ids in Tobler's checks are crawled datasets, whose
-   ids can change on a regroup or drop on retirement (cables, wind leases, pipelines, MPAs, US critical habitat,
-   faults...). Proposal: curated records pinned to the ids Tobler already uses.
+None open (one curated wave and curating Tobler's 22 sources: yes, 29 Nov). Put new ones to Rob as a batch of select-one
+questions, not one at a time.
 
 ## Ideas (not in the queue yet)
 
