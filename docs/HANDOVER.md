@@ -151,7 +151,13 @@ In order. Pick from the top unless Rob says otherwise.
    - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
      so low risk; fix at the next osm change and make the publish report say if either failed.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
-2. **Rob's calls sheet**: put the list below in front of Rob once, as one doc. Record answers in decisions.md.
+2. **Small jobs from Rob's calls (29 Nov)**, roughly an afternoon:
+   - Read the unread terms (Hutton, Historic England's hub, OSM copyright page, NSW EPA, Tasmania, WA contaminated
+     sites) and set each record's licence class with a quote; flag only the doubtful ones to Rob. The STAC and Source
+     Cooperative terms are read in item 6.
+   - BGS 50k artificial ground as a record, not open (strictest statement).
+   - Scotland's Local Landscape Areas as a restricted record (Spatial Hub terms; decisions.md 29 Nov).
+   - FEMA and TCEQ: note "commercial use allowed (Rob, 29 Nov)" on their records; keep `manual_check`.
 3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Proposal, not decided:
    - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
      in place of the 11 small waves. Record ids are fixed by endpoint, and Tobler reads ids and keywords, not wave
@@ -176,25 +182,17 @@ In order. Pick from the top unless Rob says otherwise.
    authority rule, domain discovery for Nigeria and Tanzania); `data_date` for crawled ArcGIS layers from `editingInfo`;
    footprints for offshore ranking; WMTS/WCS data checks; trim credit strings used as publisher names; new concepts
    (landscape-character-area, habitat-network, great-crested-newt-risk-zones, wildfire/earthquake/volcano); values
-   follow-ups (LINZ 1 m, German states, Flanders); add UK pack records to mcp-check; Safari and Firefox viewer check.
+   follow-ups (World Bank shipping density as a COG on R2, Rob's yes 29 Nov; LINZ 1 m, German states, Flanders); add UK pack records to mcp-check; Safari and Firefox viewer check.
 
 **Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends).
 
+**Settled 29 Nov, for reference:** NRW incidents skipped; national-authority rule stays Africa-only; Source Cooperative
+republishing after launch; name index parked; requester-pays AWS datasets listed and flagged.
+
 ## Rob's calls (open)
 
-
-- Commercial use, in writing: hosts whose robots.txt disallows automated access but which Tobler fetches live (FEMA,
-  TCEQ); licences marked "accepted for screening" (EA landfill) or unread.
-- Licences to decide or read: WA contaminated sites (custom), BGS 50k artificial ground (statements conflict), EA
-  aquifer designations (no official service), NSW licences and Tasmania (unstated), James Hutton Institute Open Data
-  Licence, Historic England Open Data Hub terms, the OSM copyright page wording (read once in a browser).
-- Data needing an account or a manual step: NRW incidents (quarterly download), Scotland's Local Landscape Areas (Spatial
-  Hub).
-- Hosting: World Bank shipping density as a COG on R2; whether to republish hosted data on Source Cooperative.
-- STAC: API terms for Earth Search, Planetary Computer, CMR-STAC, Source Cooperative; list requester-pays datasets or not.
-- The name index for Tobler (waiting on a licence call).
-- The viewer's header text ("Public map services from UK government and agencies").
-- Whether to extend the national-authority rule beyond Africa.
+None open (all answered 29 Nov; decisions.md). Add new ones here, and put them to Rob as a batch of select-one
+questions rather than one at a time.
 
 ## Ideas (not in the queue yet)
 

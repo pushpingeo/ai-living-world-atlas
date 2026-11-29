@@ -65,7 +65,7 @@ Lowest-overhead way to cover satellite imagery, DEMs and other big cloud dataset
 4. Source Cooperative (section 4).
 5. Static STAC catalogue for our hosted data (section 5).
 
-## Rob's calls (also in the handover's list)
-- Add Earth Search, Planetary Computer, CMR-STAC and Source Cooperative to the commercial-use licence review (no API terms stated, or terms to read).
-- Whether requester-pays datasets are listed at all, or left out.
-- Whether to republish our hosted data on Source Cooperative.
+## Rob's calls (answered 29 Nov)
+- API and product terms: Claude reads them as part of this work and flags only the doubtful ones.
+- Requester-pays datasets: listed, flagged with `info.requester_pays`, never fetched by the sweep.
+- Republishing our hosted data on Source Cooperative: later, after launch.

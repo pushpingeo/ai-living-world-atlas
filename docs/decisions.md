@@ -976,6 +976,32 @@ retire, OSM copy ages, the monthly files refresh, a re-tag batch error. Rules in
 - **Not solved: a run that never starts.** watch.py sees a missed night only when the next sweep runs; a GitHub outage
   stops both. That needs something outside GitHub (Rob's call).
 
+## 2026-11-29 (morning): Rob's calls, answered in one sitting
+
+- **Unread terms: Claude reads them and proposes** (Hutton Open Data Licence, Historic England's hub, the OSM copyright
+  page, NSW EPA, Tasmania, WA contaminated sites, Earth Search, Planetary Computer, CMR-STAC, Source Cooperative). Each
+  gets a licence class with a short quote and the URL; Rob sees only the doubtful ones. Unknown stays unknown until read.
+- **FEMA and TCEQ: allowed, commercial use too** (Rob). Their robots.txt is about crawlers; Tobler fetching a layer for
+  a user's site is not a crawl, and both are US public data. The sweep still leaves them to a hand check
+  (`manual_check`): an automated nightly check *is* a crawler.
+- **BGS 50k artificial ground: add it under the strictest statement** (non-commercial; a record that is not open), so
+  Tobler can screen with it and flags it.
+- **Viewer header**: "Public map and data services from around the world, layer by layer, with licences and health
+  checks." Done the same day (site/index.html).
+- **NRW pollution incidents: skip.** Tobler reports Welsh incidents as not checked.
+- **Scotland's Local Landscape Areas: a restricted record.** Rob made a Spatial Hub account and shared the terms: the
+  account is personal and not transferable, commercial use depends on account permissions, and sharing with commercial
+  partners needs a licence (e.g. a Public Sector Contractor Licence). So the atlas can't host or serve the data under
+  Rob's account. Record with `info.access: "restricted"` and the landing page only, like HSE's zones.
+- **Shipping density: host the World Bank/IMF GeoTIFFs as a COG on R2** for `sample`, in place of Esri's tiles-only copy.
+- **Requester-pays AWS datasets: list them, flagged** (`info.requester_pays`), never fetched by the sweep.
+- **National-authority rule: Africa only**; judge each new region's wave on its own.
+- **Source Cooperative republishing: later, after launch.** Our own static STAC catalogue first.
+- **Name index: stays parked**; revisit after ranking.
+- Claude's call, no question needed: **EA aquifer designations** stay "not checked" (no official service; council and
+  consultant copies only). **EA landfill** was never open: its Conditional Licence allows commercial use (24 Nov), so it
+  came off the list.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.
