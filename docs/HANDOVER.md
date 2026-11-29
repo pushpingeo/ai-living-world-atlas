@@ -205,8 +205,7 @@ the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.
   a range read of the new files through `probe`, Tobler's page reading them.
 - **Lifecycle rule confirmed at 200 days** (osm-health, 29 Nov 07:14: `osm-old-releases`, prefix `osm/20`).
 - Commit 16412d3 is on main; the `tests` workflow passed on it on 29 Nov (27 tests).
-- **NL has no B roads** (release 27 Nov predates the kind) and its next scheduled build is 2 Feb. Ask Rob whether to
-  publish NL by hand sooner.
+- **NL has no B roads** (release 27 Nov predates the kind). Rob, 29 Nov: leave it until the scheduled build on 2 Feb.
 - **Publishing:** `PUBLISH=yes` (or dispatch `publish=yes`) checks the token can write, uploads files to
   `osm/<release>/<extract>/`, then the manifest `osm/<market>.json`, then writes `vocab/seeds/osm.yaml` and commits it.
   Once `spike-osm` is in `runs/published.txt`, it also runs spike-osm, pages and deploy-mcp itself.
@@ -502,8 +501,8 @@ original brief ("we link, we don't copy"; filtering replaces people) describes o
 **The sustainability review's items 1 to 4 are done; its item 5 is next, alongside the dated checks below.**
 
 1. **The OpenStreetMap copy:** UK (26 Nov) and NL (27 Nov) published, each in the atlas as a record. Three-monthly
-   since 28 Nov; UK republished 29 Nov with B roads; NL has none until it is rebuilt (Rob's call whether to publish it
-   by hand before 2 Feb). Next AU dry build, Mon 30 Nov.
+   since 28 Nov; UK republished 29 Nov with B roads; NL has none until its scheduled build on 2 Feb (Rob, 29 Nov: leave it
+   until then). Next AU dry build, Mon 30 Nov.
    **Check that the nightly sweep runs again** (none on 28-29 Nov, see the OSM section's 18:37 note): history.csv on
    results/liveness should have a 29 Nov line by the afternoon; if not, push runs/sweep.env.
    **Pollution screening:** next steps in its section above (EU register, BRO soil decisions, Rob's licence calls).
