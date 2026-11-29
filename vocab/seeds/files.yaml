@@ -755,10 +755,15 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-local-landscape-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: policy_ref
+      link_field: url
       nation: Scotland
-      completeness: complete
-      completeness_note: every council's local landscape designations as amalgamated by the Spatial Hub; names and policy
-        wording differ by council (Special Landscape Area, Local Landscape Area, Area of Great Landscape Value)
+      completeness: partial
+      completeness_note: 26 of 32 councils (download of 29 Nov 2026). None from Aberdeen City, Angus, Dundee City, East Renfrewshire,
+        Renfrewshire or Na h-Eileanan Siar; some may have no local designation, others may not have sent theirs to the Spatial
+        Hub, so for those councils this is "not checked", not "none". Names and policy wording differ by council (Special
+        Landscape Area, Local Landscape Area, Area of Great Landscape Value); local_authority names the council
       data_date: '2026-11-29'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
