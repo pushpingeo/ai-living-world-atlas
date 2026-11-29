@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (27 Nov 2026, 17:15)
+# AI Living World Atlas: handover (29 Nov 2026, 07:45)
 
 Start here when picking the atlas up in a new chat. The detailed history of decisions is in `docs/decisions.md`.
 
@@ -29,8 +29,10 @@ OGC API and download/cloud sources. Think of it as an open alternative to Esri's
 | Tags | `results/tags-<wave>`; re-tags from the liveness sweep in `results/tags-sweep` |
 | Liveness | `results/liveness`: state.parquet (one row per published endpoint), REPORT.md, history.csv |
 | Tag backups | GitHub release `tags-backup` (dated, never overwritten) and Cloudflare R2 bucket `atlas-backup/tags/` (private) |
+| Liveness state backups | GitHub release `liveness-backup` (one per sweep, newest 30 kept) and R2 `atlas-backup/liveness/` (all kept). Since 28 Nov |
+| Tests | `tests/` (`python -m pytest tests`); fixture in `tests/fixtures/publish`, recorded output in `tests/golden/publish.json` |
 | Hosted data | Cloudflare R2 bucket `atlas-data` (public to read), `https://data.asktobler.com/`, CORS set for range requests. `osm/` holds the OpenStreetMap copy |
-| OSM copy reports | `results/osm`: per market the last report, manifest and the record as it would be written; `RUNS.txt` logs every run |
+| OSM copy reports | `results/osm`: per market the last report, manifest, the record as it would be written and (from each market's next good run) the kept plan `plan-<market>.json`; `RUNS.txt` logs every run |
 | Decisions log | `docs/decisions.md` |
 
 GitHub secrets (Rob set them; never print or handle the values):
@@ -54,11 +56,12 @@ Results come back on the `results/*` branches.
 | `remerge` | `runs/remerge.env` | Redoes only the merge from an earlier run's shard artifacts (kept 7 days). |
 | `collections` | `runs/collections.env` | Groups local development plans into one dataset per council. Europe is derived this way: `spike-inspire` becomes `spike-europe`. |
 | `tag` | `runs/tag-<wave>.env` | Haiku 5.5 tagging through the Batch API. Splits into several batches, skips datasets already tagged, and writes `COST.md`. To resume, set `BATCH_ID=id1,id2,...`. Refuses more than `MAX_DATASETS` (default 200k, about $18). Always started by hand. |
-| `sweep` | `runs/sweep.env` (also nightly, 03:23 UTC) | Rolling liveness sweep, see below. Edit the run file and push to run it now. |
-| `backup` | automatic | Runs after every tag run and every sweep (only saves tag sets that changed). |
-| `pages` | automatic | Rebuilds the viewer from the waves listed in `runs/published.txt`, with the liveness sweep applied. Passing datasets only. Runs after spike, tag and sweep, and on a push of `runs/published.txt` (so a new wave shows untagged for a few minutes if its tag run is pushed at the same time). |
+| `sweep` | `runs/sweep.env` (also nightly, 03:23 UTC) | Rolling liveness sweep, see below. Edit the run file and push to run it now. `RETIRE_CAP` there overrides the retirement cap for one run. |
+| `backup` | automatic | Runs after every tag run and every sweep: tag sets that changed, and a dated copy of the liveness state. |
+| `tests` | automatic | `python -m pytest tests` on a push that touches `atlas/`, `osm/`, `worker/`, `vocab/`, `tests/` or the pins. No network, no secrets, seconds. |
+| `pages` | automatic | **Runs the tests first; a failing test stops the publish.** Then rebuilds the viewer from the waves listed in `runs/published.txt`, with the liveness sweep applied. Passing datasets only. Runs after spike, tag and sweep, and on a push of `runs/published.txt` (so a new wave shows untagged for a few minutes if its tag run is pushed at the same time). |
 | `deploy-mcp` | automatic | Incremental D1 load using row hashes on `results/mcp-deploy`, loaded in roughly 4 MB pieces, then a smoke test. |
-| `osm` | `runs/osm.env`; weekly per market listed in `runs/osm-weekly.env` | The hosted OpenStreetMap copy, see below. Can also be started by REST dispatch with `market` and `publish` inputs. |
+| `osm` | `runs/osm.env`; every three months per market listed in `runs/osm-quarterly.env` | The hosted OpenStreetMap copy, see below. Can also be started by REST dispatch with `market` and `publish` inputs. |
 | `eval-tags`, `check-key`, `probe` | their own run files | Tag-quality check, secret check, and fetching URLs the workspace itself can't reach. |
 
 Workspace notes:
@@ -67,6 +70,23 @@ Workspace notes:
 - Anything else, such as data.europa.eu or github.io, goes through an Actions workflow (`probe` is the quick one).
 - `gh api` with REST works for Actions runs and logs; GraphQL is blocked (so `gh issue list` and `gh workflow run` fail; use `gh api repos/.../issues` and `gh api repos/.../actions/workflows/<file>/dispatches`).
 - For local testing, use Playwright with google-chrome for the viewer, and `wrangler dev` with a local D1 for the MCP server.
+- `bash .github/actions-fetch.sh` rebuilds the published data in /tmp/pub in about 3 minutes. The workspace has about 7 GB of memory: reading a big wave whole (Europe, US) runs out; scan in batches or use DuckDB (see `tests/make_publish_fixture.py`).
+
+## Tests and pins (28 Nov)
+
+Details in decisions.md (28 Nov, evening).
+- **`tests/test_publish.py`** runs atlas/combine.py on a fixture of 221 real datasets and compares with the recorded
+  output. **If you change a publish rule or a vocab file and a fixture dataset changes, the test fails and the viewer
+  won't publish.** When the change is meant: `UPDATE_GOLDEN=1 python -m pytest tests/test_publish.py`, read
+  `git diff tests/golden`, commit it with the change. `tests/fixtures/publish/WHY.json` says why each dataset is there.
+  To cover something new, rebuild the fixture with `tests/make_publish_fixture.py` (needs actions-fetch.sh first).
+- `tests/test_sweep_retire.py` (retiring rule, cap, curated guard), `tests/test_cells.py` (the Python cell keys against
+  the Worker's own code, run in node), `tests/test_osm_kept_plan.py`.
+- **Not covered yet:** the crawlers, tagging, viewer_data, api_data's SQL, the Worker's tools (still only the live
+  `mcp-check`), and the 68 licence override rules that match nothing in the fixture.
+- **Pins:** `constraints.txt` has exact versions of every Python package the workflows install (Python 3.12); every
+  workflow sets `PIP_CONSTRAINT`. wrangler is `4.169.0`. To update, see the comment at the top of constraints.txt, push,
+  and watch the `tests` run. A new package in a workflow installs unpinned until it is added there.
 
 ## Current state
 
@@ -102,6 +122,8 @@ Workspace notes:
   Changing the viewer's data layout changes the MCP server: treat it as a contract change (`docs/mcp-tools.md`).
   This broke `get_dataset`/`fetch_features` for an hour on 17 Nov. `mcp-check` (push `runs/mcp-check.env`) tests the
   three tools Tobler uses live; the deploy smoke test now opens a dataset too.
+- **A vocab or publish-rule change can stop the publish** (28 Nov): the pages workflow runs the tests first. See
+  "Tests and pins" for how to accept a meant change.
 - **ArcGIS Online search seeds:** the crawler now brackets the query (`(query) type:... access:public`). Before 24 Nov an
   unbracketed `owner:A OR owner:B` matched most of ArcGIS Online (119,745 items in one run).
 - **The OSM copy's files are read by Tobler's page directly**, not through the MCP: the layout and manifest format in
@@ -115,7 +137,12 @@ Workspace notes:
   (curl exit 7), yet a probe runner a minute later fetched the index and Flevoland at once (round 54), and a rerun of the
   failed job (fresh runner) built 12 of 12 with no refusals. So the refusals look tied to particular runner addresses,
   not to time: if a whole job is refused, rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`) rather than wait.
-  A refused plan job publishes nothing and the last release stays live.
+  A refused plan job publishes nothing and the last release stays live. **28 Nov:** both first weekly runs were refused
+  the same way in the plan job. Since that evening a refused plan job plans from the plan kept on results/osm
+  (`osm/kept_plan.py`); a market has no kept plan until its next good run, so until then a refusal still needs a rerun.
+  Since 28 Nov evening the copy is built every three months, so this matters four times a year per market.
+- **GitHub starts scheduled runs late.** 28 Nov's Saturday osm crons (05:41, 07:11, 08:41 UTC) started at 14:28, 16:07
+  and 17:10.
 
 - **ArcGIS Online's shared hosts** (services2.arcgis.com and friends) carry thousands of organisations. Since 27 Nov the
   sweep's host cut-off, second look and host-down rule work per organisation there (`host_key` in sweep.py); before
@@ -136,14 +163,15 @@ Taken over from Tobler (design: project doc `claude/osm-copy-design.md`; request
 25 Nov; decisions.md 25 Nov). The atlas owns the bucket `atlas-data`, the build, refresh, licence and records; Tobler owns
 the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.js`) and the Overpass fallback.
 
-- **Code:** `osm/` (`plan.py` picks the smallest Geofabrik extracts under a market's roots; `build.py` turns one filtered
+- **Code:** `osm/` (`plan.py` picks the smallest Geofabrik extracts under a market's roots; `kept_plan.py` keeps a plan
+  and reuses it when Geofabrik refuses the plan job; `build.py` turns one filtered
   extract into one FlatGeobuf and one GeoParquet per group; `publish.py` writes the manifest and report; `record.py`
   writes the atlas record; `check_spec.py` compares `osm/spec.json` with Tobler's file; `r2-s3-env.sh` makes R2 S3
   credentials). Workflow `.github/workflows/osm.yml`: plan, up to `MAX_PARALLEL` build jobs, publish.
 - **Spec:** `osm/spec.json` is a copy of Tobler's file; the build stops if Tobler's kinds, groups, keep_tags or version
   differ (the last release stays live). To take a Tobler change: copy those four keys across, keep `markets`, push.
   27 Nov: took Tobler's `b road` (`highway=secondary`, transport, lines; 14 kinds). Asked for the UK, but kinds apply
-  to every market, so NL and AU get it too (per-market kinds would need a build change; not done). First in the 28 Nov builds.
+  to every market, so NL and AU get it too (per-market kinds would need a build change; not done). First release with it: UK `2026-11-29`. NL still without.
 - **Streaming build (atlas change, 25 Nov):** features go to lz4 Arrow files per group in 200k chunks, GDAL writes the
   FlatGeobuf from them (its spatial index does the Hilbert sort), and the GeoParquet is written batch by batch from the
   FlatGeobuf. Same features as Tobler's version (checked on a 1.5M-building test file and on the real UK: 42 extracts,
@@ -155,6 +183,30 @@ the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.
   had no newer UK extract that morning). Checked through `probe` round 52: manifest 200 with CORS for asktobler.com,
   range reads of a FlatGeobuf and a GeoParquet answer 206 with the right magic bytes. The 12 minutes (not 40) was the
   streaming build with six jobs.
+- **28 Nov, first weekly runs: both failed, nothing published.** UK (run 46154856976) and NL (run 46163467746) were
+  refused by Geofabrik in the plan job (curl exit 7).
+- **28 Nov evening: every three months, not weekly (Rob).** The site checks need the kinds, not last week's edits.
+  Commit 16412d3 (decisions.md, contract note in mcp-tools.md):
+  - Crons: 05:41 UTC on the 1st (uk), 2nd (nl), 3rd (au), 4th (us) of February, May, August and November. Next: 1 and
+    2 Feb 2027. Markets in `runs/osm-quarterly.env` (was osm-weekly.env). A release between runs is a dispatch with
+    `publish=yes` (Rob's go).
+  - **The lifecycle rule must be 200 days** (was 30): Rob set it on 28 Nov; read back on 29 Nov. `CARRY_DAYS` is 100.
+    `osm/health.py` warns if the rule is under 200 days, a manifest is over 100 days old or its files over 170.
+  - `runs/osm.env` still names osm-weekly.env in a comment; editing that file starts a build, so fix it when next used.
+- **28 Nov, 18:37 UTC: GitHub stopped serving the repository for a while.** Every running job failed at checkout with
+  "Repository not found", the first UK publish (run 46174128883) was cancelled with two build jobs unfinished, the
+  chat's sign-in was refused, and **no scheduled run started overnight** (no sweep on the night of 28-29 Nov). Rob
+  reconnected GitHub on 29 Nov 07:13; cause not known. Four shards of release `2026-11-28` were uploaded and no
+  manifest points to them; the 200-day rule clears them.
+- **UK published with B roads, 29 Nov 07:15-07:29** (run 46237173487, Rob's go): 50 of 50 extracts, none carried or
+  missing, 23.7M features, 7.68 GB FlatGeobuf, 3.12 GB GeoParquet, release `osm/2026-11-29/`, data as of 27 Nov 21:21
+  UTC. `b road` is in the manifest's kinds; the record says "every three months" and `refresh: quarterly`. spike-osm,
+  pages and deploy-mcp ran after it. The kept plan `plan-uk.json` is on results/osm. Not checked: a count of B roads,
+  a range read of the new files through `probe`, Tobler's page reading them.
+- **Lifecycle rule confirmed at 200 days** (osm-health, 29 Nov 07:14: `osm-old-releases`, prefix `osm/20`).
+- Commit 16412d3 is on main; the `tests` workflow passed on it on 29 Nov (27 tests).
+- **NL has no B roads** (release 27 Nov predates the kind) and its next scheduled build is 2 Feb. Ask Rob whether to
+  publish NL by hand sooner.
 - **Publishing:** `PUBLISH=yes` (or dispatch `publish=yes`) checks the token can write, uploads files to
   `osm/<release>/<extract>/`, then the manifest `osm/<market>.json`, then writes `vocab/seeds/osm.yaml` and commits it.
   Once `spike-osm` is in `runs/published.txt`, it also runs spike-osm, pages and deploy-mcp itself.
@@ -164,9 +216,8 @@ the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.
   publishes but not re-read on 25 Nov (the workspace can't reach it): read it once in a browser.
 
 **Still to do, in order:**
-1. **First publish (done 26 Nov):** UK published, see "Runs so far". `uk` is in `runs/osm-weekly.env`, so the Saturday
-   05:41 UTC cron rebuilds and publishes it from 28 Nov; `runs/osm.env` is back to `PUBLISH=no`. An extract a run can't
-   build keeps its last entry (`carried`) if under 14 days old.
+1. **First publish (done 26 Nov):** UK published, see "Runs so far". `uk` is in `runs/osm-quarterly.env`, so its three-monthly cron rebuilds and publishes it; `runs/osm.env` is back to `PUBLISH=no`. An extract a run can't
+   build keeps its last entry (`carried`) if under 100 days old.
 2. **First record (done 26 Nov):** `osm-copy-uk`, dataset id `0e3b9e398d081f86`, wave `spike-osm` (second in
    `runs/published.txt`, after spike-files), tagged for under a cent (concepts road, rail, power-line, building). Live
    checks through `mcp-ask`: `get_dataset` returns it with the manifest endpoint, release, data date and feature counts;
@@ -181,19 +232,30 @@ the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.
    21:21 UTC. **NL published 27 Nov 16:11-16:18** (run 46031400709, Rob's go): 12 of 12, release `osm/2026-11-27/`,
    12.4M features. Probe round 59: manifest 200 with CORS, Noord-Holland and Flevoland files answer range reads (206,
    right magic bytes). Record `osm-copy-nl`, id `227eacf1e3842a0f`, tagged for under a cent; `get_dataset` opens it live.
-   `nl` is in `runs/osm-weekly.env` (Saturday 07:11 UTC, first on 28 Nov). **Next: AU dry build**, not on a Saturday: set for Mon 30 Nov 06:15 London (Rob's go, 27 Nov), after checking the weekend's UK and NL runs. **US on hold (Rob, 25 Nov).** US: 54 extracts once the five regional
+   `nl` is in `runs/osm-quarterly.env`. **Next: AU dry build**, not on a Saturday: set for Mon 30 Nov 06:15 London (Rob's go, 27 Nov), after checking the weekend's UK and NL runs (they failed: see 28 Nov above). **US on hold (Rob, 25 Nov).** US: 54 extracts once the five regional
    bundles are skipped (check the plan line says 54); 6 shards is fine for disk (90 GB free per runner) and memory.
-4. **Old releases (done 25 Nov):** an R2 lifecycle rule on `atlas-data` (Rob set it) deletes objects under `osm/20`
-   30 days after upload. The prefix catches only the dated release folders, never the manifests (`osm/<market>.json`).
+4. **Old releases (25 Nov; 200 days since 28 Nov, see above):** an R2 lifecycle rule on `atlas-data` (Rob set it) deletes objects under `osm/20`
+   30 days after upload (the weekly-era figures follow). The prefix catches only the dated release folders, never the manifests (`osm/<market>.json`).
    30, not 14: a live manifest can point into a release up to 14 days old (`carried`) and then wait 7 days for the next
    run. `osm/health.py` reads the rule back from the Cloudflare API and checks each manifest's age; it runs in the
    nightly sweep (section "Hosted OpenStreetMap copy" in results/liveness REPORT.md) and on its own via `osm-health`
    (push `runs/osm-health.env`). It warns if a manifest is over 10 days old or points to files over 23 days old: the one
    way the rule could delete live files is weekly publishing stopping.
-5. Cost at four weekly markets is about $4-5 a month of R2 storage with about four releases kept (30-day rule), plus about 17 GB of
-   Geofabrik downloads a week.
+5. Cost at three-monthly builds: about two releases kept per market (200-day rule), under $1 a month for the UK and NL.
 
 ## Liveness sweep (built 17 Nov)
+
+**28 Nov, two guards on retiring** (decisions.md, 28 Nov evening). Nothing has retired yet; the first are due about
+2 Dec (47), rising to about 2,100 a night on 11 and 12 Dec if everything failing now stays failing.
+- **Cap:** over `RETIRE_CAP` (3,000) retirements in one run, none are retired, REPORT.md says "Retirements held", and
+  the run fails in its last step (GitHub emails Rob). The state is still published. After a look, set `RETIRE_CAP` in
+  runs/sweep.env above the number for one run, then empty it again.
+- **Curated records are never retired by the sweep.** REPORT.md lists any that have failed long enough ("Curated
+  endpoints failing long enough to retire"); each needs a person. They stay published, marked failing.
+- **Backups:** the state is saved after every sweep (see "Where things live"). To restore, push a saved copy back as
+  state.parquet on results/liveness.
+- Pushing runs/sweep.env on a day that has already had its sweep runs one with nothing due, which rewrites REPORT.md
+  with zeros for the day (history.csv keeps both lines). That happened on 28 Nov at 17:23.
 
 **26 Nov evening, bug fixed:** curated endpoints (layer names `<record id>:<n>`) never matched a crawled layer's uid, so
 the sweep marked them "missing" (51) or "unmatched" (60); the first would have retired about 7 Dec. They are now found by
@@ -204,6 +266,7 @@ REPORT.md on 27-29 Nov that curated records read "ok".
 services2.arcgis.com as one host; fixed the same afternoon (per organisation on shared ArcGIS Online hosts, decisions.md).
 A live recheck found 1,326 of 1,334 services2 services fine, so the rate should recover as those come due again (3 days).
 Curated records read "ok" on 27 Nov. FEMA NFHL is now checked by hand (`manual_check`), so the sweep leaves it out.
+**28 Nov:** 97.9%, not yet recovering; services2.arcgis.com still shows 1,261 failing endpoints. Look again on 30 Nov.
 
 `atlas/sweep.py`, nightly via the `sweep` workflow. Details and reasoning in `docs/decisions.md` (17 Nov).
 - Rechecks published services: resolving every 7 days, failing every 3, retired every 28; up to 45k services a night.
@@ -226,7 +289,8 @@ Curated records read "ok" on 27 Nov. FEMA NFHL is now checked by hand (`manual_c
 
 `find_datasets` now reads a quadtree cell key table, `ds_cell` (1.88M keys: home country + cell, and concept + home +
 cell), instead of scanning the extent indexes. Built in `atlas/api_data.py` (`cell_keys`), read by `cellSelect` in
-the Worker: keep the two in step, and bump `CELLS_VERSION` if keys are made differently (forces a full reload).
+the Worker: keep the two in step (**`tests/test_cells.py` now checks they are**; keep the Worker's "spatial index" and
+"tools" heading comments, the test finds the block by them), and bump `CELLS_VERSION` if keys are made differently (forces a full reload).
 Live rows read per search (mcp-check, `debug: true` shows `rows_read` and `index`):
 
 | Search | Before | Now |
@@ -244,7 +308,7 @@ Live rows read per search (mcp-check, `debug: true` shows `rows_read` and `index
   datasets world-wide from the rank index (which now covers extent and home), as a sample (`matches_capped`).
 - Text (FTS) and `include_other_countries` use the old paths. A text search still needs an area (lon/lat or bbox).
 - `datasets` is WITHOUT ROWID. Full reload: 338 MB of SQL, 84 pieces, ~8 minutes, tables swapped at the end.
-- Testing: rebuild the published data with `bash .github/actions-fetch.sh` (2.5 min), `python -m atlas.api_data`,
+- Testing: rebuild the published data with `bash .github/actions-fetch.sh` (about 3 min), `python -m atlas.api_data`,
   load the SQL into SQLite and copy the file over the local D1 file under `worker/.wrangler/state/v3/d1/`, then
   `wrangler dev --local` (set `database_id` to any UUID and put `ATLAS_KEY` in `worker/.dev.vars`; both are
   ignored by git). Local D1 reports the same rows_read as the live one.
@@ -394,14 +458,59 @@ docs/mcp-tools.md (26 Nov evening); handback for Tobler in the project, `claude/
   NFHL not in Houston's top 20) until best-in-class ranking is built. Not found as services: NL radar areas, Basisnet attention
   areas, Victoria wind exclusions, a UK aerodrome safeguarding layer (a few councils publish their own, licences unstated).
 
+## Sustainability review (27 Nov, night): do this before new waves
+
+A cold read of the handover, then of the code at 88f04a5 (nothing was run). Verdict: cheap to run and readable, but
+nothing catches a wrong result on a green run. The atlas is now three things with different upkeep: the crawled index
+(267k datasets), about 250 hand-curated records, and hosted data (the OpenStreetMap copy and the downloaded files). The
+original brief ("we link, we don't copy"; filtering replaces people) describes only the first.
+
+**What the review found** (as of 27 Nov; struck through where 28 Nov's work answers it):
+- ~~No tests anywhere~~; 24 tests since 28 Nov, covering the publish step, the retiring rules and the cell keys. The
+  crawlers, tagging and the Worker's tools still have only live checks. 365 commits in 12 days.
+- Licences are rewritten at publish time by three of combine.py's seven patch steps, in a fixed order, including 1,345
+  lines of `vocab/licence_overrides.yaml` matched by host and layer pattern. ~~None of it is tested.~~ Tested on the
+  fixture; 98 of the 166 override rules have a dataset in it.
+- ~~`results/liveness` has one copy and no history~~ (backed up after every sweep). ~~Nothing caps retirements in a
+  night~~ (capped at 3,000; curated never retired).
+- The workflows hold 28 `|| true` and 20 `if: always`: a step can fail and the run still go green. GitHub emails Rob on
+  a failed run, so the gap is wrong results, not failed ones.
+- ~~Dependencies are `>=` with no lock file; `wrangler@4` is installed fresh on each deploy.~~ Pinned.
+- The quadtree cell keys are written twice (`atlas/api_data.py` and the Worker), ~~kept in step by a comment~~ now by a
+  test; the vocabulary and country outlines are copied too (not tested).
+- The MCP Worker reads detail files from the viewer's Pages site (see "Watch out").
+- Ranking is the unbuilt part: curated records rank below local layers in concept searches.
+- 53 branches and 55 run files; every new wave adds two of each.
+
+**The work, in order. Items 1 to 4 were done on 28 Nov (commit 3227fdb), so new waves and markets are no longer held:**
+1. ~~**Tests for the publish step**~~ done 28 Nov.
+2. ~~**A retirement cap** and a dated backup of `state.parquet`~~ done 28 Nov.
+3. ~~**Pin dependencies**~~ done 28 Nov.
+4. ~~**A cell-key test**~~ done 28 Nov.
+5. **Next: turn the dated "check this" notes into checks that fail a run** (curated records read "ok", resolving rate,
+   manifest ages, the monthly files refresh). Go through the `|| true` lines and keep only the ones that are meant.
+6. **A week or two of running unattended**, to see whether it does.
+7. **Ranking:** trusted and best in class (item 3 below).
+8. **Move the detail files to R2**, which also ends the Worker's dependence on the viewer's layout (item 7 below).
+9. **A refresh rule for each tier.** Curated records need a scheduled check of licence text and counts, not just
+   liveness.
+10. **Rob's call, in writing, before any commercial use:** hosts whose robots.txt disallows automated access but which
+    Tobler fetches live (FEMA, TCEQ), and the licences marked "accepted for screening" or unread.
+
 ## Known gaps and next steps (rough priority)
 
-1. **The OpenStreetMap copy:** UK (26 Nov) and NL (27 Nov) published, weekly, each in the atlas as a record; next AU
-   (its section above).
+**The sustainability review's items 1 to 4 are done; its item 5 is next, alongside the dated checks below.**
+
+1. **The OpenStreetMap copy:** UK (26 Nov) and NL (27 Nov) published, each in the atlas as a record. Three-monthly
+   since 28 Nov; UK republished 29 Nov with B roads; NL has none until it is rebuilt (Rob's call whether to publish it
+   by hand before 2 Feb). Next AU dry build, Mon 30 Nov.
+   **Check that the nightly sweep runs again** (none on 28-29 Nov, see the OSM section's 18:37 note): history.csv on
+   results/liveness should have a 29 Nov line by the afternoon; if not, push runs/sweep.env.
    **Pollution screening:** next steps in its section above (EU register, BRO soil decisions, Rob's licence calls).
-2. **Sweep retirements** are due from ~1 Dec: check nothing retires wrongly (curated endpoints fixed 26 Nov; shared ArcGIS
-   Online hosts per organisation and FEMA checked by hand, 27 Nov). Check on 30 Nov that resolving is back near 99%. Expected real retirements:
-   oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. Watch the EEA discomap hosts (all down on 24 Nov).
+2. **Sweep retirements** are due from ~2 Dec (capped and backed up since 28 Nov): check REPORT.md that nothing retires
+   wrongly and no curated endpoint is listed as due. Check on 30 Nov that resolving is back near 99% (97.9% on 28 Nov). Expected real retirements:
+   oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. Watch the EEA discomap hosts (all down on 24 and 28 Nov).
+   Around 9 to 13 Dec about 1,000 to 2,100 a night are projected: under the cap, but look at the first big night.
 3. **Best in class:** GIBS descriptions via CMR, then the ranking boost and flag (with the publisher registry stage 2
    release: `publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes, one full reload;
    design in `docs/publisher-registry-design.md` and `docs/trusted-services-design.md`).
