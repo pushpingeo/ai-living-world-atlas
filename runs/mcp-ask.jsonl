@@ -1,4 +1,6 @@
-# 29 Nov morning: England SAC repointed to layer 1 with its id kept (Tobler request of 28 Nov, Wirral)
-{"label": "England SAC record", "tool": "get_dataset", "args": {"id": "a9cad137cd6e2466"}}
-{"label": "England SAC round the Wirral", "tool": "fetch_features", "args": {"id": "a9cad137cd6e2466", "lon": -3.1, "lat": 53.37, "radius_km": 10, "include_geometry": false}}
-{"label": "England SPA round the Wirral (control)", "tool": "fetch_features", "args": {"id": "8b28077c10e3e057", "lon": -3.1, "lat": 53.37, "radius_km": 10, "include_geometry": false}}
+# 29 Nov late morning: licences read (Historic England credit, Hutton and NSW premises open), the new BGS artificial ground record
+{"label": "BGS artificial ground record", "tool": "get_dataset", "args": {"id": "4322e91755020186"}}
+{"label": "contaminated land near Edinburgh (concept)", "tool": "find_datasets", "args": {"concept": "contaminated-land", "lon": -3.19, "lat": 55.95, "radius_km": 5, "limit": 30}}
+{"label": "NSW EPA licensed premises", "tool": "get_dataset", "args": {"id": "dda78b96ce8f48f7"}}
+{"label": "Hutton LCA", "tool": "get_dataset", "args": {"id": "339b7b656d0df917"}}
+{"label": "Historic England listed buildings", "tool": "get_dataset", "args": {"id": "983f6d4fe0ad19b7"}}

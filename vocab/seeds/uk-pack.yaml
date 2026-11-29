@@ -5,8 +5,8 @@
 # DAERA, Hutton, Defra) were read through the probe workflow (rounds 26-30). Licences and attribution statements,
 # verbatim, are in vocab/licence_overrides.yaml (rules for "^uk-...:" and for the WFS feature types).
 # WFS endpoints name their feature type in info.type_name, which the MCP server and the viewer send as typeName.
-# Not licence-open, on purpose: uk-ns-carbon-peatland-2016 (UK Non-Commercial Government Licence) and uk-hutton-lca-250k
-# (James Hutton Institute Open Data Licence, terms not read).
+# Not licence-open, on purpose: uk-ns-carbon-peatland-2016 (UK Non-Commercial Government Licence). Was also uk-hutton-lca-250k
+# (James Hutton Institute Open Data Licence: read 29 Nov 2026, open; see licence_overrides.yaml).
 defaults:
   publisher_type: public-body
   country: GB
