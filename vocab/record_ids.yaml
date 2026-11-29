@@ -7,3 +7,27 @@ uk-ne-sac: a9cad137cd6e2466
 
 # LandMark retired its /data page (404 by 29 Nov 2026); the record's one endpoint now points at the site's front page.
 landmark-indigenous-community-lands: c5bf5efd023d90cc
+
+# Crawled datasets named by Tobler's checks, curated on 29 Nov 2026 (vocab/seeds/tobler-sources.yaml): the ids Tobler uses.
+ces-cables: 16a401bb82d4d010
+ces-intog-application-areas: 2b0ba4d2646c0a50
+ces-offshore-wind: 4e485998501cde5f
+ces-pipelines: c026fa004eab396c
+ces-scotwind-offers: d769096b70ee72bb
+eea-cdda-national-sites: 26326b863be227ce
+eea-natura2000-birds-sites: 68cb5df76ffaecad
+eea-natura2000-habitats-sites: 2764f9d94e700980
+emodnet-offshore-installations: a38e968b2ce8d36a
+emodnet-uk-telecom-cables: 6f36ead7970b8386
+emodnet-wdpa-marine: 154dfce48e32f9ee
+emodnet-wind-farms-polygons: f70f5adfc354d387
+gem-active-faults: 0b6ff37a18b1aab2
+iucn-imma-marine-mammal-areas: f89a739e0de5befe
+native-land-territories: 33835b94806a7d64
+noaa-nmfs-critical-habitat: 06ab03dddac3cdd2
+tce-gas-storage-pipeline-agreements-ewni: d562171a3698a42b
+tce-offshore-wind-round5-pdas: b19662f3493ef9a3
+tce-wind-cable-agreements-ewni: 0db236263e88622b
+tce-wind-site-agreements-ewni: 4d4f3f1290943689
+unep-wcmc-coral-reefs-2003: 26712d28f51a6645
+unep-wcmc-marpol-special-areas: 751ddc65885f897d

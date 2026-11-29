@@ -61,7 +61,7 @@ CREATE_IF_MISSING = "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT
 
 # Layer geometry types from the crawl → what a search needs: point, line or polygon. WFS layers say only
 # "features" (the crawl doesn't read DescribeFeatureType), so their type stays unknown.
-GTYPE = {"point": "point", "multipoint": "point", "polyline": "line", "polygon": "polygon"}
+GTYPE = {"point": "point", "multipoint": "point", "polyline": "line", "line": "line", "polygon": "polygon"}  # "line": seeds
 
 
 def dataset_gtypes(layers) -> dict:

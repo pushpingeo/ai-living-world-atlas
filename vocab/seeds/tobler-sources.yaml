@@ -1,0 +1,1803 @@
+# Crawled datasets that Tobler's checks name directly (catalogue/checks.json, sources[].atlas_id), made curated records on
+# 29 Nov 2026 so their ids are fixed and they are never retired (Rob's call, 29 Nov). Each keeps the id Tobler already
+# uses (pinned in vocab/record_ids.yaml) and the endpoints, title, description, licence text and extent it was published
+# with; written from the published waves (emodnet, gb, global, us) by a one-off script. The crawled copies stay in their
+# waves; at publish the curated record wins because curated waves come first in runs/published.txt.
+#
+# Licences are as the publisher states them, not yet read by hand. Several aren't recognised as open and need a read before
+# Tobler uses them commercially: The Crown Estate (England, Wales and NI) Open and Public Data Licences (GIS) v1.1,
+# UNEP-WCMC's datasets (MARPOL special areas, coral reefs, IMMAs), the EEA's Natura 2000 and CDDA map services, NOAA NMFS
+# critical habitat (no licence stated; US federal, likely public domain). Not filled in yet: nation, completeness.
+sources:
+- kind: record
+  id: ces-cables
+  title: Cables (Crown Estate Scotland)
+  publisher: Crown Estate Scotland
+  publisher_type: regional-gov
+  country: GB
+  abstract: This dataset represents all current Crown Estate Scotland Cable agreements in Scottish waters as of the Data
+    Updated date. This dataset will be updated monthly. The boundaries are a true reflection of what has been signed in
+    the legal agreements. Some legal agreements may convey coordinate information in British National Grid. This dataset
+    was transposed to EPSG:4326 - WGS84 using the WGS84_to_OSGB36 petroleum transformation. Should you have any questions
+    regarding this dataset please email gis@crownestatescotland.com Crown Estate Scotland manages rights to offshore cables
+    in Scottish Territorial Waters. To find out more about Crown Estate Scotland's function, purpose, and values visit our
+    website. Explore more of our open data at Crown Estate Scotland Spatial Hub.
+  licence: 'Please note that these files will be updated monthly. The data sets are available under the Open Government
+    Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
+    attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
+    Estate Scotland”.'
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::cables-crown-estate-scotland
+  bbox:
+  - -7.42557
+  - 54.43616
+  - -0.96848
+  - 60.68511
+  concepts_hint:
+  - pipeline
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Cables/FeatureServer/0
+    service_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Cables/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Cables/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: ces-intog-application-areas
+  title: INTOG Application Areas (Crown Estate Scotland)
+  publisher: Crown Estate Scotland
+  publisher_type: regional-gov
+  country: GB
+  abstract: 'This dataset represents the successful application areas for the INTOG leasing round as of the Data Last Updated
+    date. The boundaries reflect those agreed with successful applicants. Areas may change before the final legal agreements
+    are in place. This data will be updated if awards change with the final version being available once legal agreements
+    are completed. This dataset is in WGS84 (EPSG:4326) coordinate reference system. Should you have any questions regarding
+    this dataset please email gis@crownestatescotland.com Crown Estate Scotland manages rights to exploit renewable energy
+    and gas storage in Scottish Territorial Waters and the Scottish zone of the European Economic Zone. To find out more
+    about Crown Estate Scotland''s function, purpose, and values visit our website . Explore more of our open data at Crown
+    Estate Scotland Spatial Hub . Guide to attributes: AwardID - the unique identification number of each offered site Lead
+    Applicant - the lead applicant organisation that has been offered an Exclusivity Agreement for the site Technology -
+    the offshore wind farm technology to be used to develop the site Category- Small scale Innovation (IN) projects of up
+    to 100MW which stimulate innovation in Scotland’s offshore wind sector, create additional supply chain opportunity and
+    assist companies to enter the renewable energy market; and Targeted Oil and Gas (TOG) projects designed to supply renewable
+    electricity directly to oil and gas infrastructure. Innovation Category- The specific type of innovation proposed :
+    Cost Reduction, Environmental, New Markets, Supply Chain, Health & Safety, Commercial. Capacity - the proposed generation
+    capacity of the site in Megawatts Area (sq km) - area of the site in square kilometers'
+  licence: 'Please note that these files will be updated if offers change. The data sets are available under the Open Government
+    Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
+    attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
+    Estate Scotland”.'
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::intog-application-areas-crown-estate-scotland
+  bbox:
+  - -7.12767
+  - 55.33304
+  - 2.64117
+  - 58.38965
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/INTOG_Application_Areas/FeatureServer/0
+    service_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/INTOG_Application_Areas/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/INTOG_Application_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: ces-offshore-wind
+  title: Offshore Wind (Crown Estate Scotland)
+  publisher: Crown Estate Scotland
+  publisher_type: regional-gov
+  country: GB
+  abstract: 'This dataset represents all current offshore wind farm sites and OFTOs in pre-planning, planning, construction
+    and operational phases in Scottish waters as of the Data Updated date. This dataset will be updated monthly. The boundaries
+    are a true reflection of what has been signed in the Lease documents. Some legal agreements may convey coordinate information
+    in British National Grid. This dataset has been transposed back to EPSG:4326 - WGS84 using the WGS84_to_OSGB36 petroleum
+    transformation. Should you have any questions regarding this dataset please email gis@crownestatescotland.com Crown
+    Estate Scotland manages rights to exploit renewable energy and gas storage in Scottish Territorial Waters and the Scottish
+    zone of the European Economic Zone. To find out more about Crown Estate Scotland''s function, purpose, and values visit
+    our website. Explore more of our open data at Crown Estate Scotland Spatial Hub. Guide to attributes: Description -
+    the unique description of the offshore wind site Tenant - the tenant organisation that has entered a legal agreement
+    with Crown Estate Scotland over the site Agreement Type - the type of legal agreement entered into with Crown Estate
+    Scotland over the site Property Classification - the classification of use of the site in the legal agreement Project
+    Phase - the phase of the offshore wind project ranging from In Planning to Operational Capacity (MW) - the proposed
+    generation capacity of the site in Megawatts'
+  licence: 'Please note that these files will be updated monthly. The data sets are available under the Open Government
+    Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
+    attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
+    Estate Scotland”.'
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::offshore-wind-crown-estate-scotland
+  bbox:
+  - -6.97818
+  - 54.7343
+  - 2.29899
+  - 60.52988
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Offshore_Wind_Crown_Estate_Scotland/FeatureServer/0
+    service_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Offshore_Wind_Crown_Estate_Scotland/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Offshore_Wind_Crown_Estate_Scotland/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: ces-pipelines
+  title: Pipelines (Crown Estate Scotland)
+  publisher: Crown Estate Scotland
+  publisher_type: regional-gov
+  country: GB
+  abstract: This dataset represents all current Crown Estate Scotland Pipeline agreements in Scottish waters as of the Data
+    Updated date. This dataset will be updated monthly. The boundaries are a true reflection of what has been signed in
+    the legal agreements. Some legal agreements may convey coordinate information in British National Grid. This dataset
+    was transposed to EPSG:4326 - WGS84 using the WGS84_to_OSGB36 petroleum transformation. Should you have any questions
+    regarding this dataset please email gis@crownestatescotland.com Crown Estate Scotland manages rights to offshore pipelines
+    in Scottish Territorial Waters. To find out more about Crown Estate Scotland's function, purpose, and values visit our
+    website. Explore more of our open data at Crown Estate Scotland Spatial Hub.
+  licence: 'Please note that these files will be updated monthly. The data sets are available under the Open Government
+    Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
+    attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
+    Estate Scotland”.'
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::pipelines-crown-estate-scotland
+  bbox:
+  - -5.47365
+  - 54.53108
+  - -0.37977
+  - 61.04441
+  concepts_hint:
+  - pipeline
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Pipelines/FeatureServer/0
+    service_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Pipelines/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Pipelines/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: ces-scotwind-offers
+  title: ScotWind Offers (Crown Estate Scotland)
+  publisher: Crown Estate Scotland
+  publisher_type: regional-gov
+  country: GB
+  abstract: 'This dataset represents the current offers for the ScotWind offshore wind leasing round as of the Data Updated
+    date. The boundaries reflect those agreed with successful applicants. Awards may change before the final legal agreements
+    are in place. This data will be updated if awards change with the final version being available once legal agreements
+    are completed. This dataset is in WGS84 (EPSG:4326) coordinate reference system. Where boundaries align with Plan Option
+    boundaries they have been densified to 1km to match Marine Scotland''s densified version of the Plan Option data. Should
+    you have any questions regarding this dataset please email gis@crownestatescotland.com PLEASE NOTE - these offers have
+    now stepped into legal agreement and will be added to our Offshore Wind dataset next month. Crown Estate Scotland manages
+    rights to exploit renewable energy and gas storage in Scottish Territorial Waters and the Scottish zone of the European
+    Economic Zone. To find out more about Crown Estate Scotland''s function, purpose, and values visit our website. Explore
+    more of our open data at Crown Estate Scotland Spatial Hub. Guide to attributes: AwardID - the unique identification
+    number of each offered site Lead Applicant - the lead applicant organisation that has been offered an award for the
+    site Technology - the offshore wind farm technology to be used to develop the site Capacity - the proposed generation
+    capacity of the site in Megawatts Area (sq km) - area of the site in square kilometers'
+  licence: 'Please note that these files will be updated if offers change. The data sets are available under the Open Government
+    Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
+    attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
+    Estate Scotland”.'
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::scotwind-offers-crown-estate-scotland
+  bbox:
+  - -6.97818
+  - 55.81263
+  - 0.32532
+  - 60.52988
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/ScotWind_Offers_Crown_Estate_Scotland/FeatureServer/0
+    service_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/ScotWind_Offers_Crown_Estate_Scotland/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/ScotWind_Offers_Crown_Estate_Scotland/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: eea-cdda-national-sites
+  title: Nationally designated areas (CDDA) -polygons small scale viewing
+  publisher: European Environment Agency
+  publisher_type: international
+  abstract: CDDA_vector. Tihis layer is intended to provide attribute table to the raster displayed map at small scales.
+  licence: © European environment Agency
+  bbox:
+  - -180.0
+  - -70.39292
+  - 180.0
+  - 90.0
+  concepts_hint:
+  - protected-area
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv18_Dyna_LAEA/MapServer/1
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv18_Dyna_LAEA/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv18_Dyna_LAEA/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: eea-natura2000-birds-sites
+  title: Birds Directive Sites (SPA)
+  publisher: European Environment Agency
+  publisher_type: international
+  abstract: This map corresponds to Natura 2000 spatial data delivered by MS
+  licence: © EEA, Copenhagen, 2021
+  bbox:
+  - -32.36806
+  - 24.58873
+  - 34.10148
+  - 70.02586
+  concepts_hint:
+  - protected-area
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/1
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer
+    capabilities:
+    - render
+    - query
+    - tiles
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      tile_crs: 3857
+      web_mercator_standard: true
+      tile_size: 256
+      zoom_min: 0
+      zoom_max: 23
+      tile_format: PNG
+      tiles_only: false
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: eea-natura2000-habitats-sites
+  title: Habitats Directive Sites (pSCI, SCI or SAC)
+  publisher: European Environment Agency
+  publisher_type: international
+  abstract: This map corresponds to Natura 2000 spatial data delivered by MS
+  licence: © EEA, Copenhagen, 2021
+  bbox:
+  - -32.36806
+  - 24.58873
+  - 34.10148
+  - 70.02586
+  concepts_hint:
+  - protected-area
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/0
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer
+    capabilities:
+    - render
+    - query
+    - tiles
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      tile_crs: 3857
+      web_mercator_standard: true
+      tile_size: 256
+      zoom_min: 0
+      zoom_max: 23
+      tile_format: PNG
+      tiles_only: false
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/0
+    service_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: emodnet-offshore-installations
+  title: Offshore Installations
+  publisher: Cogea Srl; FAO; STECF
+  publisher_type: international
+  abstract: 'The dataset on offshore installations for Oil and Gas exploitation and exploration activities in the European
+    seas was created in 2015 by Cogea for the European Marine Observation and Data Network (EMODnet). It is the result of
+    the aggregation and harmonization of datasets provided by several EU and non-EU sources. It is updated every year and
+    it is available for viewing and download on EMODnet web portal (Human Activities, https://emodnet.ec.europa.eu/en/human-activities).
+    The dataset contains points representing offshore installations and where available each point has the following attributes:
+    ID, name, country, location block, operator, production start year, primary production, current status, category and
+    function of the installation, sub-structure and topside weights (tonnes), water depth (metres), distance to coast (metres)
+    and notes. The OSPAR commission source covers data for Germany, Ireland, Spain (Atlantic Sea), while for Italy data
+    have been collected and harmonized from the Italian Ministry of Economic Development, for Denmark from the Danish Energy
+    Agency, for the Netherlands from the TNO - Geological Survey of the Netherlands, for Croatia from the Croatian Hydrocarbon
+    Agency, for Norway from the Norwegian Petroleum Directorate, for the UK from the Oil and Gas Authority (surface infrastructures),
+    for Polish and Russian installations in the Baltic Sea from Marine Traffic and Helcom, finally from Marine Traffic come
+    the data for Bulgarian, Russian and Ukrainian installations in the Black Sea and for Spanish installations in the Mediterranean
+    Sea.'
+  licence: No limitations on public access; Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/; This
+    data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.
+  landing_page: https://emodnet.ec.europa.eu/geonetwork/srv/api/records/ddbe3597-4e3f-4e74-8d31-947c4efef2e9
+  bbox:
+  - -11.21671
+  - 36.36064
+  - 20.73209
+  - 72.72058
+  concepts_hint:
+  - oil-gas
+  - tobler-source
+  endpoints:
+  - protocol: wfs
+    url: https://ows.emodnet-humanactivities.eu/wfs#emodnet:platforms
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - application/gml+xml; version=3.2
+      - GML2
+      - SHAPE-ZIP
+      - application/json
+      - csv
+      - gml3
+      - gml32
+      - json
+      - text/csv
+      - text/xml; subtype=gml/2.1.2
+      - text/xml; subtype=gml/3.1.1
+      - text/xml; subtype=gml/3.2
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wfs#platforms
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wms#platforms
+    service_url: https://ows.emodnet-humanactivities.eu/wms
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
+  geometry_type: point
+- kind: record
+  id: emodnet-uk-telecom-cables
+  title: Telecommunication Cables - UK OGA
+  publisher: EMODnet Human Activities
+  publisher_type: international
+  abstract: The dataset on subsea telecommunication cables in the European waters was created in 2014 by Cogea for the European
+    Marine Observation and Data Network (EMODnet). It is the result of the aggregation of datasets provided by several EU
+    and non-EU sources. It is updated every year, and is available for viewing and download on the EMODnet web portal (Human
+    Activities, https://emodnet.ec.europa.eu/en/human-activities). The dataset contain lines representing actual cable routes
+    locations. Compared with the previous version, this version now excludes submarine cables in Dutch waters, which have
+    been removed from public dissemination by Rijkswaterstaat for security reasons related to the protection of critical
+    infrastructure.
+  licence: No limitations on public access; Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/; This
+    data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.
+  landing_page: https://emodnet.ec.europa.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de
+  bbox:
+  - -3.67189
+  - 53.0863
+  - 2.78424
+  - 61.51494
+  concepts_hint:
+  - telecoms
+  - tobler-source
+  endpoints:
+  - protocol: wfs
+    url: https://ows.emodnet-humanactivities.eu/wfs#emodnet:ukfibrecables
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - application/gml+xml; version=3.2
+      - GML2
+      - SHAPE-ZIP
+      - application/json
+      - csv
+      - gml3
+      - gml32
+      - json
+      - text/csv
+      - text/xml; subtype=gml/2.1.2
+      - text/xml; subtype=gml/3.1.1
+      - text/xml; subtype=gml/3.2
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wfs#ukfibrecables
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wms#ukfibrecables
+    service_url: https://ows.emodnet-humanactivities.eu/wms
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
+  geometry_type: polyline
+- kind: record
+  id: emodnet-wdpa-marine
+  title: World Database on Protected Areas
+  publisher: EMODnet Human Activities
+  publisher_type: international
+  abstract: 'The dataset on coastal and marine protected areas in the European seas for those countries or territories that
+    are not covered by the the EEA''s Common Database on Designated Areas (CDDA) was created in 2022 by Cogea for the European
+    Marine Observation and Data Network (EMODnet). It includes polygons and points and it is entirely based on GIS vector
+    data from UNEP-WCMC and IUCN 2026, (Protected Planet: The World Database on Protected Areas, WDPA, [Online], March 2026,
+    Cambridge, UK: UNEP-WCMC and IUCN, available at: www.protectedplanet.net), plus additional info and selected tabular
+    data added as feature attributes, as well as the calculation of marine and coastal location of features. It is available
+    for viewing and download on EMODnet web portal (Human Activities, https://emodnet.ec.europa.eu/en/human-activities).
+    The WDPA is the most comprehensive global database of marine and terrestrial protected areas, it is a joint project
+    between UN Environment Programme (UNEP) and the International Union for Conservation of Nature (IUCN), and it is managed
+    by the UNEP World Conservation Monitoring Centre (UNEP-WCMC), in collaboration with governments, non-governmental organisations,
+    academia and industry. In the webmap the dataset has been filtered in order to show only marine and coastal areas. Geographical
+    coverage: Algeria, Antigua and Barbuda, Barbados, Belize, Colombia, Costa Rica, Cuba, Denmark (only the Faroe Islands),
+    Dominica, Dominican Republic, Egypt, France (only Guadeloupe, Martinique, Saint Barthélemy, Saint Martin French part),
+    Georgia, Grenada, Guatemala, Haiti, Honduras, Israel, Jamaica, Lebanon, Mexico, Monaco, Morocco, Netherlands (only Aruba,
+    Bonaire, Sint Eustatius and Saba, Curaçao, Sint Maarten Dutch part) Nicaragua, Norway (only Svalbard and Jan Mayen),
+    Palestine, Panama, Russian Federation, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad
+    and Tobago, Tunisia, Turkey, Ukraine, United Kingdom (including Anguilla, British Virgin Islands, Cayman Islands, Guernsey,
+    Isle of Man, Jersey, Montserrat), United States (only Puerto Rico, the US Virgin Islands and the US Minor Outlying Islands
+    in the Caribbean Sea), Venezuela. Where available each polygon/point has the following main attributes: country code,
+    territory code, country name, territory name, WDPA ID, name (english and original), designation name (english and original)
+    and type (International, National, Not Applicable, Regional), IUCN category and description (Ia: Strict Nature Reserve;
+    Ib: Wilderness Area; II: National Park; III: Natural Monument or Feature; IV: Habitat/Species Management Area; V: Protected
+    Landscape/ Seascape; VI: Protected area with sustainable use of natural resources; Not applicable; Not assigned; Not
+    reported), marine location (Coastal, Marine, Terrestrial), area sqkm (reported, calculated), marine area sqkm (reported,
+    calculated), status (Adopted, Designated, Established, Inscribed, Not Reported, Proposed), government type (Collaborative
+    governance, Federal or national ministry or agency, For-profit organisations, Government-delegated management, Indigenous
+    peoples, Individual landowners, Joint governance, Local communities, Non-profit organisations, Not Reported, Sub-national
+    ministry or agency), ownership type (Communal, For-profit organisations, Individual landowners, Joint ownership, Multiple
+    ownership, Non-profit organisations, Not Reported, State), management authorithy and plan info, marine/coastal location
+    (1). For further information please visit the Protected Planet website. Compared with the previous release, this one
+    includes the updated dataset ''WDPA_Mar2026_Public'' published by the WDPA in March 2026.'
+  licence: No limitations on public access; Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/; This
+    data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl.
+  landing_page: https://emodnet.ec.europa.eu/geonetwork/srv/api/records/f727edd7-87b8-4b02-b173-14ca13025f6f
+  bbox:
+  - -90.14062
+  - 5.96614
+  - 73.01855
+  - 82.05459
+  concepts_hint:
+  - protected-area
+  - marine-activity
+  - tobler-source
+  endpoints:
+  - protocol: wfs
+    url: https://ows.emodnet-humanactivities.eu/wfs#emodnet:wdpaareas
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - application/gml+xml; version=3.2
+      - GML2
+      - SHAPE-ZIP
+      - application/json
+      - csv
+      - gml3
+      - gml32
+      - json
+      - text/csv
+      - text/xml; subtype=gml/2.1.2
+      - text/xml; subtype=gml/3.1.1
+      - text/xml; subtype=gml/3.2
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wfs#wdpaareas
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wms#wdpaareas
+    service_url: https://ows.emodnet-humanactivities.eu/wms
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
+  geometry_type: polygon
+- kind: record
+  id: emodnet-wind-farms-polygons
+  title: Wind Farms (Polygons)
+  publisher: EMODnet Human Activities
+  publisher_type: international
+  abstract: 'The dataset on offshore wind farms in the European seas was created in 2014 by CETMAR for the European Marine
+    Observation and Data Network (EMODnet). It is the result of the aggregation and harmonization of datasets provided by
+    several sources. It is updated every year and it is available for viewing and download on EMODnet web portal (Human
+    Activities, https://emodnet.ec.europa.eu/en/human-activities). The dataset contains points and/or (where available)
+    polygons representing offshore wind farms in the following countries: Belgium, Denmark, Estonia, Finland, France, Germany,
+    Greece, Ireland, Italy, Latvia, Lithuania, Netherlands, Norway, Poland, Portugal, Spain, Sweden and United Kingdom.
+    Each point and polygon has the following attributes (where available): Name, Nº of turbines, Status (Approved, Planned,
+    Dismantled, Construction, Production, Test site), Type of installation, Country, Update year, Start year, Power (MW),
+    Distance to coast (metres) and Area (square kilometres). The distance to coast (EEA coastline shapefile) has been calculated
+    using the UTM WGS84 Zone projected coordinate system where data fall in.'
+  licence: No limitations on public access; Creative Commons CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/; This
+    data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is CETMAR.
+  landing_page: https://emodnet.ec.europa.eu/geonetwork/srv/api/records/8201070b-4b0b-4d54-8910-abcea5dce57f
+  bbox:
+  - -16.58968
+  - 27.73303
+  - 24.73779
+  - 65.47057
+  concepts_hint:
+  - offshore-wind-site
+  - power-plant
+  - tobler-source
+  endpoints:
+  - protocol: wfs
+    url: https://ows.emodnet-humanactivities.eu/wfs#emodnet:windfarmspoly
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - application/gml+xml; version=3.2
+      - GML2
+      - SHAPE-ZIP
+      - application/json
+      - csv
+      - gml3
+      - gml32
+      - json
+      - text/csv
+      - text/xml; subtype=gml/2.1.2
+      - text/xml; subtype=gml/3.1.1
+      - text/xml; subtype=gml/3.2
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wfs#windfarmspoly
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
+  - protocol: wms
+    url: https://ows.emodnet-humanactivities.eu/wms#windfarmspoly
+    service_url: https://ows.emodnet-humanactivities.eu/wms
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - image/geotiff
+      - image/geotiff8
+      - image/gif
+      crs:
+      - EPSG:4326
+      - CRS:84
+      opaque: false
+      get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+    check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
+  geometry_type: polygon
+- kind: record
+  id: gem-active-faults
+  title: Active Faults
+  publisher: Global Earthquake Model Foundation
+  publisher_type: curated-collection
+  abstract: 'Faults are where two pieces of Earth''s crust meet and are associated with movement. Sometimes they move suddenly,
+    generating an earthquake. According to the USGS, there are several types of faults, characterized by how the two pieces
+    are moving relative to each other: Normal Fault: where the upper block moves downward relative to the lower block Thrust
+    Fault: where the upper block move up and over the lower block Strike-slip: where two blocks slide past each other. The
+    mapping of active faults has been done by many organizations around the world, and the Global Earthquake Model Foundation
+    (GEM) has been aggregating that information into a single dataset, available in this layer. Additional information on
+    the contributors can be found here , along with links to the original data with more detailed movement and source information.
+    Use and constraints: This layer was created for mapping purposes, not in-depth analysis. Expected data updates: none'
+  licence: This work is licensed under a Creative Commons Attribution 4.0 International License .
+  landing_page: https://www.arcgis.com/home/item.html?id=37a384d4c1ef4f56a33a40f291a634e9
+  bbox:
+  - -180.0
+  - -66.163
+  - 180.0
+  - 86.805
+  concepts_hint:
+  - geology
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/FeatureServer/0
+    service_url: https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polyline
+- kind: record
+  id: iucn-imma-marine-mammal-areas
+  title: IUCN Important Marine Mammal Areas
+  publisher: UN Environment Programme World Conservation Monitoring Centre
+  publisher_type: international
+  country: GB
+  abstract: The IUCN IMMA is a joint project between the IUCN Species Survival Commission (SSC) and World Commission on
+    Protected Areas (WCPA). The IUCN IMMA layer indicates discrete portions of habitat, important to marine mammal species
+    that have the potential to be delineated and managed for conservation. IMMAs consist of areas that may merit place-based
+    protection and/or monitoring. IMMAs can be seen as a marine mammal layer indicative of biodiversity and potentially
+    ecosystem health for consideration by governments, intergovernmental organisations, conservation groups, and the general
+    public.
+  licence: IUCN Joint SSC/WCPA Marine Mammal Protected Area Task Force (IUCN MMPATF) Spatial Distribution of Important Marine
+    Mammal Areas (IMMA). 2021
+  bbox:
+  - -180.0
+  - -78.68548
+  - 180.0
+  - 45.79456
+  concepts_hint:
+  - species-occurrence
+  - protected-area
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/FeatureServer/0
+    service_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/MapServer/0
+    service_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: native-land-territories
+  title: Indigenous Territories (Native Land Digital)
+  publisher: Native Land Digital
+  publisher_type: curated-collection
+  abstract: 'Native Land Digital strives to map Indigenous lands in a way that changes, challenges, and improves the way
+    people see history and the present day. We hope to strengthen the spiritual bonds that people have with the land, its
+    people, and its meaning. This territories data layer is provided by Native Land Digital and is automatically updated
+    weekly on Sunday with data from the Native Land Digital API. Intended use: The intended use of this layer is to provide
+    general geographic context about Indigenous territories and support education, exploration, and mapping applications
+    that seek to better understand Indigenous relationships with land. Limitations of use: This map does not represent or
+    intend to represent official or legal boundaries of any Indigenous nations and should not be used to establish definitive
+    territorial boundaries, land ownership, jurisdiction, or legal claims. To learn about definitive boundaries, contact
+    the nations in question. The map is a work in progress and may contain incomplete, approximate, or inaccurate information.
+    Please send Native Land Digital corrections if you find errors. Vintage: The data is refreshed weekly on Sunday and
+    reflects the latest information available through the Native Land Digital API at the time of each refresh. Native Land
+    Digital is a Canadian not-for-profit organization, incorporated in December 2018. Native Land Digital is Indigenous-led,
+    with an Indigenous Executive Director and majority Indigenous Board of Directors who oversee and direct the organization.
+    Numerous non-Indigenous people also contribute as members of the Advisory Council. The Board of Directors governs finances,
+    sets priorities, and appoints staff members as required. Email Native Land Digital . You are free to use this data layer
+    for your own maps and applications, but we encourage you to include a similar disclaimer on your own resource.'
+  licence: Creative Commons 0 Public Domain
+  landing_page: https://www.arcgis.com/home/item.html?id=e46f229101f3438fbe123374e14f98f4
+  bbox:
+  - -180.0
+  - -56.02359
+  - 180.0
+  - 83.77334
+  concepts_hint:
+  - indigenous-land
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services6.arcgis.com/SC70xY1nSLm15pYn/arcgis/rest/services/Native_Land_Digital_territories/FeatureServer/0
+    service_url: https://services6.arcgis.com/SC70xY1nSLm15pYn/arcgis/rest/services/Native_Land_Digital_territories/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services6.arcgis.com/SC70xY1nSLm15pYn/arcgis/rest/services/Native_Land_Digital_territories/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: noaa-nmfs-critical-habitat
+  title: Critical Habitat Areas by NMFS
+  publisher: NOAA Coast
+  publisher_type: central-gov
+  country: US
+  abstract: 'Critical habitat is habitat needed to support recovery of listed species. When a species is listed under the
+    Endangered Species Act, NOAA Fisheries is required to determine whether there are areas that meet the definition of
+    critical habitat. Once critical habitat is designated, other federal agencies consult with NOAA Fisheries to ensure
+    actions they fund, authorize, or undertake are not likely to destroy or adversely modify the critical habitat. Critical
+    habitat is defined as: Specific areas within the geographical area occupied by the species at the time of listing that
+    contain physical or biological features essential to conservation of the species and that may require special management
+    considerations or protection; and Specific areas outside the geographical area occupied by the species if the agency
+    determines that the area itself is essential for conservation.'
+  bbox:
+  - -179.99999
+  - -14.93019
+  - 179.99999
+  - 74.70884
+  concepts_hint:
+  - habitat
+  - species-occurrence
+  - protected-area
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer/0
+    service_url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer
+    capabilities:
+    - render
+    - query
+    - tiles
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      tile_crs: 3857
+      web_mercator_standard: true
+      tile_size: 256
+      zoom_min: 0
+      zoom_max: 23
+      tile_format: PNG
+      tiles_only: false
+    check_url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: tce-gas-storage-pipeline-agreements-ewni
+  title: Natural Gas Storage Pipeline Agreements (England, Wales & NI), The Crown Estate
+  publisher: The Crown Estate - Mapping Portal
+  publisher_type: business
+  country: GB
+  abstract: 'This dataset represents all current NGS pipeline agreements in English, Welsh and Northern Irish waters. The
+    boundaries are a true reflection of what has been signed in the Agreements for Lease and Lease documents. For more information,
+    vist our website at: https://www.thecrownestate.co.uk/our-business/marine'
+  licence: 'THE CROWN ESTATE OPEN DATA LICENCE (GIS) – VERSION 1.1
+
+    Please read these terms and conditions carefully before accessing, downloading or using data made available on the Portal.
+
+    1. THESE TERMS
+
+    1.1 These terms of use (the "Terms") provide you with the terms on which The Crown Estate ("we") provides you with access
+    to Open Data made available on The Crown Estates Open Data portal at https://opendata-thecrownestate.opendata.arcgis.com/
+    ("the Portal").
+
+    1.2 By accessing, downloading, and/or using the Open Data, you confirm that you accept these Terms and that you agree
+    to comply with them. If you do not agree to these Terms, you must not access, download or use the Open Data.
+
+    1.3 We may revise these Terms at any time by amending this page. You should check back regularly to ensure you are familiar
+    with the updated Terms.
+
+    1.4 "Open Data" means data made available to users on the Portal, including but not limited to web maps, static maps,
+    web services and static data, but specifically excluding "Public Data". Please refer to The Crown Estate Public Data
+    Licence for the terms of access to Public Data.
+
+    1.5 "Public Data" means data made available to users on the Site, including but not limited to web maps, static maps,
+    web services and static data, that has been made available to facilitate and populate web apps we have published.
+
+    1.6 "Site" means The Crown Estate''s ArcGIS Online Organisational Account at https://thecrownestate.maps.arcgis.com/
+
+    2. OTHER WEBSITE TERMS
+
+    2.1 There are additional terms, which also apply to your use of the Portal:
+
+    (a) ArcGIS Online Terms of Use (https://doc.arcgis.com/en/arcgis-online/reference/terms-of-use.htm)];
+
+    (b) ESRI Privacy Statement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement); and
+
+    (c) ESRI Products and Services Privacy Supplement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-supplement).
+
+    2.2 To the extent that these Terms conflict with any of the provisions of the additional terms listed in Section 2.1(a)
+    above, these Terms shall prevail.
+
+    3. AVAILABILITY OF THE DATA
+
+    3.1 The Open Data is made available free of charge.
+
+    3.2 We may change, update or remove the Open Data from time to time. It is your responsibility to ensure that you obtain
+    any updates, new versions or revised urls for the Open Data (to the extent that there are any). We are under no obligation
+    to provide you with any such updates, revisions or alternatives.
+
+    3.3 We do not guarantee that the Open Data will always be available. We may suspend, withdraw, discontinue or change
+    all or any part of the Open Data without notice. We will not be liable to you if for any reason the Open Data is unavailable
+    at any time or for any period.
+
+    4. GENERAL DATA LICENCE
+
+    4.1 The Open Data is protected by copyright and database laws and treaties around the world, and all such rights are
+    reserved. We are the owner or the licensee of all intellectual property rights in the Open Data.
+
+    4.2 We grant you a non-exclusive, non-transferable, royalty-free, revocable licence to access, download and/or use the
+    Open Data, subject to the conditions set out in these Terms.
+
+    4.3 You may:
+
+    (a) Access and view the Open Data and Manipulate copies of the Open Data that you make on your own system;
+
+    (b) store the Open Data and Manipulated Data; and
+
+    (c) publish and distribute the Open Data and Manipulated Data,
+
+    provided always that you:
+
+    (d) do not copy, use or reproduce the Open Data, either in whole or in substantial part, on or in connection with a
+    website or portal that is concerned with the provision of the same or similar services to the Open Data services we
+    provide via the Portal;
+
+    (e) use the Open Data only in the ordinary course of your business;
+
+    (f) do not resell the Open Data to a third party or make any commercial gain directly from the provision of the Open
+    Data to a third party; and
+
+    (g) acknowledge the source of the Open Data and the Manipulated Data when you use it by including the following attribution
+    statement:
+
+    "Contains data provided by The Crown Estate that is protected by copyright and database rights."
+
+    4.4 For the avoidance of doubt, the licence to the Open Data granted under these Terms does not authorise you to:
+
+    (a) use The Crown Estate logo, or any other third party logo contained in the Open Data;
+
+    (b) use the Open Data in a way that suggests any affiliation with or endorsement by The Crown Estate.
+
+    4.5 "Manipulate" means to combine or aggregate the Open Data (wholly or in part) with other data or information or to
+    adapt the Open Data (wholly or in part).
+
+    4.6 "Manipulated Data" means any Open Data which has been Manipulated.
+
+    5. NOT USED – (SECTION HELD FOR FUTURE USE)
+
+    6. TERMINATION OF THE LICENCE
+
+    6.1 We reserve the right to terminate the licence granted under Sections 4 and 5 at any time.
+
+    6.2 If you act in breach of any provision of these Terms, the licence granted under Sections 4 and 5 will cease immediately
+    and you must cease using the Open Data and any Manipulated Data, and at our option, return or destroy the Open Data
+    and any Manipulated Data or any copies of the Open Data or Manipulated Data you have made.
+
+    7. NO WARRANTY
+
+    7.1 You acknowledge that the Open Data has not been prepared to meet your individual requirements.
+
+    7.2 We make no representation, assurance, undertaking, warranty or guarantee, whether express or implied, that the Open
+    Data is accurate, precise, complete or up-to-date, or that it is fit for any particular purpose.
+
+    7.3 We do not guarantee that the Open Data will be secure or free from bugs or viruses.
+
+    7.4 You are responsible for configuring your information technology, computer hardware and software in order to access
+    the Open Data. You should use your own virus protection software.
+
+    8. LIMITATION OF OUR LIABILITY
+
+    8.1 Nothing in these Terms of use excludes or limits our liability for death or personal injury arising from our negligence,
+    or our fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited by applicable
+    law.
+
+    8.2 We will not be liable to you for any loss or damage, whether in contract, tort (including negligence), breach of
+    statutory duty, or otherwise, even if foreseeable, arising under or in connection with:
+
+    (a) use of, or inability to use, the Open Data;
+
+    (b) use of or reliance on any Open Data;
+
+    (c) loss of profits, sales, business, or revenue;
+
+    (d) business interruption;
+
+    (e) loss of anticipated savings;
+
+    (f) loss of business opportunity, goodwill or reputation; or
+
+    (g) any indirect or consequential loss or damage.
+
+    9. APPLICABLE LAW AND JURISDICTION
+
+    9.1 These Terms and any dispute or claim arising out of or in connection with their subject matter or formation (including
+    non-contractual disputes or claims) will be governed by and construed in accordance with the law of England and Wales.
+
+    9.2 The courts of England and Wales will have exclusive jurisdiction to settle any dispute or claim that arises out
+    of or in connection with these Terms or their subject matter or formation (including non-contractual disputes or claims).
+
+    10. CONTACT US
+
+    To contact us, please email enquiries@thecrownestate.co.uk'
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::natural-gas-storage-pipeline-agreements-england-wales-ni-the-crown-estate
+  bbox:
+  - -5.75231
+  - 53.65657
+  - 0.42873
+  - 54.86142
+  concepts_hint:
+  - pipeline
+  - maritime-boundary
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/NGSPipeline_EngWalNI_TheCrownEstate/FeatureServer/0
+    service_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/NGSPipeline_EngWalNI_TheCrownEstate/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/NGSPipeline_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: tce-offshore-wind-round5-pdas
+  title: Offshore Wind Leasing Round 5 - Project Development Areas
+  publisher: The Crown Estate - Mapping Portal
+  publisher_type: business
+  country: GB
+  abstract: In support of The Crown Estate’s Offshore Leasing Round 5, this data describes a final scenario of Project Development
+    Areas (PDAs) for the leasing round. This data is published in the British National Grid projection.
+  licence: 'THE CROWN ESTATE PUBLIC DATA LICENCE (GIS) – VERSION 1.1
+
+    Please read these terms and conditions carefully before accessing, downloading or using data made available on the Site.
+
+    1. THESE TERMS
+
+    1.1 These terms of use (the "Terms") provide you with the terms on which The Crown Estate ("we") provides you with access
+    to Public Data made publicly available through The Crown Estate''s ArcGIS Online Organisational Account at https://thecrownestate.maps.arcgis.com/
+    ("the Site").
+
+    1.2 By accessing and viewing the Public Data, you confirm that you accept these Terms and that you agree to comply with
+    them. If you do not agree to these Terms, you must not access, download or use the Public Data.
+
+    1.3 We may revise these Terms at any time by amending this page. You should check back regularly to ensure you are familiar
+    with the updated Terms.
+
+    1.4 "Public Data" means data made available to users on the Site, including but not limited to web maps, static maps,
+    web services and static data that has been made available to facilitate and populate web apps we have published.
+
+    2. OTHER WEBSITE TERMS
+
+    2.1 There are additional terms, which also apply to your use of the Site:
+
+    (a) ArcGIS Online Terms of Use (https://doc.arcgis.com/en/arcgis-online/reference/terms-of-use.htm)];
+
+    (b) ESRI Privacy Statement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement); and
+
+    (c)ESRI Products and Services Privacy Supplement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-supplement).
+
+    2.2 To the extent that these Terms conflict with any of the provisions of the additional terms listed in Section 2.1(a)
+    above, these Terms shall prevail.
+
+    3. AVAILABILITY OF THE DATA
+
+    3.1 The Public Data is made available free of charge.
+
+    3.2 We may change, update or remove the Public Data from time to time. It is your responsibility to ensure that you
+    obtain any updates, new versions or revised urls for the Public Data (to the extent that there are any). We are under
+    no obligation to provide you with any such updates, revisions or alternatives.
+
+    3.3 We do not guarantee that the Public Data will always be available. We may suspend, withdraw, discontinue or change
+    all or any part of the Public Data without notice. We will not be liable to you if for any reason the Public Data is
+    unavailable at any time or for any period.
+
+    4. GENERAL DATA LICENCE
+
+    4.1 The Public Data is protected by copyright and database laws and treaties around the world, and all such rights are
+    reserved. We are the owner or the licensee of all intellectual property rights in the Public Data.
+
+    4.2 We grant you a non-exclusive, non-transferable, royalty-free, revocable licence to access and view the Public Data,
+    subject to the conditions set out in these Terms.
+
+    4.3 The licence granted in Section 4.2 above is strictly limited to viewing and accessing the Public Data. You must
+    not copy, use, Manipulate or reproduce the Public Data, either in whole or in substantial part.
+
+    4.4 "Manipulate" means to combine or aggregate the Public Data (wholly or in part) with other data or information or
+    to adapt the Public Data (wholly or in part).
+
+    5. NOT USED – (SECTION HELD FOR FUTURE USE)
+
+    6. TERMINATION OF THE LICENCE
+
+    6.1 We reserve the right to terminate the licence granted under Sections 4 and 5 at any time.
+
+    6.2 If you act in breach of any provision of these Terms, the licence granted under Sections 4 and 5 will cease immediately
+    and you must cease using the Public Data and any Manipulated Data, and at our option, return or destroy the Public Data
+    and any Manipulated Data or any copies of the Public Data or Manipulated Data you have made.
+
+    7. NO WARRANTY
+
+    7.1 You acknowledge that the Public Data has not been prepared to meet your individual requirements.
+
+    7.2 We make no representation, assurance, undertaking, warranty or guarantee, whether express or implied, that the Public
+    Data is accurate, precise, complete or up-to-date, or that it is fit for any particular purpose.
+
+    7.3 We do not guarantee that the Public Data will be secure or free from bugs or viruses.
+
+    7.4 You are responsible for configuring your information technology, computer hardware and software in order to access
+    the Public Data. You should use your own virus protection software.
+
+    8. LIMITATION OF OUR LIABILITY
+
+    8.1 Nothing in these Terms of use excludes or limits our liability for death or personal injury arising from our negligence,
+    or our fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited by applicable
+    law.
+
+    8.2 We will not be liable to you for any loss or damage, whether in contract, tort (including negligence), breach of
+    statutory duty, or otherwise, even if foreseeable, arising under or in connection with:
+
+    (a) use of, or inability to use, the Data;
+
+    (b) use of or reliance on any Data;
+
+    (c) loss of profits, sales, business, or revenue;
+
+    (d) business interruption;
+
+    (e) loss of anticipated savings;
+
+    (f) loss of business opportunity, goodwill or reputation; or
+
+    (g) any indirect or consequential loss or damage.
+
+    9. APPLICABLE LAW AND JURISDICTION
+
+    9.1 These Terms and any dispute or claim arising out of or in connection with their subject matter or formation (including
+    non-contractual disputes or claims) will be governed by and construed in accordance with the law of England and Wales.
+
+    9.2 The courts of England and Wales will have exclusive jurisdiction to settle any dispute or claim that arises out
+    of or in connection with these Terms or their subject matter or formation (including non-contractual disputes or claims).
+
+    10. CONTACT US
+
+    To contact us, please email enquiries@thecrownestate.co.uk'
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::offshore-wind-leasing-round-5-project-development-areas-pdas
+  bbox:
+  - -5.8304
+  - 50.84034
+  - -5.24655
+  - 51.43968
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/OffshoreWindLeasingRound5_PDAs_EngWal_TheCrownEstate/FeatureServer/0
+    service_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/OffshoreWindLeasingRound5_PDAs_EngWal_TheCrownEstate/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/OffshoreWindLeasingRound5_PDAs_EngWal_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: tce-wind-cable-agreements-ewni
+  title: Wind Cable Agreements (England, Wales & NI), The Crown Estate
+  publisher: The Crown Estate - Mapping Portal
+  publisher_type: business
+  country: GB
+  abstract: 'This dataset represents all current export cables for offshore wind farm agreements in pre-planning, planning,
+    construction and operational phases in English, Welsh and Northern Irish waters. The boundaries are a true reflection
+    of what has been signed in the Agreements for Lease and Lease documents. For more information, visit our website at:
+    https://www.thecrownestate.co.uk/our-business/marine/offshore-wind'
+  licence: 'THE CROWN ESTATE OPEN DATA LICENCE (GIS) – VERSION 1.1
+
+    Please read these terms and conditions carefully before accessing, downloading or using data made available on the Portal.
+
+    1. THESE TERMS
+
+    1.1 These terms of use (the "Terms") provide you with the terms on which The Crown Estate ("we") provides you with access
+    to Open Data made available on The Crown Estates Open Data portal at https://opendata-thecrownestate.opendata.arcgis.com/
+    ("the Portal").
+
+    1.2 By accessing, downloading, and/or using the Open Data, you confirm that you accept these Terms and that you agree
+    to comply with them. If you do not agree to these Terms, you must not access, download or use the Open Data.
+
+    1.3 We may revise these Terms at any time by amending this page. You should check back regularly to ensure you are familiar
+    with the updated Terms.
+
+    1.4 "Open Data" means data made available to users on the Portal, including but not limited to web maps, static maps,
+    web services and static data, but specifically excluding "Public Data". Please refer to The Crown Estate Public Data
+    Licence for the terms of access to Public Data.
+
+    1.5 "Public Data" means data made available to users on the Site, including but not limited to web maps, static maps,
+    web services and static data, that has been made available to facilitate and populate web apps we have published.
+
+    1.6 "Site" means The Crown Estate''s ArcGIS Online Organisational Account at https://thecrownestate.maps.arcgis.com/
+
+    2. OTHER WEBSITE TERMS
+
+    2.1 There are additional terms, which also apply to your use of the Portal:
+
+    (a) ArcGIS Online Terms of Use (https://doc.arcgis.com/en/arcgis-online/reference/terms-of-use.htm)];
+
+    (b) ESRI Privacy Statement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement); and
+
+    (c) ESRI Products and Services Privacy Supplement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-supplement).
+
+    2.2 To the extent that these Terms conflict with any of the provisions of the additional terms listed in Section 2.1(a)
+    above, these Terms shall prevail.
+
+    3. AVAILABILITY OF THE DATA
+
+    3.1 The Open Data is made available free of charge.
+
+    3.2 We may change, update or remove the Open Data from time to time. It is your responsibility to ensure that you obtain
+    any updates, new versions or revised urls for the Open Data (to the extent that there are any). We are under no obligation
+    to provide you with any such updates, revisions or alternatives.
+
+    3.3 We do not guarantee that the Open Data will always be available. We may suspend, withdraw, discontinue or change
+    all or any part of the Open Data without notice. We will not be liable to you if for any reason the Open Data is unavailable
+    at any time or for any period.
+
+    4. GENERAL DATA LICENCE
+
+    4.1 The Open Data is protected by copyright and database laws and treaties around the world, and all such rights are
+    reserved. We are the owner or the licensee of all intellectual property rights in the Open Data.
+
+    4.2 We grant you a non-exclusive, non-transferable, royalty-free, revocable licence to access, download and/or use the
+    Open Data, subject to the conditions set out in these Terms.
+
+    4.3 You may:
+
+    (a) Access and view the Open Data and Manipulate copies of the Open Data that you make on your own system;
+
+    (b) store the Open Data and Manipulated Data; and
+
+    (c) publish and distribute the Open Data and Manipulated Data,
+
+    provided always that you:
+
+    (d) do not copy, use or reproduce the Open Data, either in whole or in substantial part, on or in connection with a
+    website or portal that is concerned with the provision of the same or similar services to the Open Data services we
+    provide via the Portal;
+
+    (e) use the Open Data only in the ordinary course of your business;
+
+    (f) do not resell the Open Data to a third party or make any commercial gain directly from the provision of the Open
+    Data to a third party; and
+
+    (g) acknowledge the source of the Open Data and the Manipulated Data when you use it by including the following attribution
+    statement:
+
+    "Contains data provided by The Crown Estate that is protected by copyright and database rights."
+
+    4.4 For the avoidance of doubt, the licence to the Open Data granted under these Terms does not authorise you to:
+
+    (a) use The Crown Estate logo, or any other third party logo contained in the Open Data;
+
+    (b) use the Open Data in a way that suggests any affiliation with or endorsement by The Crown Estate.
+
+    4.5 "Manipulate" means to combine or aggregate the Open Data (wholly or in part) with other data or information or to
+    adapt the Open Data (wholly or in part).
+
+    4.6 "Manipulated Data" means any Open Data which has been Manipulated.
+
+    5. NOT USED – (SECTION HELD FOR FUTURE USE)
+
+    6. TERMINATION OF THE LICENCE
+
+    6.1 We reserve the right to terminate the licence granted under Sections 4 and 5 at any time.
+
+    6.2 If you act in breach of any provision of these Terms, the licence granted under Sections 4 and 5 will cease immediately
+    and you must cease using the Open Data and any Manipulated Data, and at our option, return or destroy the Open Data
+    and any Manipulated Data or any copies of the Open Data or Manipulated Data you have made.
+
+    7. NO WARRANTY
+
+    7.1 You acknowledge that the Open Data has not been prepared to meet your individual requirements.
+
+    7.2 We make no representation, assurance, undertaking, warranty or guarantee, whether express or implied, that the Open
+    Data is accurate, precise, complete or up-to-date, or that it is fit for any particular purpose.
+
+    7.3 We do not guarantee that the Open Data will be secure or free from bugs or viruses.
+
+    7.4 You are responsible for configuring your information technology, computer hardware and software in order to access
+    the Open Data. You should use your own virus protection software.
+
+    8. LIMITATION OF OUR LIABILITY
+
+    8.1 Nothing in these Terms of use excludes or limits our liability for death or personal injury arising from our negligence,
+    or our fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited by applicable
+    law.
+
+    8.2 We will not be liable to you for any loss or damage, whether in contract, tort (including negligence), breach of
+    statutory duty, or otherwise, even if foreseeable, arising under or in connection with:
+
+    (a) use of, or inability to use, the Open Data;
+
+    (b) use of or reliance on any Open Data;
+
+    (c) loss of profits, sales, business, or revenue;
+
+    (d) business interruption;
+
+    (e) loss of anticipated savings;
+
+    (f) loss of business opportunity, goodwill or reputation; or
+
+    (g) any indirect or consequential loss or damage.
+
+    9. APPLICABLE LAW AND JURISDICTION
+
+    9.1 These Terms and any dispute or claim arising out of or in connection with their subject matter or formation (including
+    non-contractual disputes or claims) will be governed by and construed in accordance with the law of England and Wales.
+
+    9.2 The courts of England and Wales will have exclusive jurisdiction to settle any dispute or claim that arises out
+    of or in connection with these Terms or their subject matter or formation (including non-contractual disputes or claims).
+
+    10. CONTACT US
+
+    To contact us, please email enquiries@thecrownestate.co.uk'
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::wind-cable-agreements-england-wales-ni-the-crown-estate
+  bbox:
+  - -5.63375
+  - 50.20233
+  - 3.0989
+  - 55.152
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindCable_EngWalNI_TheCrownEstate/FeatureServer/0
+    service_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindCable_EngWalNI_TheCrownEstate/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindCable_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: tce-wind-site-agreements-ewni
+  title: Wind Site Agreements (England, Wales & NI), The Crown Estate
+  publisher: The Crown Estate - Mapping Portal
+  publisher_type: business
+  country: GB
+  abstract: 'This dataset represents all current offshore wind farm agreements in pre-planning, planning, construction and
+    operational phases in English, Welsh and Northern Irish waters. The boundaries are a true reflection of what has been
+    signed in the Agreements for Lease and Lease documents. For more information, visit our website at: https://www.thecrownestate.co.uk/our-business/marine/offshore-wind'
+  licence: 'THE CROWN ESTATE OPEN DATA LICENCE (GIS) – VERSION 1.1
+
+    Please read these terms and conditions carefully before accessing, downloading or using data made available on the Portal.
+
+    1. THESE TERMS
+
+    1.1 These terms of use (the "Terms") provide you with the terms on which The Crown Estate ("we") provides you with access
+    to Open Data made available on The Crown Estates Open Data portal at https://opendata-thecrownestate.opendata.arcgis.com/
+    ("the Portal").
+
+    1.2 By accessing, downloading, and/or using the Open Data, you confirm that you accept these Terms and that you agree
+    to comply with them. If you do not agree to these Terms, you must not access, download or use the Open Data.
+
+    1.3 We may revise these Terms at any time by amending this page. You should check back regularly to ensure you are familiar
+    with the updated Terms.
+
+    1.4 "Open Data" means data made available to users on the Portal, including but not limited to web maps, static maps,
+    web services and static data, but specifically excluding "Public Data". Please refer to The Crown Estate Public Data
+    Licence for the terms of access to Public Data.
+
+    1.5 "Public Data" means data made available to users on the Site, including but not limited to web maps, static maps,
+    web services and static data, that has been made available to facilitate and populate web apps we have published.
+
+    1.6 "Site" means The Crown Estate''s ArcGIS Online Organisational Account at https://thecrownestate.maps.arcgis.com/
+
+    2. OTHER WEBSITE TERMS
+
+    2.1 There are additional terms, which also apply to your use of the Portal:
+
+    (a) ArcGIS Online Terms of Use (https://doc.arcgis.com/en/arcgis-online/reference/terms-of-use.htm)];
+
+    (b) ESRI Privacy Statement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement); and
+
+    (c) ESRI Products and Services Privacy Supplement (https://www.esri.com/en-us/privacy/privacy-statements/privacy-supplement).
+
+    2.2 To the extent that these Terms conflict with any of the provisions of the additional terms listed in Section 2.1(a)
+    above, these Terms shall prevail.
+
+    3. AVAILABILITY OF THE DATA
+
+    3.1 The Open Data is made available free of charge.
+
+    3.2 We may change, update or remove the Open Data from time to time. It is your responsibility to ensure that you obtain
+    any updates, new versions or revised urls for the Open Data (to the extent that there are any). We are under no obligation
+    to provide you with any such updates, revisions or alternatives.
+
+    3.3 We do not guarantee that the Open Data will always be available. We may suspend, withdraw, discontinue or change
+    all or any part of the Open Data without notice. We will not be liable to you if for any reason the Open Data is unavailable
+    at any time or for any period.
+
+    4. GENERAL DATA LICENCE
+
+    4.1 The Open Data is protected by copyright and database laws and treaties around the world, and all such rights are
+    reserved. We are the owner or the licensee of all intellectual property rights in the Open Data.
+
+    4.2 We grant you a non-exclusive, non-transferable, royalty-free, revocable licence to access, download and/or use the
+    Open Data, subject to the conditions set out in these Terms.
+
+    4.3 You may:
+
+    (a) Access and view the Open Data and Manipulate copies of the Open Data that you make on your own system;
+
+    (b) store the Open Data and Manipulated Data; and
+
+    (c) publish and distribute the Open Data and Manipulated Data,
+
+    provided always that you:
+
+    (d) do not copy, use or reproduce the Open Data, either in whole or in substantial part, on or in connection with a
+    website or portal that is concerned with the provision of the same or similar services to the Open Data services we
+    provide via the Portal;
+
+    (e) use the Open Data only in the ordinary course of your business;
+
+    (f) do not resell the Open Data to a third party or make any commercial gain directly from the provision of the Open
+    Data to a third party; and
+
+    (g) acknowledge the source of the Open Data and the Manipulated Data when you use it by including the following attribution
+    statement:
+
+    "Contains data provided by The Crown Estate that is protected by copyright and database rights."
+
+    4.4 For the avoidance of doubt, the licence to the Open Data granted under these Terms does not authorise you to:
+
+    (a) use The Crown Estate logo, or any other third party logo contained in the Open Data;
+
+    (b) use the Open Data in a way that suggests any affiliation with or endorsement by The Crown Estate.
+
+    4.5 "Manipulate" means to combine or aggregate the Open Data (wholly or in part) with other data or information or to
+    adapt the Open Data (wholly or in part).
+
+    4.6 "Manipulated Data" means any Open Data which has been Manipulated.
+
+    5. NOT USED – (SECTION HELD FOR FUTURE USE)
+
+    6. TERMINATION OF THE LICENCE
+
+    6.1 We reserve the right to terminate the licence granted under Sections 4 and 5 at any time.
+
+    6.2 If you act in breach of any provision of these Terms, the licence granted under Sections 4 and 5 will cease immediately
+    and you must cease using the Open Data and any Manipulated Data, and at our option, return or destroy the Open Data
+    and any Manipulated Data or any copies of the Open Data or Manipulated Data you have made.
+
+    7. NO WARRANTY
+
+    7.1 You acknowledge that the Open Data has not been prepared to meet your individual requirements.
+
+    7.2 We make no representation, assurance, undertaking, warranty or guarantee, whether express or implied, that the Open
+    Data is accurate, precise, complete or up-to-date, or that it is fit for any particular purpose.
+
+    7.3 We do not guarantee that the Open Data will be secure or free from bugs or viruses.
+
+    7.4 You are responsible for configuring your information technology, computer hardware and software in order to access
+    the Open Data. You should use your own virus protection software.
+
+    8. LIMITATION OF OUR LIABILITY
+
+    8.1 Nothing in these Terms of use excludes or limits our liability for death or personal injury arising from our negligence,
+    or our fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited by applicable
+    law.
+
+    8.2 We will not be liable to you for any loss or damage, whether in contract, tort (including negligence), breach of
+    statutory duty, or otherwise, even if foreseeable, arising under or in connection with:
+
+    (a) use of, or inability to use, the Open Data;
+
+    (b) use of or reliance on any Open Data;
+
+    (c) loss of profits, sales, business, or revenue;
+
+    (d) business interruption;
+
+    (e) loss of anticipated savings;
+
+    (f) loss of business opportunity, goodwill or reputation; or
+
+    (g) any indirect or consequential loss or damage.
+
+    9. APPLICABLE LAW AND JURISDICTION
+
+    9.1 These Terms and any dispute or claim arising out of or in connection with their subject matter or formation (including
+    non-contractual disputes or claims) will be governed by and construed in accordance with the law of England and Wales.
+
+    9.2 The courts of England and Wales will have exclusive jurisdiction to settle any dispute or claim that arises out
+    of or in connection with these Terms or their subject matter or formation (including non-contractual disputes or claims).
+
+    10. CONTACT US
+
+    To contact us, please email enquiries@thecrownestate.co.uk'
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::wind-site-agreements-england-wales-ni-the-crown-estate
+  bbox:
+  - -5.78242
+  - 50.345
+  - 3.14473
+  - 55.15151
+  concepts_hint:
+  - offshore-wind-site
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindSite_EngWalNI_TheCrownEstate/FeatureServer/0
+    service_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindSite_EngWalNI_TheCrownEstate/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindSite_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: unep-wcmc-coral-reefs-2003
+  title: Global Distribution of Coral Reefs - 1 Km Data (2003)
+  publisher: UN Environment Programme World Conservation Monitoring Centre
+  publisher_type: international
+  country: GB
+  abstract: 'This dataset shows the global distribution of warm-water coral reefs as a 1 km resolution grid produced by
+    UNEP-WCMC from an updated version of the data layer in Spalding et al. (2001).Other cited reference(s):Spalding MD,
+    Ravilious C, Green EP (2001). World Atlas of Coral Reefs. Berkeley (California, USA): The University of California Press.
+    436 pp. URL: https://archive.org/details/worldatlasofcora01spalA form of this dataset was used in the following publication:
+    Burke L, Reytar K, Spalding M, Perry A. (2011). Reefs at Risk Revisited. Washington, DC: World Resources Institute.
+    115 pp. URL: http://www.wri.org/publication/reefsrisk-revisited'
+  licence: 'UNEP-WCMC (2003). Global distribution of coral reefs (version 7.0). A 1 km resolution grid produced by UNEP-WCMC
+    from an updated version of the data layer in Spalding et al. (2001). Cambridge (UK): UNEP World Conservation Monitoring
+    Centre.'
+  bbox:
+  - -180.0
+  - -34.3
+  - 179.98333
+  - 32.49167
+  concepts_hint:
+  - habitat
+  - seabed-habitat
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://data-gis.unep-wcmc.org/server/rest/services/Hosted/Global_Distribution_of_Coral_Reefs___1_Km_Data__2003_/FeatureServer/0
+    service_url: https://data-gis.unep-wcmc.org/server/rest/services/Hosted/Global_Distribution_of_Coral_Reefs___1_Km_Data__2003_/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://data-gis.unep-wcmc.org/server/rest/services/Hosted/Global_Distribution_of_Coral_Reefs___1_Km_Data__2003_/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: unep-wcmc-marpol-special-areas
+  title: Global Distribution of Special Areas under MARPOL
+  publisher: UN Environment Programme World Conservation Monitoring Centre
+  publisher_type: international
+  country: GB
+  abstract: This dataset shows the distribution of 20 Special Areas under the International Convention for the Prevention
+    of Pollution from Ships (MARPOL). MARPOL is an international marine environmental convention, developed by the International
+    Maritime Organization (IMO). MARPOL defines certain sea areas as "special areas" in which, for technical reasons relating
+    to their oceanographical and ecological condition and to their sea traffic, the adoption of special mandatory methods
+    for the prevention of sea pollution is required. Under the Convention, these special areas are provided with a higher
+    level of protection than other areas of the sea. The IMO is the United Nations specialised agency for developing and
+    adopting global regulations to prevent marine pollution from ships, with 174 member governments.
+  licence: International Maritime Organisation (2011). Global distribution of Special Areas under MARPOL
+  bbox:
+  - -180.0
+  - -88.0
+  - 180.0
+  - 89.9
+  concepts_hint:
+  - maritime-boundary
+  - marine-activity
+  - tobler-source
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/FeatureServer/0
+    service_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/MapServer/0
+    service_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
