@@ -130,6 +130,20 @@ jobs:
           git checkout -q --orphan tmp-tags && git rm -rfq . && git clean -fdxq
           cp /tmp/tagout/tags.parquet /tmp/tagout/COST.md /tmp/tagout/RUN.txt . 2>/dev/null || true
           git add -A && git commit -qm "Re-tags from liveness sweep (run ${GITHUB_RUN_ID})" && git push -qf origin HEAD:refs/heads/results/tags-sweep
+      # Dead man's switch (29 Nov 2026): healthchecks.io emails Rob if no ping arrives for about a day and a half,
+      # which catches the nights GitHub never starts a sweep (28-29 Nov). Pings when the state was published, /fail
+      # when it wasn't. Wrong-looking results don't ping /fail: atlas/watch.py fails the run and GitHub emails already.
+      # Does nothing until the HEALTHCHECKS_PING_URL secret is set.
+      - name: Ping the dead man's switch
+        if: always()
+        env:
+          PING: ${{ secrets.HEALTHCHECKS_PING_URL }}
+        run: |
+          [ -n "$PING" ] || { echo "no HEALTHCHECKS_PING_URL secret: not pinging"; exit 0; }
+          kind=ok; [ -s /tmp/results/state.parquet ] || kind=fail
+          url="$PING"; [ $kind = fail ] && url="$PING/fail"
+          # never echo the URL: the secret is masked only as a whole, so a piece of it would show in the log
+          curl -fsS -m 10 --retry 5 -o /dev/null "$url" && echo "pinged ($kind)" || echo "::warning::ping failed"
       - name: Summary
         if: always()
         run: cat /tmp/results/REPORT.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true

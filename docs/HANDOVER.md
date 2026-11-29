@@ -144,8 +144,8 @@ back on `results/*` branches.
 In order. Pick from the top unless Rob says otherwise.
 
 1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). Left to do:
-   - A **dead man's switch** for runs that never start. watch.py only notices a missed night when the next sweep runs,
-     and a GitHub outage stops both. Needs something outside GitHub; waiting on Rob's choice (see "Rob's calls").
+   - **Dead man's switch** (Rob chose healthchecks.io, 29 Nov): the sweep's ping step is in place and does nothing
+     until Rob adds the `HEALTHCHECKS_PING_URL` secret (setup below, "Components"). Then check the first ping lands.
    - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
      so low risk; fix at the next osm change and make the publish report say if either failed.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
@@ -180,7 +180,6 @@ In order. Pick from the top unless Rob says otherwise.
 
 ## Rob's calls (open)
 
-- Dead man's switch (queue item 1): how to be told when no sweep has run for ~30 hours, from outside GitHub.
 
 - Commercial use, in writing: hosts whose robots.txt disallows automated access but which Tobler fetches live (FEMA,
   TCEQ); licences marked "accepted for screening" (EA landfill) or unread.
@@ -243,6 +242,13 @@ problem doesn't make every night red); OSM lifecycle rule under 200 days, a mani
 170; a monthly-refreshed file over 38 days old; the nightly re-tag batch erroring (`RETAG_FAILED`). Notes only:
 services cut at the time limit, a night with 1,000+ retirements, an unreadable manifest or lifecycle rule. Thresholds
 are constants at the top of watch.py.
+
+**Dead man's switch** (healthchecks.io, 29 Nov). The sweep's "Ping the dead man's switch" step pings the URL in the
+`HEALTHCHECKS_PING_URL` secret when it published the state, and `<url>/fail` when it didn't; never the URL in the log.
+healthchecks.io emails Rob if no ping arrives in period + grace. Setup (Rob): free account, new check named
+`atlas sweep`, period 1 day, grace 12 hours (GitHub has started scheduled runs 9 hours late), email on; copy the ping
+URL into the repo's Actions secret `HEALTHCHECKS_PING_URL`. Only the sweep job pings: a slot skipped because today's
+sweep already ran doesn't.
 
 **Spatial index.** `find_datasets` reads `ds_cell` (quadtree keys: home+cell, concept+home+cell). Area and concept
 searches rank and fold slim rows in the Worker, then read full rows for the kept 100. Large areas without a concept fall
