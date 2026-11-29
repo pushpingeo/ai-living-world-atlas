@@ -1,4 +1,4 @@
-# 29 Nov midday: Scotland's Local Landscape Areas (hosted from the Spatial Hub) and the Hutton credit line
-{"label": "Local Landscape Areas record", "tool": "get_dataset", "args": {"id": "0ec26fb8ffb55cb4"}}
-{"label": "Local Landscape Areas round Linlithgow", "tool": "fetch_features", "args": {"id": "0ec26fb8ffb55cb4", "lon": -3.60, "lat": 55.975, "radius_km": 3, "include_geometry": false}}
+# 29 Nov midday (run 2): Local Landscape Areas by their landing id; Hutton credit after the deploy
+{"label": "Local Landscape Areas record", "tool": "get_dataset", "args": {"id": "23e9f9f5e575b7f3"}}
+{"label": "Local Landscape Areas round Linlithgow", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.60, "lat": 55.975, "radius_km": 3, "include_geometry": false}}
 {"label": "Hutton LCA credit", "tool": "get_dataset", "args": {"id": "339b7b656d0df917"}}
