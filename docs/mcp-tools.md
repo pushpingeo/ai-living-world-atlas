@@ -95,6 +95,10 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (29 Nov night, **done: council layers with country-sized extents now flagged**, half of Tobler's request of 26 Nov)
+  No field change. 210 more datasets carry `extent_may_be_overstated: true` from the next publish, Runnymede's 34
+  among them (decisions.md, 29 Nov night). The other half, **looking a record up by service address**, is not built:
+  it needs an address index in D1 and so a full reload; planned with the ranking reload (handover queue item 4).
 - (29 Nov night, **answered: the replay gate's data gaps**, Tobler's request of 29 Nov evening) No field or tool
   change. Line-by-line answer in `docs/gate-gaps-reply-2026-11-29.md`: ids for what's in the index now (landscape
   character, local nature reserves, conservation areas in England and Wales, national trails), what needs curating or

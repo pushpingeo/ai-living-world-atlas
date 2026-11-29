@@ -1165,6 +1165,23 @@ request, 29 Nov afternoon).
 - Not covered by the golden publish test (its fixture's layer file has no `native_crs` column); the new test covers the
   join. ArcGIS image services crawled so far carry no CRS (the crawl didn't record one for them).
 
+## 2026-11-29 (night): council layers with country-sized extents, flagged at publish
+
+Tobler's request of 26 Nov: a search over a site in Linlithgow returned Runnymede Borough Council's (Surrey) layers,
+not marked `extent_may_be_overstated`. The crawl's `too-big-local` rule keys on the crawl's publisher type, and
+Runnymede's layers were typed `public-body`. Audit of the published index: 710 council-named datasets with boxes over
+8 degrees and no flag, mostly typed regional-gov or public-body.
+- **New publish rule** (`atlas.extents.wide_local`, run in combine.py over every wave): a local authority, by type or
+  by name (borough/district/city/county council, gemeente, kommune, kaupunki, comune di...), whose box is over 150,000
+  km2 gets `too-big-local`. 150,000 because a real council can be big: Highland's box is ~66,000 km2. Regional
+  councils, fishery councils, water management districts and Alaska's boroughs are left out. Measured and curated
+  extents are left alone.
+- On the 29 Nov index it flags **210 datasets** (Marlborough NZ 36, Runnymede 34, Amsterdam 32, Kouvola 22, North
+  Hertfordshire 17, Ottawa 13...). The flag cuts the dataset's fit in `find_datasets` to 0.2 and sets
+  `extent_may_be_overstated`; nothing is dropped. Tests in `tests/test_native_crs.py`.
+- Not done: measuring the true extent of these (ArcGIS `returnExtentOnly`, as the spike does for flagged layers); the
+  next crawl of each wave would. Tobler's own check (one feature at the site before offering) stays the real guard.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

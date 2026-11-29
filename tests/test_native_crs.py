@@ -99,3 +99,23 @@ def test_curated_layers_read_their_stored_crs():
                                                                                      "urn:ogc:def:crs:EPSG::4326", "")
     assert n == 3
     assert sum("GetCapabilities" in u for u in c.asked) == 1  # one capabilities read per service
+
+
+# --- too-big-local at publish (Tobler's request of 26 Nov: Runnymede's layers found at Linlithgow) -----------------
+from atlas.extents import wide_local  # noqa: E402
+
+UK = (-8.6, 49.8, 1.8, 60.9)   # a whole-UK box, ~1.2M km2
+HIGHLAND = (-7.7, 56.4, -3.0, 58.7)  # Highland Council's real box, ~66,000 km2: big, but a real council area
+
+
+@pytest.mark.parametrize("publisher,ptype,country,bbox,want", [
+    ("Runnymede Borough Council", "public-body", "GB", UK, True),   # typed otherwise by the crawl: still caught
+    ("Gemeente Amsterdam", "unknown", "NL", (3.3, 50.7, 7.2, 53.6), True),
+    ("The Highland Council", "local-gov", "GB", HIGHLAND, False),
+    ("Bay of Plenty Regional Council", "regional-gov", "NZ", (175.0, -39.5, 178.0, -37.0), False),
+    ("Gulf of Mexico Fishery Management Council", "unknown", "US", (-98, 18, -80, 31), False),
+    ("North Slope Borough", "local-gov", "US", (-166, 68, -141, 72), False),
+    ("Natural England", "central-gov", "GB", UK, False),
+])
+def test_wide_local(publisher, ptype, country, bbox, want):
+    assert wide_local(publisher, ptype, country, bbox) is want

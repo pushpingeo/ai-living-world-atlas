@@ -131,6 +131,24 @@ def add_native_crs(ds, layer_paths: list[str]):
     return ds.assign(endpoints=out)
 
 
+def flag_wide_local(ds):
+    """too-big-local over every wave at publish (atlas.extents.wide_local): the crawl's rule keyed on its own publisher
+    type and missed councils typed otherwise. A measured or curated extent is left alone. The flag lowers the dataset in
+    find_datasets and marks extent_may_be_overstated."""
+    from .extents import wide_local
+
+    flags, n = [], 0
+    for r, g in zip(ds[["publisher", "publisher_type", "country", "extent_flags", "extent_source"]].itertuples(index=False), ds.geometry):
+        f = list(r.extent_flags) if r.extent_flags is not None else []
+        if ("too-big-local" not in f and r.extent_source not in ("measured", "curated") and g is not None and not g.is_empty
+                and wide_local(r.publisher, r.publisher_type, r.country or "", g.bounds)):
+            f.append("too-big-local")
+            n += 1
+        flags.append(f)
+    print(f"extents: {n:,} local authorities' layers flagged too-big-local at publish", flush=True)
+    return ds.assign(extent_flags=flags)
+
+
 def drop_covered(ds):
     """Drop a dataset whose endpoints all belong to a dataset from an earlier wave in runs/published.txt.
 
@@ -174,6 +192,7 @@ def main():
     ds = licence_overrides(ds)  # hand-recorded licences, attribution lines and terms (vocab/licence_overrides.yaml)
     ds = add_sample(ds)  # capability "sample": endpoints that return a value at a point (vocab/sample_rules.yaml)
     ds = publisher_types(ds)  # by publisher name, where the host is shared (vocab/publisher_type_overrides.yaml)
+    ds = flag_wide_local(ds)  # council layers claiming a national or bigger extent, whatever their publisher type
     if a.layers:
         ds = add_native_crs(ds, a.layers)  # each endpoint's stored CRS, for clients that must declare it (QGIS)
     ds.to_parquet(out / "datasets.parquet", write_covering_bbox=True, compression="zstd")

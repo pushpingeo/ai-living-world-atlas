@@ -188,7 +188,8 @@ In order. Pick from the top unless Rob says otherwise.
    Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
    national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
 4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
-   registry stage 2 (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
+   registry stage 2, and **lookup by service address** (Tobler, 26 Nov: `find_datasets({url})` or `get_dataset` by
+   address, service or layer, with or without the layer number; needs an address table in D1) (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
    contract note and one full reload. GIBS descriptions via CMR first. Curated records should lead their concept
    searches (today Natura 2000 NL is 18th near Nijkerk, NFHL not in Houston's top 20, the OSM copy 9th for roads).
    Then retire publisher issues #2-#13.

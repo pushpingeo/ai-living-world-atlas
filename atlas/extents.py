@@ -11,11 +11,12 @@ ArcGIS feature and map layers can then report their true extent with one request
 from __future__ import annotations
 
 import asyncio
+import re
 from collections import defaultdict
 
 from .crawl_arcgis import _bbox
 from .net import Client
-from .resolution import coverage_level
+from .resolution import coverage_level, extent_km2
 
 GRID_DEFAULTS = [(-10, -7.5, 49.0, 50.2, 60.5, 62.0)]  # whole-GB grid as seen in WGS84: x0 range, y0 range, y1 range
 
@@ -41,6 +42,27 @@ def flag(layers) -> None:
             if L.publisher_type == "local-gov" and coverage_level(L.bbox) in ("national", "continental", "global"):
                 f.append("too-big-local")
             L.extent_flags = f
+
+
+# A local authority by name (the crawl's publisher type misses some: Runnymede's layers came through as "public-body").
+LOCAL_AUTHORITY = re.compile(
+    r"\b(?:borough|district|city|county|town|parish|shire|unitary)\s+council\b|\bcouncil of the\b|\bcity of\b|"
+    r"\bgemeente\b|\bkommune\b|\bkaupunki\b|\bkunta\b|\bmunicipality\b|\bmunicipio\b|\bayuntamiento\b|\bcomune di\b",
+    re.I)
+NOT_LOCAL = re.compile(r"regional|region\b|\bstate\b|fishery|water management|demarcation|geographic information council", re.I)
+WIDE_KM2 = 150_000  # bigger than any UK council or US county outside Alaska (Highland's box is ~66,000 km2)
+
+
+def wide_local(publisher: str, publisher_type: str, country: str, bbox) -> bool:
+    """A local authority's layer whose extent is far bigger than any local authority: the publish step flags it
+    too-big-local over every wave, whatever type the crawl gave the publisher."""
+    name = publisher or ""
+    if not (publisher_type == "local-gov" or LOCAL_AUTHORITY.search(name)) or NOT_LOCAL.search(name):
+        return False
+    if country == "US" and re.search(r"\bborough\b", name, re.I):  # Alaska's boroughs are huge
+        return False
+    a = extent_km2(bbox)
+    return a is not None and a > WIDE_KM2
 
 
 async def measure(c: Client, layers, limit: int, deadline_ok) -> dict:
