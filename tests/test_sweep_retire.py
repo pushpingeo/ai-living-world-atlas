@@ -85,3 +85,55 @@ def test_the_report_says_when_retirements_were_held_and_names_curated_ones():
     assert "Retirements held: 5 endpoints" in md and "cap of 2" in md
     assert "Curated endpoints failing long enough to retire: 1" in md and "d0" in md
     assert h["retired_today"] == 0
+
+
+def test_curated_services_are_due_every_night_others_weekly():
+    pop, st = world(3, curated={0})
+    st["status"], st["fails_in_row"], st["first_fail"], st["last_checked"] = "ok", 0, None, "2026-11-30"  # yesterday
+    due = sweep.due_services(pop, st, TODAY, cap=10, seed=1)
+    assert due == [(pop.loc[0, "service_url"], "arcgis-mapserver")]
+    st["last_checked"] = TODAY.isoformat()  # already checked today: nothing due
+    assert sweep.due_services(pop, st, TODAY, cap=10, seed=1) == []
+
+
+def test_curated_services_come_first_under_the_cap():
+    pop, st = world(5, curated={4})
+    st["status"], st["fails_in_row"], st["first_fail"], st["last_checked"] = "ok", 0, None, "2026-11-20"
+    assert sweep.due_services(pop, st, TODAY, cap=1, seed=1) == [(pop.loc[4, "service_url"], "arcgis-mapserver")]
+
+
+def test_the_report_lists_a_curated_endpoint_whose_layer_is_gone_on_its_first_miss():
+    """England's SAC case (27 Nov): the service answers, but the curated layer id is no longer in it."""
+    pop, st = world(2, curated={0}, fails=0, first_fail=None)
+    st["status"] = "ok"
+    other = SimpleNamespace(uid="x", layer_url=pop.loc[0, "service_url"] + "/1", title="t", abstract="a")
+    res = {(pop.loc[0, "service_url"], "arcgis-mapserver"): ("ok", "", [other], None, None),
+           (pop.loc[1, "service_url"], "arcgis-mapserver"): ("fail", "timeout", [], None, None)}
+    out, outcomes, _, down, r = sweep.apply(pop, st, res, TODAY)
+    md, h = sweep.report(out, outcomes, res, down, 0, "", TODAY, 60, {}, len(res), r)
+    assert "Curated endpoints not answering: 1." in md and "d0 missing" in md and "d1" not in md.split("## Hosts")[0]
+    assert h["curated_not_ok"] == 1
+
+
+def test_the_report_says_when_every_curated_endpoint_answers():
+    pop, st = world(1, curated={0}, fails=0, first_fail=None)
+    layer = SimpleNamespace(uid="u0", layer_url=pop.loc[0, "service_url"] + "/0", title="t", abstract="a")
+    res = {(pop.loc[0, "service_url"], "arcgis-mapserver"): ("ok", "", [layer], None, None)}
+    out, outcomes, _, down, r = sweep.apply(pop, st, res, TODAY)
+    md, h = sweep.report(out, outcomes, res, down, 0, "", TODAY, 60, {}, len(res), r)
+    assert "Curated endpoints: all answering" in md and h["curated_not_ok"] == 0
+
+
+def test_a_curated_wfs_layer_is_matched_by_its_own_name():
+    base = "https://datamap.example/geoserver/ows"
+    e = {"uid": "u0", "url": base + "#ns:Kept", "layer_name": "uk-x:0"}
+    assert sweep.match_key(e) == "url:" + base + "#ns:Kept"
+    pop = pd.DataFrame([("u0", "d0", base, "wfs", sweep.match_key(e), "t", "a")], columns=POP_COLS)
+    row = dict.fromkeys(sweep.STATE_COLS)
+    row.update(uid="u0", dataset_id="d0", service_url=base, protocol="wfs", status="ok", last_checked="2026-11-30",
+               fails_in_row=0, retired=False)
+    st = pd.DataFrame([row], columns=sweep.STATE_COLS)
+    for name, want in (("ns:Other", "missing"), ("ns:Kept", "ok")):
+        L = SimpleNamespace(uid="crawl", layer_url=f"{base}#{name}", title="t", abstract="a")
+        out = sweep.apply(pop, st, {(base, "wfs"): ("ok", "", [L], None, None)}, TODAY)[0]
+        assert out.loc[0, "status"] == want

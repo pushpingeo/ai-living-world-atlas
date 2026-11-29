@@ -46,6 +46,10 @@ from .net import Client
 from .record import norm_url
 
 DUE_OK, DUE_FAIL, DUE_RETIRED = 7, 3, 28
+# Curated records (a few hundred endpoints Tobler names directly) are checked every night, ahead of everything else.
+# On a 7-day cycle a moved layer went unseen: Natural England moved its SAC layer from 0 to 1 on 27 Nov, hours after
+# that night's visit, and Tobler's England SAC check read "not checked" with nothing in REPORT.md.
+DUE_CURATED = 1
 RETIRE_CHECKS, RETIRE_DAYS, RETIRE_DAYS_HOST = 3, 14, 30
 # Most endpoints one run may retire. Both sweep bugs so far (curated endpoints never matching, 26 Nov; one organisation's
 # blip marking a shared host down, 27 Nov) would have shown up as a burst of retirements on a green run. The state on
@@ -92,13 +96,21 @@ def _norm(s) -> str:
     return " ".join(str(s or "").split())
 
 
+def layer_key(u: str) -> str:
+    """A layer's address for matching: norm_url keeps neither query nor fragment, but OGC layers are told apart only by
+    their fragment (".../ows#inspire-wg:Cadw_SAM"), so without it every curated WFS layer on a server matched any other
+    and a removed one still read "ok"."""
+    frag = urlsplit(u.strip()).fragment
+    return "url:" + norm_url(u) + (f"#{frag}" if frag else "")
+
+
 def match_key(e: dict) -> str:
     """How an endpoint is found among the layers a visit returns. A crawled endpoint by its uid. A curated record's
     endpoint has layer name "<record id>:<n>" (atlas/datasets.py), so its uid never matches a crawled layer's: before
     26 Nov every curated ArcGIS/OGC endpoint came back "missing" or "unmatched" on its first visit and would have been
     retired. It is found by its layer address instead."""
     if CURATED_LAYER.match(str(e.get("layer_name") or "")):
-        return "url:" + norm_url(e["url"])
+        return layer_key(e["url"])
     return e["uid"]
 
 
@@ -132,13 +144,15 @@ def load_state(path: str | None) -> pd.DataFrame:
 
 def due_services(pop: pd.DataFrame, st: pd.DataFrame, today: date, cap: int, seed: int) -> list[tuple[str, str]]:
     """Which services to check today, most urgent first, at most `cap`."""
-    m = pop[["uid", "service_url", "protocol"]].merge(
+    pop = pop if "match_key" in pop.columns else pop.assign(match_key=pop["uid"])
+    m = pop[["uid", "service_url", "protocol", "match_key"]].merge(
         st[["uid", "last_checked", "fails_in_row", "retired"]], on="uid", how="left")
     m["retired"] = m["retired"].fillna(False).astype(bool)
     m["fails_in_row"] = m["fails_in_row"].fillna(0).astype(int)
+    m["curated"] = m["match_key"] != m["uid"]
     g = m.groupby(["service_url", "protocol"]).agg(
         last=("last_checked", lambda s: min((x for x in s if isinstance(x, str) and x), default="")),
-        failing=("fails_in_row", "max"), retired=("retired", "all")).reset_index()
+        failing=("fails_in_row", "max"), retired=("retired", "all"), curated=("curated", "any")).reset_index()
     t = today.isoformat()
 
     def age(d):
@@ -147,6 +161,7 @@ def due_services(pop: pd.DataFrame, st: pd.DataFrame, today: date, cap: int, see
     g["age"] = g["last"].map(age)
     g["urgency"] = 3  # 0 = failing, 1 = never checked, 2 = routine, 3 = not due
     g.loc[(g["failing"] > 0) & ~g["retired"] & (g["age"] >= DUE_FAIL), "urgency"] = 0
+    g.loc[g["curated"] & ~g["retired"] & (g["age"] >= DUE_CURATED), "urgency"] = 0
     g.loc[g["last"] == "", "urgency"] = 1
     g.loc[(g["urgency"] == 3) & ~g["retired"] & (g["failing"] == 0) & (g["age"] >= DUE_OK), "urgency"] = 2
     g.loc[(g["urgency"] == 3) & g["retired"] & (g["age"] >= DUE_RETIRED), "urgency"] = 2
@@ -301,7 +316,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         svc_returned[(svc, proto)] = len(layers)
         for L in layers:
             found[L.uid] = L
-            found["url:" + norm_url(L.layer_url)] = L
+            found[layer_key(L.layer_url)] = L
         if data:
             data_by_uid[data[0]] = (data[1], data[2])
     known = st.groupby(["service_url", "protocol"])["match_key"].apply(list).to_dict()
@@ -325,6 +340,10 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
                 s = "ok"
             elif r["match_key"] in found:
                 s = "ok"
+            elif r["match_key"] != r["uid"]:
+                # curated: found by its exact address, so a miss is real (England's SAC moved from layer 0 to 1 on
+                # 27 Nov; as "unmatched" it would have counted as answering and never been reported)
+                s, detail = "missing", "curated layer no longer in the service"
             elif svc_matched[k] > 0 or svc_returned[k] == 0:
                 s, detail = "missing", "layer no longer listed in the service"
             else:
@@ -411,6 +430,10 @@ def patched_datasets(datasets: str, changes: pd.DataFrame, ids: set | None = Non
     return ds[hit]
 
 
+def _day(v) -> str:
+    return v if isinstance(v, str) else ""
+
+
 def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today, secs, stats, n_due,
            retiring: dict | None = None) -> tuple[str, dict]:
     retiring = retiring or {"due": 0, "cap": None, "held": False, "curated": []}
@@ -432,6 +455,9 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         "second_look": stats.get("second_look", 0), "second_look_ok": stats.get("second_look_ok", 0),
     }
     fails = live[live["status"].isin(FAILING)]
+    cur = st[(st["match_key"] != st["uid"]) & st["status"].isin(FAILING | {"unmatched"})] if "match_key" in st.columns \
+        else st.iloc[0:0]
+    h["curated_not_ok"] = len(cur)
     top = fails["service_url"].map(lambda u: urlsplit(u).netloc).value_counts().head(15)
     lines = [
         f"# Liveness sweep {today.isoformat()}", "",
@@ -442,6 +468,12 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         f"- Endpoints checked today: {len(outcomes):,}: " + ", ".join(f"{k} {v:,}" for k, v in oc.most_common()),
         f"- Second look (slow retry of failed services): {h['second_look_ok']:,} of {h['second_look']:,} answered",
         "",
+        *([f"- **Curated endpoints not answering: {len(cur)}.** Tobler names these directly, so each needs a look today "
+           f"(a moved layer means repointing the record and pinning its id in vocab/record_ids.yaml):"]
+          + [f"  - {r.dataset_id} {r.status} ({r.detail}; since {_day(r.first_fail) or _day(r.last_checked)}): {r.service_url}"
+             for r in cur.sort_values(["status", "dataset_id"]).head(40).itertuples()]
+          + ([f"  - and {len(cur) - 40} more"] if len(cur) > 40 else []) + [""]
+          if len(cur) else ["- Curated endpoints: all answering", ""]),
         f"- Published endpoints: {len(st):,}; checked at least once: {len(checked):,} ({len(checked) / max(len(st), 1):.0%})",
         f"- **Resolving at last check: {h['resolving_rate']:.1%}** of checked endpoints that aren't retired (target 98%)" if h["resolving_rate"] is not None else "- Resolving: nothing checked yet",
         f"- By protocol: " + ", ".join(f"{k} {v:.1%}" for k, v in sorted(by_proto.items())),
@@ -461,7 +493,8 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         f"- Publisher text changes today: {retag_n:,} datasets. {retag_note}",
         "", "## Hosts with most failing endpoints", "",
         *[f"- {k}: {v:,}" for k, v in top.items()],
-        "", "Rules: resolving services rechecked every 7 days, failing every 3, retired every 28. Retired after 3 failed",
+        "", "Rules: curated endpoints rechecked every night; others every 7 days if resolving, every 3 if failing, every 28",
+        "if retired. Retired after 3 failed",
         "checks over 14+ days (30 when the whole host was down). Robots.txt refusals are not failures.",
     ]
     return "\n".join(lines) + "\n", h

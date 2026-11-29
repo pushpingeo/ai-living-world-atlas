@@ -13,8 +13,10 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from pathlib import Path
 
 import pandas as pd
+import yaml
 
 PROTOCOL_PREF = ["arcgis-featureserver", "ogc-api-features", "wfs", "geojson", "arcgis-imageserver", "wcs", "arcgis-mapserver", "wms",
                  "arcgis-vectortileserver", "wmts"]
@@ -154,17 +156,41 @@ def group(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
 
 CURATED_LAYER = re.compile(r"^([a-z0-9][a-z0-9-]*):(\d+)$")
 
+# Curated record ids pinned by hand. An endpoint's uid is a hash of its address, so when a publisher moves a layer (Natural
+# England's SAC service went from layer 0 to layer 1 on 27 Nov 2026) the fixed record's address changes and so would its
+# id, breaking every Tobler check that names it. A pinned id keeps the old one. Record slug -> id.
+PINNED_IDS_FILE = Path(__file__).resolve().parent.parent / "vocab" / "record_ids.yaml"
+
+
+def pinned_ids(path: Path = PINNED_IDS_FILE) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    d = yaml.safe_load(path.read_text()) or {}
+    bad = [k for k, v in d.items() if not re.fullmatch(r"[0-9a-f]{16}", str(v))]
+    if bad:
+        raise ValueError(f"{path.name}: not a 16-hex id for {bad}")
+    if len(set(d.values())) != len(d):
+        raise ValueError(f"{path.name}: the same id is pinned twice")
+    return {str(k): str(v) for k, v in d.items()}
+
+
+PINNED_IDS = pinned_ids()
+
 
 def record_id(g: pd.DataFrame) -> str | None:
     """A curated record's id must not depend on which of its endpoints passed its check (on 22 Nov a rerun of the
     hosted files changed every GEM id, because their tile checks passed where they had failed on 18 Nov). Its layers
     are named "<record id>:<n>". Hosted files (a geojson and a landing endpoint) take the landing endpoint's uid, which
-    is the id they were first published with; every other record takes its first endpoint's (n = 0)."""
+    is the id they were first published with; every other record takes its first endpoint's (n = 0), unless
+    vocab/record_ids.yaml pins it."""
     m = [CURATED_LAYER.match(str(x)) for x in g["layer_name"]]
     if not all(m) or len({x.group(1) for x in m}) != 1:
         return None
     if "discovered_via" in g.columns and not (g["discovered_via"] == "curated").all():
         return None
+    slug = m[0].group(1)
+    if slug in PINNED_IDS:
+        return PINNED_IDS[slug]
     by_n = {int(x.group(2)): u for x, u in zip(m, g["uid"])}
     types = set(g["service_type"])
     if {"geojson", "landing"} <= types:

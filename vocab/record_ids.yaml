@@ -1,0 +1,6 @@
+# Curated record ids pinned by hand (atlas/datasets.py, record_id). A record's id is normally its first endpoint's uid,
+# a hash of the layer's address, so a layer the publisher moves would give the record a new id and break whatever names
+# it (Tobler's checks, docs/mcp-tools.md). Pin the old id here when repointing a record. Record slug: id.
+
+# Natural England moved the SAC layer from id 0 to id 1 when it republished the service on 27 Nov 2026 (17:42 UTC).
+uk-ne-sac: a9cad137cd6e2466
