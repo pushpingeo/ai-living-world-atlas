@@ -222,7 +222,8 @@ questions, not one at a time.
   failed at checkout, no overnight runs).
 - **ArcGIS Online search seeds** must be bracketed (`(query) type:... access:public`), or `OR` matches most of AGOL.
 - **ArcGIS Online shared hosts** (services2.arcgis.com...) are judged per organisation in the sweep (`host_key`).
-- **If a curated host is down on a spike run, rerun before the publish settles**, or the record drops out.
+- **A curated host down on a spike run** no longer drops the record if it passed on the wave's last run (`carried`,
+  29 Nov). A new record whose host is down still drops out: rerun before the publish settles.
 - **Cell keys are written twice** (`atlas/api_data.py` `cell_keys`, Worker `cellSelect`); `test_cells.py` checks they
   match. Bump `CELLS_VERSION` if keys change (forces a full reload). Keep the Worker's "spatial index" and "tools"
   heading comments; the test finds the block by them.
