@@ -86,6 +86,20 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (29 Nov morning, **done: England's SAC layer moved from 0 to 1**, Tobler's request of 28 Nov from the Wirral run)
+  Nothing changes for Tobler: `uk-ne-sac` keeps its id `a9cad137cd6e2466` and its fields (`SAC_NAME`, `SAC_CODE`).
+  - Natural England republished the service on 27 Nov at 17:42 UTC with the layer at id 1 (1,919 features, data dated
+    27 Nov). The record now points there; `get_dataset` shows the layer 1 URL and `data_date` 2026-11-27.
+  - Checked live through `mcp-ask` (29 Nov 08:17): `fetch_features` round the Wirral (10 km) returns the Dee Estuary
+    SAC, the same as a direct query on layer 1; SPA still works.
+  - **Ids now survive a moved layer:** a curated record's id is its first endpoint's address hash, so repointing would
+    have given it a new id. `vocab/record_ids.yaml` pins the old one; the same will be done for any future move.
+  - **The health check now catches this:** curated services are checked every night, a curated layer that is no longer
+    in its service is "missing" on the first visit (it used to read "unmatched", which counted as answering), and
+    REPORT.md on results/liveness lists every curated endpoint not answering at its top. Only Natural England's SAC
+    service had moved; its other nine services (SPA, Ramsar, SSSI, MCZ, ancient woodland, priority habitats, IRZ,
+    NNR, LNR) are still on layer 0, and every NatureScot and NRW protected-site layer answered on 29 Nov.
+
 - (28 Nov evening, **the OpenStreetMap copy is rebuilt every three months, not weekly; B roads live for the UK**)
   No change to the layout, the manifest's fields or the files. Rob's decision: the site checks need the kinds, not last
   week's edits.

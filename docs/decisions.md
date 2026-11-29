@@ -874,3 +874,44 @@ enough that both first weekly runs failed.
 - `tests/test_osm_schedule.py` checks that each cron picks a market and that the three numbers above fit together.
 - `runs/osm.env` still names osm-weekly.env in a comment: editing that file starts a build, so fix it the next time
   the file is used.
+
+## 2026-11-29 (morning): a moved curated layer keeps its record id, and the sweep reports it the same night
+
+**What happened.** Natural England republished its SAC service on 27 Nov at 17:42 UTC with the layer at id 1; layer 0
+answers "not found". Tobler's England SAC check read "not checked" (HTTP 400) for every English site from then on, and
+nothing on our side said so.
+
+**Why the sweep missed it, three ways.**
+- Curated services were on the 7-day cycle like everything else. The last visit was 03:44 on 27 Nov, hours before.
+- When a service's only layer changes, the visit found none of its known layers and returned layers, which reads as
+  "unmatched", a status that counts as answering. So even the next visit (about 4 Dec) would not have flagged it.
+- Curated endpoints are found by address (26 Nov), but `norm_url` drops the fragment, so every WFS layer on a server
+  (`.../ows#name`) had the same key: a removed WFS layer would still have read "ok".
+
+**Decisions.**
+- **Pinned ids** (`vocab/record_ids.yaml`, read by `record_id` in atlas/datasets.py): record slug to id. An id is a hash
+  of the first endpoint's address, so repointing `uk-ne-sac` would have changed `a9cad137cd6e2466` to `7a1667c9da4c181d`
+  and broken Tobler's check. Alternative considered: give curated records ids from their slug. Cleaner, but it changes
+  every published curated id at once, a contract change for every check Tobler holds. Pins touch only records that move.
+  The pin file is validated (16-hex ids, no id twice); a test checks each pin names a curated record and that the SAC pin
+  is the id the old address gave.
+- **Curated services are due every night** (`DUE_CURATED = 1`), ahead of failing ones, so the 45k cap never pushes them
+  out. About 110 services, a few minutes a night.
+- **A curated layer not found by its exact address is "missing"**, not "unmatched": we wrote the address, so a miss is
+  real. Crawled endpoints keep the "unmatched" rule (a parsing difference or a restructure we can't attribute).
+- **OGC layers match with their fragment** (`layer_key` in atlas/sweep.py).
+- **REPORT.md lists every curated endpoint that isn't answering, at the top, on the first miss**, with the record id and
+  what to do. The 14-day "failing long enough to retire" list stays as it was. history.csv gains `curated_not_ok`.
+
+**Also found.** 21 curated endpoints still carried a false "missing" from the 26 Nov night run (before that evening's fix),
+and 48 an "unmatched" from 23 to 26 Nov: the 27-29 Nov visits that would have cleared them didn't all happen (the 28 Nov
+run checked 19,651 services and none ran on the night of 28-29 Nov). They aren't real: every one that the workspace
+could reach answered on 29 Nov. They clear on the next sweep, run by hand on 29 Nov. The viewer showed those as "not
+answering"; Tobler doesn't read endpoint status, so it was not affected. Handover's "curated records read ok on 27 Nov"
+was only true of the ones visited that night.
+
+**Checked:** 37 tests (10 new). A dry run of the new sweep on the real state for the Natural England, NatureScot and NRW
+hosts: SAC England reported missing, the stale entries on those hosts cleared. spike-ukprotected run 4: 24 of 24 records,
+same ids, SAC on layer 1; pages and deploy-mcp passed; `mcp-ask` fetch_features round the Wirral returns the Dee Estuary
+SAC, matching a direct query.
+
