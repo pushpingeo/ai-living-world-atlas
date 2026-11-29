@@ -1,0 +1,13 @@
+skipping 16 already tagged; tagging 0 again
+submitted batch msgbatch_01AhzP5JRMzjXvXAKWQhjH3y with 1 requests
+[0s] QhjH3y in_progress {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[60s] QhjH3y in_progress {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[120s] QhjH3y in_progress {'processing': 1, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[180s] QhjH3y ended {'processing': 0, 'succeeded': 1, 'errored': 0, 'canceled': 0, 'expired': 0}
+# Tagging batch(es) msgbatch_01AhzP5JRMzjXvXAKWQhjH3y
+
+- Requests: 1; succeeded: 1
+- Model: claude-haiku-5-5 (batch rates)
+- Tokens: {"input_tokens": 654, "output_tokens": 236, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 3537}
+- **Cost: $0.00** (estimated from token counts and published batch prices)
+
