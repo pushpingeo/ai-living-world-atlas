@@ -311,6 +311,18 @@ rules:
       Zone Order 2013.
     source: https://hub.jncc.gov.uk/assets/ade43f34-54d6-4084-b66a-64f0b4a5ef27 (use constraints and attribution statement,
       read 22 Nov 2026 by probe round 21)
+  # Scotland's Local Landscape Areas, hosted from the Spatial Hub (29 Nov 2026). OGL v3 on the dataset record; the credit
+  # names the Improvement Service, which assembles the layer, and the councils, which designate the areas.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-local-landscape-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Landscape Areas - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Landscape Areas,
+      Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own designations, assembled monthly from the Spatial Hub; for policy wording, follow each area's link to
+      the council's development plan.
+    source: data.spatialhub.scot/dataset/local_landscape_areas-is (Licence "Open", schema:license OGL v3), read 29 Nov 2026
+      by probe round 60
   - host: pushpingeo.github.io
     url: /data/f/pins-nsip-england/
     licence: Licensed under the Open Government Licence v.3.0.

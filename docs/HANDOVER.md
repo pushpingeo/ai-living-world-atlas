@@ -57,7 +57,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 | Decisions | `docs/decisions.md` |
 | Designs | `docs/publisher-registry-design.md`, `docs/trusted-services-design.md`, `docs/viewer-data-size.md`, `docs/stac-and-registries-scope.md`, `docs/us-licences.md`, `docs/sssi-irz-codes.md` |
 
-Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `ATLAS_MCP_KEY`, `CLOUDFLARE_API_TOKEN`
+Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `HEALTHCHECKS_PING_URL`, `SCOT_DATA_HUB`, `ATLAS_MCP_KEY`, `CLOUDFLARE_API_TOKEN`
 (D1, Workers, R2 on both buckets; `osm/r2-s3-env.sh` derives S3 credentials from it), `CLOUDFLARE_ACCOUNT_ID`.
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
@@ -116,8 +116,8 @@ back on `results/*` branches.
 | `spike-africa` | 17.6k | 8.7k | National-authority rule (trial, Africa only) |
 | `spike-fill` | 5.1k | 463 | Best-in-class fill (NASA, USGS, Met Office...); last in publish order |
 | `spike-emodnet` | 4.2k | 2.5k | First of the crawled waves in publish order |
-| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 16, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2 |
-| `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI |
+| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2 |
+| `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, Scotland's Local Landscape Areas (690; 26 of 32 councils) |
 
 - Tagging spend to date **$30.28**; about $0.09 per 1,000 datasets at batch rates.
 - OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call). AU not built.
@@ -133,10 +133,11 @@ back on `results/*` branches.
 | 29 Nov | The hand-started sweep's REPORT.md: stale curated "missing"/"unmatched" entries gone; any left are real or a matching problem (watch the WFS ones on datamap.gov.wales) |
 | 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
 | 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
+| 30 Nov | After tonight's publish: Hutton LCA's credit names the dataset, and the Local Landscape Areas record carries its OGL credit (`get_dataset 339b7b656d0df917`, `23e9f9f5e575b7f3`) |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
 | 30 Nov | Not yet checked for UK `2026-11-29`: a B-road count, a range read of the new files through `probe` |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
-| 3 Dec | First monthly files refresh (EA files, NSIP). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
+| 3 Dec | First monthly files refresh (EA files, NSIP, and Scotland's Local Landscape Areas through the `SCOT_DATA_HUB` secret). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added). Next run of `runs/osm.env`: fix its comment, which still names osm-weekly.env |
 
@@ -151,13 +152,8 @@ In order. Pick from the top unless Rob says otherwise.
    - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
      so low risk; fix at the next osm change and make the publish report say if either failed.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
-2. **Small jobs from Rob's calls (29 Nov)**, roughly an afternoon:
-   - Read the unread terms (Hutton, Historic England's hub, OSM copyright page, NSW EPA, Tasmania, WA contaminated
-     sites) and set each record's licence class with a quote; flag only the doubtful ones to Rob. The STAC and Source
-     Cooperative terms are read in item 6.
-   - BGS 50k artificial ground as a record, not open (strictest statement).
-   - Scotland's Local Landscape Areas as a restricted record (Spatial Hub terms; decisions.md 29 Nov).
-   - FEMA and TCEQ: note "commercial use allowed (Rob, 29 Nov)" on their records; keep `manual_check`.
+2. ~~**Small jobs from Rob's calls**~~ done 29 Nov (decisions.md): terms read, BGS artificial ground record (not open,
+   point checks only), Scotland's Local Landscape Areas hosted from the Spatial Hub, FEMA/TCEQ noted. Live-checked.
 3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Proposal, not decided:
    - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
      in place of the 11 small waves. Record ids are fixed by endpoint, and Tobler reads ids and keywords, not wave
@@ -262,7 +258,10 @@ attribution in `vocab/licence_overrides.yaml`; hand fixes in `vocab/concept_over
 carry `info.type_name`; `info.access: "restricted"` marks data that exists but isn't published. Licences:
 `licences.recognise` counts licences given as URLs; NC/ND never open; "unknown" stays unknown.
 
-**Hosted files** (`atlas/files.py`, `vocab/files/*.yaml`, wave `spike-files`). To refresh GEM: put the file in a folder,
+**Hosted files** (`atlas/files.py`, `vocab/files/*.yaml`, wave `spike-files`). A `source_url` may say `${SCOT_DATA_HUB}`: the
+workflow fills it from that secret at download time (Rob's Spatial Hub API key, added 29 Nov; personal to his account, so
+for downloads only, never for Tobler's live requests, and never write the filled-in URL anywhere). To add another secret,
+add it to the step's `env` and to the fill pattern in files.yml. To refresh GEM: put the file in a folder,
 update `source`/`release`/`citation`, `python -m atlas.files --source-dir DIR vocab/files/<id>.yaml`, bump
 `runs/spike-files.env`. Keep-lists drop personal fields. `FULL ` probe lines keep a small download whole; never on files
 with personal data. NPI updates yearly (by 31 March): refresh each April.

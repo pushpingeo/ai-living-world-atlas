@@ -13,6 +13,8 @@ licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Landsca
 landing_page: https://data.spatialhub.scot/dataset/local_landscape_areas-is
 source: local-landscape-areas.geojson
 source_url: https://geo.spatialhub.scot/geoserver/sh_llandd/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_llandd:pub_llandd&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Landscape Areas,
+  Scotland's local authorities, via the Spatial Hub (Improvement Service).
 citation: Local Landscape Areas - Scotland, Spatial Hub Scotland (Improvement Service)
 release: monthly download (source last updated 26 October 2026)
 simplify_deg: 0.00005

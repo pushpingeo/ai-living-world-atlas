@@ -1002,6 +1002,26 @@ retire, OSM copy ages, the monthly files refresh, a re-tag batch error. Rules in
   consultant copies only). **EA landfill** was never open: its Conditional Licence allows commercial use (24 Nov), so it
   came off the list.
 
+## 2026-11-29 (midday): queue item 2, the small jobs from Rob's calls
+
+- **Terms read** (search excerpts of the publishers' own pages; the workspace's page reads needed an approval that timed
+  out). Historic England: OGL v3, but the credit is "© Historic England <year>" plus the OS line, not "© Crown Copyright";
+  fixed on all five HE records. Hutton LCA: the Institute's Open Data Licence allows any use, commercial included, so it is
+  open now, with its credit line. NSW EPA licensed premises: the POEO public register is CC BY 4.0 on Data.NSW, so open
+  (matched by content: the layer maps that register). Tasmania's regulated sites: the LIST's conditions need a Data
+  Licence Agreement for commercial products, so still not open. OSM's copyright wording confirmed. WA stays out.
+- **BGS 50k artificial ground** (`4322e91755020186`, wave spike-ukground): not open under the strictest statement. BGS's
+  REST layer refuses queries (probe round 60), so it is map images plus WMS GetFeatureInfo: a check can say whether a point
+  is on artificial ground, not count it round a site. The record says so.
+- **Scotland's Local Landscape Areas** (`23e9f9f5e575b7f3`, hosted, spike-files). Correction to the morning's call: the
+  dataset is OGL v3 on its Spatial Hub record; the account terms govern access, not the data's licence. Rob gave the
+  Spatial Hub API key as the secret `SCOT_DATA_HUB`; the files workflow fills it into the source URL at download time
+  (masked in the log, checked: no key in the log, files or results). Monthly with the other files. 690 areas from 26 of 32
+  councils; six councils give none (Aberdeen City, Angus, Dundee City, East Renfrewshire, Renfrewshire, Na h-Eileanan Siar),
+  so the record says partial and "not checked" for those, not "none". Live: fetch_features round Linlithgow returns
+  Airngath Hill, Bathgate Hills, Avon Valley, Bo'ness and Avonbridge East.
+- The key is personal to Rob's account: only the monthly download uses it. Tobler reads the atlas's copy.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.
