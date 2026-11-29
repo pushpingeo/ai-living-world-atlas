@@ -4,3 +4,6 @@
 
 # Natural England moved the SAC layer from id 0 to id 1 when it republished the service on 27 Nov 2026 (17:42 UTC).
 uk-ne-sac: a9cad137cd6e2466
+
+# LandMark retired its /data page (404 by 29 Nov 2026); the record's one endpoint now points at the site's front page.
+landmark-indigenous-community-lands: c5bf5efd023d90cc

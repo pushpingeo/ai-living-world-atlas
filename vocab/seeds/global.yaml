@@ -37,7 +37,7 @@ sources:
     publisher: LandMark (Global Platform of Indigenous and Community Lands)
     abstract: Global maps of lands held or used by Indigenous Peoples and local communities, compiled from national and community sources. Absence of mapped land does not mean absence of customary tenure.
     endpoints:
-      - {protocol: landing, url: "https://www.landmarkmap.org/data"}
+      - {protocol: landing, url: "https://www.landmarkmap.org/"}
     landing_page: https://www.landmarkmap.org/
     licence: CC BY 4.0 (per LandMark data page)
     bbox: [-180, -60, 180, 84]
