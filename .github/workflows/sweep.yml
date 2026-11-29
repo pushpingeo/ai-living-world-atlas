@@ -76,9 +76,11 @@ jobs:
           mkdir -p tagout
           if [ -s /tmp/prev/PENDING_BATCH ]; then
             echo "resuming batch $(cat /tmp/prev/PENDING_BATCH)"
-            python -m atlas.tag_batch --datasets x --layers x --out tagout --batch-id "$(cat /tmp/prev/PENDING_BATCH)" --max-wait-min 60 || true
+            python -m atlas.tag_batch --datasets x --layers x --out tagout --batch-id "$(cat /tmp/prev/PENDING_BATCH)" --max-wait-min 60 \
+              || echo "resuming batch $(cat /tmp/prev/PENDING_BATCH) failed" > out/RETAG_FAILED
           elif [ -s out/retag.parquet ] && [ -n "$ANTHROPIC_API_KEY" ]; then
-            python -m atlas.tag_batch --datasets out/retag.parquet --layers /tmp/pub/layers.parquet --out tagout --max-wait-min 90 || true
+            python -m atlas.tag_batch --datasets out/retag.parquet --layers /tmp/pub/layers.parquet --out tagout --max-wait-min 90 \
+              || echo "re-tagging $(python3 -c 'import pandas as p;print(len(p.read_parquet("out/retag.parquet")))' 2>/dev/null) changed datasets failed" > out/RETAG_FAILED
           else echo "nothing to re-tag"; fi
           if [ -s tagout/STATUS.txt ]; then cp tagout/BATCH_ID out/PENDING_BATCH; fi
           [ -s tagout/COST.md ] && { echo; echo "## Re-tagging"; echo; sed 1d tagout/COST.md; } >> out/REPORT.md || true
@@ -87,7 +89,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: mkdir -p out && python3 osm/health.py >> out/REPORT.md || true
+        run: mkdir -p out && python3 osm/health.py --json out/osm-health.json >> out/REPORT.md || true
+      # Turns wrong-looking results into a failed run (atlas/watch.py): missed nights, resolving rate, new curated
+      # failures, OSM copy ages, the monthly files refresh. Writes the "Checks" section at the top of REPORT.md and,
+      # if a rule fails, out/ALERTS, which the last step fails on after everything is published.
+      - name: Checks on the results
+        if: always()
+        run: |
+          [ -s out/history.csv ] || { echo "no history.csv: the sweep step failed, which fails the run anyway"; exit 0; }
+          python -m atlas.watch --history out/history.csv --osm-health out/osm-health.json --out out
       - name: Publish results/liveness
         if: always()
         run: |
@@ -124,8 +134,13 @@ jobs:
         if: always()
         run: cat /tmp/results/REPORT.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
       # Last, so the state (with nothing retired) and the report are already published. GitHub emails Rob on a failed run.
-      - name: Fail if retirements were held at the cap
+      - name: Fail if retirements were held at the cap, or a check failed
         run: |
+          bad=0
           if [ -s /tmp/results/RETIRE_HELD ]; then
-            echo "::error::Retirements held: $(cat /tmp/results/RETIRE_HELD). Nothing was retired. See REPORT.md on results/liveness."; exit 1
+            echo "::error::Retirements held: $(cat /tmp/results/RETIRE_HELD). Nothing was retired. See REPORT.md on results/liveness."; bad=1
           fi
+          if [ -s /tmp/results/ALERTS ]; then
+            while read -r line; do echo "::error::$line"; done < /tmp/results/ALERTS; bad=1
+          fi
+          exit $bad

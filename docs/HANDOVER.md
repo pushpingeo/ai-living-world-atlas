@@ -131,11 +131,11 @@ back on `results/*` branches.
 | When | Check |
 |---|---|
 | 29 Nov | The hand-started sweep's REPORT.md: stale curated "missing"/"unmatched" entries gone; any left are real or a matching problem (watch the WFS ones on datamap.gov.wales) |
-| 30 Nov | Tonight's scheduled sweep started (a 30 Nov line in history.csv). Resolving back near 99%; services2.arcgis.com failing count falling |
+| 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
 | 30 Nov | Not yet checked for UK `2026-11-29`: a B-road count, a range read of the new files through `probe` |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
-| 3 Dec | First monthly files refresh (EA files, NSIP) |
+| 3 Dec | First monthly files refresh (EA files, NSIP). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added). Next run of `runs/osm.env`: fix its comment, which still names osm-weekly.env |
 
@@ -143,12 +143,12 @@ back on `results/*` branches.
 
 In order. Pick from the top unless Rob says otherwise.
 
-1. **Checks that fail a run.** Turn "Due" items into checks: curated records not answering, resolving rate under a
-   threshold, retirements over an expected band, OSM manifest and file ages (`osm/health.py` warns today; make it fail),
-   files refresh missing. Add a **dead man's switch** for runs that never start (28-29 Nov had no sweep and nothing
-   noticed): a cron on `atlas-mcp` or another host outside GitHub that flags history.csv older than ~30 hours. Go through
-   the 28 `|| true` and 20 `if: always` lines and keep only those that are meant. Then **a week or two unattended**,
-   watching; that blocks new waves, not the items below.
+1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). Left to do:
+   - A **dead man's switch** for runs that never start. watch.py only notices a missed night when the next sweep runs,
+     and a GitHub outage stops both. Needs something outside GitHub; waiting on Rob's choice (see "Rob's calls").
+   - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
+     so low risk; fix at the next osm change and make the publish report say if either failed.
+   - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
 2. **Rob's calls sheet**: put the list below in front of Rob once, as one doc. Record answers in decisions.md.
 3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Proposal, not decided:
    - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
@@ -179,6 +179,8 @@ In order. Pick from the top unless Rob says otherwise.
 **Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends).
 
 ## Rob's calls (open)
+
+- Dead man's switch (queue item 1): how to be told when no sweep has run for ~30 hours, from outside GitHub.
 
 - Commercial use, in writing: hosts whose robots.txt disallows automated access but which Tobler fetches live (FEMA,
   TCEQ); licences marked "accepted for screening" (EA landfill) or unread.
@@ -231,6 +233,16 @@ from its service is "missing" at once; OGC layers match by `#name`. To repoint a
 the seed, pin its old id in `vocab/record_ids.yaml`, bump the wave's run file. Text edits are re-tagged in the same run
 (over 50k in a night is treated as a bug). combine.py applies the state at publish: retired out, failing marked.
 `manual_check` endpoints (FEMA, TCEQ) are left out.
+
+**Checks on the results** (`atlas/watch.py`, `tests/test_watch.py`; 29 Nov). Runs in the sweep after `osm/health.py
+--json`, before results/liveness is published. Writes "## Checks" at the top of REPORT.md and, if a rule fails,
+`ALERTS`; the workflow's last step fails on it (and on `RETIRE_HELD`), so GitHub emails Rob. pages and backup still run.
+Fail rules: a UTC day with no sweep line in history.csv; resolving under 97% or down 0.5 points since the last run that
+checked something; curated not answering or due to retire, when the count rises (a standing one is a note, so a known
+problem doesn't make every night red); OSM lifecycle rule under 200 days, a manifest over 100 days or its files over
+170; a monthly-refreshed file over 38 days old; the nightly re-tag batch erroring (`RETAG_FAILED`). Notes only:
+services cut at the time limit, a night with 1,000+ retirements, an unreadable manifest or lifecycle rule. Thresholds
+are constants at the top of watch.py.
 
 **Spatial index.** `find_datasets` reads `ds_cell` (quadtree keys: home+cell, concept+home+cell). Area and concept
 searches rank and fold slim rows in the Worker, then read full rows for the kept 100. Large areas without a concept fall

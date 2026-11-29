@@ -959,6 +959,23 @@ model proposing, and let users swap services per topic in the workspace. First t
 - Cost is small: 62 checks by about 200 countries is about 12k decisions, a few dollars at batch rates.
 - Depends on ranking (queue item 4) and the curated register (item 3).
 
+## 2026-11-29 (morning): checks that fail the sweep on a wrong result
+
+`atlas/watch.py` runs at the end of each sweep and fails the run (so GitHub emails Rob) when a result looks wrong:
+a missed night, the resolving rate under 97% or down half a point, a new curated endpoint not answering or due to
+retire, OSM copy ages, the monthly files refresh, a re-tag batch error. Rules in the handover ("Components").
+- **Fire on a change, not a state.** A curated record that stays down would otherwise turn every night red, and a
+  check that is always red gets ignored. A standing problem is a note in REPORT.md; a new one fails the run.
+- **Publish first, fail last**, as with the retirement cap: the state and report are always written, and pages and
+  backup run whatever the sweep's result.
+- **Thresholds from the real history**: resolving 98.7%, 98.0%, 97.9% on 26-28 Nov; the 97% floor and 0.5-point drop sit
+  just outside that. If they prove noisy, change the constants, not the rule.
+- `|| true` audit: of 31 lines, the two in the sweep's re-tag step hid real failures (now `RETAG_FAILED`). The rest copy
+  optional logs, allow an empty commit, or read an HTTP code on purpose, except two in osm.yml (record and kept plan),
+  left for the next osm change.
+- **Not solved: a run that never starts.** watch.py sees a missed night only when the next sweep runs; a GitHub outage
+  stops both. That needs something outside GitHub (Rob's call).
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

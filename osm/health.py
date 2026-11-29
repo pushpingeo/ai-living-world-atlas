@@ -10,13 +10,15 @@ keeps pointing into the release before it (`carried`, up to 100 days old) for an
 at least RULE_MIN_DAYS. If publishing stops, the rule would in time delete files a live manifest still points to.
 This check warns well before, and warns if the rule is shorter than that.
 
-Never fails the sweep: every problem becomes a line in the report.
-    python3 osm/health.py >> out/REPORT.md
+Never fails the sweep itself: every problem becomes a line in the report. With --json PATH it also writes the
+problems as {"fail": [...], "note": [...]}, which atlas/watch.py turns into a failed run (29 Nov 2026).
+    python3 osm/health.py --json out/osm-health.json >> out/REPORT.md
 """
 import json
 import os
 import sys
 import urllib.request
+from pathlib import Path
 from datetime import date, datetime, timezone
 
 BASE = "https://data.asktobler.com/osm/"
@@ -25,6 +27,7 @@ RULE_MIN_DAYS = 200       # shortest safe lifecycle rule for a three-monthly cop
 MANIFEST_WARN_DAYS = 100  # three-monthly runs are at most 92 days apart: older than this means a run was missed
 RELEASE_WARN_DAYS = 170   # warn a month before a 200-day rule deletes files a manifest still points to
 MARKETS = ("uk", "nl", "au", "us")
+FOUND = {"fail": [], "note": []}  # filled as the checks run; written by --json
 
 
 def get_json(url, headers=None, timeout=30):
@@ -41,6 +44,7 @@ def lifecycle_lines():
     try:
         d = get_json(url, {"Authorization": f"Bearer {token}"})
     except Exception as e:  # noqa: BLE001
+        FOUND["note"].append(f"lifecycle rules could not be read ({type(e).__name__})")
         return [f"- Lifecycle rules: **could not be read** ({type(e).__name__}: {e})"]
     rules = (d.get("result") or {}).get("rules") or []
     out = [f"- Lifecycle rules on {BUCKET}: {len(rules)}"]
@@ -64,9 +68,11 @@ def lifecycle_lines():
                 found = True
             elif prefix == "osm/20":
                 found = True
+                FOUND["fail"].append(f"lifecycle rule osm-old-releases is under {RULE_MIN_DAYS} days")
                 out.append(f"    - **Warning: this rule deletes release files before the next three-monthly run can replace "
                            f"them. It needs to be at least {RULE_MIN_DAYS} days.**")
             elif prefix == "" or "osm/".startswith(prefix) or (prefix.startswith("osm/") and not prefix.startswith("osm/20")):
+                FOUND["fail"].append(f"lifecycle rule `{r.get('id', '?')}` can delete manifests or other live files")
                 out.append("    - **Warning: this rule can delete manifests or other live files**")
     if not found:
         out.append(f"  - Note: no rule deletes old releases (prefix `osm/20`); nothing is at risk, but old releases pile up")
@@ -83,9 +89,12 @@ def manifest_lines(today):
         try:
             man = get_json(BASE + f"{m}.json")
         except urllib.error.HTTPError as e:
+            if e.code != 404:
+                FOUND["note"].append(f"{m} manifest could not be read (HTTP {e.code})")
             out.append(f"- {m}: no manifest" if e.code == 404 else f"- {m}: manifest **could not be read** (HTTP {e.code})")
             continue
         except Exception as e:  # noqa: BLE001
+            FOUND["note"].append(f"{m} manifest could not be read ({type(e).__name__})")
             out.append(f"- {m}: manifest **could not be read** ({type(e).__name__})")
             continue
         built = man.get("built_at") or man.get("release") or ""
@@ -110,14 +119,19 @@ def manifest_lines(today):
                 warn.append("files it points to are getting close to the lifecycle rule's age")
         if man.get("carried"):
             line += f", {len(man['carried'])} carried"
+        FOUND["fail"] += [f"{m}: {w}" for w in warn]
         out.append(line + "".join(f" **Warning: {w}**" for w in warn))
     return out
 
 
 def main():
+    if "--json" in sys.argv:
+        Path(sys.argv[sys.argv.index("--json") + 1]).write_text("{}")  # written even if the checks below crash
     today = datetime.now(timezone.utc).date()
     lines = ["", "## Hosted OpenStreetMap copy", ""] + lifecycle_lines() + manifest_lines(today)
     print("\n".join(lines))
+    if "--json" in sys.argv:
+        Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(FOUND))
 
 
 if __name__ == "__main__":
@@ -125,4 +139,6 @@ if __name__ == "__main__":
         main()
     except Exception as e:  # noqa: BLE001
         print(f"\n## Hosted OpenStreetMap copy\n\n- Check failed: {type(e).__name__}: {e}")
+        if "--json" in sys.argv:
+            Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps({"note": [f"health check failed ({type(e).__name__})"]}))
     sys.exit(0)

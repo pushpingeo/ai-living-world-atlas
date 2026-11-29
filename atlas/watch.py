@@ -1,0 +1,168 @@
+"""Checks that fail the nightly sweep when a result looks wrong, not only when a step crashes.
+
+Run by the sweep workflow after the sweep and the OSM health check, before results/liveness is published:
+
+    python -m atlas.watch --history out/history.csv --osm-health out/osm-health.json --out out
+
+Why (handover queue item 1, 29 Nov 2026): GitHub emails Rob when a run fails, but most of what has gone wrong so far
+came out of green runs and was only caught by a person reading REPORT.md on the right day: a night with no sweep at all
+(28-29 Nov), a curated layer that moved (England SAC, 27 Nov), the resolving rate falling (27 Nov). Each rule below turns
+one of those "check this on <date>" notes into a check. It also fails the run when the nightly re-tag batch
+errors, which the workflow used to swallow.
+
+Two levels:
+- **fail**: written to out/ALERTS; the workflow publishes everything first, then fails on that file, so Rob gets the
+  email. Rules fire on a change (a new problem), not on a standing one, so a known issue doesn't turn every night red.
+- **note**: a line in REPORT.md only.
+
+Every alert also goes at the top of REPORT.md, so the report and the email say the same thing.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+RESOLVING_FLOOR = 0.97      # 24 Nov 99.4%, 28 Nov 97.9% (one shared-host bug); below 97% something is wrong
+RESOLVING_DROP = 0.005      # half a point in one night is a host or a bug, not normal churn (~0.1 a night)
+BIG_RETIRE_NIGHT = 1000     # under the 3,000 cap but worth a look (9-13 Dec projected at 1,000-2,100)
+FILES_MAX_AGE_DAYS = 38     # monthly refresh on the 3rd: a copy older than this means a refresh was missed
+
+
+def _num(v):
+    try:
+        return None if pd.isna(v) else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def sweep_rules(hist: pd.DataFrame, today: date) -> tuple[list[str], list[str]]:
+    """Rules on history.csv. The last row is this run; earlier rows with services checked are the baseline."""
+    fails, notes = [], []
+    if hist.empty:
+        return ["history.csv is empty: the sweep wrote no line for this run"], notes
+    hist = hist.copy()
+    hist["date"] = hist["date"].astype(str)
+    cur = hist.iloc[-1]
+    prev_rows = hist.iloc[:-1]
+    real_prev = prev_rows[prev_rows["services_checked"].fillna(0) > 0]
+    prev = real_prev.iloc[-1] if len(real_prev) else None
+
+    # 1. missed nights: every UTC day between the last run and this one should have a line
+    days = sorted(set(prev_rows["date"]))
+    if days:
+        last = date.fromisoformat(days[-1])
+        gap = [(last + timedelta(d)).isoformat() for d in range(1, (today - last).days)]
+        if gap:
+            fails.append(f"No sweep ran on {', '.join(gap)} (last before this one: {last}). GitHub may have dropped "
+                         "the scheduled runs; check the Actions tab")
+
+    # 2. resolving rate: under the floor, or a sharp drop since the last real run
+    rate = _num(cur.get("resolving_rate"))
+    if rate is not None:
+        if rate < RESOLVING_FLOOR:
+            fails.append(f"Resolving rate {rate:.1%}, under the {RESOLVING_FLOOR:.0%} floor")
+        pr = _num(prev.get("resolving_rate")) if prev is not None else None
+        if pr is not None and pr - rate >= RESOLVING_DROP:
+            fails.append(f"Resolving rate fell from {pr:.1%} to {rate:.1%} since {prev['date']}: look at 'Hosts with "
+                         "most failing endpoints' for a new host")
+
+    # 3. curated endpoints: a new one not answering, or a new one due to retire (the sweep never retires them)
+    for col, what in (("curated_not_ok", "Curated endpoints not answering"),
+                      ("curated_due", "Curated endpoints failing long enough to retire")):
+        n = _num(cur.get(col))
+        if n is None:
+            continue
+        p = None
+        if col in prev_rows.columns:
+            known = prev_rows[col].dropna()
+            p = float(known.iloc[-1]) if len(known) else None
+        if n > (p or 0):
+            fails.append(f"{what}: {int(n)} (was {int(p) if p is not None else 'not counted'}). Tobler names these "
+                         "directly; see the list in this report")
+        elif n:
+            notes.append(f"{what}: {int(n)}, no change since the last run")
+
+    # 4. notes only: cut at the time limit, and a big retirement night
+    due, checked = _num(cur.get("services_due")) or 0, _num(cur.get("services_checked")) or 0
+    if due and checked < due:
+        notes.append(f"{int(due - checked):,} of {int(due):,} due services weren't checked (time limit); they stay due")
+    rt = _num(cur.get("retired_today")) or 0
+    if rt >= BIG_RETIRE_NIGHT:
+        notes.append(f"{int(rt):,} endpoints retired today: look at which hosts before the next big night")
+    return fails, notes
+
+
+def files_rules(seeds: Path, monthly_env: Path, today: date) -> list[str]:
+    """The monthly files refresh: each spec in files-monthly.env should have a data_date under FILES_MAX_AGE_DAYS."""
+    if not seeds.exists() or not monthly_env.exists():
+        return []
+    specs = []
+    for line in monthly_env.read_text().splitlines():
+        if line.startswith("SPECS="):
+            specs = [Path(s).stem for s in line.split("=", 1)[1].strip().strip('"').split()]
+    recs = yaml.safe_load(seeds.read_text()) or []
+    recs = recs.get("sources", []) if isinstance(recs, dict) else recs
+    dates = {}
+    for r in recs:
+        for e in r.get("endpoints") or []:
+            d = (e.get("info") or {}).get("data_date")
+            if d:
+                dates[r.get("id")] = max(str(d), dates.get(r.get("id"), ""))
+    out = []
+    for s in specs:
+        d = dates.get(s)
+        if not d:
+            out.append(f"Hosted file {s}: no data_date in vocab/seeds/files.yaml")
+        elif (today - date.fromisoformat(d[:10])).days > FILES_MAX_AGE_DAYS:
+            out.append(f"Hosted file {s}: data from {d}, over {FILES_MAX_AGE_DAYS} days old. The monthly files "
+                       "refresh (3rd of the month) didn't update it; see the files workflow's runs")
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--history", required=True)
+    ap.add_argument("--osm-health", default="", help="JSON written by osm/health.py --json")
+    ap.add_argument("--files-seeds", default="vocab/seeds/files.yaml")
+    ap.add_argument("--files-monthly", default="runs/files-monthly.env")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--today", default="")
+    a = ap.parse_args(argv)
+    today = date.fromisoformat(a.today) if a.today else date.today()
+    out = Path(a.out)
+
+    hist = pd.read_csv(a.history) if Path(a.history).exists() else pd.DataFrame()
+    fails, notes = sweep_rules(hist, today)
+    if a.osm_health and Path(a.osm_health).exists():
+        h = json.loads(Path(a.osm_health).read_text())
+        fails += [f"OSM copy: {w}" for w in h.get("fail", [])]
+        notes += [f"OSM copy: {w}" for w in h.get("note", [])]
+    fails += files_rules(Path(a.files_seeds), Path(a.files_monthly), today)
+    rf = out / "RETAG_FAILED"  # the sweep workflow writes it when tag_batch exits with an error
+    if rf.exists():
+        fails.append(f"Re-tagging: {rf.read_text().strip()}. The changed datasets keep their old tags until a "
+                     "re-tag runs; see the sweep log")
+
+    lines = ["## Checks", ""]
+    lines += [f"- **FAIL: {f}**" for f in fails] + [f"- Note: {n}" for n in notes]
+    if not fails and not notes:
+        lines.append("- All checks passed")
+    section = "\n".join(lines) + "\n\n"
+    rep = out / "REPORT.md"
+    if rep.exists():  # after the title line, so it's the first thing read
+        head, _, rest = rep.read_text().partition("\n")
+        rep.write_text(f"{head}\n\n{section}{rest.lstrip()}")
+    if fails:
+        (out / "ALERTS").write_text("\n".join(fails) + "\n")
+    print(section)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
