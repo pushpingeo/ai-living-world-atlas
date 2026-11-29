@@ -5,10 +5,11 @@ which record, where, what topic, which Tobler checks point at it, how complete i
 sweep saw (status, last feature count from the rotating data check).
 
     python -m atlas.curated_register --seeds vocab/seeds --datasets DIR_OF_WAVE_PARQUETS \
-        [--state state.parquet] [--checks tobler/catalogue/checks.json] --out register.csv
+        [--state state.parquet] [--checks tobler/catalogue/checks.json] [--refresh snapshot.json] --out register.csv
 
 Inputs are read-only: wave datasets.parquet files (results/spike-<wave>), the liveness state (results/liveness), and
-Tobler's public catalogue/checks.json for the check ids (its sources[].atlas_id). Licence text is the seed's, before
+Tobler's public catalogue/checks.json for the check ids (its sources[].atlas_id), and the quarterly curated refresh's
+snapshot (results/curated-refresh) for the date each record's licence text was last read. Licence text is the seed's, before
 vocab/licence_overrides.yaml is applied at publish, so `licence_open` is the wave's own judgement.
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ from .datasets import CURATED_LAYER
 
 COLS = ["record_id", "seed_id", "seed_file", "title", "publisher", "country", "nation", "topics", "tobler_checks",
         "completeness", "completeness_note", "licence_open", "licence", "protocols", "status", "last_ok", "last_count",
-        "data_date"]
+        "data_date", "licence_read"]
 
 
 def seed_records(seeds_dir: str) -> list[dict]:
@@ -82,9 +83,21 @@ def state_summary(path: str | None) -> dict[str, dict]:
     return out
 
 
-def build(seeds_dir, datasets_dir, state=None, checks=None) -> pd.DataFrame:
+def licence_reads(path: str | None) -> dict[str, str]:
+    """seed id -> the latest date its licence text was read (atlas/curated_refresh.py snapshot). A missing or empty
+    file (no refresh run yet) gives no dates."""
+    if not path or not Path(path).exists() or not Path(path).stat().st_size:
+        return {}
+    out = {}
+    for s in json.loads(Path(path).read_text()):
+        if s.get("licence_read"):
+            out[s["record"]] = max(out.get(s["record"], ""), s["licence_read"])
+    return out
+
+
+def build(seeds_dir, datasets_dir, state=None, checks=None, refresh=None) -> pd.DataFrame:
     ids, rows = slug_to_dataset(datasets_dir)
-    chk, st = checks_by_atlas_id(checks), state_summary(state)
+    chk, st, lr = checks_by_atlas_id(checks), state_summary(state), licence_reads(refresh)
     out = []
     for r in seed_records(seeds_dir):
         did = ids.get(r["id"], "")
@@ -101,6 +114,7 @@ def build(seeds_dir, datasets_dir, state=None, checks=None) -> pd.DataFrame:
             "protocols": ";".join(sorted({e["protocol"] for e in r.get("endpoints") or []})),
             "status": s.get("status", "not in these waves" if not did else ""), "last_ok": s.get("last_ok", ""),
             "last_count": s.get("last_count", ""), "data_date": info.get("data_date", ""),
+            "licence_read": lr.get(r["id"], ""),
         })
     return pd.DataFrame(out, columns=COLS).sort_values(["country", "seed_file", "seed_id"]).reset_index(drop=True)
 
@@ -111,9 +125,10 @@ def main():
     ap.add_argument("--datasets", required=True, help="folder of curated waves' datasets.parquet")
     ap.add_argument("--state")
     ap.add_argument("--checks")
+    ap.add_argument("--refresh", help="the curated refresh's snapshot.json")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    df = build(a.seeds, a.datasets, a.state, a.checks)
+    df = build(a.seeds, a.datasets, a.state, a.checks, a.refresh)
     df.to_csv(a.out, index=False)
     print(f"{len(df)} curated records; {(df.record_id == '').sum()} not in these waves; "
           f"{(df.tobler_checks != '').sum()} used by a Tobler check; status: {df.status.value_counts().to_dict()}")

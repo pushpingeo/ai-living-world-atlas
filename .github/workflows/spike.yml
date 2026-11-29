@@ -157,8 +157,9 @@ jobs:
             mkdir -p /tmp/reg && cp out/datasets.parquet /tmp/reg/
             git fetch -q --depth 1 origin results/liveness && git show FETCH_HEAD:state.parquet > /tmp/state.parquet || true
             curl -sSfL -o /tmp/checks.json https://raw.githubusercontent.com/pushpingeo/tobler/main/catalogue/checks.json || true
+            git fetch -q --depth 1 origin results/curated-refresh && git show FETCH_HEAD:snapshot.json > /tmp/refresh.json || true
             python -m atlas.curated_register --datasets /tmp/reg --state /tmp/state.parquet --checks /tmp/checks.json \
-              --out out/curated-register.csv || echo "register not built"
+              --refresh /tmp/refresh.json --out out/curated-register.csv || echo "register not built"
           fi
           python -m atlas.parts split out   # GitHub rejects files over 100 MB
       - name: Publish results to branch

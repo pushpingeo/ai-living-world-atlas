@@ -118,3 +118,12 @@ def test_retag_failure_fails_the_run(tmp_path):
     watch.main(["--history", str(tmp_path / "history.csv"), "--files-seeds", str(tmp_path / "x"),
                 "--out", str(tmp_path), "--today", "2026-11-29"])
     assert "Re-tagging: re-tagging 78 changed datasets failed" in (tmp_path / "ALERTS").read_text()
+
+
+def test_curated_refresh_age(tmp_path):
+    h = tmp_path / "history.csv"
+    assert watch.refresh_rules(h, date(2026, 12, 1)) == ([], ["Curated refresh: no run on results/curated-refresh yet"])
+    h.write_text("date,endpoints,read,failed,not_read,alerts\n2026-11-29,460,350,10,100,0\n")
+    assert watch.refresh_rules(h, date(2027, 2, 20)) == ([], [])
+    fails, _ = watch.refresh_rules(h, date(2027, 3, 15))
+    assert fails and "over 100 days" in fails[0]

@@ -97,7 +97,9 @@ jobs:
         if: always()
         run: |
           [ -s out/history.csv ] || { echo "no history.csv: the sweep step failed, which fails the run anyway"; exit 0; }
-          python -m atlas.watch --history out/history.csv --osm-health out/osm-health.json --out out
+          git fetch -q --depth 1 origin results/curated-refresh 2>/dev/null && git show FETCH_HEAD:history.csv > /tmp/refresh-history.csv 2>/dev/null || true
+          python -m atlas.watch --history out/history.csv --osm-health out/osm-health.json \
+            --refresh-history /tmp/refresh-history.csv --out out
       - name: Publish results/liveness
         if: always()
         run: |

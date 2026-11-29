@@ -32,6 +32,7 @@ RESOLVING_FLOOR = 0.97      # 24 Nov 99.4%, 28 Nov 97.9% (one shared-host bug); 
 RESOLVING_DROP = 0.005      # half a point in one night is a host or a bug, not normal churn (~0.1 a night)
 BIG_RETIRE_NIGHT = 1000     # under the 3,000 cap but worth a look (9-13 Dec projected at 1,000-2,100)
 FILES_MAX_AGE_DAYS = 38     # monthly refresh on the 3rd: a copy older than this means a refresh was missed
+REFRESH_MAX_AGE_DAYS = 100  # curated refresh on the 15th of every third month (92 days), plus GitHub's late starts
 
 
 def _num(v):
@@ -125,12 +126,28 @@ def files_rules(seeds: Path, monthly_env: Path, today: date) -> list[str]:
     return out
 
 
+def refresh_rules(history: Path, today: date) -> tuple[list[str], list[str]]:
+    """The quarterly curated refresh (atlas/curated_refresh.py): its last run should be under REFRESH_MAX_AGE_DAYS old.
+    No history yet is a note, not a failure (before the first run)."""
+    if not history.exists() or not history.stat().st_size:
+        return [], ["Curated refresh: no run on results/curated-refresh yet"]
+    h = pd.read_csv(history)
+    if h.empty:
+        return [], ["Curated refresh: history.csv is empty"]
+    last = str(h["date"].iloc[-1])[:10]
+    if (today - date.fromisoformat(last)).days > REFRESH_MAX_AGE_DAYS:
+        return [f"Curated refresh: last run {last}, over {REFRESH_MAX_AGE_DAYS} days ago. The quarterly run (15th of "
+                "Feb, May, Aug, Nov) was missed; push runs/curated-refresh.env"], []
+    return [], []
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--history", required=True)
     ap.add_argument("--osm-health", default="", help="JSON written by osm/health.py --json")
     ap.add_argument("--files-seeds", default="vocab/seeds/files.yaml")
     ap.add_argument("--files-monthly", default="runs/files-monthly.env")
+    ap.add_argument("--refresh-history", default="", help="history.csv from results/curated-refresh")
     ap.add_argument("--out", required=True)
     ap.add_argument("--today", default="")
     a = ap.parse_args(argv)
@@ -144,6 +161,9 @@ def main(argv=None) -> int:
         fails += [f"OSM copy: {w}" for w in h.get("fail", [])]
         notes += [f"OSM copy: {w}" for w in h.get("note", [])]
     fails += files_rules(Path(a.files_seeds), Path(a.files_monthly), today)
+    if a.refresh_history:
+        f, n = refresh_rules(Path(a.refresh_history), today)
+        fails, notes = fails + f, notes + n
     rf = out / "RETAG_FAILED"  # the sweep workflow writes it when tag_batch exits with an error
     if rf.exists():
         fails.append(f"Re-tagging: {rf.read_text().strip()}. The changed datasets keep their old tags until a "

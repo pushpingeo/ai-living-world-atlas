@@ -1,0 +1,64 @@
+name: curated-refresh
+# Quarterly re-read of every curated record (atlas/curated_refresh.py): feature counts, fields, geometry type and licence
+# text, compared with the last run. Results go to results/curated-refresh (snapshot.json, REPORT.md, history.csv); the
+# curated register reads the licence dates from there. The run fails when a field Tobler might read has gone, a count
+# has fallen to zero, a geometry type has changed or a licence text has changed, so GitHub emails Rob; read REPORT.md.
+# Push runs/curated-refresh.env to run it now (ONLY= in that file limits a trial to some seed files).
+on:
+  schedule:
+    # 15 Feb, May, Aug, Nov: clear of the OSM builds (1st-4th) and the files refresh (3rd). GitHub starts schedules late.
+    - cron: '37 6 15 2,5,8,11 *'
+  push:
+    branches: [main]
+    paths: ['runs/curated-refresh.env']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: curated-refresh
+  cancel-in-progress: false
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Last run's snapshot
+        run: |
+          mkdir -p /tmp/prev
+          if git fetch -q --depth 1 origin results/curated-refresh 2>/dev/null; then
+            for f in snapshot.json history.csv; do git show FETCH_HEAD:$f > /tmp/prev/$f 2>/dev/null || rm -f /tmp/prev/$f; done
+          fi
+          ls -la /tmp/prev
+      - name: Read every curated endpoint
+        run: |
+          set -a; . runs/curated-refresh.env; set +a
+          prev=""; [ -s /tmp/prev/snapshot.json ] && prev="--previous /tmp/prev/snapshot.json"
+          hist=""; [ -s /tmp/prev/history.csv ] && hist="--history /tmp/prev/history.csv"
+          # A trial (ONLY set) writes its results but never replaces the published snapshot: see the publish step.
+          python -m atlas.curated_refresh --seeds vocab/seeds $prev $hist ${ONLY:+--only "$ONLY"} --out out
+      - name: Publish results/curated-refresh
+        run: |
+          set -a; . runs/curated-refresh.env; set +a
+          if [ -n "${ONLY:-}" ]; then echo "Trial run (ONLY=$ONLY): not published."; exit 0; fi
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > out/RUN.txt
+          cp -r out /tmp/results
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan tmp-results && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/results/. . && git add -A && git commit -qm "Curated refresh (run ${GITHUB_RUN_ID})"
+          git push -f origin HEAD:refs/heads/results/curated-refresh
+      - name: Summary
+        if: always()
+        run: cat out/REPORT.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
+      - name: Fail if a check failed
+        run: |
+          if [ -s out/ALERTS ]; then
+            echo "::error::Curated refresh: $(wc -l < out/ALERTS) alert(s). See REPORT.md on results/curated-refresh."; cat out/ALERTS; exit 1
+          fi
