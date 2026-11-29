@@ -1,7 +1,4 @@
-# 27 Nov afternoon: the first NL OSM copy record, and FEMA after it became checked by hand (rerun)
-{"label": "NL OSM copy record", "tool": "get_dataset", "args": {"id": "227eacf1e3842a0f"}}
-{"label": "OpenStreetMap near Amsterdam (text)", "tool": "find_datasets", "args": {"query": "OpenStreetMap", "lon": 4.9, "lat": 52.37, "radius_km": 5, "limit": 10}}
-{"label": "power lines near Amsterdam (concept)", "tool": "find_datasets", "args": {"concept": "power-line", "lon": 4.9, "lat": 52.37, "radius_km": 5, "limit": 30}}
-{"label": "FEMA NFHL record", "tool": "get_dataset", "args": {"id": "043582eb571bb87f"}}
-{"label": "FEMA NFHL features, Houston", "tool": "fetch_features", "args": {"id": "043582eb571bb87f", "lon": -95.36, "lat": 29.76, "radius_km": 1, "limit": 5}}
-{"label": "UK OSM copy still there", "tool": "get_dataset", "args": {"id": "0e3b9e398d081f86"}}
+# 29 Nov morning: England SAC repointed to layer 1 with its id kept (Tobler request of 28 Nov, Wirral)
+{"label": "England SAC record", "tool": "get_dataset", "args": {"id": "a9cad137cd6e2466"}}
+{"label": "England SAC round the Wirral", "tool": "fetch_features", "args": {"id": "a9cad137cd6e2466", "lon": -3.1, "lat": 53.37, "radius_km": 10, "include_geometry": false}}
+{"label": "England SPA round the Wirral (control)", "tool": "fetch_features", "args": {"id": "8b28077c10e3e057", "lon": -3.1, "lat": 53.37, "radius_km": 10, "include_geometry": false}}
