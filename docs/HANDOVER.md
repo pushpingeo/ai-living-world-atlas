@@ -143,6 +143,7 @@ back on `results/*` branches.
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh (EA files, NSIP, and Scotland's Local Landscape Areas through the `SCOT_DATA_HUB` secret). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
+| 15 Feb 2027 | First scheduled curated refresh: REPORT.md on results/curated-refresh. Expect count notes on the live storm-overflow layers; any alert needs reading |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added). Next run of `runs/osm.env`: fix its comment, which still names osm-weekly.env |
 
 ## The queue
@@ -178,6 +179,7 @@ In order. Pick from the top unless Rob says otherwise.
    - Repoint the CDDA record to EEA's current public release (23; today 18 and 21, small-scale viewing layer), after
      the merged run. Check the new service from the runners first (probe).
    - ~~A refresh rule~~ built 29 Nov: `curated-refresh` (see "Components"). Baseline on results/curated-refresh.
+     Left: the EEA's six endpoints time out for it (even at 120 s); compare with what the sweep gets from them.
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
 4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
    registry stage 2 (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one

@@ -1135,8 +1135,13 @@ what it says, so a renamed field, an emptied layer or a changed licence would on
   failed: Victoria EPA's WFS (504, known), the EEA's bio.discomap (timeouts at 40 s), and robots.txt refusals (FEMA,
   TCEQ, World Bank ship density). Fixed after: robots refusals count as not read, and failed reads get a second look at
   120 s, one request per host, as the sweep does.
-- Tested: 65 tests (10 new for the rules, 1 for watch); local runs against the hosts the workspace reaches; two live runs
-  in Actions (the second compares against the first).
+- Tested: 65 tests (10 new for the rules, 1 for watch); local runs against the hosts the workspace reaches; live runs
+  in Actions. Run 2 was cancelled (the uncapped second look would have taken ~50 minutes); the second look now has a
+  10-minute budget and no retries. Run 3 compared against the baseline: no alerts; real count changes on the live
+  storm-overflow layers (South West Water 846 -> 1,342, Scottish Water 2,091 -> 1,273, Yorkshire 2,178 -> 1,896), as
+  expected for layers that track current activity; 8 failed (Victoria's 504, the EEA's six).
+- **Open: the EEA's bio.discomap times out** for the layer JSON even at 120 s, from GitHub's runners. The sweep's
+  view of the same services is still to compare. Looked at next time, not blocking.
 
 ## Handover history (moved from the handover, 29 Nov)
 
