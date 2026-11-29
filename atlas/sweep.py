@@ -110,8 +110,40 @@ def match_key(e: dict) -> str:
     26 Nov every curated ArcGIS/OGC endpoint came back "missing" or "unmatched" on its first visit and would have been
     retired. It is found by its layer address instead."""
     if CURATED_LAYER.match(str(e.get("layer_name") or "")):
+        if e.get("protocol") in OGC and not urlsplit(e["url"].strip()).fragment:
+            # A curated OGC endpoint given as the bare service (the values wave's WCS terrain models): its address has
+            # no "#layer", so it never matched a returned layer and read "missing" every night from 29 Nov. Match by
+            # the layer it names instead (info.type_name, or the coverage/layer in its sample_url), case-insensitive;
+            # with no name at all, the service answering with any layer is the check.
+            name = ogc_layer_name(e)
+            base = norm_url(e.get("service_url") or e["url"])
+            return f"name:{base}#{name.lower()}" if name else f"svc:{base}"
         return layer_key(e["url"])
     return e["uid"]
+
+
+_LAYER_PARAM = re.compile(r"(?i)[?&](?:coverageid|coverage|identifier|typenames?|layers?)=([^&{]+)")
+
+
+def ogc_layer_name(e: dict) -> str:
+    info = e.get("info") or {}
+    if isinstance(info, str):
+        try:
+            info = json.loads(info)
+        except ValueError:
+            info = {}
+    if info.get("type_name"):
+        return str(info["type_name"])
+    m = _LAYER_PARAM.search(str((info.get("sample") or {}).get("sample_url") or ""))
+    return m.group(1) if m else ""
+
+
+def name_keys(svc: str, ident: str) -> list[str]:
+    """Keys a returned OGC layer answers to for name matching: its id, and the id without a namespace prefix
+    ("ns:dtm", "ns__dtm"), since WCS versions differ on whether they show it."""
+    base, i = norm_url(svc), str(ident).lower()
+    keys = {i, i.rsplit(":", 1)[-1], i.rsplit("__", 1)[-1]}
+    return [f"name:{base}#{k}" for k in keys if k]
 
 
 def population(datasets: str, layers: str) -> pd.DataFrame:
@@ -314,9 +346,15 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
     data_by_uid = {}
     for (svc, proto), (status, detail, layers, net, data) in results.items():
         svc_returned[(svc, proto)] = len(layers)
+        if layers and proto in OGC:
+            found[f"svc:{norm_url(svc)}"] = layers[0]
         for L in layers:
             found[L.uid] = L
             found[layer_key(L.layer_url)] = L
+            if proto in OGC:
+                frag = urlsplit(L.layer_url).fragment
+                for k in name_keys(svc, frag):
+                    found[k] = L
         if data:
             data_by_uid[data[0]] = (data[1], data[2])
     known = st.groupby(["service_url", "protocol"])["match_key"].apply(list).to_dict()

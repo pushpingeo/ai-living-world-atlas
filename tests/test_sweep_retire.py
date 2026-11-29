@@ -2,6 +2,7 @@
 
 Run: python -m pytest tests
 """
+import json
 from datetime import date
 from types import SimpleNamespace
 
@@ -137,3 +138,33 @@ def test_a_curated_wfs_layer_is_matched_by_its_own_name():
         L = SimpleNamespace(uid="crawl", layer_url=f"{base}#{name}", title="t", abstract="a")
         out = sweep.apply(pop, st, {(base, "wfs"): ("ok", "", [L], None, None)}, TODAY)[0]
         assert out.loc[0, "status"] == want
+
+
+def _one_curated(e, base, proto):
+    pop = pd.DataFrame([("u0", "d0", base, proto, sweep.match_key(e), "t", "a")], columns=POP_COLS)
+    row = dict.fromkeys(sweep.STATE_COLS)
+    row.update(uid="u0", dataset_id="d0", service_url=base, protocol=proto, status="ok", last_checked="2026-11-30",
+               fails_in_row=0, retired=False)
+    return pop, pd.DataFrame([row], columns=sweep.STATE_COLS)
+
+
+def test_a_curated_wcs_given_as_the_bare_service_is_matched_by_the_coverage_its_sample_url_names():
+    """The values wave's terrain WCSs (29 Nov): no "#layer" in the address, so they read "missing" every night."""
+    base = "https://wcs.example/geobasis/wcs_nw_dgm"
+    info = json.dumps({"sample": {"sample_url": "{url}?SERVICE=WCS&COVERAGEID=nw_dgm&SUBSET=x({xmin},{xmax})"}})
+    e = {"uid": "u0", "protocol": "wcs", "url": base, "service_url": base, "layer_name": "de-x:0", "info": info}
+    pop, st = _one_curated(e, base, "wcs")
+    for names, want in ((["other"], "missing"), (["NW_DGM"], "ok"), (["ns__nw_dgm", "x"], "ok"), ([], "missing")):
+        layers = [SimpleNamespace(uid="crawl" + n, layer_url=f"{base}#{n}", title="t", abstract="a") for n in names]
+        out = sweep.apply(pop, st, {(base, "wcs"): ("ok", "", layers, None, None)}, TODAY)[0]
+        assert out.loc[0, "status"] == want, names
+
+
+def test_a_bare_curated_ogc_service_with_no_layer_name_is_ok_when_it_lists_any_layer():
+    base = "https://wcs.example/ows/elevation"
+    e = {"uid": "u0", "protocol": "wcs", "url": base, "layer_name": "ca-x:0", "info": ""}
+    assert sweep.match_key(e) == "svc:" + base
+    pop, st = _one_curated(e, base, "wcs")
+    L = SimpleNamespace(uid="c", layer_url=f"{base}#dtm", title="t", abstract="a")
+    assert sweep.apply(pop, st, {(base, "wcs"): ("ok", "", [L], None, None)}, TODAY)[0].loc[0, "status"] == "ok"
+    assert sweep.apply(pop, st, {(base, "wcs"): ("ok", "", [], None, None)}, TODAY)[0].loc[0, "status"] == "missing"
