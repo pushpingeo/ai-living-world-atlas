@@ -729,3 +729,58 @@ sources:
     check_url: https://clacks.cloud.cadcorp.com/WFS91/wfs.exe?service=WFS&version=2.0.0&request=GetFeature&count=1&outputFormat=application/json&typeNames=ns:Potentially_Contaminated_Land_-_Points
   - protocol: landing
     url: https://www.clacks.gov.uk/environment/contaminatedland/
+- kind: record
+  id: uk-bgs-artificial-ground-50k
+  title: Artificial ground, Great Britain, 1:50 000 (BGS Geology 50k; not open, map and point checks only)
+  publisher: British Geological Survey (BGS)
+  publisher_type: public-body
+  country: GB
+  abstract: 'Areas where the ground surface has been made or worked by people, from BGS''s 1:50 000 geological mapping
+    (DiGMapGB-50): made ground, worked ground, infilled ground, landscaped ground and disturbed ground. A guide to past land
+    use where no contaminated land register says anything: infilled pits and made ground are the commonest unrecorded
+    sources in UK desk studies. Fields: LEX_D (the deposit, e.g. "Made Ground (Undivided)"), RCS_D (what it is made of),
+    BGSTYPE. Completeness: partial (Great Britain where the 1:50 000 survey mapped artificial ground; older sheets record
+    little or none, so absence here does not mean natural ground). BGS''s service answers map images and GetFeatureInfo at
+    a point, but refuses feature queries (probe round 60, 29 Nov 2026), so a check can say whether a point is on artificial
+    ground, not count it round a site. A curated record for UK contamination screening (Tobler''s request, 24 Nov 2026).'
+  licence: 'Not open. BGS''s statements conflict: the WMS says Open Government Licence; data.gov.uk''s record says personal,
+    non-commercial use; the vector data is under BGS''s own licence. The strictest, personal and non-commercial use, is
+    applied (Rob, 29 Nov 2026) until BGS confirms otherwise.'
+  landing_page: https://www.bgs.ac.uk/datasets/bgs-geology-50k-digmapgb/
+  bbox:
+  - -6.5165
+  - 50.0751
+  - 2.441
+  - 58.9914
+  geometry_type: polygon
+  concepts_hint:
+  - contaminated-land
+  - geology
+  - uk-ground-pack
+  endpoints:
+  - protocol: wms
+    url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer#BGS.50k.Artificial.ground
+    service_url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      type_name: BGS.50k.Artificial.ground
+      name_field: LEX_D
+      class_field: RCS_D
+      nation: England, Scotland, Wales
+      completeness: partial
+      completeness_note: where the 1:50 000 survey mapped artificial ground; older sheets record little or none
+      access: point checks only (GetFeatureInfo); feature queries are refused
+    check_url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer?service=WMS&request=GetCapabilities
+  - protocol: arcgis-mapserver
+    url: https://map.bgs.ac.uk/arcgis/rest/services/BGS_Detailed_Geology/MapServer/2
+    service_url: https://map.bgs.ac.uk/arcgis/rest/services/BGS_Detailed_Geology/MapServer
+    capabilities:
+    - render
+    info:
+      nation: England, Scotland, Wales
+      completeness: partial
+      completeness_note: where the 1:50 000 survey mapped artificial ground; older sheets record little or none
+  - protocol: landing
+    url: https://www.bgs.ac.uk/datasets/bgs-geology-50k-digmapgb/

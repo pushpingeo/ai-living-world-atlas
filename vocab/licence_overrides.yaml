@@ -403,46 +403,56 @@ rules:
     licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
       © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.
     open: true
-    attribution: © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under
-      OGL.
+    attribution: © Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.
+    terms: Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use;
+      the data is current only to its date on the Open Data Hub; spatial data shows location only.
     source: 'ArcGIS Online item 767f279327a24845bf47dfe5eae9862b (''National Heritage List for England (NHLE)'', owner gis_historicengland):
-      licence and credits fields, read 23 Nov 2026'
+      licence and credits fields, read 23 Nov 2026; attribution and terms from the Open Data Hub Terms and Conditions
+      (historicengland.org.uk/terms/website-terms-conditions/open-data-hub/), read 29 Nov 2026 via search excerpts'
   - host: services-eu1.arcgis.com
     layers: '^uk-he-scheduled-monuments:'
     licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
       © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.
     open: true
-    attribution: © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under
-      OGL.
+    attribution: © Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.
+    terms: Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use;
+      the data is current only to its date on the Open Data Hub; spatial data shows location only.
     source: 'ArcGIS Online item 767f279327a24845bf47dfe5eae9862b (''National Heritage List for England (NHLE)'', owner gis_historicengland):
-      licence and credits fields, read 23 Nov 2026'
+      licence and credits fields, read 23 Nov 2026; attribution and terms from the Open Data Hub Terms and Conditions
+      (historicengland.org.uk/terms/website-terms-conditions/open-data-hub/), read 29 Nov 2026 via search excerpts'
   - host: services-eu1.arcgis.com
     layers: '^uk-he-registered-parks-gardens:'
     licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
       © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.
     open: true
-    attribution: © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under
-      OGL.
+    attribution: © Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.
+    terms: Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use;
+      the data is current only to its date on the Open Data Hub; spatial data shows location only.
     source: 'ArcGIS Online item 767f279327a24845bf47dfe5eae9862b (''National Heritage List for England (NHLE)'', owner gis_historicengland):
-      licence and credits fields, read 23 Nov 2026'
+      licence and credits fields, read 23 Nov 2026; attribution and terms from the Open Data Hub Terms and Conditions
+      (historicengland.org.uk/terms/website-terms-conditions/open-data-hub/), read 29 Nov 2026 via search excerpts'
   - host: services-eu1.arcgis.com
     layers: '^uk-he-registered-battlefields:'
     licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
       © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.
     open: true
-    attribution: © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under
-      OGL.
+    attribution: © Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.
+    terms: Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use;
+      the data is current only to its date on the Open Data Hub; spatial data shows location only.
     source: 'ArcGIS Online item 767f279327a24845bf47dfe5eae9862b (''National Heritage List for England (NHLE)'', owner gis_historicengland):
-      licence and credits fields, read 23 Nov 2026'
+      licence and credits fields, read 23 Nov 2026; attribution and terms from the Open Data Hub Terms and Conditions
+      (historicengland.org.uk/terms/website-terms-conditions/open-data-hub/), read 29 Nov 2026 via search excerpts'
   - host: services-eu1.arcgis.com
     layers: '^uk-he-world-heritage-sites:'
     licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
       © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.
     open: true
-    attribution: © Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under
-      OGL.
+    attribution: © Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.
+    terms: Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use;
+      the data is current only to its date on the Open Data Hub; spatial data shows location only.
     source: 'ArcGIS Online item 767f279327a24845bf47dfe5eae9862b (''National Heritage List for England (NHLE)'', owner gis_historicengland):
-      licence and credits fields, read 23 Nov 2026'
+      licence and credits fields, read 23 Nov 2026; attribution and terms from the Open Data Hub Terms and Conditions
+      (historicengland.org.uk/terms/website-terms-conditions/open-data-hub/), read 29 Nov 2026 via search excerpts'
   - host: inspire.hes.scot
     layers: '^uk-hes-listed-buildings:'
     licence: 'Licenced under an Open Government Licence . If this data is reproduced it must be attributed with the following:
@@ -613,13 +623,28 @@ rules:
     open: true
     source: https://datamap.gov.wales/layers/inspire-wg:wg_predictive_alc2 (licence; no attribution statement given), read 23
       Nov 2026 by probe round 27
+  # BGS 50k artificial ground (29 Nov 2026): three conflicting statements; Rob chose the strictest. Not open, whatever the
+  # service's own OGL text says, until BGS confirms which applies.
+  - host: map.bgs.ac.uk
+    layers: '^uk-bgs-artificial-ground-50k:'
+    licence: 'Not open: personal, non-commercial use (data.gov.uk''s statement, the strictest of three: the WMS says OGL and
+      the vector data is under BGS''s own licence). Applied by Rob''s decision of 29 Nov 2026 until BGS confirms.'
+    open: false
+    attribution: Contains British Geological Survey materials © UKRI 2026.
+    terms: Personal, non-commercial use only until BGS confirms the licence. Point checks only.
+    source: crawled WMS licence text (spike-gb); data.gov.uk record; decisions.md 24 and 29 Nov 2026
   - host: druid.hutton.ac.uk
     layers: '^uk-hutton-lca-250k:'
-    licence: The James Hutton Institute Open Data Licence. Use is permitted under the terms of the Open Data licence included
-      in the download.
+    licence: The James Hutton Institute Open Data Licence (a bespoke licence built on OGL v2.0). It grants "a worldwide,
+      royalty-free, non-exclusive licence to use the Data for any purpose, including both commercial and non-commercial uses".
+    open: true
+    attribution: '[name of dataset] copyright and database right The James Hutton Institute [date of last revision of
+      dataset]. Used with the permission of The James Hutton Institute. All rights reserved.'
+    terms: The licence is an end-user agreement accepted on download; the Institute asks users to tell it how the data is
+      used (Head of Research Support, Invergowrie, Dundee DD2 5DA).
     source: SpatialData.gov.scot ISO record 24c6df5a-6b04-43f8-839f-0d45cc2802e3 (use limitation), read 23 Nov 2026 by probe
-      round 29
-    open: false
+      round 29; the licence text (hutton.ac.uk Open Data Licence PDF, and its copy at eidc.ac.uk/licences/jhi), read 29 Nov
+      2026 via search excerpts
   - host: environment.data.gov.uk
     layers: '^uk-ea-flood-zones:'
     licence: Open Government Licence. These datasets have been made freely available by Defra and its agencies for your use.
@@ -1111,8 +1136,8 @@ rules:
     attribution: © OpenStreetMap contributors
     terms: Credit "© OpenStreetMap contributors" wherever the data is used or shown. A database made from this copy and
       shared publicly must be shared under the ODbL as well; maps and other produced works need only the credit.
-    source: https://www.openstreetmap.org/copyright (licence and credit wording as OSMF publishes it; not re-read by the
-      atlas's checks on 25 Nov 2026, as the workspace can't reach the page; re-read once in a browser)
+    source: https://www.openstreetmap.org/copyright and OSMF's Attribution Guidelines (2021); licence, share-alike and credit
+      wording confirmed 29 Nov 2026 via search excerpts of both pages
   # US contamination screening additions (25 Nov 2026): leaking tanks, FUDS, nonattainment areas.
   - host: services.arcgis.com
     layers: '^us-epa-ust-releases:'
@@ -1268,11 +1293,11 @@ rules:
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: mapprod.environment.nsw.gov.au
     layers: '^au-nsw-epa-licensed-premises:'
-    licence: "Not stated: the service gives none and this register wasn't found on Data.NSW (the EPA's contaminated land registers there carry an attribution licence)"
-    open: false
-    attribution: "© State of New South Wales (NSW Environment Protection Authority)"
-    terms: "AcountablePartyName can name a private individual (sole traders, farms): leave it out. Licence not stated: confirm before commercial use."
-    source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
+    licence: "Creative Commons Attribution 4.0, stated on Data.NSW (SEED) for the Public Register for the Protection of the Environment Operations Act, the register of environment protection licences this layer maps"
+    open: true
+    attribution: "© State Government of NSW and Environment Protection Authority (EPA) 2025"
+    terms: "AcountablePartyName can name a private individual (sole traders, farms): leave it out. The EPA lets people on its public registers ask for their personal details to be suppressed."
+    source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50); licence matched to the POEO public register's Data.NSW record 29 Nov 2026 (search excerpts)
   - host: spatial-gis.information.qld.gov.au
     layers: '^au-qld-environmental-authorities:'
     licence: "CC BY 4.0, stated on the Queensland Government data portal: \"© State of Queensland (Department of Environment, Tourism, Science and Innovation), 2026\""
@@ -1282,11 +1307,12 @@ rules:
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: services.thelist.tas.gov.au
     layers: '^au-tas-epa-regulated-sites:'
-    licence: "Not specified (data.gov.au lists it as \"notspecified\"); the LIST's general terms apply"
+    licence: "Not specified (data.gov.au lists it as \"notspecified\"), so the LIST's Conditions of Use apply: Crown copyright; a Data Licence Agreement (Land Tasmania, Geodata Services) is needed to on-sell the data or prepare a product for commercial gain"
     open: false
     attribution: "Environment Protection Authority Tasmania; the LIST, © State of Tasmania"
-    terms: "CLIENT_NAME can name a private individual: leave it out. Licence not specified: confirm before commercial use."
-    source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
+    terms: "CLIENT_NAME can name a private individual: leave it out. Not for commercial use without a Data Licence Agreement."
+    source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50); the LIST usage conditions
+      (listdata.thelist.tas.gov.au) read 29 Nov 2026 via search excerpts
   - host: services.ga.gov.au
     layers: '^au-ga-waste-management-facilities:'
     licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), © Commonwealth of Australia (Geoscience Australia)"

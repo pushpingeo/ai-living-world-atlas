@@ -4539,7 +4539,7 @@
     "uid": "74d455995e58b592"
    }
   ],
-  "licence": "Not specified (data.gov.au lists it as \"notspecified\"); the LIST's general terms apply",
+  "licence": "Not specified (data.gov.au lists it as \"notspecified\"), so the LIST's Conditions of Use apply: Crown copyright; a Data Licence Agreement (Land Tasmania, Geodata Services) is needed to on-sell the data or prepare a product for commercial gain",
   "n_endpoints": 2,
   "open_licence": false,
   "protocols": [
@@ -4547,7 +4547,7 @@
    "landing"
   ],
   "publisher_type": "regional-gov",
-  "terms": "CLIENT_NAME can name a private individual: leave it out. Licence not specified: confirm before commercial use.",
+  "terms": "CLIENT_NAME can name a private individual: leave it out. Not for commercial use without a Data Licence Agreement.",
   "title": "EPA regulated sites, Tasmania (EPA Tasmania, the LIST)"
  },
  "396d3904b71f7349": {
@@ -4663,7 +4663,7 @@
  },
  "3ab45d9b3f6c7b62": {
   "abstract_starts": "Scheduled monuments in England, from the NHLE; Historic England's own service. F",
-  "attribution": "© Crown Copyright 2026. Contains Ordnance Survey data © Crown copyright and database right 2026. Released under OGL.",
+  "attribution": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026.",
   "capabilities": [
    "download",
    "query"
@@ -4696,7 +4696,7 @@
    "landing"
   ],
   "publisher_type": "public-body",
-  "terms": "",
+  "terms": "Open Government Licence v3, commercial and non-commercial use. Don't suggest Historic England endorses the use; the data is current only to its date on the Open Data Hub; spatial data shows location only.",
   "title": "Scheduled Monuments, England (Historic England)"
  },
  "3e2cf0ee7b684466": {
@@ -7043,7 +7043,7 @@
  },
  "dda78b96ce8f48f7": {
   "abstract_starts": "Premises holding an environment protection licence under the Protection of the E",
-  "attribution": "© State of New South Wales (NSW Environment Protection Authority)",
+  "attribution": "© State Government of NSW and Environment Protection Authority (EPA) 2025",
   "capabilities": [
    "query"
   ],
@@ -7066,15 +7066,15 @@
     "uid": "ed3a968d9af73c03"
    }
   ],
-  "licence": "Not stated: the service gives none and this register wasn't found on Data.NSW (the EPA's contaminated land registers there carry an attribution licence)",
+  "licence": "Creative Commons Attribution 4.0, stated on Data.NSW (SEED) for the Public Register for the Protection of the Environment Operations Act, the register of environment protection licences this layer maps",
   "n_endpoints": 2,
-  "open_licence": false,
+  "open_licence": true,
   "protocols": [
    "arcgis-featureserver",
    "landing"
   ],
   "publisher_type": "regional-gov",
-  "terms": "AcountablePartyName can name a private individual (sole traders, farms): leave it out. Licence not stated: confirm before commercial use.",
+  "terms": "AcountablePartyName can name a private individual (sole traders, farms): leave it out. The EPA lets people on its public registers ask for their personal details to be suppressed.",
   "title": "Environment protection licences, New South Wales (NSW EPA)"
  },
  "e16c8e16bce4d117": {

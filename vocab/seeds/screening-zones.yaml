@@ -26,6 +26,8 @@
 # layer count times out, so never count it. Same footing as the EA flood zones, whose host also disallows data checks.
 # TCEQ (gisweb.tceq.texas.gov) likewise: robots.txt is "Disallow: /". Checked by hand in probe round 57 (counts, an Austin
 # box). Rob agreed this footing on 26 Nov: no crawling or sweep sampling, but Tobler's one small query per site check is fine.
+# Rob, 29 Nov: commercial use of FEMA's and TCEQ's layers is allowed too (US public data; robots.txt is about crawlers,
+# and a user's site check is not a crawl). The sweep still leaves them to a hand check: a nightly automated check is a crawler.
 defaults:
   country: GB
 sources:
