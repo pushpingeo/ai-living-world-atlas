@@ -5,3 +5,4 @@ uk release 2026-11-26, run 45769663315, publish=yes, 2026-11-26T06:50:13Z
 nl release 2026-11-26, run 45774894317, publish=no, 2026-11-26T07:35:53Z
 nl release 2026-11-27, run 45950777779, publish=no, 2026-11-27T06:25:55Z
 nl release 2026-11-27, run 46031400709, publish=yes, 2026-11-27T16:18:22Z
+uk release 2026-11-29, run 46237173487, publish=yes, 2026-11-29T07:29:00Z
