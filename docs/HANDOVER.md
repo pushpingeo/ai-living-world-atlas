@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (29 Nov 2026, 07:45)
+# AI Living World Atlas: handover (29 Nov 2026, 08:30)
 
 Start here when picking the atlas up in a new chat. The detailed history of decisions is in `docs/decisions.md`.
 
@@ -243,6 +243,15 @@ the kinds and tags (`catalogue/osm-snapshot.json`), the reader (`js/osmsnapshot.
 5. Cost at three-monthly builds: about two releases kept per market (200-day rule), under $1 a month for the UK and NL.
 
 ## Liveness sweep (built 17 Nov)
+
+**29 Nov morning: curated records are checked every night** (decisions.md, 29 Nov). Natural England moved its SAC layer
+from 0 to 1 on 27 Nov and Tobler's England SAC check went "not checked" unnoticed. Now curated services are due nightly
+and go first, a curated layer gone from its service is "missing" on the first visit, OGC layers match with their
+`#name`, and **REPORT.md's top lists every curated endpoint not answering**: read that line first. To repoint a record
+whose layer moved, change its URLs in the seed, pin its old id in `vocab/record_ids.yaml`, bump the wave's run file.
+SAC England is repointed (id kept, live-checked). A sweep was started by hand at 08:20 on 29 Nov: **its REPORT.md should
+show the stale "missing"/"unmatched" curated entries from before 26 Nov's fix gone**; any left are real or a matching
+problem (watch the WFS ones on datamap.gov.wales, now matched by layer name for the first time).
 
 **28 Nov, two guards on retiring** (decisions.md, 28 Nov evening). Nothing has retired yet; the first are due about
 2 Dec (47), rising to about 2,100 a night on 11 and 12 Dec if everything failing now stays failing.
@@ -503,8 +512,8 @@ original brief ("we link, we don't copy"; filtering replaces people) describes o
 1. **The OpenStreetMap copy:** UK (26 Nov) and NL (27 Nov) published, each in the atlas as a record. Three-monthly
    since 28 Nov; UK republished 29 Nov with B roads; NL has none until its scheduled build on 2 Feb (Rob, 29 Nov: leave it
    until then). Next AU dry build, Mon 30 Nov.
-   **Check that the nightly sweep runs again** (none on 28-29 Nov, see the OSM section's 18:37 note): history.csv on
-   results/liveness should have a 29 Nov line by the afternoon; if not, push runs/sweep.env.
+   **The nightly sweep:** none ran on 28-29 Nov (see the OSM section's 18:37 note); one was started by hand at 08:20 on
+   29 Nov. Check tonight's scheduled one starts (a 30 Nov line in history.csv).
    **Pollution screening:** next steps in its section above (EU register, BRO soil decisions, Rob's licence calls).
 2. **Sweep retirements** are due from ~2 Dec (capped and backed up since 28 Nov): check REPORT.md that nothing retires
    wrongly and no curated endpoint is listed as due. Check on 30 Nov that resolving is back near 99% (97.9% on 28 Nov). Expected real retirements:
