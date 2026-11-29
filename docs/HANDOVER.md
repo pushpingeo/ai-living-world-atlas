@@ -162,8 +162,7 @@ In order. Pick from the top unless Rob says otherwise.
    - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
      in place of the 11 small waves. Record ids are fixed by endpoint, and Tobler reads ids and keywords, not wave
      names, so this should be invisible to Tobler; confirm against mcp-tools.md and the golden test first.
-   - A curated register: one table (record id, country/nation, topic, check ids it serves, completeness, licence status,
-     last licence read, last count) built from the seeds, published with the data.
+   - Register still lacks "last licence read" (only in seed comments today); build it in the wave's run once merged.
    - A refresh rule: a quarterly job that re-reads each curated layer's count, fields and licence text and reports the
      differences (the sweep only checks they answer).
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
@@ -234,7 +233,7 @@ Put to Rob as a batch of select-one questions, not one at a time.
 layer. Retires after 3 failed checks over 14+ days (30 if the host was down); retired endpoints come back if they answer.
 Over `RETIRE_CAP` (3,000) in one run: none retire, REPORT.md says "Retirements held", the run fails. **Curated records
 are never retired**; REPORT.md's top lists curated endpoints not answering, so read that line first. A curated layer gone
-from its service is "missing" at once; OGC layers match by `#name`. To repoint a moved curated layer: change its URLs in
+from its service is "missing" at once; OGC layers match by `#name`; a curated OGC endpoint given as the bare service matches by `info.type_name` or the layer in its `sample_url`. To repoint a moved curated layer: change its URLs in
 the seed, pin its old id in `vocab/record_ids.yaml`, bump the wave's run file. Text edits are re-tagged in the same run
 (over 50k in a night is treated as a bug). combine.py applies the state at publish: retired out, failing marked.
 `manual_check` endpoints (FEMA, TCEQ) are left out.
