@@ -229,7 +229,7 @@ sources:
     record for UK contamination screening (Tobler, 24 Nov 2026): the publisher''s own layer, checked to return features for
     a bounding box.'
   licence: Licence not stated by the publisher.
-  landing_page: https://gis.daera-ni.gov.uk/server/rest/services/Hosted/Industrial_Consents_Stations_Trade/FeatureServer
+  landing_page: https://www.daera-ni.gov.uk/publications/industrial-and-domestic-consents
   bbox:
   - -8.18
   - 54.0
@@ -256,7 +256,7 @@ sources:
         aren't in it
     check_url: https://gis.daera-ni.gov.uk/server/rest/services/Hosted/Industrial_Consents_Stations_Trade/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://gis.daera-ni.gov.uk/server/rest/services/Hosted/Industrial_Consents_Stations_Trade/FeatureServer
+    url: https://www.daera-ni.gov.uk/publications/industrial-and-domestic-consents
 - kind: record
   id: uk-daera-historical-land-use
   title: Historical Land Use Database, Northern Ireland (NIEA)

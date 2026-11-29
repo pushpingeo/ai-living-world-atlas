@@ -159,7 +159,7 @@ sources:
     service, checked to return lon/lat features for a bounding box.'
   licence: Creative Commons Attribution (CC BY), stated on Data.NSW for "Contaminated Land - Record of Notices"; publisher
     NSW EPA
-  landing_page: https://data.nsw.gov.au/data/dataset/contaminated-land-record-of-notices
+  landing_page: https://data.nsw.gov.au/data/dataset/contaminated-land-record-of-notices-iar
   bbox: *id001
   geometry_type: polygon
   concepts_hint:
@@ -181,7 +181,7 @@ sources:
       completeness_note: every site with a notice on the NSW EPA's CLM Act public register
     check_url: https://mapprod1.environment.nsw.gov.au/arcgis/rest/services/PropertyNSW/ContamintedLandMgmt_PublicRegister/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://data.nsw.gov.au/data/dataset/contaminated-land-record-of-notices
+    url: https://data.nsw.gov.au/data/dataset/contaminated-land-record-of-notices-iar
 - kind: record
   id: au-nsw-epa-licensed-premises
   title: Environment protection licences, New South Wales (NSW EPA)

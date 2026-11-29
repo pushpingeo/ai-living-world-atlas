@@ -30,7 +30,7 @@ sources:
     own service, checked to return lon/lat features for a bounding box.'
   licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated on the PDOK OGC API and its Nationaal Georegister
     record
-  landing_page: https://www.pdok.nl/ogc-apis/-/article/publiekrechtelijke-beperkingen-wkpb-
+  landing_page: https://data.overheid.nl/dataset/52316-publiekrechtelijke-beperkingen--brk-
   bbox: &id001
   - 3.31
   - 50.75
@@ -62,7 +62,7 @@ sources:
         not as an open service
     check_url: https://api.pdok.nl/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections/pb_multipolygon/items?limit=1&f=json&grondslag_code=WBA
   - protocol: landing
-    url: https://www.pdok.nl/ogc-apis/-/article/publiekrechtelijke-beperkingen-wkpb-
+    url: https://data.overheid.nl/dataset/52316-publiekrechtelijke-beperkingen--brk-
 - kind: record
   id: nl-rivm-industrial-releases
   title: Industrial pollutant releases to air and water, Netherlands (RIVM, E-PRTR)

@@ -1,12 +1,11 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 61 (29 Nov): the four curated terrain WCSs reading "missing" (which coverage ids their capabilities list, to
-# check the sweep's new name matching); the UK OSM release of 29 Nov read again by a real path (round 60 used a
-# region that doesn't exist)
-https://servicios.idee.es/wcs-inspire/mdt?request=GetCapabilities&service=WCS
-https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?request=GetCapabilities&service=WCS
-https://www.wcs.nrw.de/geobasis/wcs_nw_dgm?REQUEST=GetCapabilities&SERVICE=WCS
-https://datacube.services.geo.ca/ows/elevation?service=WCS&request=GetCapabilities
-RANGE https://data.asktobler.com/osm/2026-11-29/scotland/transport.fgb
-RANGE https://data.asktobler.com/osm/2026-11-29/scotland/transport.parquet
+# round 62 (29 Nov): new landing pages for three curated records (NSW record of notices, PDOK WKPB, DAERA trade
+# consents), and LandMark's /data page, which loads in a browser but answers 404 to the sweep
+https://data.nsw.gov.au/data/dataset/contaminated-land-record-of-notices-iar
+https://data.overheid.nl/dataset/52316-publiekrechtelijke-beperkingen--brk-
+https://www.daera-ni.gov.uk/publications/industrial-and-domestic-consents
+https://www.landmarkmap.org/data
+https://www.landmarkmap.org/data/
+https://www.landmarkmap.org/
