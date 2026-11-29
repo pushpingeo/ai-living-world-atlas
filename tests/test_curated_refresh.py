@@ -92,3 +92,17 @@ def test_wfs_fields():
       </xsd:sequence></xsd:extension></xsd:complexContent></xsd:complexType>
       <xsd:element name="sites" type="ns:sitesType"/></xsd:schema>"""
     assert wfs_fields(xsd) == {"geom": "MultiSurfacePropertyType", "site_name": "string", "area_ha": "double"}
+
+
+def test_robots_refusal_is_not_read_not_failed():
+    import asyncio
+
+    from atlas.curated_refresh import Reader
+    from atlas.net import Resp
+
+    class Fake:
+        async def get(self, url, retries=1):
+            return Resp(url=url, status=0, ms=0, error="robots.txt disallows")
+
+    r = asyncio.run(Reader(Fake()).read({**EP, "url": "https://h/arcgis/rest/services/X/MapServer/0", "service_url": "", "info": {}}))
+    assert r == {"read": "not read", "error": "robots.txt disallows"}

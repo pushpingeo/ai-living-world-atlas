@@ -72,6 +72,10 @@ def endpoints_to_read(seeds_dir: str) -> list[dict]:
     return out
 
 
+class Robots(Exception):
+    """The host's robots.txt bars us: the endpoint is left unread, as the sweep leaves it, not counted as failed."""
+
+
 class Reader:
     """One client, with service-level documents (capabilities, ArcGIS service JSON, portal items) fetched once."""
 
@@ -81,6 +85,8 @@ class Reader:
 
     async def _get(self, url: str):
         r = await self.c.get(url, retries=1)
+        if r.status == 0 and "robots" in r.error.lower():
+            raise Robots(r.error)
         if not r.ok:
             return None, f"HTTP {r.status} {r.error}".strip()
         return r, ""
@@ -206,6 +212,8 @@ class Reader:
             if p == "ogc-api-features":
                 return await self.ogc_api(ep)
             return {"read": "not read", "error": f"no reader for {p}"}
+        except Robots:
+            return {"read": "not read", "error": "robots.txt disallows"}
         except Exception as e:  # noqa: BLE001 - one endpoint's failure never stops the run
             return {"read": "fail", "error": f"{type(e).__name__}: {e}"[:200]}
 
@@ -228,10 +236,21 @@ def wfs_fields(xsd: bytes) -> dict:
     return out
 
 
+SECOND_LOOK_TIMEOUT = 120  # seconds: some hosts (the EEA's bio.discomap) answer slowly but do answer
+
+
 async def read_all(eps: list[dict]) -> list[dict]:
     async with Client(total=16, per_host=2, timeout=40) as c:
         rd = Reader(c)
-        results = await asyncio.gather(*(rd.read(e) for e in eps))
+        results = list(await asyncio.gather(*(rd.read(e) for e in eps)))
+    again = [i for i, r in enumerate(results) if r.get("read") == "fail"]
+    if again:  # a second, slower look, one request per host at a time, as the sweep does
+        async with Client(total=4, per_host=1, timeout=SECOND_LOOK_TIMEOUT) as c:
+            rd = Reader(c)
+            for i, r in zip(again, await asyncio.gather(*(rd.read(eps[i]) for i in again))):
+                if r.get("read") != "fail":
+                    r["second_look"] = True
+                results[i] = r
     return results
 
 
@@ -303,7 +322,7 @@ def report(snap: list[dict], d: dict, today: str, first: bool) -> str:
     lic = sum(1 for s in snap if s.get("licence_read") == today)
     L = [f"# Curated refresh, {today}", "",
          f"{n} curated endpoints: {by['ok']} read, {by['fail']} failed, {by['not read']} not read (landing pages, "
-         f"downloads, APIs, hosted files). Licence text read on {lic}; fields on "
+         f"downloads, APIs, hosted files, robots.txt). Licence text read on {lic}; fields on "
          f"{sum(1 for s in snap if s.get('fields'))}; counts on {sum(1 for s in snap if isinstance(s.get('count'), int))}.", ""]
     if first:
         L += ["First run: this is the baseline. Differences are reported from the next run.", ""]
@@ -324,6 +343,7 @@ def report(snap: list[dict], d: dict, today: str, first: bool) -> str:
     sec("Layer not listed by its service", [f"- **{s['key']}** {s['url']}" for s in d["unlisted"]])
     sec("Licence text no longer given (last reading kept)", [f"- **{s['key']}** ({s.get('licence_from', '')})"
                                                             for s in d["licence_gone"]])
+    sec("Not read: robots.txt bars us", [f"- {s['key']} {s['url']}" for s in snap if s.get("error") == "robots.txt disallows"])
     sec("Failed reads", [f"- {s['key']} ({s['protocol']}): {s.get('error', '')}"
                          + (" **(read last time)**" if s in d["newly_failed"] else "") for s in d["failed"]])
     sec("Smaller count changes", [f"- {s['key']}: {a:,} -> {b:,}" for s, a, b in d["counts"] if (s, a, b) not in d["big_counts"]])
