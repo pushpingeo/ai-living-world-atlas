@@ -1083,6 +1083,38 @@ Rob, 29 Nov: yes to one curated wave and to curating the crawled datasets Tobler
 - Not done here: the merged run itself (held to ~2 Dec), nation/completeness for the 22, a tag run for the merged wave
   (optional: every `tags-*` branch is read at publish and the ids don't change).
 
+## 2026-11-29 (14:00): licences, nation and completeness for the 22 Tobler sources
+
+Queue item 3's second step, done while the merged run waits for clean sweeps. Read by hand (web pages and the layers'
+own ArcGIS Online items; NOAA's host can't be reached from the workspace, so that one is inferred). Thirteen rules in
+`vocab/licence_overrides.yaml`; the other nine (Crown Estate Scotland OGL, EMODnet CC BY, Native Land CC0) already read
+as open.
+- **The Crown Estate, Open Data Licence (GIS) v1.1** (gas storage pipelines, wind cables, wind sites): not open. Free and
+  revocable; use, combine and publish in the ordinary course of business, but no resale, no commercial gain directly from
+  providing the data, no competing portal. Rob accepted it for Tobler on 24 Nov. Recorded `open: false` with terms
+  saying screening and reports are fine and serving the data isn't.
+- **Round 5 PDAs are under the Public Data Licence**, not the Open Data one: view only, no combining with other data, so
+  an overlay isn't allowed. All three Round 5 areas are already rows in Wind Site Agreements (Open Data). Noted for
+  Tobler in mcp-tools.md (drop the PDAs source); the record stays, pinned, with view-only terms.
+- **UNEP-WCMC's three** (coral reefs 2003, MARPOL special areas, IMMAs): its General Data License (excluding WDPA) bars
+  commercial use of the data or derived work without written permission, and redistribution. Not open. The IMMA layer is
+  IUCN's task force's; its own terms not read.
+- **EMODnet's WDPA layer**: EMODnet labels it CC BY 4.0, but it is built wholly from the WDPA, which EMODnet can't
+  relicense; the WDPA's terms (no commercial use, no redistribution, derived work included) still apply. Recorded not
+  open, by address, so the crawled copy changes at tonight's publish. Tobler already treats it as non-commercial.
+- **EEA Natura 2000 and CDDA**: CC BY 4.0 per the EEA catalogue records (the services say only "(c) EEA"). Open, by
+  address, so every crawled layer of those services gets it too.
+- **GEM active faults**: CC BY-SA 4.0 (GEM's licence); the Esri-hosted copy says CC BY. Open, share-alike noted.
+- **NOAA NMFS critical habitat**: US federal work, public domain inferred, as with FEMA (docs/us-licences.md).
+- **Nation and completeness** on every endpoint of the 22. Compilations (EMODnet, GEM, Native Land, IMMAs, coral reefs,
+  CDDA) are `partial`; publishers' own registers (Crown Estate, Crown Estate Scotland, Natura 2000, NMFS, MARPOL)
+  `complete`. Takes effect with the merged run.
+- **Found on the way**: the CDDA record is EEA's small-scale viewing layer (generalised boundaries) on releases 18 and
+  21; the current public release is 23 (`natda-poly 2024-2025`). Queue: repoint after the merged run.
+- Tested: the 53 tests (publish golden unchanged: none of its fixture datasets use these endpoints); every rule
+  simulated against the 22 seed records (13 matched, as meant); the seed builds all 35 endpoint layers with the new
+  fields. Not tested: a publish with the rules (tonight's pages run), the merged run.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

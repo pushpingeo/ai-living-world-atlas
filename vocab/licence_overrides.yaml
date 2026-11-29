@@ -1381,3 +1381,83 @@ rules:
     open: false
     terms: "A record of a dataset that isn't published. A check should report it as not available, never as none."
     source: State Water Board public GIS server folders read in probe round 58, 26 Nov 2026 (no DWSAP zone layer); DWSAP programme page
+
+  # The 22 crawled datasets Tobler's checks name, made curated records on 29 Nov 2026 (vocab/seeds/tobler-sources.yaml).
+  # Licences read by hand on 29 Nov 2026 (afternoon); the Crown Estate Scotland (OGL), EMODnet (CC BY 4.0) and Native
+  # Land (CC0) records already read as open and need no rule. Rules matching by `url` reach the crawled copies too.
+  - host: services2.arcgis.com
+    layers: '^tce-(gas-storage-pipeline|wind-cable|wind-site)-agreements-ewni:'
+    licence: >-
+      The Crown Estate Open Data Licence (GIS) v1.1. Not an open licence: free of charge and revocable; you may use,
+      combine, publish and distribute the data in the ordinary course of your business, but not resell it, make a
+      commercial gain directly from providing it, or use it in a site that offers the same or similar services as The
+      Crown Estate's portal.
+    open: false
+    attribution: Contains data provided by The Crown Estate that is protected by copyright and database rights.
+    terms: >-
+      Fine for screening and reports (use in the ordinary course of business, with the attribution line). Don't serve the
+      data as a download or a copy of the layer, and don't charge for the data itself. The licence can be revoked and its
+      terms changed without notice.
+    source: The Crown Estate Open Data Licence (GIS) v1.1, sections 4.3-4.4 and 6.1, as given in the layer's ArcGIS Online item (licenseInfo), read 29 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^tce-offshore-wind-round5-pdas:'
+    licence: >-
+      The Crown Estate Public Data Licence (GIS) v1.1. View only: "strictly limited to viewing and accessing the Public
+      Data. You must not copy, use, Manipulate or reproduce the Public Data", where manipulate includes combining it with
+      other data.
+    open: false
+    attribution: Contains data provided by The Crown Estate that is protected by copyright and database rights.
+    terms: >-
+      Show it on a map at most; don't overlay, measure against or report from it. The three Round 5 Project Development
+      Areas are also in the Wind Site Agreements layer (tce-wind-site-agreements-ewni, Wind_Round = '5'), which is under
+      the Open Data Licence: use that for checks.
+    source: The Crown Estate Public Data Licence (GIS) v1.1, sections 4.2-4.4, from ArcGIS Online item f14c2aa7ccdd40e9a7b3e443023a2197; Round 5 rows read from the Wind Site Agreements layer, 29 Nov 2026
+  - host: bio.discomap.eea.europa.eu
+    url: 'ProtectedSites/Natura2000Sites'
+    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated in the EEA catalogue records for the Natura 2000 spatial data. Copyright holder: Directorate-General for Environment (DG ENV)."
+    open: true
+    attribution: "Natura 2000 data: European Commission (DG ENV), integrated by the European Environment Agency."
+    source: EEA geospatial data catalogue, Natura 2000 records (e.g. 901a34b4-85bc-41a9-b29f-24fecf5e897d, use constraints), read 29 Nov 2026; the service's own text says only "(c) EEA"
+  - host: bio.discomap.eea.europa.eu
+    url: 'ProtectedSites/CDDAv\d+'
+    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated in the EEA catalogue records for the public CDDA releases. Copyright holder: European Environment Agency."
+    open: true
+    attribution: "Nationally designated areas (CDDA): European Environment Agency."
+    terms: "The public CDDA release leaves out some national sites that countries haven't cleared for publication; the EEA's internal release is restricted."
+    source: EEA geospatial data catalogue, CDDA public releases (e.g. 28a5cf37-95d5-4758-9204-9eada51ebb8a, 03a69768-78ef-4d6b-afac-a5e323365101), read 29 Nov 2026
+  - host: ows.emodnet-humanactivities.eu
+    url: 'wdpaareas'
+    licence: >-
+      Not open for commercial use. EMODnet labels the layer CC BY 4.0, but it is built entirely from the World Database
+      on Protected Areas (WDPA), and EMODnet can't relicense it: the WDPA's terms forbid commercial use and redistribution
+      without UNEP-WCMC's written permission, and cover work derived from it.
+    open: false
+    attribution: "UNEP-WCMC and IUCN, Protected Planet: The World Database on Protected Areas (WDPA), Cambridge, UK: UNEP-WCMC and IUCN. Via EMODnet Human Activities (Cogea)."
+    terms: Point checks for a non-commercial screen only, until UNEP-WCMC's permission is in place. Use national designations (CDDA, Natura 2000, the UK packs) where they exist.
+    source: the record's abstract (built from the WDPA, March 2026); Protected Planet terms and conditions (No Commercial Use; No Sub-licensing or Redistribution), read 29 Nov 2026
+  - host: data-gis.unep-wcmc.org
+    layers: '^(unep-wcmc-coral-reefs-2003|unep-wcmc-marpol-special-areas|iucn-imma-marine-mammal-areas):'
+    licence: >-
+      UNEP-WCMC General Data License (excluding WDPA). Not open: commercial use of the data or of work derived from it
+      needs the prior written permission of UNEP-WCMC's Director, and the data may not be redistributed or sub-licensed.
+    open: false
+    attribution: Cite the dataset as given in its licence field, with the year of release and a link to the UNEP-WCMC website.
+    terms: >-
+      Non-commercial use only until UNEP-WCMC agrees otherwise; UNEP-WCMC asks for copies of published work that uses
+      the data. The IMMA layer is the IUCN Marine Mammal Protected Areas Task Force's, served by UNEP-WCMC; its own terms
+      haven't been read.
+    source: https://www.unep-wcmc.org/policies/general-data-license-excluding-wdpa (sections 2-5), read 29 Nov 2026
+  - host: services.arcgis.com
+    url: 'jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/'
+    licence: "CC BY-SA 4.0 (GEM's licence for the Global Active Faults Database; this copy, hosted on Esri's ArcGIS Online, states CC BY 4.0)"
+    open: true
+    attribution: "Styron, R. and Pagani, M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160-180. doi:10.1177/8755293020944182"
+    terms: "Share-alike: data derived from the faults, if distributed, goes out under CC BY-SA 4.0 too. A screening result that only reports a distance isn't a copy of the data."
+    source: GEM's product page (licence CC BY-SA 4.0) and the database's data paper, read 29 Nov 2026
+  - host: coast.noaa.gov
+    url: 'CriticalHabitatAreasNMFS'
+    licence: "US federal government work: public domain in the US (inferred, 17 U.S.C. §105; the service states no licence)"
+    open: true
+    attribution: "NOAA National Marine Fisheries Service; compiled by NOAA Office for Coastal Management (MarineCadastre)"
+    terms: The data's use constraint is "For coastal and ocean planning". Legal boundaries are those published in the Federal Register.
+    source: NOAA InPort item 67427 (Critical Habitat by NMFS; credit and use constraints), read 29 Nov 2026; inferred under docs/us-licences.md

@@ -86,6 +86,27 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (29 Nov 14:00, **done: licences read for the 22 Tobler sources; nation and completeness added**) No field or tool
+  changes. Values change: `licence`, `open_licence`, `attribution` and `terms` from rules in
+  `vocab/licence_overrides.yaml`; `details.nation`, `completeness`, `completeness_note` on every endpoint. The rules that
+  match by address (EEA, EMODnet WDPA, GEM faults, NOAA) reach the published crawled copies at tonight's publish; the
+  Crown Estate and UNEP-WCMC rules and the nation fields arrive with the merged curated run (~2 Dec).
+  - **Two things for Tobler's chat** (Tobler keeps its own licence text per source in `checks.json`, so nothing breaks):
+    1. `material.wind-leases` uses **Round 5 PDAs `b19662f3493ef9a3`**, labelled there as the Open Data Licence. It is
+       under The Crown Estate's **Public Data Licence**, which is view only ("must not copy, use, Manipulate or reproduce",
+       manipulate including combining with other data). The three Round 5 areas are already rows in Wind Site
+       Agreements `4d4f3f1290943689` (`Wind_Round` = '5', Open Data Licence), which the same check uses. Suggest dropping
+       the PDAs source; today a Celtic Sea site likely reports each Round 5 area twice.
+    2. **UNEP-WCMC's three** (`bio.coral-reefs` `26712d28f51a6645`, `material.marpol-special-areas` `751ddc65885f897d`,
+       `bio.marine-mammal-areas` `f89a739e0de5befe`) are under UNEP-WCMC's General Data License: no commercial use of the
+       data or work derived from it without written permission, no redistribution. Tobler says "check terms before
+       commercial use"; they could sit behind the same non-commercial switch as the WDPA.
+  - Readings, for Tobler's own records: EEA Natura 2000 and CDDA are CC BY 4.0 (EEA catalogue); GEM's faults CC BY-SA
+    4.0 (GEM's licence; the Esri-hosted copy says CC BY); NOAA NMFS critical habitat US public domain (inferred); Crown
+    Estate England/Wales/NI Open Data Licence as Rob accepted (not open: no resale, no competing portal, revocable). The
+    CDDA record is EEA's small-scale viewing layer (generalised boundaries; releases 18 and 21, current is 23): the
+    atlas will look at repointing it.
+
 - (29 Nov afternoon, **planned, not yet live: Tobler's 22 crawled sources become curated records; the curated waves
   merge**) Nothing should change for Tobler: ids, keywords, fields and tool shapes stay the same. Noting it before it runs
   (about 2 Dec), as the contract asks.
@@ -99,8 +120,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     history afresh, and they are checked every night and never retired.
   - The ten small curated waves (`spike-ukprotected` ... `spike-values`) become one, `spike-curated`. Wave names appear
     only in these notes; nothing Tobler reads names a wave.
-  - **Licences not yet read by hand** for several of the 22 (Crown Estate England/Wales/NI, UNEP-WCMC, EEA, NOAA): they
-    carry the publisher's text as before. Worth knowing before commercial use; the atlas will read them.
+  - Licences for the 22 were read at 14:00 on 29 Nov (entry above).
 
 - (29 Nov morning, **done: England's SAC layer moved from 0 to 1**, Tobler's request of 28 Nov from the Wirral run)
   Nothing changes for Tobler: `uk-ne-sac` keeps its id `a9cad137cd6e2466` and its fields (`SAC_NAME`, `SAC_CODE`).

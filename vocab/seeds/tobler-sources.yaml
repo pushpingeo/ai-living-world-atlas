@@ -4,10 +4,11 @@
 # with; written from the published waves (emodnet, gb, global, us) by a one-off script. The crawled copies stay in their
 # waves; at publish the curated record wins because curated waves come first in runs/published.txt.
 #
-# Licences are as the publisher states them, not yet read by hand. Several aren't recognised as open and need a read before
-# Tobler uses them commercially: The Crown Estate (England, Wales and NI) Open and Public Data Licences (GIS) v1.1,
-# UNEP-WCMC's datasets (MARPOL special areas, coral reefs, IMMAs), the EEA's Natura 2000 and CDDA map services, NOAA NMFS
-# critical habitat (no licence stated; US federal, likely public domain). Not filled in yet: nation, completeness.
+# Licence fields here are as the publisher states them. They were read by hand on 29 Nov 2026 and the readings are rules in
+# vocab/licence_overrides.yaml, applied at publish: The Crown Estate's (England, Wales and NI) are not open, and the
+# Round 5 areas are view only; UNEP-WCMC's three and the EMODnet copy of the WDPA are non-commercial; the EEA's are
+# CC BY 4.0; GEM's faults are CC BY-SA 4.0; NOAA NMFS critical habitat is US public domain (inferred). Nation and
+# completeness (endpoint info) were filled in by hand the same day.
 sources:
 - kind: record
   id: ces-cables
@@ -50,6 +51,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Scotland
+      completeness: complete
+      completeness_note: every Crown Estate Scotland cable agreement in Scottish waters; the publisher's register, updated
+        monthly. Waters off England, Wales and Northern Ireland are The Crown Estate's (tce- records)
     check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Cables/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -101,6 +106,9 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Scotland
+      completeness: complete
+      completeness_note: the successful INTOG application areas; boundaries can change until the legal agreements are signed
     check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/INTOG_Application_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -150,6 +158,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Scotland
+      completeness: complete
+      completeness_note: every Crown Estate Scotland offshore wind agreement in Scottish waters; the publisher's register,
+        updated monthly
     check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Offshore_Wind_Crown_Estate_Scotland/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -193,6 +205,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Scotland
+      completeness: complete
+      completeness_note: every Crown Estate Scotland pipeline agreement in Scottish waters; the publisher's register, updated
+        monthly
     check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/Pipelines/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -242,6 +258,9 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Scotland
+      completeness: complete
+      completeness_note: the current ScotWind offers; boundaries can change until the legal agreements are signed
     check_url: https://services3.arcgis.com/nGV4jiurzcahJ9LV/arcgis/rest/services/ScotWind_Offers_Crown_Estate_Scotland/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -274,6 +293,11 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: EEA member and cooperating countries
+      completeness: partial
+      completeness_note: the public CDDA release (versions 18 and 21 here; the current release is 23), which leaves out
+        sites countries haven't cleared for publication; this is EEA's small-scale viewing layer, so boundaries are generalised.
+        National registers are the full, detailed list
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv18_Dyna_LAEA/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: arcgis-mapserver
     url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1
@@ -289,6 +313,11 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: EEA member and cooperating countries
+      completeness: partial
+      completeness_note: the public CDDA release (versions 18 and 21 here; the current release is 23), which leaves out
+        sites countries haven't cleared for publication; this is EEA's small-scale viewing layer, so boundaries are generalised.
+        National registers are the full, detailed list
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -329,6 +358,10 @@ sources:
       zoom_max: 23
       tile_format: PNG
       tiles_only: false
+      nation: European Union
+      completeness: complete
+      completeness_note: every Special Protection Area reported by EU member states, in the EEA's annual release, so new
+        sites can lag national registers by up to a year. No UK sites since 2020
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: arcgis-mapserver
     url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1
@@ -344,6 +377,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: European Union
+      completeness: complete
+      completeness_note: every Special Protection Area reported by EU member states, in the EEA's annual release, so new
+        sites can lag national registers by up to a year. No UK sites since 2020
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -384,6 +421,10 @@ sources:
       zoom_max: 23
       tile_format: PNG
       tiles_only: false
+      nation: European Union
+      completeness: complete
+      completeness_note: every pSCI, SCI and SAC reported by EU member states, in the EEA's annual release, so new sites
+        can lag national registers by up to a year. No UK sites since 2020
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: arcgis-mapserver
     url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/0
@@ -399,6 +440,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: European Union
+      completeness: complete
+      completeness_note: every pSCI, SCI and SAC reported by EU member states, in the EEA's annual release, so new sites
+        can lag national registers by up to a year. No UK sites since 2020
     check_url: https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -455,6 +500,10 @@ sources:
       - text/xml; subtype=gml/3.1.1
       - text/xml; subtype=gml/3.2
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+      nation: European seas
+      completeness: partial
+      completeness_note: oil and gas installations compiled by EMODnet from several national sources, updated yearly; coverage
+        and attributes vary by country
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wfs#platforms
@@ -478,6 +527,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: oil and gas installations compiled by EMODnet from several national sources, updated yearly; coverage
+        and attributes vary by country
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wms#platforms
@@ -501,6 +554,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: oil and gas installations compiled by EMODnet from several national sources, updated yearly; coverage
+        and attributes vary by country
     check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
   geometry_type: point
 - kind: record
@@ -550,6 +607,10 @@ sources:
       - text/xml; subtype=gml/3.1.1
       - text/xml; subtype=gml/3.2
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+      nation: UK
+      completeness: partial
+      completeness_note: subsea telecom cables on the UK continental shelf from the former OGA dataset, compiled by EMODnet;
+        not the cable owners' records
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wfs#ukfibrecables
@@ -573,6 +634,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: UK
+      completeness: partial
+      completeness_note: subsea telecom cables on the UK continental shelf from the former OGA dataset, compiled by EMODnet;
+        not the cable owners' records
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wms#ukfibrecables
@@ -596,6 +661,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: UK
+      completeness: partial
+      completeness_note: subsea telecom cables on the UK continental shelf from the former OGA dataset, compiled by EMODnet;
+        not the cable owners' records
     check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
   geometry_type: polyline
 - kind: record
@@ -670,6 +739,10 @@ sources:
       - text/xml; subtype=gml/3.1.1
       - text/xml; subtype=gml/3.2
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+      nation: European seas
+      completeness: partial
+      completeness_note: marine and coastal protected areas for countries and territories the CDDA doesn't cover, taken
+        from the WDPA (March 2026)
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wfs#wdpaareas
@@ -693,6 +766,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: marine and coastal protected areas for countries and territories the CDDA doesn't cover, taken
+        from the WDPA (March 2026)
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wms#wdpaareas
@@ -716,6 +793,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: marine and coastal protected areas for countries and territories the CDDA doesn't cover, taken
+        from the WDPA (March 2026)
     check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
   geometry_type: polygon
 - kind: record
@@ -769,6 +850,10 @@ sources:
       - text/xml; subtype=gml/3.1.1
       - text/xml; subtype=gml/3.2
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/wfs
+      nation: European seas
+      completeness: partial
+      completeness_note: offshore wind farms of every status, compiled by EMODnet from several sources and updated yearly;
+        polygons where available, otherwise points in another layer
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wfs#windfarmspoly
@@ -792,6 +877,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: offshore wind farms of every status, compiled by EMODnet from several sources and updated yearly;
+        polygons where available, otherwise points in another layer
     check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WMS&request=GetCapabilities
   - protocol: wms
     url: https://ows.emodnet-humanactivities.eu/wms#windfarmspoly
@@ -815,6 +904,10 @@ sources:
       - CRS:84
       opaque: false
       get_url: https://ows.emodnet-humanactivities.eu/geoserver/emodnet/ows?SERVICE=WMS&
+      nation: European seas
+      completeness: partial
+      completeness_note: offshore wind farms of every status, compiled by EMODnet from several sources and updated yearly;
+        polygons where available, otherwise points in another layer
     check_url: https://ows.emodnet-humanactivities.eu/wms?service=WMS&request=GetCapabilities
   geometry_type: polygon
 - kind: record
@@ -854,6 +947,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: partial
+      completeness_note: a compilation of regional active-fault datasets; coverage and detail vary by region, and unmapped
+        faults exist
     check_url: https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polyline
 - kind: record
@@ -893,6 +990,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: partial
+      completeness_note: the Important Marine Mammal Areas identified in IUCN's regional workshops up to 2021; regions not
+        yet assessed have none
     check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: arcgis-mapserver
     url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/MapServer/0
@@ -908,6 +1009,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: partial
+      completeness_note: the Important Marine Mammal Areas identified in IUCN's regional workshops up to 2021; regions not
+        yet assessed have none
     check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Important_Marine_Mammal_Areas_IMMAs_2021/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -955,6 +1060,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: partial
+      completeness_note: community-contributed and not authoritative; Native Land Digital says the map isn't a legal or
+        official boundary
     check_url: https://services6.arcgis.com/SC70xY1nSLm15pYn/arcgis/rest/services/Native_Land_Digital_territories/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1004,6 +1113,10 @@ sources:
       zoom_max: 23
       tile_format: PNG
       tiles_only: false
+      nation: United States
+      completeness: complete
+      completeness_note: critical habitat designated by NOAA Fisheries (NMFS), as compiled for MarineCadastre; USFWS designations
+        are a separate layer, and the Federal Register is the legal boundary
     check_url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1189,6 +1302,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: England, Wales, Northern Ireland
+      completeness: complete
+      completeness_note: every Crown Estate natural gas storage pipeline agreement off England, Wales and Northern Ireland;
+        Scottish waters are Crown Estate Scotland's
     check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/NGSPipeline_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1336,6 +1453,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: England, Wales
+      completeness: complete
+      completeness_note: 'the three Round 5 Project Development Areas in the Celtic Sea (view-only licence: use tce-wind-site-agreements-ewni
+        for checks)'
     check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/OffshoreWindLeasingRound5_PDAs_EngWal_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1521,6 +1642,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: England, Wales, Northern Ireland
+      completeness: complete
+      completeness_note: every Crown Estate wind cable agreement off England, Wales and Northern Ireland; Scottish waters
+        are Crown Estate Scotland's
     check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindCable_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1705,6 +1830,10 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: England, Wales, Northern Ireland
+      completeness: complete
+      completeness_note: every Crown Estate wind site agreement off England, Wales and Northern Ireland, all leasing rounds
+        including Round 5; Scottish waters are Crown Estate Scotland's
     check_url: https://services2.arcgis.com/PZklK9Q45mfMFuZs/arcgis/rest/services/WindSite_EngWalNI_TheCrownEstate/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1745,6 +1874,9 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: partial
+      completeness_note: warm-water coral reefs on a 1 km grid from 2003; old and coarse, a regional indication only
     check_url: https://data-gis.unep-wcmc.org/server/rest/services/Hosted/Global_Distribution_of_Coral_Reefs___1_Km_Data__2003_/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
 - kind: record
@@ -1784,6 +1916,9 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: complete
+      completeness_note: the 20 Special Areas under MARPOL, as defined by the IMO
     check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: arcgis-mapserver
     url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/MapServer/0
@@ -1799,5 +1934,8 @@ sources:
       - geoJSON
       - PBF
       supports_statistics: true
+      nation: Global
+      completeness: complete
+      completeness_note: the 20 Special Areas under MARPOL, as defined by the IMO
     check_url: https://data-gis.unep-wcmc.org/server/rest/services/Oceanplus/Global_Distribution_of_Special_Areas_under_MARPOL_2020/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   geometry_type: polygon
