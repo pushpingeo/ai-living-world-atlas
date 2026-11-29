@@ -95,6 +95,42 @@ def apply_liveness(ds, d: Path):
     return ds
 
 
+def add_native_crs(ds, layer_paths: list[str]):
+    """Each endpoint's stored CRS into its info as native_crs ("EPSG:27700"), from the waves' layer rows, where the
+    protocol records a real one (atlas.endpoints.native_crs). Tobler sets a QGIS layer's CRS from it. A CRS already in
+    the info (a curated seed's, by hand) stays."""
+    import json
+
+    from .endpoints import dumps, native_crs
+
+    uids = {e["uid"] for eps in ds["endpoints"] for e in json.loads(eps) if e.get("uid")}
+    parts = [pd.read_parquet(p, columns=["uid", "native_crs"], filters=[("uid", "in", uids)])
+             for p in layer_paths if Path(p).exists() and "native_crs" in pq.read_schema(p).names]
+    if not parts:
+        print("native_crs: the layer files don't carry it; endpoints left as they are", flush=True)
+        return ds
+    raw = pd.concat(parts, ignore_index=True).drop_duplicates("uid").set_index("uid")["native_crs"].to_dict()
+    out, n = [], 0
+    for eps_json in ds["endpoints"]:
+        eps, changed = json.loads(eps_json), False
+        for e in eps:
+            code = native_crs(raw.get(e.get("uid")), e.get("protocol") or "")
+            if not code:
+                continue
+            try:
+                inf = json.loads(e.get("info") or "{}") or {}
+            except ValueError:
+                inf = {}
+            if inf.get("native_crs"):
+                continue
+            inf["native_crs"] = code
+            e["info"], changed = dumps(inf), True
+            n += 1
+        out.append(json.dumps(eps, separators=(",", ":")) if changed else eps_json)
+    print(f"native_crs: {n:,} endpoints given their stored CRS", flush=True)
+    return ds.assign(endpoints=out)
+
+
 def drop_covered(ds):
     """Drop a dataset whose endpoints all belong to a dataset from an earlier wave in runs/published.txt.
 
@@ -138,6 +174,8 @@ def main():
     ds = licence_overrides(ds)  # hand-recorded licences, attribution lines and terms (vocab/licence_overrides.yaml)
     ds = add_sample(ds)  # capability "sample": endpoints that return a value at a point (vocab/sample_rules.yaml)
     ds = publisher_types(ds)  # by publisher name, where the host is shared (vocab/publisher_type_overrides.yaml)
+    if a.layers:
+        ds = add_native_crs(ds, a.layers)  # each endpoint's stored CRS, for clients that must declare it (QGIS)
     ds.to_parquet(out / "datasets.parquet", write_covering_bbox=True, compression="zstd")
     if a.layers:
         cols = ["uid", "dataset_id", "fields", "title", "abstract", "geometry_type"]  # title/abstract: the liveness sweep compares against them; geometry_type: the MCP search

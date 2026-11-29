@@ -1,0 +1,101 @@
+"""native_crs: each endpoint's stored CRS, given to Tobler in get_dataset's endpoint details (29 Nov request).
+
+A wrong CRS is worse than none (QGIS puts the layer in the wrong place), so the rules are tested: only protocols whose
+recorded CRS is the stored one, only EPSG codes, Esri's own codes left out."""
+import asyncio
+import json
+
+import pandas as pd
+import pytest
+
+from atlas import combine, records
+from atlas.endpoints import native_crs
+from atlas.record import Layer
+
+
+@pytest.mark.parametrize("raw,protocol,want", [
+    ("27700", "arcgis-featureserver", "EPSG:27700"),
+    ("102100", "arcgis-mapserver", "EPSG:3857"),
+    ("3857", "arcgis-imageserver", "EPSG:3857"),
+    ("urn:ogc:def:crs:EPSG::27700", "wfs", "EPSG:27700"),
+    ("http://www.opengis.net/def/crs/EPSG/0/28992", "wfs", "EPSG:28992"),
+    ("EPSG:4258", "wfs", "EPSG:4258"),
+    ("urn:ogc:def:crs:OGC:1.3:CRS84", "wfs", "EPSG:4326"),
+    ("EPSG:27700,CRS:84", "wms", ""),       # WMS lists what it serves, not what it stores
+    ("3857", "arcgis-vectortileserver", ""),
+    ("54009", "arcgis-mapserver", ""),        # Esri Mollweide: not an EPSG code
+    ("102003", "arcgis-mapserver", ""),       # Esri USA Contiguous Albers
+    ("42101", "wfs", ""),                     # an old vendor id, seen in the 29 Nov publish
+    ("2193", "arcgis-mapserver", "EPSG:2193"),
+    ("", "arcgis-featureserver", ""),
+    (None, "wfs", ""),
+    ("nan", "wfs", ""),
+    ('PROJCS["x",GEOGCS["y"]]', "arcgis-mapserver", ""),
+])
+def test_native_crs_rules(raw, protocol, want):
+    assert native_crs(raw, protocol) == want
+
+
+def test_publish_puts_it_in_endpoint_info(tmp_path):
+    ds = pd.DataFrame({"endpoints": [
+        json.dumps([{"uid": "a", "protocol": "arcgis-featureserver", "info": ""},
+                    {"uid": "b", "protocol": "wms", "info": '{"protocol":"wms"}'}]),
+        json.dumps([{"uid": "c", "protocol": "wfs", "info": '{"native_crs":"EPSG:28992"}'}]),  # set by hand: stays
+        json.dumps([{"uid": "d", "protocol": "landing", "info": ""}]),
+    ]})
+    pd.DataFrame({"uid": ["a", "b", "c", "x"], "native_crs": ["27700", "EPSG:27700,CRS:84", "4326", "27700"]}) \
+        .to_parquet(tmp_path / "layers.parquet")
+    out = combine.add_native_crs(ds, [str(tmp_path / "layers.parquet")])
+    e = [json.loads(x) for x in out["endpoints"]]
+    assert json.loads(e[0][0]["info"]) == {"native_crs": "EPSG:27700"}
+    assert json.loads(e[0][1]["info"]) == {"protocol": "wms"}
+    assert json.loads(e[1][0]["info"]) == {"native_crs": "EPSG:28992"}
+    assert out["endpoints"].iloc[2] == ds["endpoints"].iloc[2]  # untouched rows keep their exact text
+
+
+def test_publish_without_the_column_changes_nothing(tmp_path):
+    ds = pd.DataFrame({"endpoints": [json.dumps([{"uid": "a", "protocol": "wfs", "info": ""}])]})
+    pd.DataFrame({"uid": ["a"]}).to_parquet(tmp_path / "layers.parquet")
+    assert combine.add_native_crs(ds, [str(tmp_path / "layers.parquet")]) is ds
+
+
+class _Resp:
+    def __init__(self, body):
+        self.body, self.ok = body, True
+
+
+class _Client:
+    def __init__(self, pages):
+        self.pages, self.asked = pages, []
+
+    async def get(self, url, **kw):
+        self.asked.append(url)
+        return _Resp(self.pages[next(k for k in self.pages if k in url)])
+
+
+CAPS = b"""<wfs:WFS_Capabilities><FeatureTypeList>
+<FeatureType><Name>ps:ProtectedSite</Name><DefaultCRS>urn:ogc:def:crs:EPSG::27700</DefaultCRS></FeatureType>
+<FeatureType><Name>ps:Other</Name><DefaultCRS>urn:ogc:def:crs:EPSG::4326</DefaultCRS></FeatureType>
+</FeatureTypeList></wfs:WFS_Capabilities>"""
+
+
+def _layer(uid_url, stype, info="", service_url=""):
+    return Layer(layer_url=uid_url, service_url=service_url or uid_url, service_type=stype, layer_name="r:0", endpoint_info=info)
+
+
+def test_curated_layers_read_their_stored_crs():
+    records._WFS_CAPS.clear()
+    arc = _layer("https://services.arcgis.com/x/arcgis/rest/services/S/FeatureServer/1", "arcgis-featureserver")
+    wfs = _layer("https://example.org/wfs#ps:ProtectedSite", "wfs", '{"type_name":"ps:ProtectedSite"}', "https://example.org/wfs")
+    wfs2 = _layer("https://example.org/wfs#Other", "wfs", "", "https://example.org/wfs")  # name from the address, no prefix
+    landing = _layer("https://example.org/page", "landing")
+    for L in (arc, wfs, wfs2, landing):
+        records.CHECK_URL[L.uid] = L.layer_url
+    c = _Client({"FeatureServer/1?f=json": json.dumps({"sourceSpatialReference": {"wkid": 27700, "latestWkid": 27700},
+                                                       "extent": {"spatialReference": {"wkid": 102100}}}).encode(),
+                 "GetCapabilities": CAPS})
+    n = asyncio.run(records.read_stored_crs(c, [arc, wfs, wfs2, landing]))
+    assert (arc.native_crs, wfs.native_crs, wfs2.native_crs, landing.native_crs) == ("27700", "urn:ogc:def:crs:EPSG::27700",
+                                                                                     "urn:ogc:def:crs:EPSG::4326", "")
+    assert n == 3
+    assert sum("GetCapabilities" in u for u in c.asked) == 1  # one capabilities read per service

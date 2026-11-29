@@ -22,6 +22,15 @@ keeps everything listed here working, and changes or removes any of it only afte
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
 - WFS requests must keep giving the bbox in CRS84 (fixed 17 Nov; without it, layers in a national grid came back empty).
 
+**`get_dataset`** (Tobler's data pack, 29 Nov)
+- Inputs: `id`.
+- Outputs read: `catalogue_page`; per endpoint `protocol`, `url`, `layer`, `details.type_name` (WFS) and
+  `details.native_crs`.
+- `details.native_crs` is the CRS the layer is stored in, as `"EPSG:<code>"`, on ArcGIS feature, map and image services
+  and WFS only. Left out where it isn't known to be an EPSG code (Esri's own codes, WKT only) and on WMS, WMTS, WCS,
+  vector tiles, files and landing pages: a WMS lists every CRS it will serve, not the one it stores. Web Mercator's
+  Esri ids (102100, 102113) are given as `EPSG:3857`.
+
 **`vocabulary`**: used by diagnostics only.
 
 Concept ids Tobler maps to (in `js/atlasfeatures.js`): power-plant, mineral-extraction, oil-gas, port-airport,
@@ -85,6 +94,15 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (29 Nov night, **done in code: `get_dataset` in the contract, and `details.native_crs`**, Tobler's request of 29 Nov
+  afternoon) Additive. `get_dataset` and the fields Tobler's data pack reads are listed under "Tools and fields" above.
+  `native_crs` is new, inside each endpoint's `details` (no Worker change). **When:** crawled layers get it at the next
+  nightly publish (the crawl recorded it all along; the publish step now carries it through). **Curated records** (all
+  of Tobler's checks) get it from the merged curated run due about 2 Dec, which reads each curated ArcGIS layer's
+  `sourceSpatialReference` and each curated WFS type's `DefaultCRS`; until then their `native_crs` is absent. A seed may
+  set `native_crs` on an endpoint by hand, and that wins. Live read on 29 Nov: Natural England, NatureScot and HE
+  layers `27700`; **NRW's SPA layer is stored in `3395` (World Mercator)**, so don't assume 27700 for a UK publisher.
 
 - (29 Nov 14:00, **done: licences read for the 22 Tobler sources; nation and completeness added**) No field or tool
   changes. Values change: `licence`, `open_licence`, `attribution` and `terms` from rules in

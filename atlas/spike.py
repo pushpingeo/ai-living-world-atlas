@@ -269,6 +269,11 @@ async def run(args):
                 checks[L.uid] = ("fail", f"{type(e).__name__}")
         await asyncio.gather(*[chk(L) for L in sample])
         note(f"checks run: {len(checks)} (sampled {len(sample)})")
+        if time.monotonic() < deadline - reserve / 4:
+            try:
+                note(f"curated layers' stored CRS read: {await curated_records.read_stored_crs(c, layers)}")
+            except Exception as e:
+                note(f"curated layers' stored CRS: not read ({type(e).__name__})")
         http_stats = dict(c.stats)
 
     # ---- 7. score + write --------------------------------------------------

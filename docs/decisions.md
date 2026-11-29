@@ -1143,6 +1143,28 @@ what it says, so a renamed field, an emptied layer or a changed licence would on
 - **Open: the EEA's bio.discomap times out** for the layer JSON even at 120 s, from GitHub's runners. The sweep's
   view of the same services is still to compare. Looked at next time, not blocking.
 
+## 2026-11-29 (night): each endpoint's stored CRS for Tobler (`native_crs`)
+
+Tobler's data pack writes service layers into a QGIS project, and QGIS must be told a service layer's CRS (Tobler's
+request, 29 Nov afternoon).
+- **Where it comes from.** The crawl always recorded a CRS per layer (`Layer.native_crs`), but endpoints never carried
+  it. The publish step now reads it from the wave's layer file (one more column in `actions-fetch.sh`) and writes
+  `native_crs` into each endpoint's `info`, which `get_dataset` already returns as `details`. No Worker change, no D1
+  change, no re-crawl: crawled layers get it at the next publish. Tried locally on all 20 waves: 316,534 endpoints given
+  one, 482 distinct codes, under 4 minutes.
+- **Only where it means "stored in".** ArcGIS feature, map and image services (the layer's wkid) and WFS (`DefaultCRS`).
+  WMS lists every CRS it will serve, often 4326 first, so it gets none; nor do WMTS, WCS and vector tiles. A wrong CRS
+  misplaces the layer in QGIS, which is worse than none. Only EPSG codes (1024 to 32767; Esri's 102100 and 102113 become
+  3857); Esri's own codes and old vendor ids (one `EPSG:42101` turned up) are left out. Rules in
+  `atlas.endpoints.native_crs`, tested in `tests/test_native_crs.py`.
+- **Curated records** are built from their seeds, so the crawl never read their metadata. The spike now reads every
+  curated ArcGIS layer's `sourceSpatialReference` and every curated WFS type's `DefaultCRS` (one capabilities read per
+  service) after its checks: every curated layer, not just the two per service the checks sample. They get it with the
+  merged curated run (~2 Dec). A seed may set `native_crs` by hand. Live read 29 Nov: NRW's SPA layer is stored in
+  EPSG:3395 (World Mercator), not 27700.
+- Not covered by the golden publish test (its fixture's layer file has no `native_crs` column); the new test covers the
+  join. ArcGIS image services crawled so far carry no CRS (the crawl didn't record one for them).
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

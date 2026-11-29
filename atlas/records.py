@@ -6,6 +6,9 @@ a value at a point). The seed entry carries the metadata. An endpoint may give i
 Australia's CloudFront): it isn't fetched, the record says how it was checked, and the sweep leaves it alone."""
 from __future__ import annotations
 
+import json
+import re
+
 from datetime import datetime, timezone
 
 from .endpoints import dumps
@@ -36,11 +39,65 @@ def to_layers(records: list[dict]) -> list[Layer]:
                                      **({"manual_check": e["manual_check"]} if e.get("manual_check") else {})}),
                 pixel_size_m=s.get("detail_m"), extent_source="curated" if b else "declared", **ctx,
             )
+            if e.get("native_crs"):  # set by hand in the seed; wins over what the service says
+                L.native_crs = str(e["native_crs"])
             CHECK_URL[L.uid] = e.get("check_url") or e["url"]
             if e.get("manual_check"):
                 MANUAL[L.uid] = e["manual_check"]
             out.append(L)
     return out
+
+
+_WFS_CAPS: dict[str, bytes] = {}  # service URL -> its capabilities, read once per run
+
+
+async def stored_crs(c: Client, layer: Layer) -> str:
+    """The CRS a curated layer is stored in, as the service states it (an ArcGIS wkid, a WFS DefaultCRS); "" if not
+    stated. The crawl reads this for crawled layers; curated records are built from their seed, so it's read here."""
+    if layer.service_type.startswith("arcgis-"):
+        r = await c.get(f"{layer.layer_url.split('?')[0]}?f=json", retries=1, max_bytes=2_000_000)
+        if not r.ok:
+            return ""
+        j = json.loads(r.body or b"{}")
+        sr = j.get("sourceSpatialReference") or (j.get("extent") or {}).get("spatialReference") or j.get("spatialReference") or {}
+        return str(sr.get("latestWkid") or sr.get("wkid") or "")
+    if layer.service_type == "wfs":
+        info = json.loads(layer.endpoint_info or "{}")
+        name = info.get("type_name") or ""
+        if not name and "#" in layer.layer_url:
+            name = layer.layer_url.split("#", 1)[1]
+        if not name:
+            return ""
+        svc = layer.service_url.split("#")[0]
+        if svc not in _WFS_CAPS:
+            sep = "&" if "?" in svc else "?"
+            r = await c.get(f"{svc}{sep}service=WFS&request=GetCapabilities", retries=1, max_bytes=20_000_000)
+            _WFS_CAPS[svc] = r.body if r.ok else b""
+        caps = _WFS_CAPS[svc].decode("utf-8", "replace")
+        local = name.split(":")[-1]
+        for block in re.findall(r"<(?:\w+:)?FeatureType[ >].*?</(?:\w+:)?FeatureType>", caps, re.S):
+            n = re.search(r"<(?:\w+:)?Name>\s*([^<]+?)\s*</", block)
+            if n and (n.group(1) == name or n.group(1).split(":")[-1] == local):
+                m = re.search(r"<(?:\w+:)?(?:DefaultCRS|DefaultSRS|SRS)>\s*([^<]+?)\s*</", block)
+                return m.group(1) if m else ""
+    return ""
+
+
+async def read_stored_crs(c: Client, layers: list[Layer]) -> int:
+    """stored_crs for every curated ArcGIS and WFS layer that doesn't have one yet (not just the sampled checks).
+    A failure leaves it empty. Returns how many were filled."""
+    import asyncio
+
+    todo = [L for L in layers if L.uid in CHECK_URL and L.uid not in MANUAL and not L.native_crs
+            and (L.service_type.startswith("arcgis-") or L.service_type == "wfs")]
+
+    async def one(L):
+        try:
+            L.native_crs = await stored_crs(c, L)
+        except Exception:
+            pass
+    await asyncio.gather(*[one(L) for L in todo])
+    return sum(1 for L in todo if L.native_crs)
 
 
 async def check(c: Client, layer: Layer) -> tuple[str, str]:

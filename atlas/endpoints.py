@@ -117,5 +117,39 @@ def role(row_like: dict) -> str:
     return "data"
 
 
+# Protocols whose recorded CRS is the one the data is stored in. WMS, WMTS and WCS list every CRS they will serve
+# (often 4326 first), and vector tiles are always Web Mercator, so for those the atlas says nothing.
+NATIVE_CRS_PROTOCOLS = {"arcgis-featureserver", "arcgis-mapserver", "arcgis-imageserver", "wfs"}
+_EPSG_IN = re.compile(r"EPSG(?:/\d+/|::?|:)(\d+)", re.I)
+_CRS84 = re.compile(r"CRS:?84\b", re.I)
+
+
+def native_crs(raw, protocol: str) -> str:
+    """The layer's stored CRS as "EPSG:<code>", or "" when it isn't known to be an EPSG code.
+    Takes what the crawl recorded: an ArcGIS wkid ("27700", "102100"), a WFS DefaultCRS
+    ("urn:ogc:def:crs:EPSG::27700", "http://www.opengis.net/def/crs/EPSG/0/27700", "EPSG:27700"), or CRS84."""
+    if protocol not in NATIVE_CRS_PROTOCOLS or raw is None:
+        return ""
+    s = str(raw).strip().split(",")[0].strip()
+    if not s or s.lower() == "nan":
+        return ""
+    if _CRS84.search(s):
+        return "EPSG:4326"
+    m = _EPSG_IN.search(s)
+    if m:
+        code = int(m.group(1))
+    elif s.isdigit():
+        code = int(s)
+    else:
+        return ""  # WKT only, or a name: not a code we can vouch for
+    if code in WEB_MERCATOR:
+        return "EPSG:3857"
+    # EPSG's CRS codes all sit below 32768. Above it are Esri's own (53xxx/54xxx world projections, 102xxx) and old
+    # vendor ids (42101); say nothing for those
+    if code < 1024 or code > 32767:
+        return ""
+    return f"EPSG:{code}"
+
+
 def dumps(info: dict) -> str:
     return json.dumps(info, separators=(",", ":"), default=str) if info else ""

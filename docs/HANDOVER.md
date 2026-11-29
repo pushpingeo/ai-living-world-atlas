@@ -137,6 +137,7 @@ back on `results/*` branches.
 | 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
 | 30 Nov | After tonight's publish: Hutton LCA's credit names the dataset, and the Local Landscape Areas record carries its OGL credit (`get_dataset 339b7b656d0df917`, `23e9f9f5e575b7f3`) |
 | 30 Nov | After tonight's publish: EMODnet's WDPA layer (`get_dataset 154dfce48e32f9ee`) reads not open, and the Natura 2000 SAC/SPA and CDDA records read CC BY 4.0 (licence rules of 29 Nov 14:00) |
+| 30 Nov | After tonight's publish: `get_dataset` on a crawled ArcGIS layer shows `details.native_crs` (e.g. a GB council layer: "EPSG:27700"); WMS endpoints have none. Curated records get it with the merged run |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
 | 30 Nov | UK `2026-11-29`: range reads done (probe round 61). Still to do: a B-road count |
 | ~2 Dec | **Run spike-curated** if the 30 Nov and 1 Dec sweeps are clean (queue item 3 has the steps) |
@@ -176,6 +177,8 @@ In order. Pick from the top unless Rob says otherwise.
      `2764f9d94e700980`). Keep the old run files and branches (never delete branches).
    - ~~Licence reads for the 22; nation and completeness~~ done 29 Nov 14:00 (decisions.md). Two notes for Tobler in
      mcp-tools.md (Round 5 PDAs are view only; UNEP-WCMC's three are non-commercial).
+   - In the merged run's log, look for "curated layers' stored CRS read: N" (N should be about the number of curated
+     ArcGIS and WFS endpoints), then `mcp-ask` `get_dataset` on `a9cad137cd6e2466`: `details.native_crs` "EPSG:27700".
    - Repoint the CDDA record to EEA's current public release (23; today 18 and 21, small-scale viewing layer), after
      the merged run. Check the new service from the runners first (probe).
    - ~~A refresh rule~~ built 29 Nov: `curated-refresh` (see "Components"). Baseline on results/curated-refresh.
