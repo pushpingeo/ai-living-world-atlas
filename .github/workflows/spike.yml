@@ -137,7 +137,15 @@ jobs:
         run: |
           ls shards
           set -a; . "${{ needs.plan.outputs.file }}"; set +a
-          python -m atlas.merge --name "${{ needs.plan.outputs.name }}" --out out ${CONCAT:+--concat} shards/*
+          # the wave's last results, so a curated record whose host is down today keeps its place (atlas.spike.carry_curated)
+          prev=""
+          if git fetch -q --depth 1 origin "results/spike-${{ needs.plan.outputs.name }}" 2>/dev/null \
+             && python -m atlas.parts get FETCH_HEAD layers /tmp/prev-layers.parquet uid,layer_name,q_pass; then
+            prev="--previous /tmp/prev-layers.parquet"
+          else
+            echo "no earlier results for this wave: nothing to carry"
+          fi
+          python -m atlas.merge --name "${{ needs.plan.outputs.name }}" --out out ${CONCAT:+--concat} $prev shards/*
           for d in shards/*; do cp "$d/crawl.log" "out/crawl-$(basename $d).log" 2>/dev/null || true; done
           cp shards/shard-0/harvest.log out/ 2>/dev/null || true
           python -m atlas.parts split out   # GitHub rejects files over 100 MB

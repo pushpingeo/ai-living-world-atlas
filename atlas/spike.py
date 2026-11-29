@@ -18,6 +18,7 @@ import pandas as pd
 from urllib.parse import urlsplit
 
 from . import crawl_arcgis, crawl_ogc, endpoints, extents
+from .datasets import CURATED_LAYER
 from .datasets import build as build_datasets
 from .crawl_portals import ogc_layer_key, harvest_arcgis_online, harvest_ckan, harvest_data_europa, harvest_geonetwork, harvest_hub, service_targets
 from . import records as curated_records
@@ -306,11 +307,32 @@ def _to_geo(df, bbox_col):
     return gpd.GeoDataFrame(df.drop(columns=[bbox_col]), geometry=geom, crs="EPSG:4326")
 
 
-def write_outputs(out: Path, rows, svc_status, root_status, portal_status, http_stats, log, args, secs):
+def carry_curated(rows: list[dict], previous: set[str]) -> tuple[list[dict], list[str]]:
+    """A curated record whose host didn't answer on this run keeps the place it had (29 Nov). Its check failing would
+    fail its score, drop it from the wave, and with its first endpoint gone change its record id, though nothing about
+    it changed and Tobler names it directly. So a curated endpoint that failed its check here but passed on the wave's
+    last run (`previous`: uids that passed then) passes again, marked q_pass_rule "carried" and its check_status left
+    "fail". The sweep still checks it every night and reports it. A new curated record still has to pass its check."""
+    carried = []
+    for r in rows:
+        if (r.get("check_status") == "fail" and not r.get("q_pass") and r.get("uid") in previous
+                and CURATED_LAYER.match(str(r.get("layer_name") or ""))):
+            r["q_pass"], r["q_pass_rule"] = True, "carried"
+            r["check_detail"] = ("carried from the last run; failed now: " + str(r.get("check_detail") or ""))[:300]
+            carried.append(r["uid"])
+    return rows, carried
+
+
+def write_outputs(out: Path, rows, svc_status, root_status, portal_status, http_stats, log, args, secs,
+                  previous: set[str] | None = None):
     import pandas as pd
 
     from .quality import authority_pass
     rows = [authority_pass(dict(r)) for r in rows]  # rows scored by older code (remerge) get the current rule
+    if previous:
+        rows, carried = carry_curated(rows, previous)
+        log.append(f"curated endpoints carried from the last run (check failed now): {len(carried)}"
+                   + (": " + ", ".join(carried[:40]) if carried else ""))
     df = pd.DataFrame(rows)
     ds = pd.DataFrame()
     if len(df):

@@ -102,12 +102,23 @@ def concat_merge(args, out: Path) -> None:
     print(head)
 
 
+def previous_passing(path: str | None) -> set[str]:
+    """uids of curated endpoints that passed on the wave's last run."""
+    if not path or not Path(path).exists() or not Path(path).stat().st_size:
+        return set()
+    p = pd.read_parquet(path, columns=["uid", "layer_name", "q_pass"])
+    p = p[p["q_pass"].fillna(False).astype(bool) & p["layer_name"].astype(str).str.fullmatch(r"[a-z0-9][a-z0-9-]*:\d+")]
+    return set(p["uid"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", nargs="+")
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", default="out")
     ap.add_argument("--concat", action="store_true", help="stream shards together without regrouping (very large waves)")
+    ap.add_argument("--previous", help="the wave's last layers.parquet: curated endpoints that passed there and fail "
+                    "their check now are carried (atlas.spike.carry_curated)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -139,7 +150,7 @@ def main():
             logs.append(f"--- {d.name}\n" + (d / "run.log").read_text())
     rows = pd.concat(frames, ignore_index=True).drop_duplicates("uid").to_dict("records") if frames else []
     write_outputs(out, rows, svc, roots, portals, http, logs,
-                  SimpleNamespace(countries=[args.name.upper()], seeds=[]), minutes * 60)
+                  SimpleNamespace(countries=[args.name.upper()], seeds=[]), minutes * 60, previous=previous_passing(args.previous))
     print((out / "REPORT.md").read_text()[:1500])
 
 
