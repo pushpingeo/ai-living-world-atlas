@@ -110,7 +110,8 @@ HIGHLAND = (-7.7, 56.4, -3.0, 58.7)  # Highland Council's real box, ~66,000 km2:
 
 @pytest.mark.parametrize("publisher,ptype,country,bbox,want", [
     ("Runnymede Borough Council", "public-body", "GB", UK, True),   # typed otherwise by the crawl: still caught
-    ("Gemeente Amsterdam", "unknown", "NL", (3.3, 50.7, 7.2, 53.6), True),
+    ("Gemeente Amsterdam", "unknown", "NL", (-5.0, 47.0, 15.0, 56.0), True),  # a Europe-wide box, as seen
+    ("Gemeente Amsterdam", "unknown", "NL", (3.3, 50.7, 7.2, 53.6), False),  # all of NL, ~86,000 km2: under the bar
     ("The Highland Council", "local-gov", "GB", HIGHLAND, False),
     ("Bay of Plenty Regional Council", "regional-gov", "NZ", (175.0, -39.5, 178.0, -37.0), False),
     ("Gulf of Mexico Fishery Management Council", "unknown", "US", (-98, 18, -80, 31), False),
