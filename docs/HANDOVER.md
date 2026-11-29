@@ -132,6 +132,7 @@ back on `results/*` branches.
 |---|---|
 | 29 Nov | The hand-started sweep's REPORT.md: stale curated "missing"/"unmatched" entries gone; any left are real or a matching problem (watch the WFS ones on datamap.gov.wales) |
 | 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
+| 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
 | 30 Nov | Not yet checked for UK `2026-11-29`: a B-road count, a range read of the new files through `probe` |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
@@ -145,7 +146,8 @@ In order. Pick from the top unless Rob says otherwise.
 
 1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). Left to do:
    - **Dead man's switch** (Rob chose healthchecks.io, 29 Nov): the sweep's ping step is in place and does nothing
-     until Rob adds the `HEALTHCHECKS_PING_URL` secret (setup below, "Components"). Then check the first ping lands.
+     until the `HEALTHCHECKS_PING_URL` secret is set. Rob set it on 29 Nov 08:57 (the workspace can't read secrets
+     to confirm). First ping: the 30 Nov sweep.
    - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
      so low risk; fix at the next osm change and make the publish report say if either failed.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
