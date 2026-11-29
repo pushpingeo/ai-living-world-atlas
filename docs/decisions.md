@@ -1022,6 +1022,37 @@ retire, OSM copy ages, the monthly files refresh, a re-tag batch error. Rules in
   Airngath Hill, Bathgate Hills, Avon Valley, Bo'ness and Avonbridge East.
 - The key is personal to Rob's account: only the monthly download uses it. Tobler reads the atlas's copy.
 
+## 2026-11-29 (afternoon): the hand-started sweep read, four WCS records fixed, and a curated register
+
+**The 29 Nov sweep (hand-started 08:20; GitHub ran no scheduled sweep that night).** The stale "missing"/"unmatched"
+entries from 23-26 Nov are gone, and the WFS records on datamap.gov.wales answer. Ten curated endpoints were left:
+- **Four were a matching bug, not real**: the values wave's terrain WCSs (Spain MDT05, Norway DTM, NRW DGM1, Canada
+  HRDEM) are given as the bare service, with no `#coverage` in their address, so the sweep's curated match (by layer
+  address, 26 Nov) could never find them. Probe round 61 showed every coverage they name is still listed. Fix in
+  `atlas/sweep.py` (`match_key`, `ogc_layer_name`, `name_keys`): a curated OGC endpoint with no fragment matches by
+  `info.type_name` or the coverage/layer in its `sample_url` (coverageId, coverage, identifier, typeName, layers),
+  ignoring case and a namespace prefix; with no name at all, the service listing any layer is the check. Two tests.
+  Record ids unchanged (the seeds weren't touched). Takes effect with tonight's sweep.
+- **Two are a host problem**: Victoria's EPA priority sites (opendata.maps.vic.gov.au WFS, HTTP 504 since 29 Nov). Look
+  again on 1 Dec; a WFS timing out on one night is usually the host.
+- **Four are landing pages or a 403**: PDOK's WKPB article page (404), NSW's record-of-notices data page (404),
+  LandMark's /data page (404) and DAERA's trade consents service (403 since 25 Nov). The data endpoints of the first two
+  answer. Not repointed: finding the new pages needs a web lookup Rob has to approve in this chat. Left for the next session.
+- The UK OSM release of 29 Nov reads by range (Scotland transport, FlatGeobuf and GeoParquet, 206 with CORS for
+  asktobler.com). Round 60's range read had used a region that doesn't exist ("edinburgh"); regions are counties and
+  nations. The B-road count is still to check.
+
+**A curated register** (queue item 3, the part that needed no decision). `python -m atlas.curated_register` joins the
+seeds, the waves' datasets.parquet, the liveness state and Tobler's public `catalogue/checks.json` into one row per
+record: record id, seed, country, nation, topics, the Tobler checks that point at it, completeness, licence, protocols,
+worst status, last feature count, data date. First snapshot: `docs/curated-register-2026-11-29.csv`, 237 records, all
+published; 92 used by a Tobler check. Not yet built by a workflow (that waits on the one-wave question).
+- **Finding: 22 of the 114 atlas ids in Tobler's checks are crawled datasets, not curated records** (offshore cables,
+  wind leases, pipelines, marine protected areas, US critical habitat, active faults and others). A crawled dataset's id
+  isn't fixed the way a curated one is: a regrouping or a retirement can change or drop it. All 22 are published today.
+  Proposal: make them curated records (same endpoints, fixed ids, pinned in `vocab/record_ids.yaml` to the ids Tobler
+  already uses), so Tobler's checks all point at the tier that's never retired. Rob's call.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

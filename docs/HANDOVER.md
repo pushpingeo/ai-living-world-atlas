@@ -130,12 +130,13 @@ back on `results/*` branches.
 
 | When | Check |
 |---|---|
-| 29 Nov | The hand-started sweep's REPORT.md: stale curated "missing"/"unmatched" entries gone; any left are real or a matching problem (watch the WFS ones on datamap.gov.wales) |
+| 30 Nov | Curated "not answering" down from 10 to about 6: the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
+| 1 Dec | Victoria EPA priority sites WFS (504 on 29 Nov): if still failing, look at the host |
 | 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
 | 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
 | 30 Nov | After tonight's publish: Hutton LCA's credit names the dataset, and the Local Landscape Areas record carries its OGL credit (`get_dataset 339b7b656d0df917`, `23e9f9f5e575b7f3`) |
 | 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
-| 30 Nov | Not yet checked for UK `2026-11-29`: a B-road count, a range read of the new files through `probe` |
+| 30 Nov | UK `2026-11-29`: range reads done (probe round 61). Still to do: a B-road count |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh (EA files, NSIP, and Scotland's Local Landscape Areas through the `SCOT_DATA_HUB` secret). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
@@ -154,7 +155,10 @@ In order. Pick from the top unless Rob says otherwise.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
 2. ~~**Small jobs from Rob's calls**~~ done 29 Nov (decisions.md): terms read, BGS artificial ground record (not open,
    point checks only), Scotland's Local Landscape Areas hosted from the Spatial Hub, FEMA/TCEQ noted. Live-checked.
-3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Proposal, not decided:
+3. **Curated records as one tier** (Rob, 29 Nov: "find a solution for them"). Register built 29 Nov
+   (`atlas/curated_register.py`, snapshot `docs/curated-register-2026-11-29.csv`); the rest waits on Rob's calls below.
+   - **Repoint four landing pages** the sweep reports: PDOK WKPB article, NSW record of notices, LandMark /data, DAERA
+     trade consents (403). Needs a web lookup approved in chat.
    - One wave `spike-curated` (one run file, one tag file, one results branch) taking every curated seed through `SEEDS`,
      in place of the 11 small waves. Record ids are fixed by endpoint, and Tobler reads ids and keywords, not wave
      names, so this should be invisible to Tobler; confirm against mcp-tools.md and the golden test first.
@@ -187,8 +191,14 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-None open (all answered 29 Nov; decisions.md). Add new ones here, and put them to Rob as a batch of select-one
-questions rather than one at a time.
+Put to Rob as a batch of select-one questions, not one at a time.
+
+1. **One curated wave?** Merge the 10 small curated waves into `spike-curated` (keep `spike-osm` apart: the osm
+   workflow rewrites its seed and reruns it). Ids and keywords don't change; wave names only appear in docs. Costs one
+   rerun and a tag run of ~250 datasets (pennies). Then the register is built by that wave's run.
+2. **Make Tobler's 22 crawled sources curated?** 22 of the 114 atlas ids in Tobler's checks are crawled datasets, whose
+   ids can change on a regroup or drop on retirement (cables, wind leases, pipelines, MPAs, US critical habitat,
+   faults...). Proposal: curated records pinned to the ids Tobler already uses.
 
 ## Ideas (not in the queue yet)
 
