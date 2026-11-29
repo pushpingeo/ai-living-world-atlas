@@ -95,6 +95,12 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (29 Nov night, **answered: the replay gate's data gaps**, Tobler's request of 29 Nov evening) No field or tool
+  change. Line-by-line answer in `docs/gate-gaps-reply-2026-11-29.md`: ids for what's in the index now (landscape
+  character, local nature reserves, conservation areas in England and Wales, national trails), what needs curating or
+  hosting, and what isn't published (rights of way nationally, low flying, military and aerodrome safeguarding). The
+  OpenStreetMap kinds: please don't add them to `catalogue/osm-snapshot.json` until the groups are agreed (paths and
+  woodland may want their own groups). Four calls are with Rob.
 - (29 Nov night, **done in code: `get_dataset` in the contract, and `details.native_crs`**, Tobler's request of 29 Nov
   afternoon) Additive. `get_dataset` and the fields Tobler's data pack reads are listed under "Tools and fields" above.
   `native_crs` is new, inside each endpoint's `details` (no Worker change). **When:** crawled layers get it at the next

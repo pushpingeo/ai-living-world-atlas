@@ -184,6 +184,9 @@ In order. Pick from the top unless Rob says otherwise.
    - ~~A refresh rule~~ built 29 Nov: `curated-refresh` (see "Components"). Baseline on results/curated-refresh.
      Left: the EEA's six endpoints time out for it (even at 120 s); compare with what the sweep gets from them.
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
+3a. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local
+   Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
+   national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
 4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
    registry stage 2 (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
    contract note and one full reload. GIBS descriptions via CMR first. Curated records should lead their concept
@@ -208,8 +211,11 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-None open (one curated wave and curating Tobler's 22 sources: yes, 29 Nov). Put new ones to Rob as a batch of select-one
-questions, not one at a time.
+From the gate's data gaps (29 Nov night; `docs/gate-gaps-reply-2026-11-29.md`, "Calls for Rob"): (1) use the Spatial
+Hub key for Scotland-wide Conservation Areas, Green Belt, Core Paths and Local Nature Conservation Sites; (2) host
+Planning Data's England green belt and conservation areas; (3) a UK OSM dry build now to measure the five new kinds, or
+wait for 1 Feb; (4) Scotland's 1:250k soil map as a coarse peat source, or peat stays "not checked" there. Put new
+ones to Rob as a batch of select-one questions, not one at a time.
 
 ## Ideas (not in the queue yet)
 
