@@ -80,6 +80,7 @@ back on `results/*` branches.
 | `deploy-mcp` | automatic | Incremental D1 load by row hash (`results/mcp-deploy`), ~4 MB pieces, then a smoke test |
 | `osm` | `runs/osm.env`; quarterly per `runs/osm-quarterly.env` | The hosted OSM copy (below). Also REST dispatch with `market` and `publish` |
 | `files` | `runs/files.env`; monthly on the 3rd via `runs/files-monthly.env` | Hosted downloads (`vocab/files/*.yaml`); publishes its own refreshes |
+| `curated-refresh` | `runs/curated-refresh.env`; quarterly, 15 Feb/May/Aug/Nov | Re-reads every curated endpoint's count, fields, geometry and licence text; results on `results/curated-refresh`. `ONLY=` for a trial (not published) |
 | `mcp-check` / `mcp-ask` | `runs/mcp-check.env` / `runs/mcp-ask.jsonl` | Live test of the three tools Tobler uses / quick live MCP calls (results on `results/mcp-ask`) |
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
 
@@ -176,8 +177,7 @@ In order. Pick from the top unless Rob says otherwise.
      mcp-tools.md (Round 5 PDAs are view only; UNEP-WCMC's three are non-commercial).
    - Repoint the CDDA record to EEA's current public release (23; today 18 and 21, small-scale viewing layer), after
      the merged run. Check the new service from the runners first (probe).
-   - A refresh rule: a quarterly job that re-reads each curated layer's count, fields and licence text and reports the
-     differences (the sweep only checks they answer). "Last licence read" for the register comes with it.
+   - ~~A refresh rule~~ built 29 Nov: `curated-refresh` (see "Components"). Baseline on results/curated-refresh.
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
 4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
    registry stage 2 (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
@@ -255,6 +255,15 @@ problem doesn't make every night red); OSM lifecycle rule under 200 days, a mani
 170; a monthly-refreshed file over 38 days old; the nightly re-tag batch erroring (`RETAG_FAILED`). Notes only:
 services cut at the time limit, a night with 1,000+ retirements, an unreadable manifest or lifecycle rule. Thresholds
 are constants at the top of watch.py.
+
+**Curated refresh** (`atlas/curated_refresh.py`, `tests/test_curated_refresh.py`; 29 Nov). Quarterly. Reads each curated
+endpoint (ArcGIS layer JSON and a count query, the ArcGIS Online item's licence when on arcgis.com; WFS capabilities,
+DescribeFeatureType and resultType=hits; WMS/WMTS/WCS capabilities; OGC API collection, queryables, numberMatched).
+Landing pages, downloads, APIs, hosted files and robots.txt-barred hosts (FEMA, TCEQ, World Bank) aren't read. Compares
+with the last snapshot; fails the run on a field gone, a count to zero, a geometry change or a licence text change (the
+new snapshot is published first, so an alert fires once). A failed read keeps the last licence reading. Read a licence
+change by hand and update `vocab/licence_overrides.yaml` if the terms changed. The register's `licence_read` comes from
+its snapshot; watch.py fails the sweep if the last refresh is over 100 days old.
 
 **Dead man's switch** (healthchecks.io, 29 Nov). The sweep's "Ping the dead man's switch" step pings the URL in the
 `HEALTHCHECKS_PING_URL` secret when it published the state, and `<url>/fail` when it didn't; never the URL in the log.

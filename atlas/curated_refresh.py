@@ -79,12 +79,13 @@ class Robots(Exception):
 class Reader:
     """One client, with service-level documents (capabilities, ArcGIS service JSON, portal items) fetched once."""
 
-    def __init__(self, c: Client):
+    def __init__(self, c: Client, retries: int = 1):
         self.c = c
+        self.retries = retries
         self.cache: dict[str, asyncio.Task] = {}
 
     async def _get(self, url: str):
-        r = await self.c.get(url, retries=1)
+        r = await self.c.get(url, retries=self.retries)
         if r.status == 0 and "robots" in r.error.lower():
             raise Robots(r.error)
         if not r.ok:
@@ -236,7 +237,8 @@ def wfs_fields(xsd: bytes) -> dict:
     return out
 
 
-SECOND_LOOK_TIMEOUT = 120  # seconds: some hosts (the EEA's bio.discomap) answer slowly but do answer
+SECOND_LOOK_TIMEOUT = 120  # seconds a request: some hosts (the EEA's bio.discomap) answer slowly but do answer
+SECOND_LOOK_BUDGET = 600   # seconds for the whole second look; endpoints not done by then keep their first failure
 
 
 async def read_all(eps: list[dict]) -> list[dict]:
@@ -245,12 +247,19 @@ async def read_all(eps: list[dict]) -> list[dict]:
         results = list(await asyncio.gather(*(rd.read(e) for e in eps)))
     again = [i for i, r in enumerate(results) if r.get("read") == "fail"]
     if again:  # a second, slower look, one request per host at a time, as the sweep does
-        async with Client(total=4, per_host=1, timeout=SECOND_LOOK_TIMEOUT) as c:
-            rd = Reader(c)
-            for i, r in zip(again, await asyncio.gather(*(rd.read(eps[i]) for i in again))):
-                if r.get("read") != "fail":
-                    r["second_look"] = True
-                results[i] = r
+        async with Client(total=8, per_host=2, timeout=SECOND_LOOK_TIMEOUT) as c:
+            rd = Reader(c, retries=0)
+            tasks = {i: asyncio.ensure_future(rd.read(eps[i])) for i in again}
+            done, pending = await asyncio.wait(tasks.values(), timeout=SECOND_LOOK_BUDGET)
+            for p in pending:
+                p.cancel()
+            for i, task in tasks.items():
+                if task in done and task.result().get("read") != "fail":
+                    results[i] = task.result() | {"second_look": True}
+                elif task in done:
+                    results[i] = task.result()
+                else:
+                    results[i] = results[i] | {"error": results[i].get("error", "") + " (second look not finished)"}
     return results
 
 

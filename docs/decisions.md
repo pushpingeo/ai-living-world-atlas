@@ -1115,6 +1115,29 @@ as open.
   simulated against the 22 seed records (13 matched, as meant); the seed builds all 35 endpoint layers with the new
   fields. Not tested: a publish with the rules (tonight's pages run), the merged run.
 
+## 2026-11-29 (afternoon): a quarterly refresh of the curated records
+
+Queue item 3's refresh rule (Rob's go, 29 Nov). The sweep asks every night whether a curated layer answers; nothing read
+what it says, so a renamed field, an emptied layer or a changed licence would only show as a bad Tobler result.
+- `atlas/curated_refresh.py` reads count, fields, geometry type and licence text for every curated endpoint, keyed
+  `<seed id>:<n>` (the curated layer names), so it needs only the seeds, not the published index. Diff with the last
+  snapshot. **Alerts** (the run fails, GitHub emails Rob): a field gone, a count fallen to zero, a geometry type changed,
+  a licence text changed. Notes: new fields, type changes, count changes (25%+ listed apart), a layer no longer listed,
+  a licence no longer given, failed reads. Licence text is compared after stripping HTML and whitespace, so a portal
+  reformatting doesn't read as a change; a failed read carries the last reading forward.
+- Why quarterly: licences and schemas change slowly, and a quarter is how often the OSM copy is rebuilt too. The 15th
+  keeps clear of the OSM builds (1st-4th) and the files refresh (3rd).
+- Why fail on those four only: each would make a Tobler check wrong or unlawful without anything else noticing. A count
+  change is normal (registers grow), so it's a note.
+- Also: `curated_register --refresh` adds `licence_read`; spike.yml passes the snapshot for the curated wave; watch.py
+  fails the sweep if the last refresh is over 100 days old (a missed quarter shows within a week).
+- First run 29 Nov (baseline): 460 endpoints, 181 read, 258 not read (191 landing pages, APIs, hosted files), 21
+  failed: Victoria EPA's WFS (504, known), the EEA's bio.discomap (timeouts at 40 s), and robots.txt refusals (FEMA,
+  TCEQ, World Bank ship density). Fixed after: robots refusals count as not read, and failed reads get a second look at
+  120 s, one request per host, as the sweep does.
+- Tested: 65 tests (10 new for the rules, 1 for watch); local runs against the hosts the workspace reaches; two live runs
+  in Actions (the second compares against the first).
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.
