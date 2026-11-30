@@ -38,7 +38,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
 2. **Curated records**: ~250 hand-picked records on each body's own service (UK packs, US/NL/AU pollution, screening
    zones, values). Fixed ids; what Tobler's checks point at.
-3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI) the atlas serves itself.
+3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
 
 ## Where things live
 
@@ -148,8 +148,8 @@ In order. Pick from the top unless Rob says otherwise.
 1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). First run 30 Nov
    caught a real bug (the re-tag crash, fixed). Left to do:
    - **Dead man's switch** (Rob chose healthchecks.io, 29 Nov): the sweep's ping step is in place and does nothing
-     until the `HEALTHCHECKS_PING_URL` secret is set. Rob set it on 29 Nov 08:57 (the workspace can't read secrets
-     to confirm). First ping: the 30 Nov sweep.
+     until the `HEALTHCHECKS_PING_URL` secret is set. On 30 Nov it reached the step empty ("not pinging"), so it
+     isn't saved under that name; Rob is re-saving it (30 Nov). Check the 1 Dec log.
    - `osm.yml` still hides two failures with `|| true` (record.py, line 261; saving the kept plan, line 268). Quarterly,
      so low risk; fix at the next osm change and make the publish report say if either failed.
    - Then **a week or two unattended**, watching; that blocks new waves, not the items below.
@@ -300,7 +300,8 @@ workflow fills it from that secret at download time (Rob's Spatial Hub API key, 
 for downloads only, never for Tobler's live requests, and never write the filled-in URL anywhere). To add another secret,
 add it to the step's `env` and to the fill pattern in files.yml. To refresh GEM: put the file in a folder,
 update `source`/`release`/`citation`, `python -m atlas.files --source-dir DIR vocab/files/<id>.yaml`, bump
-`runs/spike-files.env`. Keep-lists drop personal fields. `FULL ` probe lines keep a small download whole; never on files
+`runs/spike-files.env`. Keep-lists (`columns`) drop personal fields: a new source goes out first with safe fields only,
+and the run log's "source fields" lines (names, never values) show what else it has before choosing. `FULL ` probe lines keep a small download whole; never on files
 with personal data. NPI updates yearly (by 31 March): refresh each April.
 
 **OSM copy** (`osm/`; design in the project doc `claude/osm-copy-design.md`). The atlas owns the bucket, build, refresh,
