@@ -1182,6 +1182,55 @@ Runnymede's layers were typed `public-body`. Audit of the published index: 710 c
 - Not done: measuring the true extent of these (ArcGIS `returnExtentOnly`, as the spike does for flagged layers); the
   next crawl of each wave would. Tobler's own check (one feature at the site before offering) stays the real guard.
 
+## 2026-11-30 (morning): the first watched sweep, seventeen Spatial Hub layers, and the trusted rule
+
+**The 30 Nov sweep** (the first with `atlas/watch.py`) failed on one rule: the nightly re-tag of 18 changed datasets
+crashed (`TypeError: 'float' object is not subscriptable`). A blank text column comes back from parquet as NaN, a float
+that counts as true, so `(v or "")[:1500]` in `tagging.describe` broke. Fixed with a NaN-safe `txt()`, test
+`tests/test_tagging_describe.py`. The 18 keep their old tags until their text next changes (the list wasn't kept).
+Everything else was clean: resolving 98.4% (from 97.9%), curated not answering down from 10 to 4 (the four terrain WCSs
+read ok, so the 29 Nov matching fix took; Victoria answered), and the 4 left are the landing pages the merged curated
+run repoints. **healthchecks.io was not pinged**: the log shows `HEALTHCHECKS_PING_URL` reached the step empty, so the
+secret isn't saved under that name. Rob is re-saving it (30 Nov).
+
+**Credits** after the morning publish: Hutton LCA names the dataset; Local Landscape Areas carry the OGL line. Both ok.
+
+**Spatial Hub: seventeen more Scotland-wide layers hosted** (Rob, 30 Nov: use the key for any Spatial Hub data types
+needed). The Spatial Hub's catalogue API needs no key (probe rounds 63-64): every layer checked is OGL "Open" except
+Wind Turbines and Historic Environment Records ("Restricted"), which stay out. Same route as Local Landscape Areas.
+- Four from the gate's call 1: conservation areas (681, all 32 councils + Cairngorms), green belt (113, 20 councils),
+  core paths (36,478, all 32 + both parks), local nature conservation sites (3,261, 28 councils).
+- Thirteen from Rob's four groups: AQMAs, contaminated land (Part IIA determined), smoke control areas, TPO points and
+  areas, Article 4 directions, vacant and derelict land, housing and employment land supply, town centres, country
+  parks, renewable energy sites (points and areas). Ids and coverage in `docs/mcp-tools.md` (30 Nov).
+- **A files run publishes as soon as it converts**, so a new source with unknown fields went out first with only the
+  standard Spatial Hub fields, and the files workflow now logs each GeoJSON source's field names (names, never values).
+  From that list: vacant and derelict land's `owner_1`, `owner_2` and `address` are left out (could name private
+  owners); TPO free-text `notes` left out. Nothing personal was published at any point.
+- Coverage notes name the councils missing, so Tobler says "not checked" for them. Some lists are short by nature
+  (AQMAs 7 councils, contaminated land 8), but the layer can't confirm the rest have none: e.g. West Lothian has no
+  AQMA in the layer, though Linlithgow has had one since 2016, as far as we know. Housing and employment land publish only site references.
+- All seventeen are in the monthly refresh (3rd). Tagged with the files tag run (under a cent each time).
+
+**AU OSM dry build** (Rob's go, 27 Nov; started 05:45, no other Geofabrik builds that day). Attempt 1 built 11 of 14:
+ACT, New South Wales and Victoria were refused on all three tries (one shard). Peak memory 793 MB (Western Australia).
+A second attempt of that shard started on its own at 06:52.
+
+**Ranking, first half: the automatic trusted rule** (`atlas/trust.py`, `tests/test_trust.py`; not wired into the
+publish yet). Rules in order: curated; registry; Esri copy (a Living Atlas item on an ArcGIS Online organisation; one
+pointing at the publisher's own server is not a copy); auto (a government, public-body or international publisher on a
+host or organisation that serves only such publishers, 95%+ of the datasets whose type we know, and no Esri copies);
+none. Hosts are judged as a whole government host or else by registered domain, so shared state domains (hessen.de,
+bc.ca) count and contractors' mixed servers, generic arcgis.com and cloud buckets don't. Two earlier tries were wrong:
+"one publisher owns the host" failed every shared government domain; counting unknown-type publishers against a host
+failed Saskatchewan. On the published index: 88% trusted; untrusted are copies (3,720), businesses, universities, NGOs,
+unknown publishers and mixed hosts. So `trusted` is mostly a filter; the lift in ranking has to come from curated first
+and best in class. **Best in class**: `vocab/best_in_class.yaml` now names each body's own hosts and organisations, picked
+by hand from the index (name matching was too loose: "EPA" found Illinois EPA and Naturvårdsverket; "DCCEEW" found NSW's
+department). 16,215 datasets from 36 of the 44 bodies; thin: EPA (10), Copernicus (3), GEBCO (6); none yet: GBIF,
+Overture, KNMI, TNO/NLOG, Bureau of Meteorology, DCCEEW, Ordnance Survey's own hosts, USFWS's own. Planned contract note
+added (`docs/mcp-tools.md`, 30 Nov). Rob chose ranking as the next build (30 Nov).
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

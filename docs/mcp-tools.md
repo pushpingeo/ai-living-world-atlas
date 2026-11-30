@@ -95,6 +95,39 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (30 Nov, **planned, not live: the ranking release**, handover queue item 4) One release, one full D1 reload, after
+  the merged curated run. **Additive fields** on `find_datasets` and `get_dataset`: `trust` (`curated`, `registry`,
+  `auto`, `copy`, `none`), `trusted` (bool), `best_in_class` (the body's name or null), `publisher_id`, `hosted_by`,
+  `licence_class` (`open`, `open-inferred`, `esri-mla`, `restricted`, `stated`, `unknown`). **New inputs**:
+  `trusted_only`, `exclude_licence_class`. **Ranking**: curated records first for their concepts, then best-in-class,
+  then a small boost for trusted. **One change to an existing field**: `publisher` shows the registry name where one
+  matches, with the crawled credit kept as `publisher_credit` (545 datasets today: BGS, NSTA, Ordnance Survey and
+  the three Rob ticked). The rule is in `atlas/trust.py`; on today's index 88% of datasets come out trusted (copies,
+  businesses, universities, NGOs and mixed hosts don't) and 16,215 are best in class. Tobler: nothing to do until
+  this entry says live; say here if any of it doesn't suit.
+- (30 Nov, **done: thirteen more Scotland-wide Spatial Hub layers hosted**, Rob's yes 30 Nov) Additive, same pattern as
+  the four below (OGL v3, monthly, `details.completeness_note` names the councils missing: report those as "not
+  checked"). Owner names and addresses (vacant and derelict land) and TPO free-text notes are left out.
+
+  | Record | Id | Features | Councils |
+  |---|---|---|---|
+  | Air Quality Management Areas | `cf12888a4f25ca7d` | 11 | 7 of 32 |
+  | Contaminated Land (Part IIA determined) | `da3c5447d0749e3b` | 38 | 8 of 32 |
+  | Smoke Control Areas | `dabb0a38f36f56a7` | 178 | 18 of 32 |
+  | Tree Preservation Orders: points | `41d27db2068fda92` | 6,247 | 4 of 32 |
+  | Tree Preservation Orders: areas | `f3f9740986ab62e9` | 4,936 | 28 of 32 |
+  | Article 4 Directions | `3d237571f19d2882` | 596 | 17 of 32 |
+  | Vacant and Derelict Land | `762423cd01cc073f` | 3,091 | 32 of 32 |
+  | Housing Land Supply | `20e9a146db36bebb` | 6,166 | 32 of 32 |
+  | Employment Land Supply | `0e76443aabae7a21` | 1,927 | 28 of 32 |
+  | Town Centres | `084825ea893cf6a7` | 414 | 29 of 32 |
+  | Country Parks | `fda75efa872b6134` | 52 | 20 of 32 |
+  | Renewable Energy Sites: points | `4c700e0e6329abae` | 9,338 | 12 of 32 |
+  | Renewable Energy Sites: areas | `9c500e49227bd21f` | 1,015 | 6 of 32 |
+
+  Housing and employment land supply publish only site references on the Spatial Hub (no capacity or status).
+  Renewable energy sites come from council planning records only, so Energy Consents Unit schemes may be missing; for
+  operating sites the OSM copy's power kinds are the better source (the UK's REPD isn't in the atlas yet).
 - (30 Nov, **done: four Scotland-wide Spatial Hub layers hosted**, call 1 of the gate-gaps reply; Rob's yes 30 Nov)
   Additive. Hosted files like Local Landscape Areas (`fetch_features` on the tiles; OGL v3; refreshed monthly on the
   3rd). `details.nation` is Scotland; `completeness` and `completeness_note` name the councils missing, which Tobler

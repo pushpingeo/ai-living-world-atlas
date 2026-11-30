@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (29 Nov 2026)
+# AI Living World Atlas: handover (30 Nov 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/mcp-tools.md` if the work touches what Tobler reads. History and
 reasons are in `docs/decisions.md` (newest at the bottom); the run-by-run notes that used to live here are at its end,
@@ -105,7 +105,7 @@ back on `results/*` branches.
 - `constraints.txt` pins every Python package (3.12; `PIP_CONSTRAINT` in every workflow). wrangler `4.169.0`. A new
   package installs unpinned until added there.
 
-## Current state (29 Nov)
+## Current state (30 Nov)
 
 | Wave | Datasets | Passing | Notes |
 |---|---|---|---|
@@ -118,40 +118,35 @@ back on `results/*` branches.
 | `spike-fill` | 5.1k | 463 | Best-in-class fill (NASA, USGS, Met Office...); last in publish order |
 | `spike-emodnet` | 4.2k | 2.5k | First of the crawled waves in publish order |
 | Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2 |
-| `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, Scotland's Local Landscape Areas (690; 26 of 32 councils) |
+| `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, and 18 Scotland-wide Spatial Hub layers (Local Landscape Areas, conservation areas, green belt, core paths, LNCS, AQMAs, contaminated land, smoke control, TPOs, Article 4, vacant and derelict, housing and employment land, town centres, country parks, renewable energy sites; ids in mcp-tools.md) |
 
-- Tagging spend to date **$30.28**; about $0.09 per 1,000 datasets at batch rates.
+- Tagging spend to date **$30.28** (30 Nov's file tags under a cent); about $0.09 per 1,000 datasets at batch rates.
 - OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call). AU not built.
-  US on hold (Rob).
-- Liveness: 577k endpoints; resolving 97.9% on 28 Nov (99.4% on 24 Nov), expected to recover now shared ArcGIS Online
-  hosts are judged per organisation. Nothing has retired yet.
+  US on hold (Rob). AU dry build 30 Nov: 11 of 14 on attempt 1 (ACT, NSW, Victoria refused); attempt 2 of that shard ran on its own.
+- Liveness: 578k endpoints; resolving 98.4% on 30 Nov (97.9% on 28 Nov). Nothing has retired yet. Curated not
+  answering: 4, all landing pages the merged curated run repoints.
 - Record ids, keywords and fields for every curated record: `docs/mcp-tools.md`.
 
 ## Due
 
 | When | Check |
 |---|---|
-| 30 Nov | Curated "not answering" down from 10 to about 6 (the four landing pages clear when the merged wave publishes them, leaving only Victoria): the four terrain WCSs (Spain, Norway, NRW, Canada) should read ok after the name-matching fix (decisions.md, 29 Nov afternoon). If they still read "missing", the fix didn't take |
-| 1 Dec | Victoria EPA priority sites WFS (504 on 29 Nov): if still failing, look at the host |
-| 30 Nov | The first sweep with `atlas/watch.py`: REPORT.md opens with "## Checks". Resolving back near 99%; services2.arcgis.com failing count falling. A missed night, a resolving drop or a new curated failure now fails the run (GitHub emails Rob) |
-| 30 Nov | healthchecks.io shows the `atlas sweep` check green after tonight's sweep; the log's ping step says "pinged (ok)". If it says "not pinging", the secret's name is wrong |
-| 30 Nov | After tonight's publish: Hutton LCA's credit names the dataset, and the Local Landscape Areas record carries its OGL credit (`get_dataset 339b7b656d0df917`, `23e9f9f5e575b7f3`) |
-| 30 Nov | After tonight's publish: EMODnet's WDPA layer (`get_dataset 154dfce48e32f9ee`) reads not open, and the Natura 2000 SAC/SPA and CDDA records read CC BY 4.0 (licence rules of 29 Nov 14:00) |
-| 30 Nov | After tonight's publish: `get_dataset` on a crawled ArcGIS layer shows `details.native_crs` (e.g. a GB council layer: "EPSG:27700"); WMS endpoints have none. Curated records get it with the merged run |
-| 30 Nov 06:15 | AU OSM dry build (Rob's go, 27 Nov). Check the plan line, memory, refusals |
-| 30 Nov | UK `2026-11-29`: range reads done (probe round 61). Still to do: a B-road count |
-| ~2 Dec | **Run spike-curated** if the 30 Nov and 1 Dec sweeps are clean (queue item 3 has the steps) |
+| 1 Dec | Sweep log: the ping step says "pinged (ok)" (Rob re-saving `HEALTHCHECKS_PING_URL`, 30 Nov; on 30 Nov it arrived empty). healthchecks.io shows `atlas sweep` green. REPORT.md "## Checks": no re-tag failure (fixed 30 Nov) |
+| 1 Dec | Victoria EPA priority sites WFS answered on 30 Nov; confirm it stays off the curated list |
+| 1 Dec | AU OSM dry build: read results/osm report-au.json after attempt 2 (14 of 14?). Then Rob's call on an AU publish, a day apart from other builds |
+| 1 Dec morning | **Run spike-curated** if the 1 Dec sweep is clean (Rob, 30 Nov: after that sweep). Queue item 3 has the steps |
+| 1 Dec | UK `2026-11-29`: a B-road count (range reads done in probe round 61) |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
-| 3 Dec | First monthly files refresh (EA files, NSIP, and Scotland's Local Landscape Areas through the `SCOT_DATA_HUB` secret). watch.py fails the sweep if any is still over 38 days old, so a missed refresh shows by ~1 Jan at the latest; look on 3 Dec anyway, as it's the first |
+| 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
-| 15 Feb 2027 | First scheduled curated refresh: REPORT.md on results/curated-refresh. Expect count notes on the live storm-overflow layers; any alert needs reading |
-| 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added). Next run of `runs/osm.env`: fix its comment, which still names osm-weekly.env |
+| 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added) |
 
 ## The queue
 
 In order. Pick from the top unless Rob says otherwise.
 
-1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). Left to do:
+1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). First run 30 Nov
+   caught a real bug (the re-tag crash, fixed). Left to do:
    - **Dead man's switch** (Rob chose healthchecks.io, 29 Nov): the sweep's ping step is in place and does nothing
      until the `HEALTHCHECKS_PING_URL` secret is set. Rob set it on 29 Nov 08:57 (the workspace can't read secrets
      to confirm). First ping: the 30 Nov sweep.
@@ -164,7 +159,7 @@ In order. Pick from the top unless Rob says otherwise.
    (`atlas/curated_register.py`), carry-forward (`atlas.spike.carry_curated`), the 22 Tobler sources
    (`vocab/seeds/tobler-sources.yaml`, ids pinned), four landing pages repointed, spike.yml ready (`PREVIOUS`, register
    step). Left, in order:
-   - **The merged run, ~2 Dec, after two clean sweeps.** Create `runs/spike-curated.env` (pushing it starts the run):
+   - **The merged run, 1 Dec morning if that night's sweep is clean (Rob, 30 Nov).** Create `runs/spike-curated.env` (pushing it starts the run):
      `NAME=curated`, `COUNTRIES=`, `SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml
      vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml
      vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml
@@ -187,7 +182,14 @@ In order. Pick from the top unless Rob says otherwise.
 3a. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local
    Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
    national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
-4. **Ranking**: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
+4. **Ranking** (Rob's pick for the next build, 30 Nov). Built 30 Nov, offline: `atlas/trust.py` (automatic trusted
+   rule and best-in-class matching; `tests/test_trust.py`; `python -m atlas.trust /tmp/pub/datasets.parquet` prints the
+   counts) and `vocab/best_in_class.yaml` with each body's hosts and organisations. Planned contract note in
+   `docs/mcp-tools.md` (30 Nov). Left: licence classes (`docs/trusted-services-design.md` (d)); wire trust and licence
+   class into combine.py and api_data (new D1 columns: full reload, after the curated run); the Worker's ranking
+   (curated first for their concepts, then best in class, then the trusted boost), `trusted_only`,
+   `exclude_licence_class`; check the three cases below with `debug: true`; mark the contract note live. Original
+   item: the automatic trusted rule, `best_in_class` boost and flag (`vocab/best_in_class.yaml`), and publisher
    registry stage 2, and **lookup by service address** (Tobler, 26 Nov: `find_datasets({url})` or `get_dataset` by
    address, service or layer, with or without the layer number; needs an address table in D1) (`publisher_id`, `trusted`, `hosted_by`, `publisher_credit`, `trusted_only`, licence classes) in one
    contract note and one full reload. GIBS descriptions via CMR first. Curated records should lead their concept
@@ -212,11 +214,8 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-From the gate's data gaps (29 Nov night; `docs/gate-gaps-reply-2026-11-29.md`, "Calls for Rob"): (1) use the Spatial
-Hub key for Scotland-wide Conservation Areas, Green Belt, Core Paths and Local Nature Conservation Sites; (2) host
-Planning Data's England green belt and conservation areas; (3) a UK OSM dry build now to measure the five new kinds, or
-wait for 1 Feb; (4) Scotland's 1:250k soil map as a coarse peat source, or peat stays "not checked" there. Put new
-ones to Rob as a batch of select-one questions, not one at a time.
+None open. Answered 30 Nov: re-save the healthchecks secret (Rob); curated run after the 1 Dec sweep; all four
+groups of extra Spatial Hub layers (done); ranking next. Put new ones to Rob as a batch of select-one questions.
 
 ## Ideas (not in the queue yet)
 
