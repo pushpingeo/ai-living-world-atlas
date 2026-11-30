@@ -1,62 +1,44 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 67 (30 Nov): Netherlands data pack for Tobler's constraints screen. Box queries near 51.75 N, 4.33 E
-# (Zuid-Beijerland, Hoeksche Waard), and EEA Natura 2000 / CDDA small box vs large box timings.
-# -- biodiversity (1-19)
-https://api.pdok.nl/rvo/natura2000/ogc/v1/collections/natura2000/items?f=json&limit=50&bbox=4.28,51.72,4.38,51.78
-https://ogc-geoservices.bij12.nl/geoserver/IMNa_IKN/wfs?service=WFS&version=2.0.0&request=GetCapabilities
-https://ogc-geoservices.bij12.nl/geoserver/IMNa_IKN/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IMNa_IKN:natuur_netwerk_nederland&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://ogc-geoservices.bij12.nl/geoserver/IMNa_IKN/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IMNa_IKN:leefgebied_weidevogels&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://ogc-geoservices.bij12.nl/geoserver/IMNa_IKN/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IMNa_IKN:ganzenrustgebied&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://ogc-geoservices.bij12.nl/geoserver/IMNa_IKN/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IMNa_IKN:nationaal_landschap&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://connect.aerius.nl/opendata/wfs?service=WFS&request=GetCapabilities
-https://connect.aerius.nl/opendata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=depositions:depositions&count=5&outputFormat=application/json&bbox=78494,415166,85496,421740,urn:ogc:def:crs:EPSG::28992
-https://data.rivm.nl/geo/gdn/wms?service=WMS&request=GetCapabilities
-https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:natura2000areas&count=50&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:natura2000areas&count=500&outputFormat=application/json&srsName=EPSG:4326&bbox=51.4,3.7,52.1,5.0,urn:ogc:def:crs:EPSG::4326
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1?f=json
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1/query?geometry=%7B%22xmin%22%3A4.28%2C%22ymin%22%3A51.72%2C%22xmax%22%3A4.38%2C%22ymax%22%3A51.78%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1/query?geometry=%7B%22xmin%22%3A3.7%2C%22ymin%22%3A51.4%2C%22xmax%22%3A5.0%2C%22ymax%22%3A52.1%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/1/query?geometry=%7B%22xmin%22%3A4.28%2C%22ymin%22%3A51.72%2C%22xmax%22%3A4.38%2C%22ymax%22%3A51.78%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=true&outSR=4326
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000Sites/MapServer/0/query?geometry=%7B%22xmin%22%3A4.28%2C%22ymin%22%3A51.72%2C%22xmax%22%3A4.38%2C%22ymax%22%3A51.78%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1/query?geometry=%7B%22xmin%22%3A4.28%2C%22ymin%22%3A51.72%2C%22xmax%22%3A4.38%2C%22ymax%22%3A51.78%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/CDDAv21_Dyna_LAEA/MapServer/1/query?geometry=%7B%22xmin%22%3A3.7%2C%22ymin%22%3A51.4%2C%22xmax%22%3A5.0%2C%22ymax%22%3A52.1%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-https://bio.discomap.eea.europa.eu/arcgis/rest/services/ProtectedSites/Natura2000SitesCache/MapServer/1/query?geometry=%7B%22xmin%22%3A4.28%2C%22ymin%22%3A51.72%2C%22xmax%22%3A4.38%2C%22ymax%22%3A51.78%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json&returnGeometry=false
-# -- water (20-31)
-https://api.pdok.nl/rws/overstromingen-risicogebied/ogc/v2/collections/risk_zone/items?f=json&limit=20&bbox=4.28,51.72,4.38,51.78
-https://api.pdok.nl/rws/overstromingen-gevarengebied/ogc/v1/collections?f=json
-https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities
-https://geo.rijkswaterstaat.nl/services/ogc/wvp/ows/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=wvp:dijktrajecten&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1/collections?f=json
-https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1/collections/beschermingszone/items?f=json&limit=20&bbox=4.28,51.72,4.38,51.78
-https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1/collections/waterstaatswerkwaterkering/items?f=json&limit=20&bbox=4.28,51.72,4.38,51.78
-https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1/collections/waterkering/items?f=json&limit=20&bbox=4.28,51.72,4.38,51.78
-https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows?service=WFS&request=GetCapabilities&version=2.0.0
-https://geodata.zuid-holland.nl/geoserver/water/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=water:BESCHERMINGSGEBIED_GRONDWATER&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://service.pdok.nl/provincies/grondwaterbeschermingsgebieden/atom/index.xml
-https://service.pdok.nl/provincies/grondwaterbeschermingsgebieden/wfs/v1_0?request=GetCapabilities&service=WFS
-# -- heritage (32-37)
-https://api.pdok.nl/rce/beschermde-gebieden-cultuurhistorie/ogc/v1/collections?f=json
-https://api.pdok.nl/rce/beschermde-gebieden-cultuurhistorie/ogc/v1/collections/rce_inspire_points/items?f=json&limit=50&bbox=4.28,51.72,4.38,51.78
-https://api.pdok.nl/rce/beschermde-gebieden-cultuurhistorie/ogc/v1/collections/rce_inspire_polygons/items?f=json&limit=50&bbox=4.28,51.72,4.38,51.78
-https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&request=GetCapabilities
-https://services.rce.geovoorziening.nl/ikaw/wfs?service=WFS&request=GetCapabilities
-https://services.rce.geovoorziening.nl/landschapsatlas/wfs?service=WFS&request=GetCapabilities
-# -- landscape (38-40)
-https://service.pdok.nl/provincies/provinciaal-landschapsbeleid/atom/index.xml
-https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
-https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetCapabilities
-# -- ground (41-44)
-https://api.pdok.nl/tno/bro-bodemkaart/ogc/v1/collections?f=json
-https://service.pdok.nl/tno/bro-bodemkaart/wfs/v1_0?request=GetCapabilities&service=WFS
-https://geodata.zuid-holland.nl/geoserver/bodem/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=bodem:BODEMKAART&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://api.pdok.nl/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections/pb_multipolygon/items?f=json&limit=20&bbox=4.28,51.72,4.38,51.78&grondslag_code=WBA
-# -- safety and assets (45-49)
-https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?f=json&limit=100&bbox=4.28,51.72,4.38,51.78
-https://data.rivm.nl/geo/nl/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nl:netkaart_actuele_versie_atlas_rivm&count=20&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetCapabilities
-https://api.pdok.nl/rws/productie-en-industrie-productie-installaties/ogc/v1/collections?f=json
-https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:RISICOGEBIEDEN_EXTERNE_VEILIGHEID&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
-# -- land use (50)
-https://api.pdok.nl/rvo/gewaspercelen/ogc/v1/collections/brpgewas/items?f=json&limit=50&bbox=4.28,51.72,4.38,51.78
+# round 68 (30 Nov): Netherlands data pack, second pass: flood maps (LIWO/ROR3), keringen, NNN and provincial layers
+# (Zuid-Holland), heritage WFS, national downloads (PDOK atom) that could be hosted. BIJ12 and EEA once more.
+# -- flood (1-8)
+https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t100_maximale_waterdiepte&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t1000_maximale_waterdiepte&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t10_overstroomde_gebieden&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:primaire_keringen&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:regionale_keringen&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://api.pdok.nl/rws/overstromingen-gevarengebied/ogc/v1/collections/hazard_area/items?f=json&limit=10&bbox=4.28,51.72,4.38,51.78
+https://api.pdok.nl/rws/overstromingen-risicogebied/ogc/v2/collections/risk_zone/items?f=json&limit=10&bbox=4.20,51.70,4.65,51.85
+https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rws_legger:primaire_waterkering_beschermingszone&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+# -- keringen, nature, landscape in Zuid-Holland (9-18)
+https://geo.rijkswaterstaat.nl/services/ogc/wvp/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=wvp:dijktrajecten&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.72,4.28,51.78,4.38,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landelijk_gebied:NNN&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landelijk_gebied:GANZENRUSTGEBIED&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:BELANGRIJK_EN_KANSRIJK_WEIDEVOGELGEBIED&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:GEBIED_MET_HOGE_OF_ZEER_HOGE_BEKENDE_ARCHEOLOGISCHE_WAARDE&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:GRONDWATERBESCHERMINGSGEBIED&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:STILTEGEBIED&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=energie:RV_ET_HOOGSPANNINGSLEIDINGEN_BOVENGRONDS_TENNET_2026_PZH_LIJN&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=energie:RV_ET_GAS_LEIDINGEN_GASUNIE_2024_LIJN&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:VEENWEIDEN&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+# -- national: RIVM, AERIUS, BIJ12, EEA (19-24)
+https://data.rivm.nl/geo/nl/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nl:netkaart_actuele_versie_atlas_rivm&count=10&outputFormat=application/json&srsName=EPSG:4326&bbox=51.70,4.20,51.85,4.65,urn:ogc:def:crs:EPSG::4326
+https://connect.aerius.nl/opendata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=base_geometries:relevant_habitats&count=5&outputFormat=application/json&bbox=78494,415166,85496,421740,urn:ogc:def:crs:EPSG::28992
+https://ogc-geoservices.bij12.nl/geoserver/ows?service=WFS&request=GetCapabilities
+https://ogc-geoservices.bij12.nl/
+https://bio.discomap.eea.europa.eu/arcgis/rest/services?f=json
+https://discomap.eea.europa.eu/arcgis/rest/services?f=json
+# -- heritage (25-28)
+https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rce:Townscapes&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.80,4.40,51.95,4.75,urn:ogc:def:crs:EPSG::4326
+https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rce:WorldHeritage&count=5&outputFormat=application/json&srsName=EPSG:4326&bbox=51.80,4.40,51.95,4.75,urn:ogc:def:crs:EPSG::4326
+https://services.rce.geovoorziening.nl/amk/wfs?service=WFS&request=GetCapabilities
+https://services.rce.geovoorziening.nl/ikaw/wms?service=WMS&request=GetCapabilities
+# -- national downloads that could be hosted (29-34)
+https://service.pdok.nl/provincies/grondwaterbeschermingsgebieden/atom/am-gwbg.xml
+https://service.pdok.nl/provincies/provinciaal-landschapsbeleid/atom/ps-nl.xml
+https://service.pdok.nl/provincies/natuurnetwerk-nederland/atom/index.xml
+https://service.pdok.nl/tno/bro-bodemkaart/atom/index.xml
+https://service.pdok.nl/provincies/stiltegebieden/atom/index.xml
+https://service.pdok.nl/provincies/aardkundige-waarden/atom/index.xml
