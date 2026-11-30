@@ -78,14 +78,22 @@ sources:
         newest: '2026-11-29T21:21:19Z'
       extracts: 14
       extracts_missing: []
-      extracts_carried: []
-      features:
-        buildings: 4151106
-        community: 19098
-        landuse: 107008
-        transport: 335468
-        utilities: 37397
-        water: 1060416
+      extracts_carried:
+      - act
+      - ashmore-cartier
+      - christmas-island
+      - cocos-islands
+      - coral-sea-islands
+      - heard-mcdonald
+      - new-south-wales
+      - norfolk-island
+      - northern-territory
+      - queensland
+      - south-australia
+      - tasmania
+      - victoria
+      - western-australia
+      features: {}
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
