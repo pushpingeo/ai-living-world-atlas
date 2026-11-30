@@ -1,3 +1,3 @@
-# 29 Nov night: one of Runnymede's layers carries the new flag
-{"label": "Runnymede conservation areas: too-big-local", "tool": "get_dataset", "args": {"id": "6f061be95e668621"}}
-{"label": "Linlithgow site box, text Runnymede: flagged in the list", "tool": "find_datasets", "args": {"bbox": [-3.612, 55.966, -3.588, 55.980], "text": "Air Quality Management Areas", "limit": 20}}
+# 30 Nov: credits after the morning publish (Hutton LCA names the dataset; Local Landscape Areas carry OGL)
+{"label": "Hutton LCA credit", "tool": "get_dataset", "args": {"id": "339b7b656d0df917"}}
+{"label": "Scotland Local Landscape Areas credit", "tool": "get_dataset", "args": {"id": "23e9f9f5e575b7f3"}}

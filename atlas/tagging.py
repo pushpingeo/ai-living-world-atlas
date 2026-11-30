@@ -63,12 +63,16 @@ TOOL = {
 def describe(ds: dict, fields: list[str] | None = None) -> str:
     """The evidence we show the model. Kept short: title, description, fields, publisher, shape."""
     def lst(v):
-        return [] if v is None else list(v)
+        return [] if v is None or (isinstance(v, float) and v != v) else list(v)
 
-    abstract = (ds.get("abstract") or "")[:1500]
+    def txt(v):
+        # Parquet hands a blank text column back as NaN (a float, and truthy), so `v or ""` isn't enough.
+        return "" if v is None or (isinstance(v, float) and v != v) else str(v)
+
+    abstract = txt(ds.get("abstract"))[:1500]
     f = ", ".join(x.split("|")[0] for x in (fields or [])[:40])
     return "\n".join(x for x in [
-        f"Title: {ds.get('title')}",
+        f"Title: {txt(ds.get('title'))}",
         f"Publisher: {ds.get('publisher')} ({ds.get('publisher_type')})",
         f"Service types: {', '.join(lst(ds.get('protocols')))}; role: {ds.get('role')}",
         f"Keywords: {', '.join(lst(ds.get('keywords'))[:20])}" if lst(ds.get("keywords")) else "",
