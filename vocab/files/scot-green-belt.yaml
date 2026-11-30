@@ -18,10 +18,21 @@ release: monthly download (source last updated 7 October 2026)
 simplify_deg: 0.00005
 tile_deg: 1
 data_date: download
+columns:
+- id
+- local_authority
+- policy
+- url
+- la_s_code
+- last_published_on
 endpoint_info:
+  name_field: local_authority
+  link_field: url
   nation: Scotland
   completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness_note: Green belt from 20 councils (113 areas, download of 30 Nov 2026). None from Angus, Dumfries and Galloway, Dundee City, East Ayrshire, Highland, Moray, Na h-Eileanan an Iar, North Ayrshire, Orkney Islands, Scottish Borders, Shetland Islands, South Ayrshire. Many of
+    these have no green belt in their plan, but the layer doesn't say which, so for those councils this is "not checked",
+    not "none". policy names the plan's policy; url links to it
 concepts_hint:
 - land-use-plan
 - uk-screening-pack

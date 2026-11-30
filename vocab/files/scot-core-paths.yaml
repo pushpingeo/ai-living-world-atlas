@@ -18,10 +18,22 @@ release: monthly download (source last updated 10 November 2026)
 simplify_deg: 0.00005
 tile_deg: 0.5
 data_date: download
+columns:
+- id
+- path_name
+- path_code
+- grade
+- notes
+- local_authority
+- la_s_code
+- last_published_on
 endpoint_info:
+  name_field: path_name
+  code_field: path_code
   nation: Scotland
-  completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness: complete
+  completeness_note: All 32 councils and both national parks (36,478 paths, download of 30 Nov 2026). Core paths are a
+    subset of where access rights apply, so none near a site doesn't mean no public access. Lines simplified to about 5 m
 concepts_hint:
 - active-travel
 - uk-screening-pack

@@ -18,10 +18,20 @@ release: monthly download (source last updated 26 October 2026)
 simplify_deg: 0.00005
 tile_deg: 1
 data_date: download
+columns:
+- id
+- site_name
+- type
+- local_authority
+- la_s_code
+- last_published_on
 endpoint_info:
+  name_field: site_name
   nation: Scotland
   completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness_note: 28 of 32 councils (3,261 sites, download of 30 Nov 2026). None from Fife, Highland, Na h-Eileanan an
+    Iar or South Lanarkshire, nor the Cairngorms National Park; for those this is "not checked", not "none". type says
+    whether a site is for biodiversity, geodiversity or both
 concepts_hint:
 - protected-area
 - uk-screening-pack

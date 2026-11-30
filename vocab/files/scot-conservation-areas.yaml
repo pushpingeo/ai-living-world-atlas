@@ -18,10 +18,18 @@ release: monthly download (source last updated 23 October 2026)
 simplify_deg: 0.00005
 tile_deg: 1
 data_date: download
+columns:
+- id
+- site_name
+- local_authority
+- la_s_code
+- last_published_on
 endpoint_info:
+  name_field: site_name
   nation: Scotland
-  completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness: complete
+  completeness_note: All 32 councils and the Cairngorms National Park (681 areas, download of 30 Nov 2026). Boundaries are
+    the councils' own digitising; for the legal boundary, check the council's designation map
 concepts_hint:
 - heritage-site
 - uk-screening-pack
