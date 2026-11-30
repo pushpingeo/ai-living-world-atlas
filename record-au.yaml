@@ -1,0 +1,371 @@
+# Written by osm/record.py after each OpenStreetMap copy build (.github/workflows/osm.yml): one record per market
+# copy the atlas hosts in the R2 bucket atlas-data. Don't edit by hand; change osm/record.py instead.
+defaults:
+  publisher_type: civil-society
+sources:
+- kind: record
+  id: osm-copy-au
+  title: 'OpenStreetMap copy for site checks: Australia (roads, rail, utilities, water, land use, community, buildings)'
+  publisher: OpenStreetMap contributors
+  publisher_type: civil-society
+  country: AU
+  abstract: 'A copy of the OpenStreetMap features that site screening asks about, for Australia, hosted by the atlas so checks
+    don''t depend on the public Overpass servers. Six files per Geofabrik extract, one per group: transport: main roads (motorway,
+    trunk, primary), railways and aerodromes; utilities: power lines, substations, pipelines and wind turbines; water: water
+    bodies (lakes, reservoirs, basins) and watercourses (rivers, streams, canals, ditches, drains); landuse: residential land;
+    community: schools, colleges and nurseries, and hospitals, clinics and care homes; buildings: every building. The tags
+    are the same ones Tobler''s Overpass queries use, so a lookup in the copy gives the same answer as a live query, as of
+    the copy''s data date. Areas are whole polygons, including multipolygon relations. Each file is FlatGeobuf with a packed
+    Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range requests, and GeoParquet 1.1 with a bbox
+    column for DuckDB or QGIS. Start from the manifest (this endpoint): it lists every extract with its bounding box, data
+    date and file paths (relative to the manifest), and the outline the copy covers, drawn about 1 km inside the extracts
+    so it never claims ground it doesn''t hold. Rebuilt every three months from Geofabrik. OpenStreetMap is mapped by volunteers:
+    coverage is good for roads, railways and power lines, and uneven for buildings and land use. A feature missing here may
+    exist on the ground.'
+  licence: Open Database License (ODbL) 1.0. © OpenStreetMap contributors (https://www.openstreetmap.org/copyright).
+  landing_page: https://www.openstreetmap.org/copyright
+  bbox:
+  - 72.0114
+  - -56.8523
+  - 168.3356
+  - -8.8526
+  concepts_hint:
+  - road
+  - rail
+  - port-airport
+  - power-line
+  - pipeline
+  - power-plant
+  - river
+  - settlement
+  - school
+  - health-facility
+  - building
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/osm/au.json
+    format: FlatGeobuf and GeoParquet, with a JSON manifest
+    info:
+      manifest: https://data.asktobler.com/osm/au.json
+      layout: '<market>.json is the manifest; files at <release>/<extract id>/<group>.fgb (and .parquet), relative to it.
+        Contract: docs/mcp-tools.md, Hosted OpenStreetMap copy.'
+      groups:
+        transport:
+        - main road
+        - b road
+        - railway
+        - aerodrome
+        utilities:
+        - power line
+        - substation
+        - pipeline
+        - wind turbine
+        water:
+        - water body
+        - watercourse
+        landuse:
+        - homes
+        community:
+        - school
+        - health care
+        buildings:
+        - building
+      release: '2026-11-30'
+      data_date: '2026-11-29'
+      data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
+      data_as_of:
+        oldest: '2026-11-29T21:21:19Z'
+        newest: '2026-11-29T21:21:19Z'
+      extracts: 11
+      extracts_missing:
+      - act
+      - new-south-wales
+      - victoria
+      extracts_carried: []
+      features:
+        buildings: 1792618
+        community: 7553
+        landuse: 53972
+        transport: 150443
+        utilities: 16549
+        water: 577430
+      completeness: partial
+      completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
+        and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
+      attribution: © OpenStreetMap contributors
+      terms: 'Open Database License 1.0: attribute OpenStreetMap contributors; a database made from it and shared must be
+        shared under the ODbL too. Maps and other produced works need only the attribution.'
+      refresh: quarterly
+      coverage_outline:
+        type: MultiPolygon
+        coordinates:
+        - - - - 167.635
+              - -29.447
+            - - 167.639
+              - -28.768
+            - - 168.203
+              - -28.771
+            - - 168.336
+              - -28.844
+            - - 168.331
+              - -29.451
+            - - 167.635
+              - -29.447
+        - - - - 143.483
+              - -39.208
+            - - 147.11
+              - -39.208
+            - - 148.881
+              - -39.539
+            - - 161.652
+              - -55.219
+            - - 152.858
+              - -56.852
+            - - 146.974
+              - -56.7
+            - - 143.483
+              - -39.208
+        - - - - 128.841
+              - -12.988
+            - - 128.681
+              - -10.901
+            - - 131.001
+              - -10.514
+            - - 136.184
+              - -9.982
+            - - 139.28
+              - -12.516
+            - - 140.23
+              - -9.567
+            - - 141.501
+              - -9.437
+            - - 142.057
+              - -9.491
+            - - 142.062
+              - -9.238
+            - - 142.19
+              - -9.178
+            - - 142.55
+              - -9.363
+            - - 142.854
+              - -9.32
+            - - 142.849
+              - -9.501
+            - - 143.298
+              - -9.431
+            - - 144.134
+              - -8.853
+            - - 146.921
+              - -15.497
+            - - 146.877
+              - -15.137
+            - - 154.664
+              - -14.992
+            - - 155.878
+              - -15.704
+            - - 157.576
+              - -21.22
+            - - 157.406
+              - -22.784
+            - - 158.192
+              - -23.223
+            - - 160.409
+              - -30.423
+            - - 158.799
+              - -30.568
+            - - 153.397
+              - -22.71
+            - - 154.189
+              - -27.88
+            - - 153.535
+              - -28.171
+            - - 153.474
+              - -28.153
+            - - 153.355
+              - -28.243
+            - - 153.176
+              - -28.242
+            - - 153.104
+              - -28.351
+            - - 152.858
+              - -28.306
+            - - 152.752
+              - -28.357
+            - - 152.617
+              - -28.269
+            - - 152.575
+              - -28.329
+            - - 152.533
+              - -28.303
+            - - 152.536
+              - -28.258
+            - - 152.462
+              - -28.254
+            - - 152.384
+              - -28.362
+            - - 152.31
+              - -28.358
+            - - 152.217
+              - -28.441
+            - - 152.16
+              - -28.427
+            - - 152.016
+              - -28.519
+            - - 151.952
+              - -28.514
+            - - 152.005
+              - -28.664
+            - - 152.069
+              - -28.706
+            - - 152.032
+              - -28.755
+            - - 152.007
+              - -28.902
+            - - 151.849
+              - -28.902
+            - - 151.829
+              - -28.949
+            - - 151.78
+              - -28.951
+            - - 151.737
+              - -28.868
+            - - 151.705
+              - -28.868
+            - - 151.546
+              - -28.953
+            - - 151.493
+              - -29.018
+            - - 151.493
+              - -29.071
+            - - 151.391
+              - -29.172
+            - - 151.316
+              - -29.157
+            - - 151.271
+              - -28.933
+            - - 151.104
+              - -28.838
+            - - 151.047
+              - -28.84
+            - - 151.012
+              - -28.736
+            - - 150.751
+              - -28.629
+            - - 150.633
+              - -28.67
+            - - 150.444
+              - -28.658
+            - - 150.291
+              - -28.531
+            - - 149.976
+              - -28.607
+            - - 149.834
+              - -28.598
+            - - 149.704
+              - -28.628
+            - - 149.588
+              - -28.569
+            - - 149.493
+              - -28.575
+            - - 149.386
+              - -28.688
+            - - 149.294
+              - -28.705
+            - - 149.085
+              - -28.833
+            - - 149.03
+              - -28.947
+            - - 148.953
+              - -28.993
+            - - 140.996
+              - -28.996
+            - - 140.997
+              - -34.014
+            - - 140.959
+              - -34.036
+            - - 140.96
+              - -38.108
+            - - 140.081
+              - -39.819
+            - - 129.528
+              - -35.434
+            - - 130.308
+              - -41.029
+            - - 109.938
+              - -41.154
+            - - 110.3
+              - -12.841
+            - - 117.851
+              - -12.901
+            - - 118.256
+              - -13.022
+            - - 118.717
+              - -12.908
+            - - 128.841
+              - -12.988
+          - - - 153.173
+              - -21.897
+            - - 153.264
+              - -20.556
+            - - 152.667
+              - -20.483
+            - - 152.789
+              - -20.558
+            - - 153.173
+              - -21.897
+          - - - 150.613
+              - -19.112
+            - - 149.335
+              - -18.976
+            - - 151.6
+              - -20.008
+            - - 151.599
+              - -19.994
+            - - 150.613
+              - -19.112
+        - - - - 122.578
+              - -11.954
+            - - 122.786
+              - -11.903
+            - - 124.032
+              - -11.903
+            - - 124.032
+              - -12.838
+            - - 122.593
+              - -12.834
+            - - 122.578
+              - -11.954
+        - - - - 105.309
+              - -10.811
+            - - 105.314
+              - -10.181
+            - - 105.985
+              - -10.186
+            - - 105.979
+              - -10.816
+            - - 105.309
+              - -10.811
+        - - - - 96.464
+              - -11.563
+            - - 97.231
+              - -11.557
+            - - 97.238
+              - -12.537
+            - - 96.471
+              - -12.543
+            - - 96.464
+              - -11.563
+        - - - - 72.011
+              - -53.535
+            - - 72.183
+              - -52.713
+            - - 74.442
+              - -52.673
+            - - 74.377
+              - -53.532
+            - - 72.011
+              - -53.535
+      coverage_outline_note: simplified (0.02 degrees) from the manifest's outline; test coverage against the manifest's
+      status_note: 3 extracts didn't build in release 2026-11-30; the copy's outline leaves them out
+  - protocol: landing
+    url: https://www.openstreetmap.org/copyright
