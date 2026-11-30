@@ -122,7 +122,10 @@ back on `results/*` branches.
 
 - Tagging spend to date **$30.28** (30 Nov's file tags under a cent); about $0.09 per 1,000 datasets at batch rates.
 - OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call). AU not built.
-  US on hold (Rob). AU dry build 30 Nov: 11 of 14 on attempt 1 (ACT, NSW, Victoria refused); attempt 2 of that shard ran on its own.
+  US on hold (Rob). AU dry build 30 Nov (run 46361710247): **14 of 14** on attempt 3, ready to publish on Rob's go. Shard 0
+  (ACT, NSW, Victoria) was refused on every try on two runners (eastus, then us-west-2; the 15 and 30-minute waits ran
+  and didn't help), then built in 5 minutes on a third (centralus). 5.71M features, 2.32 GB FlatGeobuf, 1.18 GB GeoParquet,
+  peak 1.2 GB, data as of 29 Nov 21:21 UTC.
 - Liveness: 578k endpoints; resolving 98.4% on 30 Nov (97.9% on 28 Nov). Nothing has retired yet. Curated not
   answering: 4, all landing pages the merged curated run repoints.
 - Record ids, keywords and fields for every curated record: `docs/mcp-tools.md`.
@@ -232,7 +235,9 @@ groups of extra Spatial Hub layers (done); ranking next. Put new ones to Rob as 
 - **The OSM copy's files are read by Tobler's page directly**: layout and manifest are as binding as the tool fields.
   The manifest goes up last; never overwrite a release's files.
 - **Geofabrik refuses some runner addresses.** A refused plan job plans from the kept plan on results/osm; a refused whole
-  job: rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`), don't wait. Don't run builds back to back.
+  job: rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`, or `POST .../actions/jobs/<job id>/rerun` for a job that
+  "succeeded" with extracts left out), don't wait. Refusal is all-or-nothing per runner (26 Nov NL build 1, 30 Nov AU shard 0
+  twice): the in-job 15/30-minute waits have never rescued an extract. Don't run builds back to back.
 - **GitHub starts scheduled runs late** (hours, on 28 Nov) and **once stopped serving the repo** (28 Nov 18:37: jobs
   failed at checkout, no overnight runs).
 - **ArcGIS Online search seeds** must be bracketed (`(query) type:... access:public`), or `OR` matches most of AGOL.
