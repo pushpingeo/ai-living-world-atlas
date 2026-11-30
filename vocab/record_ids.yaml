@@ -35,3 +35,33 @@ unep-wcmc-marpol-special-areas: 751ddc65885f897d
 # The EMODnet copy of the EEA Natura 2000 polygons, crawled (spike-emodnet), curated on 30 Nov 2026 as the European fallback for
 # the Netherlands data pack (vocab/seeds/nl-pack.yaml) with the id it was published with.
 eu-emodnet-natura2000: 2edf9cd303464f05
+
+# Australia data pack (vocab/seeds/au-pack.yaml, 30 Nov 2026): crawled datasets (spike-canz) curated with the ids they had.
+au-capad-terrestrial: 2eebaf74780b369a
+au-capad-marine: 630e5b048e552af7
+au-indigenous-protected-areas: 868a2b1a726ec1d0
+au-ramsar-wetlands: 19cf6887948dea7f
+au-world-heritage-areas: 61907761b95f5793
+au-national-heritage-list: 392cae6cd0f61949
+au-commonwealth-heritage-list: aed8fd81aeede592
+au-marine-parks: f37a921726605439
+au-epbc-referrals: 45338ab24233a8dd
+au-snes-species: b22a06982f5260d2
+au-nntt-determinations: 8fa7060f008aa060
+au-nntt-determination-outcomes: f64cc3f15f3d5ccf
+au-nntt-claims-register: 8e8b8467f00e0865
+au-nntt-applications-schedule: a4ccc0c74f6aafd7
+au-nntt-iluas: 8c6257abf59b7e80
+au-nntt-rntbcs: f32bb82f084dbb6b
+au-nsw-state-heritage-register: 55e692cc1e2515d7
+au-vic-heritage-register: b4f5f4ab73f3734f
+au-vic-heritage-inventory: 5e29dc2787eb459d
+au-vic-aboriginal-heritage-sensitivity: 94fa3aef061c3fc8
+au-vic-registered-aboriginal-parties: db9039ba8a64b753
+au-qld-heritage-register: b19cd3b661b2c825
+au-wa-state-heritage-register: 3b3efd78f912f886
+au-wa-aboriginal-heritage-register: a79dc68d784ed6b8
+au-tas-heritage-register: 6683cee900a98c5d
+au-nsw-bushfire-prone-land: ea5f8d6f9aebcc29
+au-vic-bushfire-prone-areas: 57c249ab7014f1eb
+au-wa-bushfire-prone-areas: dff89fa939732600

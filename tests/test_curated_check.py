@@ -10,7 +10,7 @@ from atlas.curated_check import expected_ids
 ROOT = Path(__file__).resolve().parents[1]
 # the seeds of the merged curated wave (runs/spike-curated.env)
 CURATED = ["uk-protected", "uk-pack", "uk-ground", "uk-pollution", "uk-water-peat", "us-contamination", "nl-pollution",
-           "au-pollution", "screening-zones", "values", "tobler-sources", "nl-pack"]
+           "au-pollution", "screening-zones", "values", "tobler-sources", "nl-pack", "au-pack"]
 
 
 def _exp():
@@ -19,7 +19,7 @@ def _exp():
 
 def test_every_record_has_one_unique_id():
     exp = _exp()
-    assert len(exp) >= 240
+    assert len(exp) >= 269
     assert not [k for k, v in exp.items() if v is None]
     ids = list(exp.values())
     assert len(ids) == len(set(ids))
@@ -39,3 +39,12 @@ def test_nl_pack_ids_match_the_reply_to_tobler():
     slugs = re.findall(r"^- kind: record\n  id: (\S+)", (ROOT / "vocab/seeds/nl-pack.yaml").read_text(), re.M)
     assert len(slugs) == 25
     assert [s for s in slugs if exp[s] not in reply] == []
+
+
+def test_au_pack_keeps_the_crawled_ids():
+    exp = _exp()
+    pins = yaml.safe_load((ROOT / "vocab/record_ids.yaml").read_text())
+    au = [k for k in exp if k.startswith("au-") and k in pins and k not in ("au-gbrmp-zoning",)]
+    assert len([k for k in pins if k.startswith("au-")]) == 28
+    assert exp["au-gbrmp-zoning"] == "541ead1d03884da2"
+    assert all(exp[k] == pins[k] for k in au)

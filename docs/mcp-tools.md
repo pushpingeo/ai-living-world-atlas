@@ -95,6 +95,14 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (30 Nov evening, **done: Australia data pack**, Tobler's request of 23 Nov, item 4; Rob's ask 30 Nov) Additive, no format
+  change. 29 curated records, keyword `au-pack`, live with the merged curated run (1-2 Dec): CAPAD terrestrial and
+  marine, IPAs, Ramsar, World and National and Commonwealth Heritage, Australian Marine Parks, GBRMP zoning, SNES species
+  ranges, EPBC referrals, six NNTT native title layers, state heritage registers (NSW, VIC, QLD, WA, TAS), Victoria's
+  Aboriginal heritage sensitivity and RAP areas, WA's Aboriginal Cultural Heritage Register, and bushfire prone areas
+  (NSW, VIC, WA). **28 keep the id their crawled copy already has**; `au-gbrmp-zoning` is new (`541ead1d03884da2`). Ids,
+  fields and test results: `docs/au-data-pack-2026-11-30.md`. Two WA records are not licence-open. Each record's first
+  endpoint names `name_field`, `code_field` and `class_field` in its info.
 - (30 Nov morning, **AU OpenStreetMap copy published**, Rob's go) Additive, no format change.
   - `https://data.asktobler.com/osm/au.json` is live: release `2026-11-30`, 14 of 14 extracts (the six states, ACT, NT and
     the external territories), none carried or missing, data as of 29 Nov 21:21 UTC, with B roads. Atlas record

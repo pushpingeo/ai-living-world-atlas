@@ -1779,3 +1779,227 @@ rules:
     attribution: "NOAA National Marine Fisheries Service; compiled by NOAA Office for Coastal Management (MarineCadastre)"
     terms: The data's use constraint is "For coastal and ocean planning". Legal boundaries are those published in the Federal Register.
     source: NOAA InPort item 67427 (Critical Habitat by NMFS; credit and use constraints), read 29 Nov 2026; inferred under docs/us-licences.md
+
+  # Australia data pack (vocab/seeds/au-pack.yaml), 30 Nov 2026. Read from each publisher's catalogue or service (probe rounds 70-72).
+  - host: gis.environment.gov.au
+    layers: '^au-capad-terrestrial:'
+    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    open: true
+    attribution: © Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water)
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-capad-marine:'
+    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model and users are required to acknowledge
+      the Australian Government, Department of Climate Change, Energy, the Environment and Water as the source" (catalogue
+      record)'
+    open: true
+    attribution: © Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water)
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-indigenous-protected-areas:'
+    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0)
+    open: true
+    attribution: © Department of Climate Change, Energy, the Environment and Water and National Indigenous Australians Agency
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-ramsar-wetlands:'
+    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    open: true
+    attribution: Australian Government Department of Climate Change, Energy, the Environment and Water, with the state and
+      territory wetland agencies
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-world-heritage-areas:'
+    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    open: true
+    attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-national-heritage-list:'
+    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0)
+    open: true
+    attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-commonwealth-heritage-list:'
+    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0); the service's own text says
+      "All rights reserved"
+    open: true
+    attribution: © Commonwealth of Australia, Heritage Branch, Department of Climate Change, Energy, the Environment and
+      Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-marine-parks:'
+    licence: CC BY 4.0, stated on the department's catalogue record
+    open: true
+    attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-epbc-referrals:'
+    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model" (catalogue record)'
+    open: true
+    attribution: Referrals Spatial Database © Australian Government Department of Climate Change, Energy, the Environment
+      and Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: gis.environment.gov.au
+    layers: '^au-snes-species:'
+    licence: 'CC BY 3.0 AU, stated on data.gov.au for the SNES Database (DCCEEW); the public grids are CC BY 4.0. The service
+      states none: matched by title'
+    open: true
+    attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
+    source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
+      read 30 Nov 2026 (probe rounds 70-72)
+  - host: services2.arcgis.com
+    layers: '^au-nntt-determinations:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^au-nntt-determination-outcomes:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^au-nntt-claims-register:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^au-nntt-applications-schedule:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^au-nntt-iluas:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services2.arcgis.com
+    layers: '^au-nntt-rntbcs:'
+    licence: 'CC BY 4.0: "Data is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0)" (NNTT
+      Geospatial Data Model, v2.4, February 2025). Service: "National Native Title Tribunal, © Commonwealth of Australia"'
+    open: true
+    attribution: © Commonwealth of Australia and National Native Title Tribunal
+    terms: Products using this data should acknowledge the National Native Title Tribunal as the data source. The NNTT says
+      the information is for general information only and "should not be relied upon in relation to any matters associated
+      with cultural heritage". Spatial shapes follow the written descriptions where possible.
+    source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
+  - host: services-ap1.arcgis.com
+    layers: '^au-gbrmp-zoning:'
+    licence: 'CC BY 4.0: "This material is licensed under a Creative Commons - Attribution 4.0 International" (GBRMPA''s
+      ArcGIS Online item)'
+    open: true
+    attribution: © Great Barrier Reef Marine Park Authority
+    source: GBRMPA's ArcGIS Online item, read 30 Nov 2026
+  - host: mapprod3.environment.nsw.gov.au
+    layers: '^au-nsw-state-heritage-register:'
+    licence: Creative Commons Attribution, stated on Data.NSW (State Heritage Register - Curtilages)
+    open: true
+    attribution: © State of New South Wales through Heritage NSW
+    source: Data.NSW record, read 30 Nov 2026 (probe round 71)
+  - host: plan-gis.mapshare.vic.gov.au
+    layers: '^au-vic-heritage-register:'
+    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    open: true
+    attribution: © State of Victoria
+    source: DataVic record, read 30 Nov 2026 (probe round 71)
+  - host: plan-gis.mapshare.vic.gov.au
+    layers: '^au-vic-heritage-inventory:'
+    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    open: true
+    attribution: © State of Victoria
+    source: DataVic record, read 30 Nov 2026 (probe round 71)
+  - host: corp-gis.mapshare.vic.gov.au
+    layers: '^au-vic-aboriginal-heritage-sensitivity:'
+    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    open: true
+    attribution: © State of Victoria
+    source: DataVic record (Areas of Cultural Heritage Sensitivity), read 30 Nov 2026 (probe round 72)
+  - host: corp-gis.mapshare.vic.gov.au
+    layers: '^au-vic-registered-aboriginal-parties:'
+    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    open: true
+    attribution: © State of Victoria
+    terms: 'contact, telephone and email can name a person: leave them out; use the organisation''s name.'
+    source: DataVic record, read 30 Nov 2026 (probe round 71)
+  - host: spatial-gis.information.qld.gov.au
+    layers: '^au-qld-heritage-register:'
+    licence: Creative Commons Attribution 4.0, stated on the Queensland Government data portal (The Queensland heritage
+      register)
+    open: true
+    attribution: © State of Queensland (Department of Environment, Tourism, Science and Innovation)
+    source: Queensland data portal record, read 30 Nov 2026 (probe round 71)
+  - host: public-services.slip.wa.gov.au
+    layers: '^au-wa-state-heritage-register:'
+    licence: 'Unclear: the service says CC BY 3.0 AU (2014), DataWA lists the dataset as "Custom (Active Acceptance)". Not
+      treated as open until read'
+    open: false
+    attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
+    terms: DataWA asks users to accept custom terms before download; check them before commercial use.
+    source: service copyright text and DataWA record, read 30 Nov 2026 (probe round 72)
+  - host: public-services.slip.wa.gov.au
+    layers: '^au-wa-aboriginal-heritage-register:'
+    licence: '"Custom (Active Acceptance)", stated on DataWA. Not open'
+    open: false
+    attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
+    terms: DataWA asks users to accept custom terms before download; check them before any use beyond viewing. Respect the
+      restricted and culturally sensitive flags.
+    source: DataWA record, read 30 Nov 2026 (probe round 72)
+  - host: services.thelist.tas.gov.au
+    layers: '^au-tas-heritage-register:'
+    licence: CC BY 3.0 AU, linked from the service's own copyright text (creativecommons.org/licenses/by/3.0/au/)
+    open: true
+    attribution: Heritage Tasmania - the LIST © State of Tasmania
+    source: service copyright text, read 30 Nov 2026 (probe round 70)
+  - host: portal.data.nsw.gov.au
+    layers: '^au-nsw-bushfire-prone-land:'
+    licence: Creative Commons Attribution, stated on Data.NSW (NSW Bush Fire Prone Land)
+    open: true
+    attribution: © State of New South Wales (NSW Rural Fire Service)
+    source: Data.NSW record, read 30 Nov 2026 (probe round 71)
+  - host: core-gis.mapshare.vic.gov.au
+    layers: '^au-vic-bushfire-prone-areas:'
+    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    open: true
+    attribution: © State of Victoria
+    source: DataVic record, read 30 Nov 2026 (probe round 71)
+  - host: public-services.slip.wa.gov.au
+    layers: '^au-wa-bushfire-prone-areas:'
+    licence: Creative Commons Attribution 4.0, stated on DataWA (Bushfire Prone Areas (OBRM-026))
+    open: true
+    attribution: © Government of Western Australia, Department of Fire and Emergency Services
+    source: DataWA record, read 30 Nov 2026 (probe round 71)

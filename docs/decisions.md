@@ -1698,3 +1698,24 @@ original brief ("we link, we don't copy"; filtering replaces people) describes o
   sweep's host cut-off, second look and host-down rule work per organisation there (`host_key` in sweep.py); before
   that, one organisation's blip marked 859 other services "host down" in a night.
 
+
+## 2026-11-30 (evening): Australia data pack
+Rob asked for the Australian pack Tobler requested on 23 Nov (item 4), to share with people in Australia. 29 curated
+records in `vocab/seeds/au-pack.yaml` (keyword `au-pack`), joining the merged curated run on 1 Dec. Reply and ids:
+`docs/au-data-pack-2026-11-30.md`.
+- **Crawled datasets curated with their crawled ids.** 28 of the 29 were already in `spike-canz` (three of them not
+  passing: NSW SHR curtilages and Victoria's Heritage Register and Inventory, all without descriptions). Each keeps its id
+  (pinned) so nothing anyone already used breaks; same pattern as the Tobler sources (29 Nov). Only the record's own
+  service's twins are kept as endpoints (its MapServer, FeatureServer, WMS, WFS, and Victoria's open-data GeoServer);
+  copies in other web maps (Victoria's offshore wind and LandFolio maps) are left out, because they come and go and would
+  set off the nightly curated check. Those copies drop out of the published index with the crawled dataset.
+- **Checked from the runners** (probe rounds 70-72): layer JSON, count and a box query in the Worker's own form, in a box
+  in the state each covers. All answered in about a second. SA's LocationSA service answered 403 twice: not included.
+- **Licences read** from each publisher's catalogue (Digital Atlas, data.gov.au, DataVic, Data.NSW, DataWA, QLD) or
+  service. NNTT: CC BY 4.0 from its own Geospatial Data Model (Feb 2025); data.gov.au says "not specified" and Data.NSW
+  "CC BY". WA's State Register: the service says CC BY 3.0 AU, DataWA says "Custom (Active Acceptance)": recorded as not
+  open until read. SNES's licence is matched by title (the service states none).
+- WA's "Heritage List (DPLH-090)" is the local heritage lists, not the State Register: swapped for DPLH-006.
+- Terms recorded: NNTT's disclaimer (not to be relied on for cultural heritage matters); Victoria's RAP contact fields can
+  name a person; WA's custom terms and restricted-place flags.
+- `tests/test_curated_check.py` now covers `au-pack` (ids, pins, GBRMP's new id).

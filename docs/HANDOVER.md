@@ -117,7 +117,7 @@ back on `results/*` branches.
 | `spike-africa` | 17.6k | 8.7k | National-authority rule (trial, Africa only) |
 | `spike-fill` | 5.1k | 463 | Best-in-class fill (NASA, USGS, Met Office...); last in publish order |
 | `spike-emodnet` | 4.2k | 2.5k | First of the crawled waves in publish order |
-| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2; `nl-pack` 25 seeded 30 Nov, live with the merged run |
+| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2; `nl-pack` 25 and `au-pack` 29 seeded 30 Nov, live with the merged run |
 | `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, and 18 Scotland-wide Spatial Hub layers (Local Landscape Areas, conservation areas, green belt, core paths, LNCS, AQMAs, contaminated land, smoke control, TPOs, Article 4, vacant and derelict, housing and employment land, town centres, country parks, renewable energy sites; ids in mcp-tools.md) |
 
 - Tagging spend to date **$30.28** (30 Nov's file tags under a cent); about $0.09 per 1,000 datasets at batch rates.
@@ -163,28 +163,28 @@ In order. Pick from the top unless Rob says otherwise.
    (`vocab/seeds/tobler-sources.yaml`, ids pinned), four landing pages repointed, spike.yml ready (`PREVIOUS`, register
    step). Left, in order:
    - **The merged run, 1 Dec morning if that night's sweep is clean (Rob, 30 Nov).** Preflight done 30 Nov evening
-     (offline, `atlas/curated_check.py`): the 12 seeds give 240 records, every one with an id, no duplicates; all 193
+     (offline, `atlas/curated_check.py`): the 13 seeds give 269 records (with the AU pack, added 30 Nov evening), every one with an id, no duplicates; all 193
      records of the ten old waves keep their ids (`docs/curated-register-2026-11-29.csv`; its 17 global/fill rows stay in
-     spike-global and spike-fill); pins hold; the 25 nl-pack ids match the reply; the ten `PREVIOUS` branches exist;
+     spike-global and spike-fill); pins hold; the 25 nl-pack ids match the reply; the AU pack's 28 pinned crawled ids hold; the ten `PREVIOUS` branches exist;
      tests pass (`tests/test_curated_check.py` now guards the ids). Steps:
      1. Create `runs/spike-curated.env` and push (starts the run):
         ```
-        # Curated records as one tier (queue item 3): the ten curated waves, Tobler's 22 sources and the NL pack. 1 Dec 2026.
+        # Curated records as one tier (queue item 3): the ten curated waves, Tobler's 22 sources, the NL and AU packs. 1 Dec 2026.
         NAME=curated
         COUNTRIES=
-        SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml vocab/seeds/tobler-sources.yaml vocab/seeds/nl-pack.yaml"
+        SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml vocab/seeds/tobler-sources.yaml vocab/seeds/nl-pack.yaml vocab/seeds/au-pack.yaml"
         MINUTES=40
         SHARDS=1
         PREVIOUS="spike-ukprotected spike-ukpack spike-ukground spike-ukpollution spike-ukwaterpeat spike-uscontamination spike-nlpollution spike-aupollution spike-zones spike-values"
         RUN=1
         ```
      2. On results/spike-curated: `python -m atlas.parts get FETCH_HEAD datasets /tmp/c.parquet`, then
-        `python -m atlas.curated_check --datasets /tmp/c.parquet <the 12 seeds>`: no MISSING or FAILING (a FAILING new
+        `python -m atlas.curated_check --datasets /tmp/c.parquet <the 13 seeds>`: no MISSING or FAILING (a FAILING new
         record whose host was down: rerun, bumping `RUN`). Also run.log's "carried" and "stored CRS read" lines, and
         curated-register.csv.
      3. **Tag the new records** (missing from the plan before 30 Nov): `runs/tag-curated.env` with `SOURCE=curated`,
         `ONLY_PASSING=1`, `RUN=1`. Old records keep their tags (tags join on the fixed ids, from every tags-* branch);
-        only the untagged are sent, at most the 47 new ones: under a cent.
+        only the untagged are sent (the NL pack and GBRMP zoning; the 22 Tobler sources and 28 AU records were crawled and tagged already): under a cent.
      4. In `runs/published.txt` replace the ten lines (`spike-values` to `spike-zones`) with one `spike-curated`, after
         `spike-osm`; that publishes (pages, then deploy-mcp).
      5. `mcp-check`, and `mcp-ask` `get_dataset` on two of the 22 (e.g. `4d4f3f1290943689`, `2764f9d94e700980`). Keep the
@@ -202,6 +202,13 @@ In order. Pick from the top unless Rob says otherwise.
    `vocab/seeds/nl-pack.yaml` (keyword `nl-pack`), ids fixed, live with the merged curated run. After it: `mcp-ask`
    `fetch_features` on two of them near 51.75 N, 4.33 E (e.g. `edb54a87113dd2bb`, `b52247b4ddfd1745`): the Worker's
    WFS 1.1.0 / CRS84 request wasn't tested. Then Rob's two hosting calls below.
+3c. **Australia data pack** (Tobler's 23 Nov request, item 4; Rob, 30 Nov: populate it to share in Australia). 29 records
+   in `vocab/seeds/au-pack.yaml` (keyword `au-pack`; reply `docs/au-data-pack-2026-11-30.md`): CAPAD, IPAs, Ramsar, World,
+   National and Commonwealth Heritage, marine parks, GBRMP zoning, SNES, EPBC referrals, six NNTT layers, state heritage
+   (NSW, VIC, QLD, WA, TAS), VIC Aboriginal sensitivity and RAPs, WA Aboriginal register, bushfire (NSW, VIC, WA). 28 keep
+   their crawled ids (pinned). Live with the merged curated run. After it: `mcp-ask` `fetch_features` on
+   `8fa7060f008aa060` (NNTT determinations) and `b4f5f4ab73f3734f` (VHR) near 146.5 E, 38.2 S, and `get_dataset` on
+   `541ead1d03884da2` (GBRMP). Gaps: SA heritage (Rob's call 3), NT/ACT heritage, QLD/SA bushfire, national TECs, flood.
 3a. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local
    Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
    national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
@@ -243,6 +250,9 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 2. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default (30 Nov): every EEA discomap
    service times out from GitHub and from Tobler's Worker, even the service list. EMODnet's Natura 2000 is the fallback
    meanwhile; CDDA has none.
+
+3. **Host South Australia's heritage places** (30 Nov): the LocationSA service refuses GitHub's runners (403);
+   data.sa.gov.au has them as a CC BY 4.0 GeoJSON download, updated daily. Small file, `files` route, monthly refresh.
 
 Answered 30 Nov: re-save the healthchecks secret (Rob); curated run after the 1 Dec sweep; all four
 groups of extra Spatial Hub layers (done); ranking next. Put new ones to Rob as a batch of select-one questions.

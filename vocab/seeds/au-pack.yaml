@@ -1,0 +1,1956 @@
+# Australia data pack (30 Nov 2026; Tobler's request of 23 Nov in its docs/atlas-requests.md, item 4: CAPAD, EPBC matters of
+# national environmental significance, native title, national and state heritage; Rob, 30 Nov: populate it to share with
+# people in Australia). Reply in docs/au-data-pack-2026-11-30.md. Written by a one-off script from the crawled datasets
+# (spike-canz) and live metadata read from GitHub's runners (probe rounds 70-72; arcgis.com hosts read directly).
+# 28 of the 29 were already crawled: each keeps its crawled id (pinned in vocab/record_ids.yaml) and the endpoints of its
+# own service, so at publish the curated record replaces the crawled copy. au-gbrmp-zoning is new.
+# Licences as each publisher states them; the readings are rules in vocab/licence_overrides.yaml ("^au-...:").
+# Not licence-open, on purpose: au-wa-state-heritage-register (service says CC BY 3.0 AU, DataWA says Custom (Active
+# Acceptance)) and au-wa-aboriginal-heritage-register (Custom (Active Acceptance)).
+# Not here: SA heritage places (its LocationSA service refuses GitHub's runners, 403; data.sa.gov.au has a CC BY download:
+# a hosting call for Rob), NT and ACT heritage, Queensland and SA bushfire (no state service found), threatened ecological
+# communities (no national service).
+defaults:
+  publisher_type: central-gov
+  country: AU
+sources:
+- kind: record
+  id: au-capad-terrestrial
+  title: Protected areas (CAPAD, terrestrial), Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Abstract Web Service for Collaborative Australian Protected Areas Database (CAPAD) 2024. CAPAD provides both
+    spatial and text information about government, Indigenous and privately protected areas for continental Australia. The
+    Collaborative Australian Protected Areas Database (CAPAD) provides both spatial and textual information about government,
+    Indigenous and privately protected areas for Australia, in both the marine and terrestrial environments. This dataset
+    is for terrestrial data only. State, Territory and the large NGO conservation agencies supplied data current for 30 June
+    2024. This is the thirteenth version of the terrestrial database, with previous versions released in 1997, 2000, 2002,
+    2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2020 and 2022. The Department also publishes protected areas data for
+    the marine environment. Every government, Indigenous and private protected area the states, territories and Commonwealth
+    report to CAPAD (national parks, nature reserves, IPAs, covenants); IUCN category in IUCN. Several overlapping records
+    can cover one place (OVERLAP). Fields: name field NAME, code field PA_ID, class field TYPE. 14,492 features on 30 Nov
+    2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s
+    runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: Australian Government Department of Climate Change, Energy, the Environment and Water 2025
+  landing_page: https://digital.atlas.gov.au/datasets/digitalatlas::collaborative-australian-protected-areas-database-capad-terrestrial
+  bbox:
+  - 60.8793
+  - -72.95
+  - 170.3667
+  - -8.4734
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 3000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: PA_ID
+      class_field: TYPE
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 3000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://digital.atlas.gov.au/datasets/digitalatlas::collaborative-australian-protected-areas-database-capad-terrestrial
+- kind: record
+  id: au-capad-marine
+  title: Marine protected areas (CAPAD, marine), Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'The Collaborative Australian Protected Areas Database (CAPAD) provides both spatial and textual information about
+    government, Indigenous and privately protected areas for Australia, in both the marine and terrestrial environments. State,
+    Territory and the large NGO conservation agencies supplied data current for 30 June 202 4 . CAPAD provides a snapshot
+    of protected areas that meet the IUCN definition of a protected area: "A protected area is a clearly defined geographical
+    space, recognised, dedicated and managed, through legal or other effective means, to achieve the long term conservation
+    of nature with associated ecosystem services and cultural values." (IUCN Definition 2008). The department publishes a
+    summary of the CAPAD data biennially on its website at https://www.dcceew.gov.au/environment/land/nrs/science/capad. Commonwealth
+    and state marine parks and reserves, zoned (ZONE_TYPE); includes the Great Barrier Reef Marine Park''s zones. Fields:
+    name field NAME, code field PA_PID, class field TYPE. 5,337 features on 30 Nov 2026. A curated record for the Australia
+    data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
+    box in the reef off Gladstone (151.2-152.2 E, 23.2-23.9 S).'
+  licence: Australian Government Department of Climate Change, Energy, the Environment and Water 2025
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::collaborative-australian-protected-areas-database-capad-2024-marine
+  bbox:
+  - 60.8793
+  - -72.95
+  - 170.3667
+  - -8.4734
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - marine-activity
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/1
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 3000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: PA_PID
+      class_field: TYPE
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/1
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 3000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::collaborative-australian-protected-areas-database-capad-2024-marine
+- kind: record
+  id: au-indigenous-protected-areas
+  title: Indigenous Protected Areas (dedicated), Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW) and National Indigenous
+    Australians Agency
+  publisher_type: central-gov
+  country: AU
+  abstract: 'This dataset details the Dedicated Indigenous Protected Areas (IPA) across Australia through the implementation
+    of the Indigenous Protected Areas Programme. These boundaries are not legally binding. An Indigenous Protected Area (IPA)
+    is an area of Indigenous-owned land or sea where traditional Indigenous owners have entered into an agreement with the
+    Australian Government to promote biodiversity and cultural resource conservation-making up over half of Australia''s National
+    Reserve System. Further information can be found at the website below. https://www.dcceew.gov.au/environment/land/indigenous-protected-areas
+    https://www.niaa.gov.au/indigenous-affairs/environment/indigenous-protected-areas-ipas Dedicated Indigenous Protected
+    Areas; the publisher says the boundaries are not legally binding. Fields: name field NAME, code field IPA_ID, class field
+    STATUS. 120 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own
+    service, checked from GitHub''s runners to return lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95
+    S).'
+  licence: When using this dataset for analysis or mapping you must always acknowledge the National Indigenous Australians
+    Agency and the Department of Climate Change, Energy, the Environment and Water © Department of Climate Change, Energy,
+    the Environment and Water and National Indigenous Australians Agency, 2025.
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::indigenous-protected-areas-dedicated
+  bbox:
+  - 117.1633
+  - -43.1134
+  - 153.4677
+  - -9.5119
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: IPA_ID
+      class_field: STATUS
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::indigenous-protected-areas-dedicated
+- kind: record
+  id: au-ramsar-wetlands
+  title: Ramsar wetlands, Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Abstract National dataset of Australia''s Ramsar Wetlands. The Convention on Wetlands of International Importance
+    (the Ramsar Convention) was signed in Ramsar, Iran on 2 February 1971. The Ramsar Convention aims to halt the worldwide
+    loss of wetlands and to conserve, through wise use and management, those that remain. The Convention encourages member
+    countries to nominate sites containing representative, rare or unique wetlands, or that are important for conserving biological
+    diversity, to the List of Wetlands of International Importance (Ramsar sites). Australia was one of the first countries
+    to become a Contracting Party to the Convention and designated the world''s first Ramsar site, Cobourg Peninsula, in 1974.
+    This project was initiated by the Wetlands Section of the Australian Government Department of Climate Change, Energy,
+    the Environment and Water. Australia''s Wetlands of International Importance, a matter of national environmental significance
+    under the EPBC Act. None in the Latrobe Valley test box (Corner Inlet and Gippsland Lakes lie outside it). Fields: name
+    field RAMSAR_NAME, code field REFCODE, class field WETLAND_NAME. 121 features on 30 Nov 2026. A curated record for the
+    Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features
+    for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::ramsar-wetlands-of-australia-1
+  bbox:
+  - 96.7999
+  - -42.8288
+  - 159.2333
+  - -10.4662
+  geometry_type: polygon
+  concepts_hint:
+  - wetland
+  - protected-area
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: RAMSAR_NAME
+      code_field: REFCODE
+      class_field: WETLAND_NAME
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wfs
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Ramsar_Wetlands/MapServer/WFSServer#ogc_services_Ramsar_Wetlands:Ramsar_Wetlands
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Ramsar_Wetlands/MapServer/WFSServer
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - GML32
+      - GML32+ZIP
+      - GML32+GZIP
+      - application/gml+xml; version=3.2
+      - GML3
+      - GML3+ZIP
+      - GML3+GZIP
+      - text/xml; subtype=gml/3.1.1
+      - GML2
+      - GML2+ZIP
+      - GML2+GZIP
+      - text/xml; subtype=gml/2.1.2
+      type_name: ogc_services_Ramsar_Wetlands:Ramsar_Wetlands
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Ramsar_Wetlands/MapServer/WMSServer#Ramsar_Wetlands
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Ramsar_Wetlands/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::ramsar-wetlands-of-australia-1
+- kind: record
+  id: au-world-heritage-areas
+  title: World Heritage areas and buffer zones, Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Abstract World Heritage sites have universal value that transcends the importance they hold for one particular
+    nation. These qualities are expressed in the Convention concerning the Protection of the World Cultural and Natural Heritage
+    (the World Heritage Convention). The World Heritage Convention aims to promote cooperation among nations to protect heritage
+    from around the world that is of such outstanding universal value that its conservation is important for current and future
+    generations. There are currently twenty-one (21) Australian properties inscribed on the World Heritage List. A single
+    Australian World Heritage Areas database has been created by combining data which was historically stored as a separate
+    data for each property. Australia''s World Heritage properties; STATUS says whether a polygon is the property or its buffer
+    zone (e.g. "Buffer zone"). Fields: name field NAME, code field PLACE_ID, class field STATUS. 49 features on 30 Nov 2026.
+    A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
+  licence: 'World Heritage Areas: Australia are copyright (c) Commonwealth of Australia, Australian Government Department
+    of Climate Change, Energy, the Environment and Water 2024.'
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australia-world-heritage-areas
+  bbox:
+  - 72.2462
+  - -55.3228
+  - 167.9728
+  - -10.6819
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - protected-area
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: PLACE_ID
+      class_field: STATUS
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wfs
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/World_Heritage_Areas/MapServer/WFSServer#World_Heritage_Areas:World_Heritage_Areas_Australia
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/World_Heritage_Areas/MapServer/WFSServer
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - GML32
+      - GML32+ZIP
+      - GML32+GZIP
+      - application/gml+xml; version=3.2
+      - GML3
+      - GML3+ZIP
+      - GML3+GZIP
+      - text/xml; subtype=gml/3.1.1
+      - GML2
+      - GML2+ZIP
+      - GML2+GZIP
+      - text/xml; subtype=gml/2.1.2
+      type_name: World_Heritage_Areas:World_Heritage_Areas_Australia
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/World_Heritage_Areas/MapServer/WMSServer#World_Heritage_Areas_Australia
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/World_Heritage_Areas/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australia-world-heritage-areas
+- kind: record
+  id: au-national-heritage-list
+  title: National Heritage List places, Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'These data provide locational and attribute information for places for places nominated to and included in the
+    National Heritage List as determined by the Australian Government managed by the Department of Climate Change, Energy,
+    the Environment and Water. National Heritage List polygons with attribute information describing the place name, class
+    (indigenous, natural, historic), and status. Places subject to confidentiality agreements are included in these data but
+    the location is generalised to the bounding 100k mapsheet. The location data for place nominations that have been rejected,
+    are ineligible, removed or destroyed are not included in the publicly downloadable spatial dataset. Places on the National
+    Heritage List (natural, historic and Indigenous; CLASS), a matter of national environmental significance; URL links each
+    place''s listing. Fields: name field NAME, code field PLACE_ID, class field CLASS. 151 features on 30 Nov 2026. A curated
+    record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return
+    lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
+  licence: Department of the Environment, 2016
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::national-heritage-list-spatial-database-nhl-public
+  bbox:
+  - 72.2462
+  - -67.0131
+  - 167.9728
+  - -9.7995
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: PLACE_ID
+      class_field: CLASS
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::national-heritage-list-spatial-database-nhl-public
+- kind: record
+  id: au-commonwealth-heritage-list
+  title: Commonwealth Heritage List places, Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Abstract These data provide locational and attribute information for places on the Commonwealth Heritage List
+    as determined by the Australian Government Department of Climate Change, Energy, the Environment and Water, Heritage Branch.
+    Data consist of Commonwealth Heritage List polygons with attribute information describing the place name, class (indigenous,
+    natural, historic), and status. Places subject to confidentiality agreements are not included in these data. The location
+    data for place nominations that are under internal assessment, have been rejected, are ineligible, removed or destroyed
+    are not included in the publicly downloadable spatial dataset. Heritage places owned or controlled by the Commonwealth
+    (defence sites, lighthouses, offices...). Fields: name field NAME, code field PLACE_ID, class field CLASS. 385 features
+    on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
+  licence: Australia, Commonwealth Heritage List - Spatial Database is copyright (c) Commonwealth of Australia, Heritage Branch
+    of the Australian Government Department of Climate Change, Energy, the Environment and Water, 2024. All rights reserved.
+  landing_page: https://digital.atlas.gov.au/datasets/digitalatlas::commonwealth-heritage-list-spatial-database-chl
+  bbox:
+  - -77.0632
+  - -67.6046
+  - 167.975
+  - 51.5132
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: PLACE_ID
+      class_field: CLASS
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Commonwealth_Heritage_List/MapServer/WMSServer#Commonwealth_Heritage_List_Australia
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Commonwealth_Heritage_List/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://digital.atlas.gov.au/datasets/digitalatlas::commonwealth-heritage-list-spatial-database-chl
+- kind: record
+  id: au-marine-parks
+  title: Australian Marine Parks (Commonwealth waters), with zones
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW), Parks Australia
+  publisher_type: central-gov
+  country: AU
+  abstract: 'This data contains spatial and contextual information about Australian Marine Parks proclaimed under the Commonwealth
+    Government''s Environment Protection and Biodiversity Conservation Act 1999, which are managed by Parks Australia, with
+    the addition of Heard Island and McDonald Islands Marine Reserve, which is managed by the Australian Antarctic Division.
+    The Australian Marine Parks include the North, North-west, South-west, South-east and Temperate East Networks, the Coral
+    Sea Marine Park, and the Indian Ocean Territories Marine Parks. These parks were established in Commonwealth waters consistent
+    with the Australian Government’s commitment to develop a National Representative System of Marine Protected Areas. Marine
+    parks proclaimed under the EPBC Act in Commonwealth waters (from 3 nm out), by zone; the Great Barrier Reef Marine Park
+    is separate (au-gbrmp-zoning). None in the reef test box, which lies inside the GBRMP. Fields: name field RESNAME, code
+    field POLYGONID, class field ZONENAME. 216 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov
+    2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box in the reef off
+    Gladstone (151.2-152.2 E, 23.2-23.9 S).'
+  licence: Australian Marine Parks © Commonwealth of Australia, Australian Government Department of Climate Change, Energy,
+    the Environment and Water, 2025
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australian-marine-parks
+  bbox:
+  - 67.0541
+  - -58.4495
+  - 170.3667
+  - -8.4734
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - marine-activity
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: RESNAME
+      code_field: POLYGONID
+      class_field: ZONENAME
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Australian_Marine_Parks/MapServer/WMSServer#Australian_Marine_Parks45000
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/Australian_Marine_Parks/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australian-marine-parks
+- kind: record
+  id: au-epbc-referrals
+  title: EPBC Act referrals (proposed developments), Australia
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'The Referrals Spatial Database - Public records locations of referrals submitted to the Department under the
+    Environment Protection and Biodiversity Conservation (EPBC Act) 1999. A proponent (those who are proposing a development)
+    must supply the maximum extent (location) of any proposed activities that need to be assessed under the EPBC Act through
+    an application process. Referral boundaries should not be misinterpreted as development footprints but where referrals
+    have been received by the Department. It should be noted that not all referrals captured within the Referrals Spatial
+    Database, are assessed and approved by the Minister for the Environment, as some are withdrawn before assessment can take
+    place. For more detailed information on a referral a URL is provided to the EPBC Act Public notices pages. Projects referred
+    under the EPBC Act since 2000, as the maximum extent the proponent gave; decision, status and a link to the referral (REFERRAL_URL).
+    In the Latrobe Valley box: the Gippsland Offshore Wind Transmission project (2024/09980). Fields: name field NAME, code
+    field REFERENCE_NUMBER, class field STATUS_DESCRIPTION. 8,111 features on 30 Nov 2026. A curated record for the Australia
+    data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
+    box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: Where a derivative is generated or redistributed under Creative Commons license, the licensor must credit the Department
+    of Climate Change, Energy, the Environment and Water and provide a link to the source (this will usually be to where the
+    data was originally downloaded from).
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::epbc-referrals-public-dataset
+  bbox:
+  - 62.7491
+  - -68.6681
+  - 179.8365
+  - -0.0795
+  geometry_type: polygon
+  concepts_hint:
+  - planning-application
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer/0
+    service_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: NAME
+      code_field: REFERENCE_NUMBER
+      class_field: STATUS_DESCRIPTION
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://gis.environment.gov.au/gispubmap/services/ogc_services/EPBC_Referrals/MapServer/WMSServer#EPBC_Referrals
+    service_url: https://gis.environment.gov.au/gispubmap/services/ogc_services/EPBC_Referrals/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::epbc-referrals-public-dataset
+- kind: record
+  id: au-snes-species
+  title: 'Species of National Environmental Significance: modelled distributions, Australia'
+  publisher: Australian Government Department of Climate Change, Energy, the Environment and Water (DCCEEW)
+  publisher_type: central-gov
+  country: AU
+  abstract: 'One polygon per listed threatened or migratory species (EPBC Act), with PRESENCE_CATEGORY (known, likely or may
+    occur). A box returns every species whose range covers it. Polygons are very large: ask without geometry. Sensitive species
+    are left out of the public data. Indicative only: modelled ranges, not surveys. Fields: name field VERNACULAR_NAME, code
+    field MAP_TAXON_ID, class field PRESENCE_CATEGORY. 4,382 features on 30 Nov 2026. A curated record for the Australia data
+    pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box
+    in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: 'CC BY 3.0 AU, stated on data.gov.au for the SNES Database (DCCEEW); the public grids are CC BY 4.0. The service
+    states none: matched by title'
+  bbox:
+  - 39.686
+  - -71.255
+  - 173.399
+  - -8.464
+  geometry_type: polygon
+  concepts_hint:
+  - species-occurrence
+  - habitat
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/0
+    service_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: VERNACULAR_NAME
+      code_field: MAP_TAXON_ID
+      class_field: PRESENCE_CATEGORY
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/1
+    service_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/2
+    service_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
+- kind: record
+  id: au-nntt-determinations
+  title: Native title determinations (National Native Title Register), Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Determinations of Native Title (as per s. 192 NTA – National Native Title Register) Areas where the Federal Court
+    or High Court has determined whether native title exists (s. 192 NTA). In the Latrobe Valley box: Gunai/Kurnai People
+    (VCD2010/001). Fields: name field Name, code field Tribunal_ID, class field Determination_Type. 692 features on 30 Nov
+    2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s
+    runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  landing_page: https://data.nsw.gov.au/data/dataset/native-title-determinations
+  bbox:
+  - 112.9209
+  - -38.8593
+  - 153.6374
+  - -9.088
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/6
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Name
+      code_field: Tribunal_ID
+      class_field: Determination_Type
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/6/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/native-title-determinations
+- kind: record
+  id: au-nntt-determination-outcomes
+  title: Native title determination outcomes, Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Determination area showing categorisation of the existence or otherwise of native title for portions of the area.
+    The native title outcomes depicted include: Native Title exists (exclusive), Native Title exists (non-exclusive), Native
+    Title does not exist and Native Title extinguished. The areas shown according to this classification are based on the
+    best information available to the Tribunal at the date of determination, and should be considered indicative only. The
+    Tribunal is not able to map all native title outcome areas included in determinations. Each determination split by outcome:
+    native title exists (exclusive or non-exclusive), does not exist, or extinguished. The Tribunal can''t map every outcome
+    area. Fields: name field Name, code field Tribunal_ID, class field Determined_Outcome. 1,179 features on 30 Nov 2026.
+    A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  landing_page: https://data.nsw.gov.au/data/dataset/native-title-determination-outcomes
+  bbox:
+  - 112.9209
+  - -38.8593
+  - 153.6374
+  - -9.088
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/5
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Name
+      code_field: Tribunal_ID
+      class_field: Determined_Outcome
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/5/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/native-title-determination-outcomes
+- kind: record
+  id: au-nntt-claims-register
+  title: Register of Native Title Claims, Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'The Register of Native Title Claims is kept by the Native Title Registrar pursuant to s 185 of the NTA to hold
+    information on claimant applications that have satisfied the registration requirements set out in ss 190B and 190C of
+    the NTA. Native title claimants whose applications have been accepted for registration are afforded a number of procedural
+    rights in relation to future acts that affect native title including the right to negotiate, the right to be notified,
+    the right to comment, the right to request consultation, or the right to object as prescribed under the NTA. Claimant
+    applications that have passed the registration test (s. 185 NTA); registered claimants have the right to negotiate over
+    some future acts. None in the Hunter test box. Fields: name field Name, code field Tribunal_ID, class field Status. 101
+    features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked
+    from GitHub''s runners to return lon/lat features for a box in the Hunter, NSW (150.8-151.2 E, 32.4-32.8 S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  landing_page: https://data.nsw.gov.au/data/dataset/register-of-native-title-claims
+  bbox:
+  - 114.9307
+  - -38.6226
+  - 153.6309
+  - -10.3151
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/7
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Name
+      code_field: Tribunal_ID
+      class_field: Status
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/7/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/register-of-native-title-claims
+- kind: record
+  id: au-nntt-applications-schedule
+  title: Schedule of native title determination applications, Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'The Schedule of Native Title Determination Applications is kept by the Native Title Registrar pursuant to s 98A(1)
+    of the NTA and contains information on all applications made under s 61 of the NTA, including claimant, non-claimant,
+    compensation applications and applications for a revised determination of native title. The Schedule includes claimant
+    applications that are not on the Register of Native Title Claims because they have: a) not yet been considered for registration;
+    b) been considered for registration but have not been accepted; or c) been amended, but the amended application has not
+    yet been considered for registration. Every application before the Federal Court (claimant, non-claimant and compensation),
+    registered or not (s. 98A NTA). None in the Hunter test box. Fields: name field Name, code field Tribunal_ID, class field
+    Status. 190 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own
+    service, checked from GitHub''s runners to return lon/lat features for a box in the Hunter, NSW (150.8-151.2 E, 32.4-32.8
+    S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  landing_page: https://data.nsw.gov.au/data/dataset/schedule-of-native-title-determination-applications
+  bbox:
+  - 114.9307
+  - -39.1985
+  - 153.6431
+  - -10.3151
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/8
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Name
+      code_field: Tribunal_ID
+      class_field: Status
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/8/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/schedule-of-native-title-determination-applications
+- kind: record
+  id: au-nntt-iluas
+  title: Indigenous Land Use Agreements, Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'Registered & Notified Indigenous Land Use Agreements – (as per s. 24BH(1)(a), s. 24CH and s. 24DI(1)(a)) Registered
+    and notified ILUAs (ss. 24BH, 24CH, 24DI NTA). In the Latrobe Valley box: Gunaikurnai Settlement ILUA (VI2010/003). Fields:
+    name field Name, code field Tribunal_ID, class field Agreement_Status. 1,549 features on 30 Nov 2026. A curated record
+    for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat
+    features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  landing_page: https://data.nsw.gov.au/data/dataset/indigenous-land-use-agreements
+  bbox:
+  - 112.9209
+  - -38.7888
+  - 153.6388
+  - -9.142
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/4
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Name
+      code_field: Tribunal_ID
+      class_field: Agreement_Status
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/4/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/indigenous-land-use-agreements
+- kind: record
+  id: au-nntt-rntbcs
+  title: Registered Native Title Bodies Corporate (prescribed bodies corporate), Australia
+  publisher: National Native Title Tribunal
+  publisher_type: central-gov
+  country: AU
+  abstract: 'RNTBCs (Registered Native Title Bodies Corporate) are corporations which have prescribed functions under the
+    Native Title Act 1993 (NTA) to hold, protect and manage determined native title and ensure certainty for governments and
+    other parties interested in accessing or regulating native title land and waters by providing a legal entity to manage
+    and conduct the affairs of the native title holders. PBCs (Prescribed Bodies Corporate) are established as an interim
+    measure to represent native title owners and their interests until an RNTBC is formally registered. The corporations that
+    hold or manage determined native title, and the determination area each covers: who to speak to. In the Latrobe Valley
+    box: Gunaikurnai Land & Waters Aboriginal Corporation RNTBC. Fields: name field Corporation_Name, code field ICN, class
+    field Related_Determination. 298 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026):
+    the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box in the Latrobe Valley,
+    Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: National Native Title Tribunal, © Commonwealth of Australia
+  bbox:
+  - 112.9209
+  - -38.8593
+  - 153.6343
+  - -9.1173
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/0
+    service_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: Corporation_Name
+      code_field: ICN
+      class_field: Related_Determination
+      nation: Australia
+      completeness: complete
+      completeness_note: the whole country; the publisher's national dataset
+    check_url: https://services2.arcgis.com/rzk7fNEt0xoEp3cX/arcgis/rest/services/NNTT_Custodial_AGOL/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+- kind: record
+  id: au-gbrmp-zoning
+  title: Great Barrier Reef Marine Park zoning (GDA2020)
+  publisher: Great Barrier Reef Marine Park Authority
+  publisher_type: central-gov
+  country: AU
+  abstract: 'The zones of the Great Barrier Reef Marine Park Zoning Plan 2003 (TYPE: e.g. Marine National Park, Habitat Protection;
+    ALT_ZONE gives the colour name). The Marine Park is itself a matter of national environmental significance. Fields: name
+    field PERMIT_DESC, code field NAME, class field TYPE. 755 features on 30 Nov 2026. A curated record for the Australia
+    data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
+    box in the reef off Gladstone (151.2-152.2 E, 23.2-23.9 S).'
+  licence: © Great Barrier Reef Marine Park Authority 2023
+  landing_page: https://geohub-gbrmpa.hub.arcgis.com/
+  bbox:
+  - 142.5315
+  - -24.4985
+  - 154.001
+  - -10.6819
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - marine-activity
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Marine_Park_Zoning/FeatureServer/1
+    service_url: https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Marine_Park_Zoning/FeatureServer
+    capabilities:
+    - query
+    - download
+    info:
+      name_field: PERMIT_DESC
+      code_field: NAME
+      class_field: TYPE
+      nation: Great Barrier Reef Marine Park
+      completeness: complete
+      completeness_note: the whole Marine Park; Queensland's own marine park zoning (state waters) is in CAPAD marine
+    check_url: https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Marine_Park_Zoning/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://geohub-gbrmpa.hub.arcgis.com/
+- kind: record
+  id: au-nsw-state-heritage-register
+  title: State Heritage Register curtilages, New South Wales
+  publisher: NSW Department of Climate Change, Energy, the Environment and Water (Heritage NSW)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The curtilage (the listed boundary) of each item on the NSW State Heritage Register, kept by Heritage NSW. LISTINGNO
+    is the SHR number; ADDRESS, LGA and the Local Aboriginal Land Council (LALC) are given. Locally listed items (in councils''
+    LEPs) are not here. Fields: name field ITEMNAME, code field LISTINGNO, class field LISTING. 1,825 features on 30 Nov 2026.
+    A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box in the Hunter, NSW (150.8-151.2 E, 32.4-32.8 S).'
+  licence: Creative Commons Attribution, stated on Data.NSW (State Heritage Register - Curtilages)
+  landing_page: https://data.nsw.gov.au/data/dataset/state-heritage-register-curtilages1c5ee
+  bbox:
+  - 141.3453
+  - -37.265
+  - 159.2816
+  - -28.2336
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: http://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer/0
+    service_url: http://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      supports_statistics: true
+      name_field: ITEMNAME
+      code_field: LISTINGNO
+      class_field: LISTING
+      nation: New South Wales
+      completeness: complete
+      completeness_note: the whole of New South Wales; the publisher's own dataset
+    check_url: http://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://data.nsw.gov.au/data/dataset/state-heritage-register-curtilages1c5ee
+- kind: record
+  id: au-vic-heritage-register
+  title: Victorian Heritage Register places, Victoria
+  publisher: Victorian Government (Department of Transport and Planning, Heritage Victoria)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Places and objects on the Victorian Heritage Register, the state''s list of its most significant heritage places,
+    as VicPlan shows them. VHR_NUM is the register number (H...); HERMES_NUM links to the Victorian Heritage Database. Local
+    heritage (planning scheme Heritage Overlays) is not here. Fields: name field SITE_NAME, code field VHR_NUM, class field
+    HERITAGE_OBJECT. 2,682 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s
+    own service, checked from GitHub''s runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7
+    E, 38.10-38.35 S).'
+  licence: Creative Commons Attribution 4.0 International, stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/victorian-heritage-register
+  bbox:
+  - 140.9875
+  - -39.131
+  - 149.9185
+  - -34.1666
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/2
+    service_url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: SITE_NAME
+      code_field: VHR_NUM
+      class_field: HERITAGE_OBJECT
+      nation: Victoria
+      completeness: complete
+      completeness_note: the whole of Victoria; the publisher's own dataset
+    check_url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://opendata.maps.vic.gov.au/geoserver/ows#open-data-platform:heritage_register
+    service_url: https://opendata.maps.vic.gov.au/geoserver/ows
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=geojson
+      - application/json;type=topojson
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - application/vnd.google-earth.kml+xml
+      crs:
+      - EPSG:7844
+      - CRS:84
+      opaque: false
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/victorian-heritage-register
+- kind: record
+  id: au-vic-heritage-inventory
+  title: Victorian Heritage Inventory (historical archaeological sites), Victoria
+  publisher: Victorian Government (Department of Transport and Planning, Heritage Victoria)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Known historical archaeological sites in Victoria (the Heritage Inventory, Heritage Act 2017). Disturbing a site
+    needs Heritage Victoria''s consent. VHI_NUM is the inventory number. Known sites only; unrecorded sites are still protected.
+    Fields: name field SITE_NAME, code field VHI_NUM, class field HERITAGE_OBJECT. 7,228 features on 30 Nov 2026. A curated
+    record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return
+    lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: Creative Commons Attribution 4.0 International, stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/heritage-inventory
+  bbox:
+  - 141.0034
+  - -39.131
+  - 149.9166
+  - -34.0977
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/1
+    service_url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: SITE_NAME
+      code_field: VHI_NUM
+      class_field: HERITAGE_OBJECT
+      nation: Victoria
+      completeness: complete
+      completeness_note: the whole of Victoria; the publisher's own dataset
+    check_url: https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://opendata.maps.vic.gov.au/geoserver/ows#open-data-platform:heritage_inventory
+    service_url: https://opendata.maps.vic.gov.au/geoserver/ows
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/png
+      - application/atom+xml
+      - application/json;type=geojson
+      - application/json;type=topojson
+      - application/json;type=utfgrid
+      - application/pdf
+      - application/rss+xml
+      - application/vnd.google-earth.kml+xml
+      crs:
+      - EPSG:7844
+      - CRS:84
+      opaque: false
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/heritage-inventory
+- kind: record
+  id: au-vic-aboriginal-heritage-sensitivity
+  title: Areas of Aboriginal cultural heritage sensitivity, Victoria
+  publisher: Victorian Government (First Peoples - State Relations)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Areas of cultural heritage sensitivity under the Aboriginal Heritage Regulations 2018. A high impact activity
+    in one of these areas needs a mandatory Cultural Heritage Management Plan. The trigger layer for a CHMP; it does not show
+    where Aboriginal places are. Fields: name field sensitivity, code field vdpid, class field sensitivity. 57,203 features
+    on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: Creative Commons Attribution 4.0 International, stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/areas-of-cultural-heritage-sensitivity
+  bbox:
+  - 140.6744
+  - -39.3403
+  - 150.3907
+  - -33.8706
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/2
+    service_url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: sensitivity
+      code_field: vdpid
+      class_field: sensitivity
+      nation: Victoria
+      completeness: complete
+      completeness_note: the whole of Victoria; the publisher's own dataset
+    check_url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/areas-of-cultural-heritage-sensitivity
+- kind: record
+  id: au-vic-registered-aboriginal-parties
+  title: Registered Aboriginal Parties (appointed areas), Victoria
+  publisher: Victorian Government (First Peoples - State Relations)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The areas for which each Registered Aboriginal Party (RAP) is appointed under the Aboriginal Heritage Act 2006:
+    the Traditional Owner organisation that evaluates cultural heritage management plans there. Not all of Victoria has a
+    RAP; outside these areas First Peoples - State Relations decides. Fields: name field name, code field id, class field
+    short_name. 12 features on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own
+    service, checked from GitHub''s runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7
+    E, 38.10-38.35 S).'
+  licence: Creative Commons Attribution 4.0 International, stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/registered-aboriginal-parties-rap-appointed-boundaries
+  bbox:
+  - 140.6961
+  - -38.9749
+  - 148.7868
+  - -33.91
+  geometry_type: polygon
+  concepts_hint:
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/1
+    service_url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: name
+      code_field: id
+      class_field: short_name
+      nation: Victoria
+      completeness: complete
+      completeness_note: the whole of Victoria; the publisher's own dataset
+    check_url: https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/registered-aboriginal-parties-rap-appointed-boundaries
+- kind: record
+  id: au-qld-heritage-register
+  title: Queensland heritage register boundaries, Queensland
+  publisher: Queensland Government (Department of Environment, Tourism, Science and Innovation)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The Queensland Heritage Register is a list of places of cultural heritage significance in Queensland. This dataset
+    represents the boundaries of places entered in the register that have been approved by the Queensland Heritage Council.
+    Places that are entered in the Queensland Heritage Register are protected under the provisions of the Queensland Heritage
+    Act 1992. Boundaries approved by the Queensland Heritage Council; accuracy says how each boundary was drawn. Fields: name
+    field placename, code field place_id, class field status. 1,798 features on 30 Nov 2026. A curated record for the Australia
+    data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
+    box in Gladstone, Queensland (151.0-151.4 E, 23.7-24.0 S).'
+  licence: © State of Queensland (Department of Environment and Science) 2023
+  bbox:
+  - 137.9991
+  - -28.9991
+  - 153.5465
+  - -9.38
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer/78
+    service_url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: placename
+      code_field: place_id
+      class_field: status
+      nation: Queensland
+      completeness: complete
+      completeness_note: the whole of Queensland; the publisher's own dataset
+    check_url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer/78/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: arcgis-mapserver
+    url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/78
+    service_url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/78/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://spatial-gis.information.qld.gov.au/arcgis/services/Boundaries/AdminBoundariesFramework/MapServer/WMSServer#Queensland_heritage_register_boundary58547
+    service_url: https://spatial-gis.information.qld.gov.au/arcgis/services/Boundaries/AdminBoundariesFramework/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:102100
+      - EPSG:3857
+      - EPSG:102113
+      - EPSG:3785
+      opaque: false
+- kind: record
+  id: au-wa-state-heritage-register
+  title: State Register of Heritage Places, Western Australia
+  publisher: Government of Western Australia, Department of Planning, Lands and Heritage
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The State Register of Heritage Places recognises a place''s value and importance to Western Australia. It includes
+    buildings, structures, gardens, cemeteries, landscapes and archaeological sites and has more than 1,300 places listed
+    in it. The State Register is managed by the Heritage Council and provides a place with statutory protection to ensure
+    that any proposed demolition, relocation, subdivision, amalgamation, alteration, addition or new development is in harmony
+    with its cultural heritage values. The State Register continues to expand, as significant places yet to be registered
+    are progressively assessed by the Council. Data is updated and maintained weekly Contact: Senior Land Information Officer
+    T: (08) 6552 4000 Freecall: 1800 52 4000 Email: info@stateheritage.wa.gov.au http://stateheritage.wa.gov.au/ Places on
+    the Heritage Council''s State Register; more_info links each place''s inHerit page. Local heritage lists are a separate
+    layer (DPLH-090). Fields: name field place_name, code field place_no, class field her_record. 2,325 features on 30 Nov
+    2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s
+    runners to return lon/lat features for a box in the Perth hills, WA (115.9-116.2 E, 31.8-32.1 S).'
+  licence: © Government of Western Australia 2014. State Heritage Office. Licensed under a Creative Commons Attribution 3.0
+    Australia License.
+  landing_page: https://catalogue.data.wa.gov.au/dataset/heritage-council-wa-state-register
+  bbox:
+  - 112.9589
+  - -35.1861
+  - 128.8885
+  - -15.6502
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7
+    service_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: place_name
+      code_field: place_no
+      class_field: her_record
+      nation: Western Australia
+      completeness: complete
+      completeness_note: the whole of Western Australia; the publisher's own dataset
+    check_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/People_and_Society/MapServer/WMSServer#8
+    service_url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/People_and_Society/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:7844
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://catalogue.data.wa.gov.au/dataset/heritage-council-wa-state-register
+- kind: record
+  id: au-wa-aboriginal-heritage-register
+  title: Aboriginal Cultural Heritage Register (registered places), Western Australia
+  publisher: Government of Western Australia, Department of Planning, Lands and Heritage
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Aboriginal cultural heritage refers to the elements, both tangible and intangible, that hold significant value
+    to Aboriginal people for their social, spiritual, historical, scientific, or aesthetic importance within Aboriginal traditions.
+    This could include rock art, ancient caves or burial sites, waterways, ceremonial sites or scar trees. This data set contains
+    Aboriginal Cultural Heritage Places within Western Australia that have been reported to the Registrar of Aboriginal Sites
+    as possible Aboriginal sites within the meaning of Section 5 of the Aboriginal Heritage Act 1972. This dataset contains
+    records that are: * Register: Places assessed as meeting Section 5 of the Aboriginal Heritage Act 1972. Registered Aboriginal
+    places (Aboriginal Heritage Act 1972). Restricted and culturally sensitive places are flagged (restricted_place, culturally_sensitive)
+    and their boundaries may be generalised; boundary_reliable says when a boundary is not reliable. Lodged and historic places
+    are separate DPLH layers. Fields: name field name, code field ach_identifier, class field place_type. 15,289 features
+    on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box in the Perth hills, WA (115.9-116.2 E, 31.8-32.1 S).'
+  licence: '"Custom (Active Acceptance)", stated on DataWA. Not open'
+  landing_page: https://catalogue.data.wa.gov.au/dataset/aboriginal-cultural-heritage-register
+  bbox:
+  - 112.8915
+  - -35.086
+  - 129.0181
+  - -13.8482
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - indigenous-land
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18
+    service_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: name
+      code_field: ach_identifier
+      class_field: place_type
+      nation: Western Australia
+      completeness: complete
+      completeness_note: the whole of Western Australia; the publisher's own dataset
+    check_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/People_and_Society/MapServer/WMSServer#3
+    service_url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/People_and_Society/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:7844
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://catalogue.data.wa.gov.au/dataset/aboriginal-cultural-heritage-register
+- kind: record
+  id: au-tas-heritage-register
+  title: Tasmanian Heritage Register places, Tasmania
+  publisher: Tasmanian Government (Heritage Tasmania, through the LIST)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Heritage Tasmania - Heritage Management System Site Locations is a representing of places that are recognised
+    as being of historic cultural heritage significance to the whole of Tasmania. The Register is maintained by the Tasmanian
+    Heritage Council under the Historic Cultural Heritage Act 1995. This layer is a spatial representation of places entered
+    in the Tasmanian Heritage Register, and not a formal version of the Register. For formal confirmation of the status of
+    an entry in the Register please contact Heritage Tasmania. enquiries@heritage.tas.gov.au Places on the Tasmanian Heritage
+    Register, kept by the Tasmanian Heritage Council; mostly drawn to the land title (BDY_REF). Fields: name field THR_NAME,
+    code field THR_ID, class field REG_STATUS. 5,522 features on 30 Nov 2026. A curated record for the Australia data pack
+    (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box in Hobart,
+    Tasmania (147.2-147.45 E, 42.75-42.95 S).'
+  licence: Heritage Tasmania - the LIST © State of Tasmania
+  bbox:
+  - 143.8392
+  - -43.6585
+  - 148.3497
+  - -39.4497
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: http://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer/0
+    service_url: http://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      supports_statistics: true
+      name_field: THR_NAME
+      code_field: THR_ID
+      class_field: REG_STATUS
+      nation: Tasmania
+      completeness: complete
+      completeness_note: the whole of Tasmania; the publisher's own dataset
+    check_url: http://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+- kind: record
+  id: au-nsw-bushfire-prone-land
+  title: Bush fire prone land, New South Wales
+  publisher: NSW Rural Fire Service
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The NSW Bush Fire Prone Land dataset is prepared in accordance with the Guide for Bush Fire Prone Land Mapping
+    (BFPL Mapping Guide) and certified by the Commissioner of NSW RFS Purposes of Section 10.3 of the Environmental Planning
+    and Assessment Act 1979 No 203. Over time there have been various releases of the BFPL Mapping Guide, in which the categories
+    and types of vegetation included in the Bush Fire Prone Land map have changed. The version of the guide under which each
+    polygon or LGA was certified is contained in the data. An area of land that can support a bush fire or is likely to be
+    subject to bush fire attack, as designated on a Bush Fire Prone Land map. The definition of Bush Fire Prone Land vegetation
+    categories under guideline version 5b: Vegetation Category 1 consists of: > Areas of forest, woodlands, heaths (tall and
+    short), forested wetlands and timber plantations. Bush fire prone land certified by the RFS Commissioner (s. 10.3 EP&A
+    Act): vegetation categories 1-3 and the buffer. Development here must meet Planning for Bush Fire Protection. Fields:
+    name field d_Category, code field Category, class field d_Category. 638,289 features on 30 Nov 2026. A curated record
+    for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat
+    features for a box in the Hunter, NSW (150.8-151.2 E, 32.4-32.8 S).'
+  licence: Data is a collaboration between NSW RFS and councils derived from a number of sources including, but not limited
+    to, aerial imagery, vegetation type, vegetation formation and site observations.
+  bbox:
+  - 140.999
+  - -37.5029
+  - 153.6389
+  - -28.1561
+  geometry_type: polygon
+  concepts_hint:
+  - natural-hazard
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer/0
+    service_url: https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: d_Category
+      code_field: Category
+      class_field: d_Category
+      nation: New South Wales
+      completeness: complete
+      completeness_note: the whole of New South Wales; the publisher's own dataset
+    check_url: https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+- kind: record
+  id: au-vic-bushfire-prone-areas
+  title: Designated bushfire prone areas, Victoria
+  publisher: Victorian Government (Department of Transport and Planning)
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'Bushfire prone areas designated by the Minister for Planning, one feature per council, with the gazetted plan
+    number and date. Building in a BPA needs a bushfire attack level assessment. Victoria''s Bushfire Management Overlay (planning)
+    is a separate layer. Fields: name field lga_name, code field plan_number, class field lga_name. 76 features on 30 Nov
+    2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s
+    runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
+  licence: Creative Commons Attribution 4.0 International, stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/designated-bushfire-prone-area-bpa
+  bbox:
+  - 140.6797
+  - -39.2375
+  - 150.3214
+  - -33.8731
+  geometry_type: polygon
+  concepts_hint:
+  - natural-hazard
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer/0
+    service_url: https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: lga_name
+      code_field: plan_number
+      class_field: lga_name
+      nation: Victoria
+      completeness: complete
+      completeness_note: the whole of Victoria; the publisher's own dataset
+    check_url: https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/designated-bushfire-prone-area-bpa
+- kind: record
+  id: au-wa-bushfire-prone-areas
+  title: Bush fire prone areas (OBRM-026), Western Australia
+  publisher: Government of Western Australia, Department of Fire and Emergency Services
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'The Bush Fire Prone Areas dataset (OBRM-026) identifies bush fire prone areas of Western Australia as designated
+    by the Fire and Emergency Services (FES) Commissioner. Gazetted on 13 December 2025. This dataset supersedes and consolidates
+    all previous versions of the Bush Fire Prone Areas datasets (including OBRM-001, OBRM-023, OBRM-024, OBRM-025), which
+    were retired on 28 October 2026. It includes fields for the planning area (such as Planning Area 1) and whether any Bush
+    Fire Prone Area is still new within the 4-month transition period. Bush fire prone areas are subject to, or likely to
+    be subject to, bush fire attack. A bush fire prone area is identified by the presence of and proximity to bush fire prone
+    vegetation and includes both the area containing the bush fire prone vegetation and a 100 metre buffer zone immediately
+    surrounding it. Designated by the Fire and Emergency Services Commissioner (gazetted 13 December 2025, superseding earlier
+    versions). Fields: name field designation, code field planningarea, class field type. 236 features on 30 Nov 2026. A curated
+    record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return
+    lon/lat features for a box in the Perth hills, WA (115.9-116.2 E, 31.8-32.1 S).'
+  licence: LANDGATE/OBRM
+  landing_page: https://catalogue.data.wa.gov.au/dataset/bushfire-prone-areas-obrm-026
+  bbox:
+  - 112.921
+  - -35.1348
+  - 129.0019
+  - -13.7395
+  geometry_type: polygon
+  concepts_hint:
+  - natural-hazard
+  - au-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/23
+    service_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 10000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: designation
+      code_field: planningarea
+      class_field: type
+      nation: Western Australia
+      completeness: complete
+      completeness_note: the whole of Western Australia; the publisher's own dataset
+    check_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/23/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wfs
+    url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/Bush_Fire_Prone_Areas_FS/MapServer/WFSServer#SLIP_Public_Services_Bush_Fire_Prone_Areas_FS:Bushfire_Prone_Areas__OBRM-026_
+    service_url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/Bush_Fire_Prone_Areas_FS/MapServer/WFSServer
+    capabilities:
+    - query
+    - download
+    info:
+      version: 2.0.0
+      paging: true
+      output_formats:
+      - GML32
+      - GML32+ZIP
+      - GML32+GZIP
+      - application/gml+xml; version=3.2
+      - GML3
+      - GML3+ZIP
+      - GML3+GZIP
+      - text/xml; subtype=gml/3.1.1
+      - GML2
+      - GML2+ZIP
+      - GML2+GZIP
+      - text/xml; subtype=gml/2.1.2
+      type_name: SLIP_Public_Services_Bush_Fire_Prone_Areas_FS:Bushfire_Prone_Areas__OBRM-026_
+  - protocol: arcgis-mapserver
+    url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas_FS/MapServer/0
+    service_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas_FS/MapServer
+    capabilities:
+    - render
+    - query
+    info:
+      max_record_count: 1000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+    check_url: https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas_FS/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: wms
+    url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/WMSServer#0
+    service_url: https://public-services.slip.wa.gov.au/public/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/WMSServer
+    capabilities:
+    - render
+    - feature-info
+    info:
+      version: 1.3.0
+      image_formats:
+      - image/bmp
+      - image/jpeg
+      - image/tiff
+      - image/png
+      - image/png8
+      - image/png24
+      - image/png32
+      - image/gif
+      crs:
+      - CRS:84
+      - EPSG:4326
+      - EPSG:7844
+      - EPSG:3857
+      - EPSG:102100
+      - EPSG:4283
+      opaque: false
+  - protocol: landing
+    url: https://catalogue.data.wa.gov.au/dataset/bushfire-prone-areas-obrm-026
