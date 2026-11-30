@@ -725,6 +725,78 @@ sources:
   - protocol: landing
     url: https://www.planning.data.gov.uk/dataset/infrastructure-project
 - kind: record
+  id: scot-air-quality-management-areas
+  title: Air Quality Management Areas, Scotland (councils' AQMAs, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Areas where a council has found that the national air quality objectives are not, or are unlikely to be, met,
+    declared by an order under the Environment Act 1995. Each has an action plan. A development in or near one, particularly
+    one adding traffic, usually needs an air quality assessment. The Spatial Hub gathers every council''s data into one national
+    layer. Hosted by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download. 11 features.
+    Hosted by the atlas as a copy of the publisher''s download; cite as: Air Quality Management Areas - Scotland, Spatial
+    Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Air Quality Management Areas - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/air_quality_management_areas-is
+  bbox:
+  - -4.2724
+  - 55.8524
+  - -2.0864
+  - 57.1539
+  geometry_type: polygon
+  concepts_hint:
+  - air-quality-area
+  - pollution-source
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-air-quality-management-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/air_quality_management_areas-is
+- kind: record
+  id: scot-article-4-directions
+  title: Article 4 Directions, Scotland (areas where permitted development is removed, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Areas where a council, with Scottish Ministers'' approval, has removed some or all permitted development rights
+    under the Town and Country Planning (General Permitted Development) (Scotland) Order, often in conservation areas. Work
+    that would normally need no application does need one inside them. The Spatial Hub gathers every council''s data into
+    one national layer. Hosted by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download.
+    596 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Article 4 Directions - Scotland, Spatial
+    Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Article 4 Directions - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/article_4_directions-is
+  bbox:
+  - -6.4451
+  - 55.4101
+  - -1.1347
+  - 60.1568
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  - heritage-site
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-article-4-directions/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/article_4_directions-is
+- kind: record
   id: scot-conservation-areas
   title: Conservation Areas, Scotland (councils' conservation areas, via the Spatial Hub)
   publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -762,6 +834,41 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/conservation_areas-is
+- kind: record
+  id: scot-contaminated-land
+  title: Contaminated Land, Scotland (councils' determined contaminated land, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Land that councils have formally determined as contaminated under Part IIA of the Environmental Protection Act
+    1990, where substances cause or could cause significant harm or significant pollution of water. Only determined sites
+    are on it, so it is far smaller than the land that may be affected; none found is not the same as clean. The Spatial Hub
+    gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service needs
+    a login. Release: monthly download. 38 features. Hosted by the atlas as a copy of the publisher''s download; cite as:
+    Contaminated Land - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Contaminated Land - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/contaminated_land-is
+  bbox:
+  - -5.0278
+  - 54.8695
+  - -2.0564
+  - 57.815
+  geometry_type: polygon
+  concepts_hint:
+  - contaminated-land
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-contaminated-land/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/contaminated_land-is
 - kind: record
   id: scot-core-paths
   title: Core Paths, Scotland (access authorities' core paths plans, via the Spatial Hub)
@@ -803,6 +910,73 @@ sources:
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/core_paths-is
 - kind: record
+  id: scot-country-parks
+  title: Country Parks, Scotland (councils' country parks, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Parks set up by councils for open-air recreation close to towns and cities, rural in character and managed mainly
+    for informal recreation; some include nature reserve areas. The Spatial Hub gathers every council''s data into one national
+    layer. Hosted by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download. 52 features.
+    Hosted by the atlas as a copy of the publisher''s download; cite as: Country Parks - Scotland, Spatial Hub Scotland (Improvement
+    Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Country Parks - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/country_parks-is
+  bbox:
+  - -5.1677
+  - 55.3392
+  - -2.0231
+  - 57.5261
+  geometry_type: polygon
+  concepts_hint:
+  - greenspace
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-country-parks/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/country_parks-is
+- kind: record
+  id: scot-employment-land-supply
+  title: Employment Land Supply, Scotland (councils' employment land audit sites, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Sites in each council''s employment land audit: land allocated or available for business and industry, with status
+    and constraints where the council gives them. The Spatial Hub gathers every council''s data into one national layer. Hosted
+    by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download. 1,927 features. Hosted by
+    the atlas as a copy of the publisher''s download; cite as: Employment Land Supply - Scotland, Spatial Hub Scotland (Improvement
+    Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Employment Land Supply - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/employment_land_supply-is
+  bbox:
+  - -6.5902
+  - 54.7385
+  - -0.9927
+  - 60.6529
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-employment-land-supply/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/employment_land_supply-is
+- kind: record
   id: scot-green-belt
   title: Green Belt, Scotland (councils' green belts, via the Spatial Hub)
   publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -843,6 +1017,40 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/green_belt-is
+- kind: record
+  id: scot-housing-land-supply
+  title: Housing Land Supply, Scotland (councils' housing land audit sites, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Sites in each council''s annual housing land audit: land allocated or with permission for housing, with capacity,
+    completions and forecasts where the council gives them. Shows where homes are planned near a site. The Spatial Hub gathers
+    every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service needs a login.
+    Release: monthly download. 6,166 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Housing
+    Land Supply - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Housing Land Supply - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/housing_land_supply-is
+  bbox:
+  - -7.5377
+  - 54.6908
+  - -1.0549
+  - 60.5203
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-housing-land-supply/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/housing_land_supply-is
 - kind: record
   id: scot-local-landscape-areas
   title: Local Landscape Areas, Scotland (councils' local landscape designations, via the Spatial Hub)
@@ -926,3 +1134,244 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
+- kind: record
+  id: scot-renewable-energy-sites-areas
+  title: 'Renewable Energy Sites, Scotland: areas (councils'' renewable energy planning applications, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Site outlines of renewable energy developments that councils have recorded from planning applications (wind,
+    solar, hydro, biomass and others), with status where known. Only councils that categorise these applications send them,
+    so coverage is uneven. The Spatial Hub gathers every council''s data into one national layer. Hosted by the atlas because
+    the Spatial Hub''s own service needs a login. Release: monthly download. 1,015 features. Hosted by the atlas as a copy
+    of the publisher''s download; cite as: Renewable Energy Sites - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
+  bbox:
+  - -5.038
+  - 54.9739
+  - -0.078
+  - 56.9116
+  geometry_type: polygon
+  concepts_hint:
+  - power-plant
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-renewable-energy-sites-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
+- kind: record
+  id: scot-renewable-energy-sites-points
+  title: 'Renewable Energy Sites, Scotland: points (councils'' renewable energy planning applications, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Renewable energy developments that councils have recorded from planning applications (wind, solar, hydro, biomass
+    and others), with status where known: applied for, approved, built, refused or withdrawn. Only councils that categorise
+    these applications send them, so coverage is uneven. The Spatial Hub gathers every council''s data into one national layer.
+    Hosted by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download. 9,338 features. Hosted
+    by the atlas as a copy of the publisher''s download; cite as: Renewable Energy Sites - Scotland, Spatial Hub Scotland
+    (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
+  bbox:
+  - -6.968
+  - 51.7564
+  - -2.061
+  - 59.3904
+  geometry_type: point
+  concepts_hint:
+  - power-plant
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-renewable-energy-sites-points/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
+- kind: record
+  id: scot-smoke-control-areas
+  title: Smoke Control Areas, Scotland (councils' smoke control areas, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Areas declared by councils under section 18 of the Clean Air Act 1993, where smoke from chimneys is an offence
+    unless the fuel or appliance is authorised. Relevant to heating choices for new homes and to biomass plant. The Spatial
+    Hub gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service
+    needs a login. Release: monthly download. 178 features. Hosted by the atlas as a copy of the publisher''s download; cite
+    as: Smoke Control Areas - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Smoke Control Areas - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/smoke_control_areas-is
+  bbox:
+  - -4.8347
+  - 55.0532
+  - -2.7691
+  - 56.5024
+  geometry_type: polygon
+  concepts_hint:
+  - air-quality-area
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-smoke-control-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/smoke_control_areas-is
+- kind: record
+  id: scot-town-centres
+  title: Town Centres, Scotland (councils' town and retail centres, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Town centres and other retail centres defined by councils in their development plans, as the network of centres
+    that planning policy directs retail, leisure and commercial uses towards (the town centre first principle). The Spatial
+    Hub gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service
+    needs a login. Release: monthly download. 414 features. Hosted by the atlas as a copy of the publisher''s download; cite
+    as: Town Centres - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Town Centres - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/town_centres-is
+  bbox:
+  - -6.5915
+  - 54.7321
+  - -1.774
+  - 58.9861
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-town-centres/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/town_centres-is
+- kind: record
+  id: scot-tree-preservation-orders-areas
+  title: 'Tree Preservation Orders, Scotland: areas (protected groups, areas and woodlands, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Groups of trees, areas and woodlands protected by a council''s Tree Preservation Order under section 160 of the
+    Town and Country Planning (Scotland) Act 1997. Work on protected trees needs the council''s consent. The Spatial Hub notes
+    that orders are not always digitised accurately: check the order with the council before relying on a boundary. The Spatial
+    Hub gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service
+    needs a login. Release: monthly download. 4,936 features. Hosted by the atlas as a copy of the publisher''s download;
+    cite as: Tree Preservation Orders - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
+  bbox:
+  - -6.4219
+  - 55.1759
+  - -1.1527
+  - 60.1541
+  geometry_type: polygon
+  concepts_hint:
+  - tree
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-tree-preservation-orders-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
+- kind: record
+  id: scot-tree-preservation-orders-points
+  title: 'Tree Preservation Orders, Scotland: points (individual protected trees, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Individual trees protected by a council''s Tree Preservation Order under section 160 of the Town and Country
+    Planning (Scotland) Act 1997. Cutting, lopping or felling one needs the council''s consent. The Spatial Hub notes that
+    orders are not always digitised accurately: check the order with the council before relying on a location. The Spatial
+    Hub gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service
+    needs a login. Release: monthly download. 6,247 features. Hosted by the atlas as a copy of the publisher''s download;
+    cite as: Tree Preservation Orders - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
+  bbox:
+  - -4.9187
+  - 55.3275
+  - -2.5174
+  - 56.4511
+  geometry_type: point
+  concepts_hint:
+  - tree
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-tree-preservation-orders-points/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
+- kind: record
+  id: scot-vacant-and-derelict-land
+  title: Vacant and Derelict Land, Scotland (the Scottish Vacant and Derelict Land Survey, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Sites recorded in the Scottish Vacant and Derelict Land Survey, run every year since 1988 with the councils:
+    urban land that is unused (vacant) or so damaged by past use that it needs work before reuse (derelict). Useful for finding
+    brownfield land and as a pointer to possible past contamination; it is not a contamination record. The Spatial Hub gathers
+    every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service needs a login.
+    Release: monthly download. 3,091 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Vacant
+    and Derelict Land - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Vacant and Derelict Land - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
+  bbox:
+  - -6.5948
+  - 54.6906
+  - -0.8718
+  - 60.7901
+  geometry_type: polygon
+  concepts_hint:
+  - brownfield
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-vacant-and-derelict-land/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
