@@ -136,7 +136,7 @@ back on `results/*` branches.
 |---|---|
 | 1 Dec | Sweep log: the ping step says "pinged (ok)" (Rob re-saving `HEALTHCHECKS_PING_URL`, 30 Nov; on 30 Nov it arrived empty). healthchecks.io shows `atlas sweep` green. REPORT.md "## Checks": no re-tag failure (fixed 30 Nov) |
 | 1 Dec | Victoria EPA priority sites WFS answered on 30 Nov; confirm it stays off the curated list |
-| 1 Dec | AU OSM dry build: read results/osm report-au.json after attempt 2 (14 of 14?). Then Rob's call on an AU publish, a day apart from other builds |
+| On Rob's go | AU OSM publish (dry build 14 of 14, 30 Nov). If a build job is refused, rerun that job (Watch out) |
 | 1 Dec morning | **Run spike-curated** if the 1 Dec sweep is clean (Rob, 30 Nov: after that sweep). Queue item 3 has the steps |
 | 1 Dec | UK `2026-11-29`: a B-road count (range reads done in probe round 61) |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
@@ -202,7 +202,8 @@ In order. Pick from the top unless Rob says otherwise.
    Contract change. Fits with Tobler's own move off Pages (its work package H).
 6. **STAC and registries** (`docs/stac-and-registries-scope.md`): CORS probe on ~20 AWS buckets first, then a STAC
    wave at collection level, the AWS registry core set, Source Cooperative, and a static STAC catalogue of our hosted data.
-7. **OSM copy**: AU publish after a good dry build (a day apart from other builds, for Geofabrik); US when Rob lifts the hold.
+7. **OSM copy**: AU publish on Rob's go (dry build good, 30 Nov); US when Rob lifts the hold. In osm.yml, swap the
+   in-job 15/30-minute waits for a retry job on a fresh runner (refusals are per runner), with the `|| true` fixes in item 1.
 8. **Later, roughly in order**: US data.gov and Hub joins (real licences and descriptions); pollution follow-ups (EU
    industrial emissions register via probe, BRO soil decisions); other US states' wellhead layers; Africa (judge the
    authority rule, domain discovery for Nigeria and Tanzania); `data_date` for crawled ArcGIS layers from `editingInfo`;
