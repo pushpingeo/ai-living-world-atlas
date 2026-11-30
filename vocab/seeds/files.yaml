@@ -753,9 +753,16 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-air-quality-management-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      link_field: url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 7 of 32 councils (11 features, download of 30 Nov 2026). None from Aberdeenshire, Angus, Argyll and
+        Bute, Clackmannanshire, Dumfries and Galloway, East Ayrshire, East Renfrewshire, Falkirk, Fife, Highland, Inverclyde,
+        Midlothian, Moray, Na h-Eileanan an Iar, North Ayrshire, North Lanarkshire, Orkney Islands, Renfrewshire, Scottish
+        Borders, Shetland Islands, South Ayrshire, South Lanarkshire, Stirling, West Dunbartonshire, West Lothian; for those
+        this is "not checked", not "none". AQMAs are declared only where objectives aren't met, so most councils have none;
+        the layer can't confirm which, so treat the rest as "not checked". pollutant names the pollutant.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -789,9 +796,16 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-article-4-directions/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: site_ref
+      link_field: policy_url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 17 of 32 councils and Cairngorms National Park and Loch Lomond and Trossachs National Park (596 features,
+        download of 30 Nov 2026). None from Aberdeen City, City of Edinburgh, Dumfries and Galloway, Dundee City, Falkirk,
+        Highland, Na h-Eileanan an Iar, North Ayrshire, North Lanarkshire, Orkney Islands, Renfrewshire, Scottish Borders,
+        South Ayrshire, Stirling, West Lothian; for those this is "not checked", not "none". restrictions says which permitted
+        development rights are removed.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -862,9 +876,17 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-contaminated-land/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: site_ref
+      link_field: url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 8 of 32 councils (38 features, download of 30 Nov 2026). None from Aberdeen City, Angus, Argyll and
+        Bute, City of Edinburgh, Clackmannanshire, Dundee City, East Ayrshire, East Dunbartonshire, East Lothian, East Renfrewshire,
+        Falkirk, Fife, Glasgow City, Inverclyde, Midlothian, Na h-Eileanan an Iar, North Ayrshire, Orkney Islands, Perth and
+        Kinross, Renfrewshire, Shetland Islands, South Ayrshire, Stirling, West Lothian; for those this is "not checked",
+        not "none". Only land formally determined under Part IIA is listed, and few councils have determined any; none found
+        is not the same as clean, and potentially contaminated land is far wider.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -935,9 +957,15 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-country-parks/index.json
     format: GeoJSON tiles
     info:
+      name_field: park_name
+      code_field: pa_code
+      link_field: url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 20 of 32 councils (52 features, download of 30 Nov 2026). None from Aberdeen City, Argyll and Bute,
+        City of Edinburgh, Dumfries and Galloway, Highland, Inverclyde, Moray, Na h-Eileanan an Iar, Orkney Islands, Perth
+        and Kinross, Scottish Borders, Shetland Islands; for those this is "not checked", not "none". Only some councils have
+        country parks.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -969,9 +997,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-employment-land-supply/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_ref
+      code_field: site_ref
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 28 of 32 councils (1,927 features, download of 30 Nov 2026). None from Aberdeen City, Dundee City,
+        Na h-Eileanan an Iar, Orkney Islands; for those this is "not checked", not "none". Only the site reference is published
+        on the Spatial Hub; status and size are in each council's employment land audit.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1044,9 +1076,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-housing-land-supply/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_reference
+      code_field: site_reference
       nation: Scotland
-      completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness: complete
+      completeness_note: All 32 councils and Loch Lomond and Trossachs National Park (6,166 features, download of 30 Nov 2026).
+        Only the site reference and audit year are published on the Spatial Hub; capacity and phasing are in each council's
+        housing land audit.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1161,9 +1197,16 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-renewable-energy-sites-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 6 of 32 councils (1,015 features, download of 30 Nov 2026). None from Aberdeen City, Aberdeenshire,
+        Angus, Argyll and Bute, City of Edinburgh, Dumfries and Galloway, Dundee City, East Dunbartonshire, East Lothian,
+        East Renfrewshire, Falkirk, Fife, Glasgow City, Highland, Inverclyde, Midlothian, Moray, Na h-Eileanan an Iar, North
+        Ayrshire, North Lanarkshire, Orkney Islands, Renfrewshire, Shetland Islands, Stirling, West Dunbartonshire, West Lothian;
+        for those this is "not checked", not "none". Only councils that categorise renewable energy planning applications
+        send them, so coverage is uneven; Energy Consents Unit (section 36) schemes may be missing. Only the site name is
+        published.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1196,9 +1239,15 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-renewable-energy-sites-points/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 12 of 32 councils (9,338 features, download of 30 Nov 2026). None from Aberdeen City, Aberdeenshire,
+        Angus, City of Edinburgh, Dundee City, East Ayrshire, East Dunbartonshire, East Renfrewshire, Glasgow City, Inverclyde,
+        Midlothian, Na h-Eileanan an Iar, North Lanarkshire, Renfrewshire, Shetland Islands, South Ayrshire, South Lanarkshire,
+        Stirling, West Dunbartonshire, West Lothian; for those this is "not checked", not "none". Only councils that categorise
+        renewable energy planning applications send them, so coverage is uneven; Energy Consents Unit (section 36) schemes
+        may be missing. Only the site name is published.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1230,9 +1279,14 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-smoke-control-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: area_name
+      code_field: area_code
+      link_field: url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 18 of 32 councils (178 features, download of 30 Nov 2026). None from Aberdeen City, Aberdeenshire,
+        Angus, Argyll and Bute, East Lothian, Falkirk, Highland, Midlothian, Moray, Na h-Eileanan an Iar, Orkney Islands,
+        Perth and Kinross, Shetland Islands, South Ayrshire; for those this is "not checked", not "none".
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1263,9 +1317,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-town-centres/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      link_field: policy_url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 29 of 32 councils (414 features, download of 30 Nov 2026). None from Renfrewshire, Shetland Islands,
+        Stirling; for those this is "not checked", not "none". type is the centre's place in the council's network (town centre,
+        local centre, commercial centre...).
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1298,9 +1356,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-tree-preservation-orders-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: tpo_ref
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 28 of 32 councils and Loch Lomond and Trossachs National Park (4,936 features, download of 30 Nov
+        2026). None from Aberdeenshire, Dumfries and Galloway, Highland, South Lanarkshire; for those this is "not checked",
+        not "none". Councils warn digitising may be rough; check the order itself. The free-text notes field is left out.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1333,9 +1395,17 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-tree-preservation-orders-points/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: tpo_ref
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 4 of 32 councils and Loch Lomond and Trossachs National Park (6,247 features, download of 30 Nov
+        2026). None from Aberdeen City, Aberdeenshire, Angus, Argyll and Bute, City of Edinburgh, Clackmannanshire, Dumfries
+        and Galloway, Dundee City, East Dunbartonshire, East Renfrewshire, Falkirk, Glasgow City, Highland, Inverclyde, Midlothian,
+        Moray, Na h-Eileanan an Iar, North Ayrshire, North Lanarkshire, Orkney Islands, Perth and Kinross, Renfrewshire, Scottish
+        Borders, Shetland Islands, South Ayrshire, Stirling, West Dunbartonshire, West Lothian; for those this is "not checked",
+        not "none". Most councils map their orders as areas only, so use the areas record too. Councils warn digitising may
+        be rough; check the order itself. The free-text notes field is left out.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -1368,9 +1438,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-vacant-and-derelict-land/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
+      code_field: site_code
       nation: Scotland
-      completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness: complete
+      completeness_note: All 32 councils and Loch Lomond and Trossachs National Park (3,091 features, download of 30 Nov 2026).
+        site_type is vacant or derelict; previous_use and development_potential as the council records them. Owner names and
+        addresses in the source are left out. Not a contamination record.
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
