@@ -1,18 +1,15 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 71 (30 Nov): Australia data pack: licences from each catalogue (data.gov.au, DataVic, Data.NSW, WA, QLD, SA), and
-# SA's heritage places service once more (403 in round 70).
-https://data.gov.au/data/api/3/action/package_search?q=%22Species%20of%20National%20Environmental%20Significance%22&rows=3
-https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Victorian%20Heritage%20Register%22&rows=2
-https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Heritage%20Inventory%22&rows=2
-https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Aboriginal%20Cultural%20Heritage%20Sensitivity%22&rows=2
-https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Registered%20Aboriginal%20Parties%22&rows=2
-https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Bushfire%20Prone%20Area%22&rows=2
-https://data.nsw.gov.au/data/api/3/action/package_search?q=%22State%20Heritage%20Register%22&rows=3
-https://data.nsw.gov.au/data/api/3/action/package_search?q=%22Bush%20Fire%20Prone%20Land%22&rows=2
-https://catalogue.data.wa.gov.au/api/3/action/package_show?id=heritage-list-dplh-090
-https://catalogue.data.wa.gov.au/api/3/action/package_show?id=bushfire-prone-areas-obrm-026
-https://www.data.qld.gov.au/api/3/action/package_search?q=%22Queensland%20heritage%20register%22&rows=2
-https://data.sa.gov.au/data/api/3/action/package_search?q=%22heritage%20places%22&rows=3
-https://lsa2.geohub.sa.gov.au/server/rest/services/LSA/LocationSAViewerv3/MapServer/95?f=json
+# round 72 (30 Nov): Australia data pack: WA State Register (DPLH-006) and Aboriginal Cultural Heritage Register
+# (DPLH-099) from the runners (Perth hills box); licences for those two, Victoria's cultural heritage sensitivity, NNTT.
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7?f=json
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7/query?where=1%3D1&returnCountOnly=true&f=json
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18?f=json
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18/query?where=1%3D1&returnCountOnly=true&f=json
+https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
+https://catalogue.data.wa.gov.au/api/3/action/package_search?q=DPLH-006&rows=2
+https://catalogue.data.wa.gov.au/api/3/action/package_search?q=DPLH-099&rows=2
+https://discover.data.vic.gov.au/api/3/action/package_search?q=cultural%20heritage%20sensitivity&rows=3
+https://data.gov.au/data/api/3/action/package_search?q=%22Native%20Title%20Determinations%22%20NNTT&rows=2
