@@ -725,6 +725,114 @@ sources:
   - protocol: landing
     url: https://www.planning.data.gov.uk/dataset/infrastructure-project
 - kind: record
+  id: scot-conservation-areas
+  title: Conservation Areas, Scotland (councils' conservation areas, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Parts of a council area of special architectural or historic interest, designated under the Planning (Listed
+    Buildings and Conservation Areas) (Scotland) Act 1997. There are over 600 in Scotland. Development inside one needs to
+    preserve or enhance its character, and demolition needs consent, so a site in or beside one usually needs a heritage statement.
+    The Spatial Hub gathers every council''s areas into one national layer. A record for UK site screening, hosted by the
+    atlas because the Spatial Hub''s own service needs a login. Release: monthly download (source last updated 23 October
+    2026). 681 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Conservation Areas - Scotland,
+    Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Conservation Areas - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/conservation_areas-is
+  bbox:
+  - -7.3914
+  - 54.695
+  - -1.1347
+  - 60.1568
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-conservation-areas/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/conservation_areas-is
+- kind: record
+  id: scot-core-paths
+  title: Core Paths, Scotland (access authorities' core paths plans, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'The paths, waterways and other routes each Scottish council and national park authority names in its core paths
+    plan under the Land Reform (Scotland) Act 2003, to give the public reasonable access across its area. Access rights apply
+    far more widely than core paths, so a site with none nearby can still carry public access. A development that would block
+    or divert a core path needs the access authority''s agreement. The Spatial Hub gathers every authority''s plan into one
+    national layer. A record for UK site screening, hosted by the atlas because the Spatial Hub''s own service needs a login.
+    Release: monthly download (source last updated 10 November 2026). 36,478 features. Hosted by the atlas as a copy of the
+    publisher''s download; cite as: Core Paths - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Core Paths - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/core_paths-is
+  bbox:
+  - -7.548
+  - 54.6341
+  - -0.7408
+  - 60.8408
+  geometry_type: line
+  concepts_hint:
+  - active-travel
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-core-paths/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/core_paths-is
+- kind: record
+  id: scot-green-belt
+  title: Green Belt, Scotland (councils' green belts, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Green belts that councils designate in their development plans around cities and towns, to direct development
+    to the right places, protect the setting and identity of the settlement and keep access to open space. Only some councils
+    have one, so outside them the answer is "no green belt", not "not checked", once the council has sent its plan. The Spatial
+    Hub gathers every council''s green belt into one national layer. A record for UK site screening, hosted by the atlas because
+    the Spatial Hub''s own service needs a login. Release: monthly download (source last updated 7 October 2026). 113 features.
+    Hosted by the atlas as a copy of the publisher''s download; cite as: Green Belt - Scotland, Spatial Hub Scotland (Improvement
+    Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Green Belt - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/green_belt-is
+  bbox:
+  - -4.8889
+  - 55.6531
+  - -2.0438
+  - 57.2441
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-green-belt/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/green_belt-is
+- kind: record
   id: scot-local-landscape-areas
   title: Local Landscape Areas, Scotland (councils' local landscape designations, via the Spatial Hub)
   publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -768,3 +876,39 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/local_landscape_areas-is
+- kind: record
+  id: scot-local-nature-conservation-sites
+  title: Local Nature Conservation Sites, Scotland (councils' local nature designations, via the Spatial Hub)
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Sites that councils designate in their local development plans for locally important nature and geodiversity,
+    following NatureScot''s guidance, below the statutory designations (SSSI, SAC, SPA). Older plans call them Sites of Importance
+    for Nature Conservation or Local Biodiversity Sites. Planning policy protects them, so a site in or next to one usually
+    needs an ecological assessment. The Spatial Hub gathers every council''s sites into one national layer. A record for UK
+    site screening, hosted by the atlas because the Spatial Hub''s own service needs a login. Release: monthly download (source
+    last updated 26 October 2026). 3,261 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Local
+    Nature Conservation Sites - Scotland, Spatial Hub Scotland (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Nature Conservation Sites - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
+  bbox:
+  - -6.9804
+  - 54.6539
+  - -0.7752
+  - 60.8271
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-local-nature-conservation-sites/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      data_date: '2026-11-30'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
