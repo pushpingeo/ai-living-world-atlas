@@ -1,0 +1,36 @@
+# Written 30 Nov 2026 (Rob's yes, 30 Nov, to the places group of Spatial Hub layers). Country Parks - Scotland, published on the Spatial Hub
+# under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
+# downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
+# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
+# until the source's fields have been read for anything personal.
+id: scot-country-parks
+title: Country Parks, Scotland (councils' country parks, via the Spatial Hub)
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Country Parks - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/country_parks-is
+source: country-parks.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_cntrypks/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_cntrypks:pub_cntrypks&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Country Parks, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+citation: Country Parks - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download
+simplify_deg: 0.00005
+tile_deg: 1
+data_date: download
+columns:
+- id
+- site_name
+- local_authority
+- la_s_code
+- last_published_on
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+concepts_hint:
+- greenspace
+abstract: >-
+  Parks set up by councils for open-air recreation close to towns and cities, rural in character and managed mainly
+  for informal recreation; some include nature reserve areas. The Spatial Hub gathers every council's data into one
+  national layer. Hosted by the atlas because the Spatial Hub's own service needs a login.

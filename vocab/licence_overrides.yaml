@@ -355,6 +355,110 @@ rules:
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Nature Conservation Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
     source: data.spatialhub.scot/dataset/local_nature_conservation_sites-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 63
+  # Air Quality Management Areas, Scotland (councils' AQMAs, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-air-quality-management-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Air Quality Management Areas - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Air Quality Management Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/air_quality_management_areas-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Contaminated Land, Scotland (councils' determined contaminated land, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-contaminated-land/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Contaminated Land - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Contaminated Land, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/contaminated_land-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Smoke Control Areas, Scotland (councils' smoke control areas, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-smoke-control-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Smoke Control Areas - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Smoke Control Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/smoke_control_areas-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Tree Preservation Orders, Scotland: points (individual protected trees, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-tree-preservation-orders-points/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Tree Preservation Orders, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/tree_preservation_orders-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Tree Preservation Orders, Scotland: areas (protected groups, areas and woodlands, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-tree-preservation-orders-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Tree Preservation Orders, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/tree_preservation_orders-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Article 4 Directions, Scotland (areas where permitted development is removed, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-article-4-directions/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Article 4 Directions - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Article 4 Directions, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/article_4_directions-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Vacant and Derelict Land, Scotland (the Scottish Vacant and Derelict Land Survey, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-vacant-and-derelict-land/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Vacant and Derelict Land - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Vacant and Derelict Land, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/vacant_and_derelict_land-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Housing Land Supply, Scotland (councils' housing land audit sites, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-housing-land-supply/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Housing Land Supply - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Housing Land Supply, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/housing_land_supply-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Employment Land Supply, Scotland (councils' employment land audit sites, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-employment-land-supply/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Employment Land Supply - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Employment Land Supply, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/employment_land_supply-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Town Centres, Scotland (councils' town and retail centres, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-town-centres/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Town Centres - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Town Centres, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/town_centres-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Country Parks, Scotland (councils' country parks, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-country-parks/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Country Parks - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Country Parks, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/country_parks-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Renewable Energy Sites, Scotland: points (councils' renewable energy planning applications, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-renewable-energy-sites-points/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Renewable Energy Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/renewable_energy_sites-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Renewable Energy Sites, Scotland: areas (councils' renewable energy planning applications, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-renewable-energy-sites-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Renewable Energy Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/renewable_energy_sites-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
   - host: pushpingeo.github.io
     url: /data/f/pins-nsip-england/
     licence: Licensed under the Open Government Licence v.3.0.

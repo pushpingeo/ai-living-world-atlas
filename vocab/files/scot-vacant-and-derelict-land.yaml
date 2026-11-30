@@ -1,0 +1,39 @@
+# Written 30 Nov 2026 (Rob's yes, 30 Nov, to the land group of Spatial Hub layers). Vacant and Derelict Land - Scotland, published on the Spatial Hub
+# under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
+# downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
+# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
+# until the source's fields have been read for anything personal.
+id: scot-vacant-and-derelict-land
+title: Vacant and Derelict Land, Scotland (the Scottish Vacant and Derelict Land Survey, via the Spatial Hub)
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Vacant and Derelict Land - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
+source: vacant-and-derelict-land.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_vdl/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_vdl:pub_vdl&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Vacant and Derelict Land, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+citation: Vacant and Derelict Land - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download
+simplify_deg: 0.00005
+tile_deg: 0.5
+data_date: download
+columns:
+- id
+- site_name
+- local_authority
+- la_s_code
+- last_published_on
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+concepts_hint:
+- brownfield
+- uk-screening-pack
+abstract: >-
+  Sites recorded in the Scottish Vacant and Derelict Land Survey, run every year since 1988 with the councils: urban
+  land that is unused (vacant) or so damaged by past use that it needs work before reuse (derelict). Useful for
+  finding brownfield land and as a pointer to possible past contamination; it is not a contamination record. The
+  Spatial Hub gathers every council's data into one national layer. Hosted by the atlas because the Spatial Hub's own
+  service needs a login.

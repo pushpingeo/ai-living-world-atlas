@@ -58,6 +58,9 @@ jobs:
             curl -sSfL -m 600 -A "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)" -o "/tmp/src/$name" "$url"
             ls -la /tmp/src
           done
+          # field names in each GeoJSON source (names only, never values), so a new spec's kept columns can be chosen
+          # before anything personal is published
+          for f in /tmp/src/*.geojson; do [ -e "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); fs=d.get('features') or [{}]; print('source fields', sys.argv[1].split('/')[-1], len(fs), sorted((fs[0].get('properties') or {}).keys()))" "$f" || true; done
           python -m atlas.files --source-dir /tmp/src $SPECS | tee /tmp/files.log
           # what the converted features look like (fields for the record's notes)
           for spec in $SPECS; do

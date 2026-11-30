@@ -1,0 +1,39 @@
+# Written 30 Nov 2026 (Rob's yes, 30 Nov, to the trees group of Spatial Hub layers). Tree Preservation Orders - Scotland, published on the Spatial Hub
+# under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
+# downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
+# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
+# until the source's fields have been read for anything personal.
+id: scot-tree-preservation-orders-points
+title: "Tree Preservation Orders, Scotland: points (individual protected trees, via the Spatial Hub)"
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
+source: tree-preservation-orders-points.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_tpo/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_tpo:pub_tpopnt&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Tree Preservation Orders, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+citation: Tree Preservation Orders - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download
+simplify_deg: 0.00005
+tile_deg: 0.5
+data_date: download
+columns:
+- id
+- site_name
+- local_authority
+- la_s_code
+- last_published_on
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+concepts_hint:
+- tree
+- uk-screening-pack
+abstract: >-
+  Individual trees protected by a council's Tree Preservation Order under section 160 of the Town and Country Planning
+  (Scotland) Act 1997. Cutting, lopping or felling one needs the council's consent. The Spatial Hub notes that orders
+  are not always digitised accurately: check the order with the council before relying on a location. The Spatial Hub
+  gathers every council's data into one national layer. Hosted by the atlas because the Spatial Hub's own service
+  needs a login.
