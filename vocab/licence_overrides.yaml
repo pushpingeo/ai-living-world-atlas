@@ -1370,6 +1370,188 @@ rules:
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
+  # Netherlands data pack (vocab/seeds/nl-pack.yaml), 30 Nov 2026. Read from data.overheid.nl, the PDOK OGC API pages and
+  # the services' GetCapabilities (probe rounds 67-69).
+  - host: connect.aerius.nl
+    layers: '^nl-aerius-total-deposition:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl (AERIUS totale stikstofdepositie, RIVM); WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: RIVM / AERIUS
+    terms: Background deposition for screening only; a project assessment needs an AERIUS Calculator run.
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ows.emodnet-humanactivities.eu
+    layers: '^eu-emodnet-natura2000:'
+    licence: Creative Commons CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/); "This data was downloaded from the
+      EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl." No limitations on public access.
+    open: true
+    attribution: EMODnet Human Activities (Cogea), from the European Environment Agency
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-natuurnetwerk:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-meadow-bird-areas:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-goose-rest-areas:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-ror3-flood-depth-t10:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-ror3-flood-depth-t100:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-ror3-flood-depth-t1000:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-ror3-flood-depth-t10000:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-primary-flood-defences-norms:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: ldo-geoserver.lizard.net
+    layers: '^nl-regional-flood-defences:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat (LIWO)
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: api.pdok.nl
+    layers: '^nl-waterboards-flood-defences:'
+    licence: 'Conflicting statements: the PDOK OGC API collections page says CC0 1.0; data.overheid.nl and the PDOK WMS/WFS
+      say CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Treat as CC BY-SA 4.0 until resolved.'
+    open: true
+    attribution: Het Waterschapshuis / Dutch water boards
+    terms: 'Share-alike: a database built from this data and redistributed must carry the same licence. The OGC API page says
+      CC0 1.0; the dataset record says CC BY-SA 4.0, so the stricter reading is used.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: api.pdok.nl
+    layers: '^nl-waterboards-protection-zones:'
+    licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), as stated on the PDOK OGC API and data.overheid.nl
+    open: true
+    attribution: Het Waterschapshuis / Dutch water boards
+    terms: 'Share-alike: a database built from this data and redistributed must carry the same licence.'
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geo.rijkswaterstaat.nl
+    layers: '^nl-rws-primary-defence-protection-zone:'
+    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (RWS legger - waterstaatswerken);
+      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Rijkswaterstaat
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: services.rce.geovoorziening.nl
+    layers: '^nl-rce-rijksmonumenten:'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+      het Cultureel Erfgoed dataset
+    open: true
+    attribution: Rijksdienst voor het Cultureel Erfgoed
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: services.rce.geovoorziening.nl
+    layers: '^nl-rce-protected-townscapes:'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+      het Cultureel Erfgoed dataset
+    open: true
+    attribution: Rijksdienst voor het Cultureel Erfgoed
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: services.rce.geovoorziening.nl
+    layers: '^nl-rce-world-heritage:'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+      het Cultureel Erfgoed dataset
+    open: true
+    attribution: Rijksdienst voor het Cultureel Erfgoed
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-archaeology-high-value:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-quiet-areas:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-soil-map:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-peat-meadows:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: api.pdok.nl
+    layers: '^nl-bag-addressable-objects:'
+    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+    open: true
+    attribution: Kadaster
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: data.rivm.nl
+    layers: '^nl-rivm-overhead-power-lines:'
+    licence: Public domain (Publiek domein), as stated on data.overheid.nl (Bovengrondse hoogspanningslijnen met rekenafstanden,
+      RIVM)
+    open: true
+    attribution: RIVM
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: geodata.zuid-holland.nl
+    layers: '^nl-zh-gasunie-pipelines:'
+    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+      Fees NONE, AccessConstraints NONE'
+    open: true
+    attribution: Provincie Zuid-Holland
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
+  - host: api.pdok.nl
+    layers: '^nl-brp-crop-parcels:'
+    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+    open: true
+    attribution: RVO
+    source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   # Netherlands and Australia pollution screening (vocab/seeds/nl-pollution.yaml, au-pollution.yaml), 25 Nov 2026.
   - host: api.pdok.nl
     layers: '^nl-wkpb-wbb-serious-contamination:'

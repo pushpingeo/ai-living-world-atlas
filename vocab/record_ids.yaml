@@ -31,3 +31,7 @@ tce-wind-cable-agreements-ewni: 0db236263e88622b
 tce-wind-site-agreements-ewni: 4d4f3f1290943689
 unep-wcmc-coral-reefs-2003: 26712d28f51a6645
 unep-wcmc-marpol-special-areas: 751ddc65885f897d
+
+# The EMODnet copy of the EEA Natura 2000 polygons, crawled (spike-emodnet), curated on 30 Nov 2026 as the European fallback for
+# the Netherlands data pack (vocab/seeds/nl-pack.yaml) with the id it was published with.
+eu-emodnet-natura2000: 2edf9cd303464f05

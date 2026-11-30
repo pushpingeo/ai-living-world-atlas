@@ -1231,6 +1231,30 @@ department). 16,215 datasets from 36 of the 44 bodies; thin: EPA (10), Copernicu
 Overture, KNMI, TNO/NLOG, Bureau of Meteorology, DCCEEW, Ordnance Survey's own hosts, USFWS's own. Planned contract note
 added (`docs/mcp-tools.md`, 30 Nov). Rob chose ranking as the next build (30 Nov).
 
+## 2026-11-30 (evening): a Netherlands data pack for Tobler's constraints screen
+
+**Asked.** Tobler's NL screen near Zuid-Beijerland ran 5 baseline layers (27 for a Lake District site); the three EEA
+services timed out at about 62 s. Tobler asked for NL sources in seven groups, with licences, fields and whether a box
+query answers in under 10 s.
+
+**Done.** Probe rounds 67-69 (GitHub's runners, box near 51.75 N, 4.33 E). 25 curated records in
+`vocab/seeds/nl-pack.yaml` (keyword `nl-pack`), licence rules in `vocab/licence_overrides.yaml`, ids computed with
+`record_id` and listed in `docs/nl-data-pack-reply-2026-11-30.md`. They join the merged curated run (queue item 3);
+nothing published today. Every new endpoint answered in 0.3-1.4 s.
+
+**Decided.**
+- National live services where they answer (LIWO flood maps, keringen, RCE, BAG, RIVM Netkaart, BRP, AERIUS); the
+  province's own (Zuid-Holland) where the national one doesn't answer or doesn't exist, marked `nation` Zuid-Holland.
+- `eu-emodnet-natura2000` curated with its crawled id `2edf9cd303464f05` (pinned) as the European Natura 2000
+  fallback: all ten EEA discomap requests timed out, including the bare service list, so it's the host, not box size.
+- Water boards' IMWA layers kept, licence read as CC BY-SA 4.0 (the keringen API page says CC0; the dataset record says
+  CC BY-SA). Esri Nederland's fast Bodemkaart left out on its terms.
+- BIJ12's Informatiekaart Natuur (national NNN, meadow bird and goose areas) did not answer GitHub (seven timeouts):
+  not curated. National downloads with no live service (NNN, BRO soil map, Provinciaal Landschapsbeleid) and an EEA
+  hosted copy are Rob's calls.
+
+**Not tested.** The Worker's own WFS request shape (1.1.0, CRS84) on the new records: `mcp-ask` after the merged run.
+
 ## Handover history (moved from the handover, 29 Nov)
 
 Word for word as it stood at commit 8e9c21f. Facts still needed are in the handover; this is the record.

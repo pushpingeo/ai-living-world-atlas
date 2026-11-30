@@ -1,0 +1,1007 @@
+# Netherlands data pack for Tobler's constraints screen (30 Nov 2026; Tobler's request in its docs/atlas-requests.md,
+# 30 Nov afternoon; reply in the project, claude/nl-data-pack-reply-2026-11-30.md). Probe rounds 67-69 checked every
+# endpoint from GitHub's runners with a box near 51.75 N, 4.33 E. Licences are as each publisher states them.
+# Already in the atlas and not repeated here: Natura 2000 NL (nl-rvo-natura2000, screening-zones.yaml), RIVM groundwater
+# protection, abstraction areas and bore-free zones, WKPB soil decisions (nl-pollution.yaml), AHN heights (values.yaml).
+# Zuid-Holland records (nation Zuid-Holland) are the province's own; other provinces publish their own equivalents.
+# eu-emodnet-natura2000 keeps the id of the crawled dataset (pinned in vocab/record_ids.yaml).
+defaults:
+  publisher_type: central-gov
+  country: NL
+sources:
+- kind: record
+  id: nl-aerius-total-deposition
+  title: Total nitrogen deposition by hexagon, Netherlands (AERIUS, RIVM)
+  publisher: RIVM (AERIUS)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'AERIUS''s refined deposition map: total nitrogen deposition (mol N per hectare per year) on the hexagons AERIUS
+    calculates for nitrogen-sensitive habitats in and around Natura 2000 areas. receptor_id is the hexagon; zoom_level the
+    grid level (1 is the finest; coarser levels aggregate it); year the calculation year (2024 on 30 Nov 2026). Background
+    information for a screen, not an assessment: a project''s own contribution needs an AERIUS Calculator run. Fields: code
+    field receptor_id, value field total_deposition, date field year. The same service has relevant_habitats (the habitat
+    areas each hexagon covers). Completeness: complete for the hexagons AERIUS covers (not a nationwide grid). A curated record
+    for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl (AERIUS totale stikstofdepositie, RIVM); WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://www.aerius.nl/
+  bbox: &id002
+  - 3.2
+  - 50.7
+  - 7.3
+  - 53.6
+  geometry_type: polygon
+  concepts_hint:
+  - air-quality
+  - protected-area
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://connect.aerius.nl/opendata/wfs#depositions:depositions
+    service_url: https://connect.aerius.nl/opendata/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: depositions:depositions
+      output_formats:
+      - application/json
+      code_field: receptor_id
+      value_field: total_deposition
+      date_field: year
+      units: mol N/ha/yr
+      native_crs: EPSG:28992
+      nation: Netherlands
+      completeness: complete
+      completeness_note: hexagons over nitrogen-sensitive habitat in and around Natura 2000 areas; nothing elsewhere, so an
+        empty answer away from Natura 2000 means not calculated, not zero
+    check_url: https://connect.aerius.nl/opendata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=depositions:depositions&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://www.aerius.nl/
+- kind: record
+  id: eu-emodnet-natura2000
+  title: Natura 2000 sites, Europe (EMODnet Human Activities copy of the EEA dataset)
+  publisher: EMODnet Human Activities (Cogea), from the European Environment Agency
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Natura 2000 sites (SAC, SCI and SPA) for every EU member state, as a WFS on EMODnet Human Activities'' GeoServer:
+    EMODnet''s copy of the EEA''s Natura 2000 end-of-year release. sitecode and sitename identify the site; sitetype A = SPA,
+    B = SCI/SAC, C = both; release_da the EEA release it came from. Kept as the European fallback because the EEA''s own ArcGIS
+    services (bio.discomap.eea.europa.eu) did not answer on 24-30 Nov 2026. No UK sites. Fields: name field sitename, code
+    field sitecode, class field sitetype, date field release_da. Completeness: complete for EU member states as of the EEA
+    release it copies. A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own
+    service, checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: Creative Commons CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/); "This data was downloaded from the EMODnet
+    Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl." No limitations on public access.
+  landing_page: https://emodnet.ec.europa.eu/en/human-activities
+  bbox:
+  - -31.3
+  - 27.6
+  - 34.6
+  - 71.2
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ows.emodnet-humanactivities.eu/wfs#emodnet:natura2000areas
+    service_url: https://ows.emodnet-humanactivities.eu/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: emodnet:natura2000areas
+      output_formats:
+      - application/json
+      name_field: sitename
+      code_field: sitecode
+      class_field: sitetype
+      date_field: release_da
+      class_values:
+      - A
+      - B
+      - C
+      nation: European Union
+      completeness: complete
+      completeness_note: every Natura 2000 site in the EEA release EMODnet copied (release_da says which); EU member states
+        only, no UK
+    check_url: https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:natura2000areas&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://emodnet.ec.europa.eu/en/human-activities
+- kind: record
+  id: nl-zh-natuurnetwerk
+  title: Natuurnetwerk Nederland (NNN), Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'The Zuid-Holland part of the Natuurnetwerk Nederland, the national nature network that provinces designate and
+    protect in their environmental rules (omgevingsverordening). Onderverdeling says which part (existing and new nature).
+    Fields: class field Onderverdeling. Completeness: complete for Zuid-Holland only; the national layer (BIJ12''s Informatiekaart
+    Natuur) did not answer GitHub''s runners on 30 Nov 2026, and PDOK has it only as a download. A curated record for the
+    Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to
+    return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: &id001
+  - 3.8
+  - 51.65
+  - 5.2
+  - 52.35
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - habitat
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs#landelijk_gebied:NNN
+    service_url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: landelijk_gebied:NNN
+      output_formats:
+      - application/json
+      class_field: Onderverdeling
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: the whole Zuid-Holland NNN as the province maps it; other provinces aren't in it
+    check_url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landelijk_gebied:NNN&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-zh-meadow-bird-areas
+  title: Important and promising meadow bird areas, Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Belangrijk en kansrijk weidevogelgebied: the province''s meadow bird areas, a working area (werkingsgebied) of
+    its environmental rules (omgevingsverordening), where rules protect open grassland for breeding meadow birds. Onderverdeling
+    says important or promising; Herziening the policy revision it comes from. Fields: class field Onderverdeling, date field
+    Herziening. Completeness: complete for Zuid-Holland only. A curated record for the Netherlands constraints screen (Tobler,
+    30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75
+    N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - habitat
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs#omgevingsbeleid:BELANGRIJK_EN_KANSRIJK_WEIDEVOGELGEBIED
+    service_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: omgevingsbeleid:BELANGRIJK_EN_KANSRIJK_WEIDEVOGELGEBIED
+      output_formats:
+      - application/json
+      class_field: Onderverdeling
+      date_field: Herziening
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: every meadow bird area in the province's current rules; other provinces publish their own
+    check_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:BELANGRIJK_EN_KANSRIJK_WEIDEVOGELGEBIED&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-zh-goose-rest-areas
+  title: Goose rest areas (ganzenrustgebieden), Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Areas where wintering geese are left undisturbed under the province''s goose policy. Completeness: complete for
+    Zuid-Holland only (none in the Hoeksche Waard on 30 Nov 2026). A curated record for the Netherlands constraints screen
+    (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box
+    near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - habitat
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs#landelijk_gebied:GANZENRUSTGEBIED
+    service_url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: landelijk_gebied:GANZENRUSTGEBIED
+      output_formats:
+      - application/json
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: every goose rest area the province designates; other provinces publish their own
+    check_url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landelijk_gebied:GANZENRUSTGEBIED&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/landelijk_gebied/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-ror3-flood-depth-t10
+  title: Flood hazard map, maximum water depth, high probability (1 in 10 a year), Netherlands (Floods Directive, 3rd cycle)
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The Dutch flood hazard map for the EU Floods Directive (Richtlijn Overstromingsrisico''s, third cycle, 2022-2027),
+    scenario ''grote kans'': the maximum water depth expected in a flood of this probability, from primary and regional defences,
+    rivers and the sea combined, as published in LIWO and on risicokaart.nl. legenda is the depth band (e.g. ''tussen 1,5
+    en 2,0 m''); ror the band''s number. Areas behind primary defences can appear in the rarer scenarios: the map shows what
+    happens if a defence fails, not that it will. Fields: class field legenda, code field ror. Completeness: complete (national).
+    A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:t10_maximale_waterdiepte
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:t10_maximale_waterdiepte
+      output_formats:
+      - application/json
+      class_field: legenda
+      code_field: ror
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the whole country for this scenario, as reported for the Floods Directive
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t10_maximale_waterdiepte&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+- kind: record
+  id: nl-ror3-flood-depth-t100
+  title: Flood hazard map, maximum water depth, medium probability (1 in 100 a year), Netherlands (Floods Directive, 3rd cycle)
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The Dutch flood hazard map for the EU Floods Directive (Richtlijn Overstromingsrisico''s, third cycle, 2022-2027),
+    scenario ''middelgrote kans'': the maximum water depth expected in a flood of this probability, from primary and regional
+    defences, rivers and the sea combined, as published in LIWO and on risicokaart.nl. legenda is the depth band (e.g. ''tussen
+    1,5 en 2,0 m''); ror the band''s number. Areas behind primary defences can appear in the rarer scenarios: the map shows
+    what happens if a defence fails, not that it will. Fields: class field legenda, code field ror. Completeness: complete
+    (national). A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service,
+    checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:t100_maximale_waterdiepte
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:t100_maximale_waterdiepte
+      output_formats:
+      - application/json
+      class_field: legenda
+      code_field: ror
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the whole country for this scenario, as reported for the Floods Directive
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t100_maximale_waterdiepte&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+- kind: record
+  id: nl-ror3-flood-depth-t1000
+  title: Flood hazard map, maximum water depth, low probability (1 in 1,000 a year), Netherlands (Floods Directive, 3rd cycle)
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The Dutch flood hazard map for the EU Floods Directive (Richtlijn Overstromingsrisico''s, third cycle, 2022-2027),
+    scenario ''kleine kans'': the maximum water depth expected in a flood of this probability, from primary and regional defences,
+    rivers and the sea combined, as published in LIWO and on risicokaart.nl. legenda is the depth band (e.g. ''tussen 1,5
+    en 2,0 m''); ror the band''s number. Areas behind primary defences can appear in the rarer scenarios: the map shows what
+    happens if a defence fails, not that it will. Fields: class field legenda, code field ror. Completeness: complete (national).
+    A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:t1000_maximale_waterdiepte
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:t1000_maximale_waterdiepte
+      output_formats:
+      - application/json
+      class_field: legenda
+      code_field: ror
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the whole country for this scenario, as reported for the Floods Directive
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t1000_maximale_waterdiepte&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+- kind: record
+  id: nl-ror3-flood-depth-t10000
+  title: Flood hazard map, maximum water depth, very low probability (1 in 10,000 a year), Netherlands (Floods Directive,
+    3rd cycle)
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The Dutch flood hazard map for the EU Floods Directive (Richtlijn Overstromingsrisico''s, third cycle, 2022-2027),
+    scenario ''zeer kleine kans'': the maximum water depth expected in a flood of this probability, from primary and regional
+    defences, rivers and the sea combined, as published in LIWO and on risicokaart.nl. legenda is the depth band (e.g. ''tussen
+    1,5 en 2,0 m''); ror the band''s number. Areas behind primary defences can appear in the rarer scenarios: the map shows
+    what happens if a defence fails, not that it will. Fields: class field legenda, code field ror. Completeness: complete
+    (national). A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service,
+    checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:t10000_maximale_waterdiepte
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:t10000_maximale_waterdiepte
+      output_formats:
+      - application/json
+      class_field: legenda
+      code_field: ror
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the whole country for this scenario, as reported for the Floods Directive
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:t10000_maximale_waterdiepte&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/overstromingsgevaar-overstromingsrisicokaarten/
+- kind: record
+  id: nl-primary-flood-defences-norms
+  title: Primary flood defences by dike section, with their legal standards, Netherlands
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The primary flood defences (primaire waterkeringen) by dike section (normtraject), with the standard set in law
+    since 2017: NORM_SW the signal value and NORM_OG the lower limit, both as a return period in years (3000 means a flood
+    probability of 1 in 3,000 a year). TRAJECT_ID is the section (e.g. 21-1). Fields: code field TRAJECT_ID. Completeness:
+    complete (national). A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own
+    service, checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/waterveiligheid/primaire-waterkeringen/normen/
+  bbox: *id002
+  geometry_type: line
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:primaire_keringen
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:primaire_keringen
+      output_formats:
+      - application/json
+      code_field: TRAJECT_ID
+      value_field: NORM_OG
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every primary defence section in the Waterwet / Omgevingswet annex
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:primaire_keringen&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/waterveiligheid/primaire-waterkeringen/normen/
+- kind: record
+  id: nl-regional-flood-defences
+  title: Regional flood defences, Netherlands (Floods Directive map)
+  publisher: Rijkswaterstaat (LIWO, Landelijke Databank Overstromingsinformatie)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Regional (non-primary) flood defences as used for the Floods Directive maps: beheerder is the managing water
+    board, norm the standard as a return period in years. Polygons. Fields: class field beheerder, value field norm. Completeness:
+    complete as reported for the Floods Directive. A curated record for the Netherlands constraints screen (Tobler, 30 Nov
+    2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75 N,
+    4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://ldo-geoserver.lizard.net/geoserver/ows#ror3:regionale_keringen
+    service_url: https://ldo-geoserver.lizard.net/geoserver/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: ror3:regionale_keringen
+      output_formats:
+      - application/json
+      class_field: beheerder
+      value_field: norm
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the regional defences reported for the Floods Directive; each water board's legger is the legal source
+    check_url: https://ldo-geoserver.lizard.net/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ror3:regionale_keringen&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://iplo.nl/thema/water/beleid-regelgeving-water/europese-richtlijnen-relevant-water/europese-richtlijn-overstromingsrisico/
+- kind: record
+  id: nl-waterboards-flood-defences
+  title: Flood defences managed by the water boards, Netherlands (IMWA)
+  publisher: Het Waterschapshuis (all Dutch water boards)
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Flood defences (waterkeringen) from every water board''s register, harmonised to the IMWA model and served nationally
+    by PDOK. categoriewaterkering says primair, regionaal or overig; naam and code identify the defence; waterbeheerder the
+    water board. Fields: name field naam, code field code, class field categoriewaterkering. Completeness: complete for defences
+    the water boards manage (Rijkswaterstaat''s are in its own legger). A curated record for the Netherlands constraints screen
+    (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box
+    near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Conflicting statements: the PDOK OGC API collections page says CC0 1.0; data.overheid.nl and the PDOK WMS/WFS
+    say CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Treat as CC BY-SA 4.0 until resolved.'
+  landing_page: https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1
+  bbox: *id002
+  geometry_type: line
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1/collections/waterkering
+    service_url: https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1
+    capabilities:
+    - query
+    info:
+      name_field: naam
+      code_field: code
+      class_field: categoriewaterkering
+      class_values:
+      - primair
+      - regionaal
+      - overig
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every water board's defences; Rijkswaterstaat-managed defences are in nl-rws-primary-defence-protection-zone
+    check_url: https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1/collections/waterkering/items?limit=1&f=json&bbox=4.28,51.72,4.38,51.78
+  - protocol: landing
+    url: https://api.pdok.nl/hwh/waterschappen-keringen-imwa/ogc/v1
+- kind: record
+  id: nl-waterboards-protection-zones
+  title: Protection zones along water works, Netherlands (water boards, IMWA)
+  publisher: Het Waterschapshuis (all Dutch water boards)
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Beschermingszones from every water board''s register (legger): zones next to a dike or other water work where
+    the water board''s by-laws restrict building, digging and planting. zoneringtype says which zone (A, B...); code the zone;
+    waterbeheerder the water board. Fields: code field code, class field zoneringtype. Completeness: complete for zones in
+    the water boards'' registers. A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s
+    own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), as stated on the PDOK OGC API and data.overheid.nl
+  landing_page: https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1/collections/beschermingszone
+    service_url: https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1
+    capabilities:
+    - query
+    info:
+      code_field: code
+      class_field: zoneringtype
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every protection zone the water boards register; Rijkswaterstaat's own zones are in nl-rws-primary-defence-protection-zone
+    check_url: https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1/collections/beschermingszone/items?limit=1&f=json&bbox=4.28,51.72,4.38,51.78
+  - protocol: landing
+    url: https://api.pdok.nl/hwh/waterschappen-zoneringen-imwa/ogc/v1
+- kind: record
+  id: nl-rws-primary-defence-protection-zone
+  title: Protection zones of primary flood defences managed by Rijkswaterstaat
+  publisher: Rijkswaterstaat
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The protection zones (beschermingszones) of the primary flood defences Rijkswaterstaat manages itself (dams,
+    barriers, some dikes), from its legger. categorie, zone and waterkering describe the zone; url names the legger document.
+    Fields: class field zone. Completeness: partial (only Rijkswaterstaat''s defences; the water boards'' are in nl-waterboards-protection-zones).
+    A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (RWS legger - waterstaatswerken);
+    WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+  landing_page: https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows?service=WFS&request=GetCapabilities&version=2.0.0
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows#rws_legger:primaire_waterkering_beschermingszone
+    service_url: https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: rws_legger:primaire_waterkering_beschermingszone
+      output_formats:
+      - application/json
+      class_field: zone
+      nation: Netherlands
+      completeness: partial
+      completeness_note: Rijkswaterstaat-managed defences only
+    check_url: https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rws_legger:primaire_waterkering_beschermingszone&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geo.rijkswaterstaat.nl/services/ogc/gdr/rws_legger/ows?service=WFS&request=GetCapabilities&version=2.0.0
+- kind: record
+  id: nl-rce-rijksmonumenten
+  title: Rijksmonumenten (national listed monuments), points, Netherlands (RCE)
+  publisher: Rijksdienst voor het Cultureel Erfgoed (RCE)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Every rijksmonument as a point, from the RCE''s monument register. rijksmonument_nummer is the register number
+    (rijksmonumenturl links to the entry); hoofdcategorie and subcategorie say what it is; complex_nummer groups parts of
+    one complex; kwaliteit_geometrie says whether the point is exact or approximate. No name field: the register entry has
+    the description. Fields: code field rijksmonument_nummer, class field hoofdcategorie. Completeness: complete. The RCE
+    also serves outlines (rce:NationalListedMonumentPolygons); PDOK''s INSPIRE copy has no categories. A curated record for
+    the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+    het Cultureel Erfgoed dataset
+  landing_page: https://monumentenregister.cultureelerfgoed.nl/
+  bbox: *id002
+  geometry_type: point
+  concepts_hint:
+  - heritage-site
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://services.rce.geovoorziening.nl/rce/wfs#rce:NationalListedMonumentPoints
+    service_url: https://services.rce.geovoorziening.nl/rce/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: rce:NationalListedMonumentPoints
+      output_formats:
+      - application/json
+      code_field: rijksmonument_nummer
+      class_field: hoofdcategorie
+      url_field: rijksmonumenturl
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every rijksmonument in the register (municipal and provincial monuments are not in it)
+    check_url: https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rce:NationalListedMonumentPoints&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://monumentenregister.cultureelerfgoed.nl/
+- kind: record
+  id: nl-rce-protected-townscapes
+  title: Protected townscapes and villagescapes (rijksbeschermde stads- en dorpsgezichten), Netherlands (RCE)
+  publisher: Rijksdienst voor het Cultureel Erfgoed (RCE)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Rijksbeschermde stads- en dorpsgezichten: historic town and village areas protected by the state. NAAM is the
+    area; JURSTATUS its legal status; AANGEWEZEN the designation date. Fields: name field NAAM, code field BRON_ID, class
+    field JURSTATUS, date field AANGEWEZEN. Completeness: complete (state-protected areas; municipal ones are not in it).
+    A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+    het Cultureel Erfgoed dataset
+  landing_page: https://www.cultureelerfgoed.nl/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://services.rce.geovoorziening.nl/rce/wfs#rce:Townscapes
+    service_url: https://services.rce.geovoorziening.nl/rce/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: rce:Townscapes
+      output_formats:
+      - application/json
+      name_field: NAAM
+      code_field: BRON_ID
+      class_field: JURSTATUS
+      date_field: AANGEWEZEN
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every state-protected townscape; municipal protected townscapes are not in it
+    check_url: https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rce:Townscapes&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://www.cultureelerfgoed.nl/
+- kind: record
+  id: nl-rce-world-heritage
+  title: UNESCO World Heritage properties and buffer zones, Netherlands (RCE)
+  publisher: Rijksdienst voor het Cultureel Erfgoed (RCE)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The Dutch World Heritage properties with their buffer zones. WAARDE says property or bufferzone; NAAM the site;
+    REF_NR the UNESCO list number (URL links to it); TYPE the kind of heritage. Fields: name field NAAM, code field REF_NR,
+    class field WAARDE. Completeness: complete (properties in the European Netherlands). A curated record for the Netherlands
+    constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat
+    features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
+    het Cultureel Erfgoed dataset
+  landing_page: https://www.cultureelerfgoed.nl/
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://services.rce.geovoorziening.nl/rce/wfs#rce:WorldHeritage
+    service_url: https://services.rce.geovoorziening.nl/rce/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: rce:WorldHeritage
+      output_formats:
+      - application/json
+      name_field: NAAM
+      code_field: REF_NR
+      class_field: WAARDE
+      class_values:
+      - property
+      - bufferzone
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every Dutch World Heritage property and buffer zone as the RCE maps it
+    check_url: https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rce:WorldHeritage&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://www.cultureelerfgoed.nl/
+- kind: record
+  id: nl-zh-archaeology-high-value
+  title: Areas of high or very high known archaeological value, Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'A working area of the province''s environmental rules: areas of high or very high known archaeological value,
+    built from the national Archaeological Monuments Map (AMK) and provincial additions. Fields: class field Onderverdeling,
+    date field Herziening. Completeness: complete for Zuid-Holland only; there is no current national layer (the RCE stopped
+    maintaining the AMK in 2014, and the IKAW is a WMS picture only). A curated record for the Netherlands constraints screen
+    (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box
+    near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs#omgevingsbeleid:GEBIED_MET_HOGE_OF_ZEER_HOGE_BEKENDE_ARCHEOLOGISCHE_WAARDE
+    service_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: omgevingsbeleid:GEBIED_MET_HOGE_OF_ZEER_HOGE_BEKENDE_ARCHEOLOGISCHE_WAARDE
+      output_formats:
+      - application/json
+      class_field: Onderverdeling
+      date_field: Herziening
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: the province's current map; municipalities' own archaeology maps (in their omgevingsplan) can be
+        more detailed
+    check_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:GEBIED_MET_HOGE_OF_ZEER_HOGE_BEKENDE_ARCHEOLOGISCHE_WAARDE&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-zh-quiet-areas
+  title: Quiet areas (stiltegebieden), Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Stiltegebieden: areas where the province''s rules limit noise to keep them quiet. Fields: class field Onderverdeling,
+    date field Herziening. Completeness: complete for Zuid-Holland only (PDOK has a national compilation as a download only).
+    A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from
+    GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - noise
+  - land-use-plan
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs#omgevingsbeleid:STILTEGEBIED
+    service_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: omgevingsbeleid:STILTEGEBIED
+      output_formats:
+      - application/json
+      class_field: Onderverdeling
+      date_field: Herziening
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: every quiet area in the province's current rules
+    check_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:STILTEGEBIED&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-zh-soil-map
+  title: Soil map 1:50,000 (BRO), Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland (from the BRO Bodemkaart)
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'The BRO soil map (Bodemkaart van Nederland, 1:50,000; 2025 version) for Zuid-Holland, as the province republishes
+    it. Bodemclassificatie_code and _naam give the soil unit; Legenda_versimpeld a simple class (Zeekleigronden, Veengronden,
+    ...). Fields: name field Bodemclassificatie_naam, code field Bodemclassificatie_code, class field Legenda_versimpeld.
+    Completeness: complete for Zuid-Holland only; the national BRO map is a PDOK download. A curated record for the Netherlands
+    constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat
+    features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/bodem/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - soil
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/bodem/wfs#bodem:BODEMKAART
+    service_url: https://geodata.zuid-holland.nl/geoserver/bodem/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: bodem:BODEMKAART
+      output_formats:
+      - application/json
+      name_field: Bodemclassificatie_naam
+      code_field: Bodemclassificatie_code
+      class_field: Legenda_versimpeld
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: the BRO soil map within Zuid-Holland
+    check_url: https://geodata.zuid-holland.nl/geoserver/bodem/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=bodem:BODEMKAART&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/bodem/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-zh-peat-meadows
+  title: Peat meadow areas (veenweiden), Zuid-Holland (Provincie Zuid-Holland)
+  publisher: Provincie Zuid-Holland
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Veenweiden: the peat meadow areas in the province''s policy, where subsidence and peat oxidation shape the rules.
+    Fields: class field Onderverdeling, date field Herziening. Completeness: complete for Zuid-Holland only. A curated record
+    for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners
+    to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - soil
+  - wetland
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs#omgevingsbeleid:VEENWEIDEN
+    service_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: omgevingsbeleid:VEENWEIDEN
+      output_formats:
+      - application/json
+      class_field: Onderverdeling
+      date_field: Herziening
+      nation: Zuid-Holland
+      completeness: complete
+      completeness_note: the province's peat meadow area
+    check_url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=omgevingsbeleid:VEENWEIDEN&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/omgevingsbeleid/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-bag-addressable-objects
+  title: Addressable units with their use (BAG verblijfsobjecten), Netherlands (Kadaster)
+  publisher: Kadaster (BAG; municipalities are the source holders)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Every addressable unit (verblijfsobject) in the Basisregistratie Adressen en Gebouwen, as a point, with its use:
+    gebruiksdoel woonfunctie marks homes (a unit can have several uses, comma separated). identificatie is the BAG id; openbare_ruimte_naam,
+    huisnummer, postcode the address; status its life-cycle state. Fields: code field identificatie, class field gebruiksdoel.
+    Completeness: complete. Addresses, not people: no names are in it. A curated record for the Netherlands constraints screen
+    (Tobler, 30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box
+    near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+  landing_page: https://api.pdok.nl/kadaster/bag/ogc/v2
+  bbox: *id002
+  geometry_type: point
+  concepts_hint:
+  - address
+  - building
+  - nl-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject
+    service_url: https://api.pdok.nl/kadaster/bag/ogc/v2
+    capabilities:
+    - query
+    info:
+      code_field: identificatie
+      class_field: gebruiksdoel
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every addressable unit in the national BAG, updated daily
+    check_url: https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?limit=1&f=json&bbox=4.28,51.72,4.38,51.78
+  - protocol: landing
+    url: https://api.pdok.nl/kadaster/bag/ogc/v2
+- kind: record
+  id: nl-rivm-overhead-power-lines
+  title: Overhead high-voltage lines with calculation distances (RIVM Netkaart), Netherlands
+  publisher: RIVM (National Institute for Public Health and the Environment), from TenneT's register
+  publisher_type: central-gov
+  country: NL
+  abstract: 'The RIVM Netkaart: every overhead high-voltage line by section, with the distance (rekenafstand) within which
+    the state advises calculating the magnetic field zone before planning homes, schools or childcare. naam_fe is the line
+    (e.g. Maasvlakte - Abbenbroek); spanning__ the voltage; rekenafs_1 the calculation distance (e.g. 2 x 130 meter). Fields:
+    name field naam_fe, code field fe_code, class field spanning__. Completeness: complete for overhead lines; underground
+    cables are not in it. A curated record for the Netherlands constraints screen (Tobler, 30 Nov 2026): the publisher''s
+    own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75 N, 4.33 E (Hoeksche Waard).'
+  licence: Public domain (Publiek domein), as stated on data.overheid.nl (Bovengrondse hoogspanningslijnen met rekenafstanden,
+    RIVM)
+  landing_page: https://www.rivm.nl/hoogspanningslijnen/netkaart
+  bbox: *id002
+  geometry_type: line
+  concepts_hint:
+  - power-line
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://data.rivm.nl/geo/nl/wfs#nl:netkaart_actuele_versie_atlas_rivm
+    service_url: https://data.rivm.nl/geo/nl/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: nl:netkaart_actuele_versie_atlas_rivm
+      output_formats:
+      - application/json
+      name_field: naam_fe
+      code_field: fe_code
+      class_field: spanning__
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every overhead high-voltage line; not underground cables
+    check_url: https://data.rivm.nl/geo/nl/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nl:netkaart_actuele_versie_atlas_rivm&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://www.rivm.nl/hoogspanningslijnen/netkaart
+- kind: record
+  id: nl-zh-gasunie-pipelines
+  title: Gasunie gas transmission pipelines, Zuid-Holland (Provincie Zuid-Holland, 2024)
+  publisher: Provincie Zuid-Holland (from Gasunie)
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'Gasunie''s gas transmission pipelines within Zuid-Holland, as the province republishes them (2024). Leiding is
+    the pipeline code; StatusOper its state. Fields: code field Leiding, class field StatusOper. Completeness: partial (Gasunie''s
+    network in one province; other operators'' hazardous-substance pipelines are not in it; the national register of hazardous
+    pipelines (REV) is not published as an open service). A curated record for the Netherlands constraints screen (Tobler,
+    30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75
+    N, 4.33 E (Hoeksche Waard).'
+  licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
+    Fees NONE, AccessConstraints NONE'
+  landing_page: https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+  bbox: *id001
+  geometry_type: line
+  concepts_hint:
+  - pipeline
+  - nl-pack
+  endpoints:
+  - protocol: wfs
+    url: https://geodata.zuid-holland.nl/geoserver/energie/wfs#energie:RV_ET_GAS_LEIDINGEN_GASUNIE_2024_LIJN
+    service_url: https://geodata.zuid-holland.nl/geoserver/energie/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: energie:RV_ET_GAS_LEIDINGEN_GASUNIE_2024_LIJN
+      output_formats:
+      - application/json
+      code_field: Leiding
+      class_field: StatusOper
+      nation: Zuid-Holland
+      completeness: partial
+      completeness_note: Gasunie's lines in Zuid-Holland only, as of 2024
+    check_url: https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=energie:RV_ET_GAS_LEIDINGEN_GASUNIE_2024_LIJN&count=1&outputFormat=application/json
+  - protocol: landing
+    url: https://geodata.zuid-holland.nl/geoserver/energie/wfs?service=WFS&version=2.0.0&request=GetCapabilities
+- kind: record
+  id: nl-brp-crop-parcels
+  title: Agricultural parcels with their crop (BRP Gewaspercelen), Netherlands (RVO)
+  publisher: Rijksdienst voor Ondernemend Nederland (RVO)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Every agricultural parcel farmers declared to RVO, with the crop grown: gewas is the crop, gewascode its code,
+    category a broad class (Grasland, Bouwland, Landschapselement...), jaar the year (2025 on 30 Nov 2026), status Definitief
+    or concept. Fields: name field gewas, code field gewascode, class field category, date field jaar. Completeness: complete
+    for declared parcels (land no farmer declares is not in it). A curated record for the Netherlands constraints screen (Tobler,
+    30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a box near 51.75
+    N, 4.33 E (Hoeksche Waard).'
+  licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+  landing_page: https://api.pdok.nl/rvo/gewaspercelen/ogc/v1
+  bbox: *id002
+  geometry_type: polygon
+  concepts_hint:
+  - agriculture
+  - nl-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/rvo/gewaspercelen/ogc/v1/collections/brpgewas
+    service_url: https://api.pdok.nl/rvo/gewaspercelen/ogc/v1
+    capabilities:
+    - query
+    info:
+      name_field: gewas
+      code_field: gewascode
+      class_field: category
+      date_field: jaar
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every parcel declared to RVO for the year
+    check_url: https://api.pdok.nl/rvo/gewaspercelen/ogc/v1/collections/brpgewas/items?limit=1&f=json&bbox=4.28,51.72,4.38,51.78
+  - protocol: landing
+    url: https://api.pdok.nl/rvo/gewaspercelen/ogc/v1

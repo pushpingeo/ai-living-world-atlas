@@ -117,7 +117,7 @@ back on `results/*` branches.
 | `spike-africa` | 17.6k | 8.7k | National-authority rule (trial, Africa only) |
 | `spike-fill` | 5.1k | 463 | Best-in-class fill (NASA, USGS, Met Office...); last in publish order |
 | `spike-emodnet` | 4.2k | 2.5k | First of the crawled waves in publish order |
-| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2 |
+| Curated (11 waves) | ~250 | ~250 | `ukprotected` 24, `ukpack` 45, `ukground` 17, `ukpollution` 6, `ukwaterpeat` 13, `uscontamination` 21, `nlpollution` 7, `aupollution` 9, `zones` 11, `values` 40, `osm` 2; `nl-pack` 25 seeded 30 Nov, live with the merged run |
 | `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, and 18 Scotland-wide Spatial Hub layers (Local Landscape Areas, conservation areas, green belt, core paths, LNCS, AQMAs, contaminated land, smoke control, TPOs, Article 4, vacant and derelict, housing and employment land, town centres, country parks, renewable energy sites; ids in mcp-tools.md) |
 
 - Tagging spend to date **$30.28** (30 Nov's file tags under a cent); about $0.09 per 1,000 datasets at batch rates.
@@ -166,10 +166,11 @@ In order. Pick from the top unless Rob says otherwise.
      `NAME=curated`, `COUNTRIES=`, `SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml
      vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml
      vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml
-     vocab/seeds/tobler-sources.yaml"`, `MINUTES=40`, `SHARDS=1`, `RUN=1`, `PREVIOUS="spike-ukprotected spike-ukpack
+     vocab/seeds/tobler-sources.yaml vocab/seeds/nl-pack.yaml"`, `MINUTES=40`, `SHARDS=1`, `RUN=1`, `PREVIOUS="spike-ukprotected spike-ukpack
      spike-ukground spike-ukpollution spike-ukwaterpeat spike-uscontamination spike-nlpollution spike-aupollution
      spike-zones spike-values"`. Then check on results/spike-curated: every old curated id present (compare with
-     `docs/curated-register-2026-11-29.csv`), the 22 pinned ids present, the "carried" line in run.log, curated-register.csv.
+     `docs/curated-register-2026-11-29.csv`), the 22 pinned ids present, the 25 `nl-pack` ids (list in
+     `docs/nl-data-pack-reply-2026-11-30.md`; `eu-emodnet-natura2000` pinned to `2edf9cd303464f05`), the "carried" line in run.log, curated-register.csv.
      Then in `runs/published.txt` replace those ten lines with one `spike-curated` (same place, after `spike-osm`); that
      publishes. Then `mcp-check`, and `mcp-ask` `get_dataset` on two of the 22 (e.g. `4d4f3f1290943689`,
      `2764f9d94e700980`). Keep the old run files and branches (never delete branches).
@@ -182,6 +183,10 @@ In order. Pick from the top unless Rob says otherwise.
    - ~~A refresh rule~~ built 29 Nov: `curated-refresh` (see "Components"). Baseline on results/curated-refresh.
      Left: the EEA's six endpoints time out for it (even at 120 s); compare with what the sweep gets from them.
    - This is also the atlas's half of Rob's per-country topic idea (see "Ideas").
+3b. **Netherlands data pack** (Tobler, 30 Nov; reply `docs/nl-data-pack-reply-2026-11-30.md`): 25 records in
+   `vocab/seeds/nl-pack.yaml` (keyword `nl-pack`), ids fixed, live with the merged curated run. After it: `mcp-ask`
+   `fetch_features` on two of them near 51.75 N, 4.33 E (e.g. `edb54a87113dd2bb`, `b52247b4ddfd1745`): the Worker's
+   WFS 1.1.0 / CRS84 request wasn't tested. Then Rob's two hosting calls below.
 3a. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local
    Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
    national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
@@ -218,7 +223,13 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-None open. Answered 30 Nov: re-save the healthchecks secret (Rob); curated run after the 1 Dec sweep; all four
+1. **Host three Dutch national downloads** that have no live service (30 Nov): NNN (PDOK, CC0; BIJ12's national WFS
+   doesn't answer GitHub), BRO soil map (CC0), Provinciaal Landschapsbeleid (CC BY 4.0). Small files, `files` route.
+2. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default (30 Nov): every EEA discomap
+   service times out from GitHub and from Tobler's Worker, even the service list. EMODnet's Natura 2000 is the fallback
+   meanwhile; CDDA has none.
+
+Answered 30 Nov: re-save the healthchecks secret (Rob); curated run after the 1 Dec sweep; all four
 groups of extra Spatial Hub layers (done); ranking next. Put new ones to Rob as a batch of select-one questions.
 
 ## Ideas (not in the queue yet)
