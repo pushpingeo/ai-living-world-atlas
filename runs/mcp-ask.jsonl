@@ -1,8 +1,3 @@
-# 30 Nov: the thirteen new Spatial Hub records, round Linlithgow and Edinburgh
-{"label": "TPO areas round Linlithgow", "tool": "fetch_features", "args": {"id": "f3f9740986ab62e9", "lon": -3.60, "lat": 55.976, "radius_km": 2, "limit": 5}}
-{"label": "Vacant and derelict land round Linlithgow (no owner fields)", "tool": "fetch_features", "args": {"id": "762423cd01cc073f", "lon": -3.60, "lat": 55.976, "radius_km": 4, "limit": 5}}
-{"label": "Town centres round Linlithgow", "tool": "fetch_features", "args": {"id": "084825ea893cf6a7", "lon": -3.60, "lat": 55.976, "radius_km": 2, "limit": 5}}
-{"label": "Housing land round Linlithgow", "tool": "fetch_features", "args": {"id": "20e9a146db36bebb", "lon": -3.60, "lat": 55.976, "radius_km": 3, "limit": 5}}
-{"label": "Smoke control areas in Edinburgh", "tool": "fetch_features", "args": {"id": "dabb0a38f36f56a7", "lon": -3.19, "lat": 55.95, "radius_km": 3, "limit": 5}}
-{"label": "AQMAs in Edinburgh", "tool": "fetch_features", "args": {"id": "cf12888a4f25ca7d", "lon": -3.19, "lat": 55.95, "radius_km": 5, "limit": 5}}
-{"label": "Contaminated land record", "tool": "get_dataset", "args": {"id": "da3c5447d0749e3b"}}
+# 30 Nov: the AU OpenStreetMap copy record, live
+{"label": "AU OSM copy record", "tool": "get_dataset", "args": {"id": "3c927c4124dbf7f1"}}
+{"label": "Parramatta, text OpenStreetMap", "tool": "find_datasets", "args": {"lon": 151.003, "lat": -33.815, "radius_km": 5, "text": "OpenStreetMap", "limit": 10}}
