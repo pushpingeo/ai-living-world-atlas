@@ -137,7 +137,7 @@ back on `results/*` branches.
 |---|---|
 | 1 Dec | Sweep log: the ping step says "pinged (ok)" (Rob re-saving `HEALTHCHECKS_PING_URL`, 30 Nov; on 30 Nov it arrived empty). healthchecks.io shows `atlas sweep` green. REPORT.md "## Checks": no re-tag failure (fixed 30 Nov) |
 | 1 Dec | Victoria EPA priority sites WFS answered on 30 Nov; confirm it stays off the curated list |
-| 1 Dec morning | **Run spike-curated** if the 1 Dec sweep is clean (Rob, 30 Nov: after that sweep). Queue item 3 has the steps |
+| 1 Dec morning | **Run spike-curated** if the 1 Dec sweep is clean (Rob, 30 Nov: after that sweep). Preflight passed 30 Nov; queue item 3 has the run file and five steps |
 | 1 Dec | UK `2026-11-29`: a B-road count (range reads done in probe round 61) |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
@@ -162,18 +162,33 @@ In order. Pick from the top unless Rob says otherwise.
    (`atlas/curated_register.py`), carry-forward (`atlas.spike.carry_curated`), the 22 Tobler sources
    (`vocab/seeds/tobler-sources.yaml`, ids pinned), four landing pages repointed, spike.yml ready (`PREVIOUS`, register
    step). Left, in order:
-   - **The merged run, 1 Dec morning if that night's sweep is clean (Rob, 30 Nov).** Create `runs/spike-curated.env` (pushing it starts the run):
-     `NAME=curated`, `COUNTRIES=`, `SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml
-     vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml
-     vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml
-     vocab/seeds/tobler-sources.yaml vocab/seeds/nl-pack.yaml"`, `MINUTES=40`, `SHARDS=1`, `RUN=1`, `PREVIOUS="spike-ukprotected spike-ukpack
-     spike-ukground spike-ukpollution spike-ukwaterpeat spike-uscontamination spike-nlpollution spike-aupollution
-     spike-zones spike-values"`. Then check on results/spike-curated: every old curated id present (compare with
-     `docs/curated-register-2026-11-29.csv`), the 22 pinned ids present, the 25 `nl-pack` ids (list in
-     `docs/nl-data-pack-reply-2026-11-30.md`; `eu-emodnet-natura2000` pinned to `2edf9cd303464f05`), the "carried" line in run.log, curated-register.csv.
-     Then in `runs/published.txt` replace those ten lines with one `spike-curated` (same place, after `spike-osm`); that
-     publishes. Then `mcp-check`, and `mcp-ask` `get_dataset` on two of the 22 (e.g. `4d4f3f1290943689`,
-     `2764f9d94e700980`). Keep the old run files and branches (never delete branches).
+   - **The merged run, 1 Dec morning if that night's sweep is clean (Rob, 30 Nov).** Preflight done 30 Nov evening
+     (offline, `atlas/curated_check.py`): the 12 seeds give 240 records, every one with an id, no duplicates; all 193
+     records of the ten old waves keep their ids (`docs/curated-register-2026-11-29.csv`; its 17 global/fill rows stay in
+     spike-global and spike-fill); pins hold; the 25 nl-pack ids match the reply; the ten `PREVIOUS` branches exist;
+     tests pass (`tests/test_curated_check.py` now guards the ids). Steps:
+     1. Create `runs/spike-curated.env` and push (starts the run):
+        ```
+        # Curated records as one tier (queue item 3): the ten curated waves, Tobler's 22 sources and the NL pack. 1 Dec 2026.
+        NAME=curated
+        COUNTRIES=
+        SEEDS="vocab/seeds/uk-protected.yaml vocab/seeds/uk-pack.yaml vocab/seeds/uk-ground.yaml vocab/seeds/uk-pollution.yaml vocab/seeds/uk-water-peat.yaml vocab/seeds/us-contamination.yaml vocab/seeds/nl-pollution.yaml vocab/seeds/au-pollution.yaml vocab/seeds/screening-zones.yaml vocab/seeds/values.yaml vocab/seeds/tobler-sources.yaml vocab/seeds/nl-pack.yaml"
+        MINUTES=40
+        SHARDS=1
+        PREVIOUS="spike-ukprotected spike-ukpack spike-ukground spike-ukpollution spike-ukwaterpeat spike-uscontamination spike-nlpollution spike-aupollution spike-zones spike-values"
+        RUN=1
+        ```
+     2. On results/spike-curated: `python -m atlas.parts get FETCH_HEAD datasets /tmp/c.parquet`, then
+        `python -m atlas.curated_check --datasets /tmp/c.parquet <the 12 seeds>`: no MISSING or FAILING (a FAILING new
+        record whose host was down: rerun, bumping `RUN`). Also run.log's "carried" and "stored CRS read" lines, and
+        curated-register.csv.
+     3. **Tag the new records** (missing from the plan before 30 Nov): `runs/tag-curated.env` with `SOURCE=curated`,
+        `ONLY_PASSING=1`, `RUN=1`. Old records keep their tags (tags join on the fixed ids, from every tags-* branch);
+        only the untagged are sent, at most the 47 new ones: under a cent.
+     4. In `runs/published.txt` replace the ten lines (`spike-values` to `spike-zones`) with one `spike-curated`, after
+        `spike-osm`; that publishes (pages, then deploy-mcp).
+     5. `mcp-check`, and `mcp-ask` `get_dataset` on two of the 22 (e.g. `4d4f3f1290943689`, `2764f9d94e700980`). Keep the
+        old run files and branches (never delete branches).
    - ~~Licence reads for the 22; nation and completeness~~ done 29 Nov 14:00 (decisions.md). Two notes for Tobler in
      mcp-tools.md (Round 5 PDAs are view only; UNEP-WCMC's three are non-commercial).
    - In the merged run's log, look for "curated layers' stored CRS read: N" (N should be about the number of curated
