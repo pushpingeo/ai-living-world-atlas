@@ -1,54 +1,86 @@
 {
  "market": "au",
  "release": "2026-11-30",
- "built_at": "2026-11-30T07:57:22Z",
+ "built_at": "2026-11-30T08:05:54Z",
  "extracts": 14,
- "built": 11,
+ "built": 14,
  "carried": [],
- "missing": [
-  "act",
-  "new-south-wales",
-  "victoria"
- ],
- "source_bytes": 459253446,
- "filtered_bytes": 211743842,
- "fgb_bytes": 1098952672,
- "parquet_bytes": 578929231,
- "features": 2598565,
- "manifest_bytes": 34689,
+ "missing": [],
+ "source_bytes": 996240752,
+ "filtered_bytes": 428397176,
+ "fgb_bytes": 2323253432,
+ "parquet_bytes": 1178572583,
+ "features": 5710493,
+ "manifest_bytes": 26567,
  "by_group": {
   "buildings": {
-   "features": 1792618,
-   "fgb_bytes": 583591040,
-   "parquet_bytes": 241348741
+   "features": 4151106,
+   "fgb_bytes": 1370586840,
+   "parquet_bytes": 569415130
   },
   "community": {
-   "features": 7553,
-   "fgb_bytes": 3221640,
-   "parquet_bytes": 1628512
+   "features": 19098,
+   "fgb_bytes": 8323392,
+   "parquet_bytes": 4076788
   },
   "landuse": {
-   "features": 53972,
-   "fgb_bytes": 27470960,
-   "parquet_bytes": 15738207
+   "features": 107008,
+   "fgb_bytes": 57738240,
+   "parquet_bytes": 34183280
   },
   "transport": {
-   "features": 150443,
-   "fgb_bytes": 53910416,
-   "parquet_bytes": 26751924
+   "features": 335468,
+   "fgb_bytes": 114216784,
+   "parquet_bytes": 53876588
   },
   "utilities": {
-   "features": 16549,
-   "fgb_bytes": 6631880,
-   "parquet_bytes": 3700445
+   "features": 37397,
+   "fgb_bytes": 15260320,
+   "parquet_bytes": 8461684
   },
   "water": {
-   "features": 577430,
-   "fgb_bytes": 424126736,
-   "parquet_bytes": 289761402
+   "features": 1060416,
+   "fgb_bytes": 757127856,
+   "parquet_bytes": 508559113
   }
  },
  "regions": [
+  {
+   "region": "act",
+   "data_as_of": "2026-11-29T21:21:19Z",
+   "source_bytes": 19469337,
+   "filtered_bytes": 6576266,
+   "read_s": 4.6,
+   "total_s": 5.1,
+   "max_rss_mb": 371,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "new-south-wales",
+   "data_as_of": "2026-11-29T21:21:19Z",
+   "source_bytes": 272444360,
+   "filtered_bytes": 113150370,
+   "read_s": 64.8,
+   "total_s": 70.5,
+   "max_rss_mb": 1216,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "victoria",
+   "data_as_of": "2026-11-29T21:21:19Z",
+   "source_bytes": 245073609,
+   "filtered_bytes": 96926698,
+   "read_s": 68.6,
+   "total_s": 75.0,
+   "max_rss_mb": 1091,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
   {
    "region": "ashmore-cartier",
    "data_as_of": "2026-11-29T21:21:19Z",
