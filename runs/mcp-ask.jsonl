@@ -1,3 +1,6 @@
-# 30 Nov: credits after the morning publish (Hutton LCA names the dataset; Local Landscape Areas carry OGL)
-{"label": "Hutton LCA credit", "tool": "get_dataset", "args": {"id": "339b7b656d0df917"}}
-{"label": "Scotland Local Landscape Areas credit", "tool": "get_dataset", "args": {"id": "23e9f9f5e575b7f3"}}
+# 30 Nov: the four new Spatial Hub records round Linlithgow (West Lothian has all four), after run 2's publish
+{"label": "Conservation Areas round Linlithgow", "tool": "fetch_features", "args": {"id": "28bb28f4c35862b3", "lon": -3.60, "lat": 55.976, "radius_km": 3, "limit": 10}}
+{"label": "Green Belt round Linlithgow", "tool": "fetch_features", "args": {"id": "f7e8eea9a381b07e", "lon": -3.60, "lat": 55.976, "radius_km": 8, "limit": 10}}
+{"label": "Core Paths round Linlithgow", "tool": "fetch_features", "args": {"id": "115666c8313dcd13", "lon": -3.60, "lat": 55.976, "radius_km": 2, "limit": 10}}
+{"label": "LNCS round Linlithgow", "tool": "fetch_features", "args": {"id": "baa42aa2b7384b06", "lon": -3.60, "lat": 55.976, "radius_km": 5, "limit": 10}}
+{"label": "Green Belt record details", "tool": "get_dataset", "args": {"id": "f7e8eea9a381b07e"}}

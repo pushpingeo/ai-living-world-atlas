@@ -95,6 +95,19 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (30 Nov, **done: four Scotland-wide Spatial Hub layers hosted**, call 1 of the gate-gaps reply; Rob's yes 30 Nov)
+  Additive. Hosted files like Local Landscape Areas (`fetch_features` on the tiles; OGL v3; refreshed monthly on the
+  3rd). `details.nation` is Scotland; `completeness` and `completeness_note` name the councils missing, which Tobler
+  should report as "not checked", not "none". Fields as named in `details` (`name_field`, `code_field`, `link_field`);
+  every feature also has `local_authority` and `la_s_code`.
+
+  | Record | Id | Features | Completeness | Name field |
+  |---|---|---|---|---|
+  | Conservation Areas, Scotland | `28bb28f4c35862b3` | 681 polygons | complete (32 councils + Cairngorms NP) | `site_name` |
+  | Green Belt, Scotland | `f7e8eea9a381b07e` | 113 polygons | partial (20 councils; the other 12 may have none, layer doesn't say) | `local_authority`; `policy`, `url` |
+  | Core Paths, Scotland | `115666c8313dcd13` | 36,478 lines | complete (32 councils + both national parks) | `path_name`; `path_code`, `grade` |
+  | Local Nature Conservation Sites, Scotland | `baa42aa2b7384b06` | 3,261 polygons | partial (none from Fife, Highland, Na h-Eileanan an Iar, South Lanarkshire, Cairngorms NP) | `site_name`; `type` |
+
 - (29 Nov night, **done: council layers with country-sized extents now flagged**, half of Tobler's request of 26 Nov)
   No field change. 210 more datasets carry `extent_may_be_overstated: true` from the next publish, Runnymede's 34
   among them (decisions.md, 29 Nov night). The other half, **looking a record up by service address**, is not built:
