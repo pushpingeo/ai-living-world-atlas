@@ -753,9 +753,11 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-conservation-areas/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
       nation: Scotland
-      completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness: complete
+      completeness_note: All 32 councils and the Cairngorms National Park (681 areas, download of 30 Nov 2026). Boundaries
+        are the councils' own digitising; for the legal boundary, check the council's designation map
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -789,9 +791,13 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-core-paths/index.json
     format: GeoJSON tiles
     info:
+      name_field: path_name
+      code_field: path_code
       nation: Scotland
-      completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness: complete
+      completeness_note: All 32 councils and both national parks (36,478 paths, download of 30 Nov 2026). Core paths are a
+        subset of where access rights apply, so none near a site doesn't mean no public access. Lines simplified to about
+        5 m
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -825,9 +831,14 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-green-belt/index.json
     format: GeoJSON tiles
     info:
+      name_field: local_authority
+      link_field: url
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: Green belt from 20 councils (113 areas, download of 30 Nov 2026). None from Angus, Dumfries and Galloway,
+        Dundee City, East Ayrshire, Highland, Moray, Na h-Eileanan an Iar, North Ayrshire, Orkney Islands, Scottish Borders,
+        Shetland Islands, South Ayrshire. Many of these have no green belt in their plan, but the layer doesn't say which,
+        so for those councils this is "not checked", not "none". policy names the plan's policy; url links to it
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
@@ -905,9 +916,12 @@ sources:
     url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-local-nature-conservation-sites/index.json
     format: GeoJSON tiles
     info:
+      name_field: site_name
       nation: Scotland
       completeness: partial
-      completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+      completeness_note: 28 of 32 councils (3,261 sites, download of 30 Nov 2026). None from Fife, Highland, Na h-Eileanan
+        an Iar or South Lanarkshire, nor the Cairngorms National Park; for those this is "not checked", not "none". type says
+        whether a site is for biodiversity, geodiversity or both
       data_date: '2026-11-30'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
