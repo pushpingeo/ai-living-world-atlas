@@ -95,6 +95,12 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (30 Nov morning, **AU OpenStreetMap copy published**, Rob's go) Additive, no format change.
+  - `https://data.asktobler.com/osm/au.json` is live: release `2026-11-30`, 14 of 14 extracts (the six states, ACT, NT and
+    the external territories), none carried or missing, data as of 29 Nov 21:21 UTC, with B roads. Atlas record
+    `osm-copy-au`, dataset id `3c927c4124dbf7f1`. Rebuilt every three months with the UK and NL (next early February).
+    Tobler can switch its AU site checks from Overpass to the copy. Checked live: manifest 200 with CORS for
+    asktobler.com; range reads of NSW buildings, Victoria transport (GeoParquet) and ACT utilities answer 206.
 - (30 Nov, **planned, not live: the ranking release**, handover queue item 4) One release, one full D1 reload, after
   the merged curated run. **Additive fields** on `find_datasets` and `get_dataset`: `trust` (`curated`, `registry`,
   `auto`, `copy`, `none`), `trusted` (bool), `best_in_class` (the body's name or null), `publisher_id`, `hosted_by`,
