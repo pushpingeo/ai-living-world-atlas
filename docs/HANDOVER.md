@@ -121,11 +121,12 @@ back on `results/*` branches.
 | `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, and 18 Scotland-wide Spatial Hub layers (Local Landscape Areas, conservation areas, green belt, core paths, LNCS, AQMAs, contaminated land, smoke control, TPOs, Article 4, vacant and derelict, housing and employment land, town centres, country parks, renewable energy sites; ids in mcp-tools.md) |
 
 - Tagging spend to date **$30.28** (30 Nov's file tags under a cent); about $0.09 per 1,000 datasets at batch rates.
-- OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call). AU not built.
-  US on hold (Rob). AU dry build 30 Nov (run 46361710247): **14 of 14** on attempt 3, ready to publish on Rob's go. Shard 0
-  (ACT, NSW, Victoria) was refused on every try on two runners (eastus, then us-west-2; the 15 and 30-minute waits ran
-  and didn't help), then built in 5 minutes on a third (centralus). 5.71M features, 2.32 GB FlatGeobuf, 1.18 GB GeoParquet,
-  peak 1.2 GB, data as of 29 Nov 21:21 UTC.
+- OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call), **AU `2026-11-30`**
+  (published 30 Nov 10:05, run 46394741159, Rob's go: 14 of 14, 5.71M features, 3.5 GB, data as of 29 Nov; record
+  `osm-copy-au` `3c927c4124dbf7f1`, tagged under a cent; manifest, range reads and `get_dataset` checked live). All three
+  are in `runs/osm-quarterly.env`. US on hold (Rob). The AU dry build needed a third runner (shard 0 refused twice).
+  Resetting `runs/osm.env` to `PUBLISH=no` after a publish starts a dry build: cancel it, or reset it in the next push
+  that changes the market (30 Nov: cancelled, results/osm's AU report restored from the publish run).
 - Liveness: 578k endpoints; resolving 98.4% on 30 Nov (97.9% on 28 Nov). Nothing has retired yet. Curated not
   answering: 4, all landing pages the merged curated run repoints.
 - Record ids, keywords and fields for every curated record: `docs/mcp-tools.md`.
@@ -136,13 +137,12 @@ back on `results/*` branches.
 |---|---|
 | 1 Dec | Sweep log: the ping step says "pinged (ok)" (Rob re-saving `HEALTHCHECKS_PING_URL`, 30 Nov; on 30 Nov it arrived empty). healthchecks.io shows `atlas sweep` green. REPORT.md "## Checks": no re-tag failure (fixed 30 Nov) |
 | 1 Dec | Victoria EPA priority sites WFS answered on 30 Nov; confirm it stays off the curated list |
-| On Rob's go | AU OSM publish (dry build 14 of 14, 30 Nov). If a build job is refused, rerun that job (Watch out) |
 | 1 Dec morning | **Run spike-curated** if the 1 Dec sweep is clean (Rob, 30 Nov: after that sweep). Queue item 3 has the steps |
 | 1 Dec | UK `2026-11-29`: a B-road count (range reads done in probe round 61) |
 | ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
-| 1-4 Feb 2027 | Quarterly OSM builds (uk, nl; au and us once added) |
+| 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au; us once added) |
 
 ## The queue
 
@@ -202,7 +202,7 @@ In order. Pick from the top unless Rob says otherwise.
    Contract change. Fits with Tobler's own move off Pages (its work package H).
 6. **STAC and registries** (`docs/stac-and-registries-scope.md`): CORS probe on ~20 AWS buckets first, then a STAC
    wave at collection level, the AWS registry core set, Source Cooperative, and a static STAC catalogue of our hosted data.
-7. **OSM copy**: AU publish on Rob's go (dry build good, 30 Nov); US when Rob lifts the hold. In osm.yml, swap the
+7. **OSM copy**: UK, NL and AU live (AU 30 Nov); US when Rob lifts the hold. In osm.yml, swap the
    in-job 15/30-minute waits for a retry job on a fresh runner (refusals are per runner), with the `|| true` fixes in item 1.
 8. **Later, roughly in order**: US data.gov and Hub joins (real licences and descriptions); pollution follow-ups (EU
    industrial emissions register via probe, BRO soil decisions); other US states' wellhead layers; Africa (judge the
