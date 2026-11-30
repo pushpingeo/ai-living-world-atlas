@@ -1,0 +1,33 @@
+# Written 30 Nov 2026 (Rob's yes, 30 Nov, to more Spatial Hub downloads with his key). Local Nature Conservation Sites - Scotland, amalgamated from the
+# councils by the Improvement Service and published on the Spatial Hub under OGL v3 (dataset record, probe round 63:
+# licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml: the files workflow downloads it with Rob's
+# Spatial Hub API key (Actions secret SCOT_DATA_HUB, filled into source_url at download time). Personal to his account:
+# only for this download, never for live requests from Tobler, and never write the filled-in URL anywhere.
+id: scot-local-nature-conservation-sites
+title: Local Nature Conservation Sites, Scotland (councils' local nature designations, via the Spatial Hub)
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Nature Conservation Sites - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
+source: local-nature-conservation-sites.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_lnatcs/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_lnatcs:pub_lnatcs&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Nature Conservation Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+citation: Local Nature Conservation Sites - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download (source last updated 26 October 2026)
+simplify_deg: 0.00005
+tile_deg: 1
+data_date: download
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+concepts_hint:
+- protected-area
+- uk-screening-pack
+abstract: >-
+  Sites that councils designate in their local development plans for locally important nature and geodiversity,
+  following NatureScot's guidance, below the statutory designations (SSSI, SAC, SPA). Older plans call them Sites of
+  Importance for Nature Conservation or Local Biodiversity Sites. Planning policy protects them, so a site in or next
+  to one usually needs an ecological assessment. The Spatial Hub gathers every council's sites into one national
+  layer. A record for UK site screening, hosted by the atlas because the Spatial Hub's own service needs a login.

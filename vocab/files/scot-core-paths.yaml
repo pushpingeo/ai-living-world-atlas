@@ -1,0 +1,34 @@
+# Written 30 Nov 2026 (Rob's yes, 30 Nov, to more Spatial Hub downloads with his key). Core Paths - Scotland, amalgamated from the
+# councils by the Improvement Service and published on the Spatial Hub under OGL v3 (dataset record, probe round 63:
+# licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml: the files workflow downloads it with Rob's
+# Spatial Hub API key (Actions secret SCOT_DATA_HUB, filled into source_url at download time). Personal to his account:
+# only for this download, never for live requests from Tobler, and never write the filled-in URL anywhere.
+id: scot-core-paths
+title: Core Paths, Scotland (access authorities' core paths plans, via the Spatial Hub)
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Core Paths - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/core_paths-is
+source: core-paths.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_cpth/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_cpth:pub_cpth&outputFormat=application/json&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Core Paths, Scotland's access authorities, via the Spatial Hub (Improvement Service).
+citation: Core Paths - Scotland, Spatial Hub Scotland (Improvement Service)
+release: monthly download (source last updated 10 November 2026)
+simplify_deg: 0.00005
+tile_deg: 0.5
+data_date: download
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+concepts_hint:
+- active-travel
+- uk-screening-pack
+abstract: >-
+  The paths, waterways and other routes each Scottish council and national park authority names in its core paths plan
+  under the Land Reform (Scotland) Act 2003, to give the public reasonable access across its area. Access rights apply
+  far more widely than core paths, so a site with none nearby can still carry public access. A development that would
+  block or divert a core path needs the access authority's agreement. The Spatial Hub gathers every authority's plan
+  into one national layer. A record for UK site screening, hosted by the atlas because the Spatial Hub's own service
+  needs a login.

@@ -323,6 +323,38 @@ rules:
       the council's development plan.
     source: data.spatialhub.scot/dataset/local_landscape_areas-is (Licence "Open", schema:license OGL v3), read 29 Nov 2026
       by probe round 60
+  # Conservation Areas - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-conservation-areas/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Conservation Areas - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Conservation Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/conservation_areas-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 63
+  # Green Belt - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-green-belt/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Green Belt - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Green Belts, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/green_belt-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 63
+  # Core Paths - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-core-paths/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Core Paths - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Core Paths, Scotland's access authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/core_paths-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 63
+  # Local Nature Conservation Sites - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-local-nature-conservation-sites/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Nature Conservation Sites - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Nature Conservation Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
+    source: data.spatialhub.scot/dataset/local_nature_conservation_sites-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 63
   - host: pushpingeo.github.io
     url: /data/f/pins-nsip-england/
     licence: Licensed under the Open Government Licence v.3.0.
