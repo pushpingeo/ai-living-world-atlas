@@ -1,70 +1,18 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
-# round 70 (30 Nov): Australia data pack: layer JSON, count, and a box query (Worker's form) for each candidate on a
-# government host. Boxes: Gippsland VIC, Hunter NSW, Gladstone QLD, Perth hills WA, Hobart TAS, Adelaide SA, reef off Gladstone.
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/1?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/1/query?where=1%3D1&geometry=151.2,-23.9,152.2,-23.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/FeatureServer/0/query?where=1%3D1&geometry=147.2,-42.95,147.45,-42.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Ramsar_Wetlands/FeatureServer/0/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/World_Heritage_Areas/FeatureServer/0/query?where=1%3D1&geometry=147.2,-42.95,147.45,-42.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/FeatureServer/0/query?where=1%3D1&geometry=147.2,-42.95,147.45,-42.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Commonwealth_Heritage_List/FeatureServer/0/query?where=1%3D1&geometry=147.2,-42.95,147.45,-42.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Australian_Marine_Parks/FeatureServer/0/query?where=1%3D1&geometry=151.2,-23.9,152.2,-23.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer/0?f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/EPBC_Referrals/MapServer/0/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/0?f=json
-https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://gis.environment.gov.au/gispub/rest/services/species/species_discovery_minimap/MapServer/0/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer/0?f=json
-https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/SHR_Curtilage/MapServer/0/query?where=1%3D1&geometry=150.8,-32.8,151.2,-32.4&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/2?f=json
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/2/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/1?f=json
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
-https://plan-gis.mapshare.vic.gov.au/arcgis/rest/services/Planning/VicPlan_Heritage/MapServer/1/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/2?f=json
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/2/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/1?f=json
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
-https://corp-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/TraditionalOwner/MapServer/1/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer/78?f=json
-https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer/78/query?where=1%3D1&returnCountOnly=true&f=json
-https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/FeatureServer/78/query?where=1%3D1&geometry=151.0,-24.0,151.4,-23.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/16?f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/16/query?where=1%3D1&returnCountOnly=true&f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/16/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer/0?f=json
-https://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://services.thelist.tas.gov.au/arcgis/rest/services/HT/HT_Public/MapServer/0/query?where=1%3D1&geometry=147.2,-42.95,147.45,-42.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
+# data: the results branch is public.
+# round 71 (30 Nov): Australia data pack: licences from each catalogue (data.gov.au, DataVic, Data.NSW, WA, QLD, SA), and
+# SA's heritage places service once more (403 in round 70).
+https://data.gov.au/data/api/3/action/package_search?q=%22Species%20of%20National%20Environmental%20Significance%22&rows=3
+https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Victorian%20Heritage%20Register%22&rows=2
+https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Heritage%20Inventory%22&rows=2
+https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Aboriginal%20Cultural%20Heritage%20Sensitivity%22&rows=2
+https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Registered%20Aboriginal%20Parties%22&rows=2
+https://discover.data.vic.gov.au/api/3/action/package_search?q=%22Bushfire%20Prone%20Area%22&rows=2
+https://data.nsw.gov.au/data/api/3/action/package_search?q=%22State%20Heritage%20Register%22&rows=3
+https://data.nsw.gov.au/data/api/3/action/package_search?q=%22Bush%20Fire%20Prone%20Land%22&rows=2
+https://catalogue.data.wa.gov.au/api/3/action/package_show?id=heritage-list-dplh-090
+https://catalogue.data.wa.gov.au/api/3/action/package_show?id=bushfire-prone-areas-obrm-026
+https://www.data.qld.gov.au/api/3/action/package_search?q=%22Queensland%20heritage%20register%22&rows=2
+https://data.sa.gov.au/data/api/3/action/package_search?q=%22heritage%20places%22&rows=3
 https://lsa2.geohub.sa.gov.au/server/rest/services/LSA/LocationSAViewerv3/MapServer/95?f=json
-https://lsa2.geohub.sa.gov.au/server/rest/services/LSA/LocationSAViewerv3/MapServer/95/query?where=1%3D1&returnCountOnly=true&f=json
-https://lsa2.geohub.sa.gov.au/server/rest/services/LSA/LocationSAViewerv3/MapServer/95/query?where=1%3D1&geometry=138.55,-35.0,138.7,-34.85&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer/0?f=json
-https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://portal.data.nsw.gov.au/arcgis/rest/services/Bush_Fire_Prone_Land_MIL1/MapServer/0/query?where=1%3D1&geometry=150.8,-32.8,151.2,-32.4&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer/0?f=json
-https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
-https://core-gis.mapshare.vic.gov.au/arcgis/rest/services/Mapshare/BushfireProneArea/MapServer/0/query?where=1%3D1&geometry=146.3,-38.35,146.7,-38.1&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/23?f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/23/query?where=1%3D1&returnCountOnly=true&f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Bush_Fire_Prone_Areas/MapServer/23/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
