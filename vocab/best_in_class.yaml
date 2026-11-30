@@ -1,27 +1,61 @@
 # Best-in-class sources (Rob, 24 Nov 2026): authoritative bodies whose own services should lead broad and global
-# searches. Not used by the pipeline yet: the ranking boost and a `best_in_class` flag come with the publisher registry's
-# stage 2 release (docs/publisher-registry-design.md). Matching will be by host or ArcGIS Online organisation, never by name.
-# Thin or missing bodies are being filled by the `fill` wave (vocab/seeds/fill.yaml).
+# searches. Matched by host (the name or any subdomain) or ArcGIS Online organisation id, never by the credit line.
+# Hosts and organisations picked by hand on 30 Nov 2026 from the published index (each body's own servers only; name
+# matches were too loose: "EPA" also finds Illinois EPA and Sweden's Naturvårdsverket). Used by atlas/trust.py; the
+# ranking boost and the `best_in_class` flag reach Tobler with the ranking release (docs/mcp-tools.md).
+# `paths` matches a URL prefix (the atlas's own hosted copies). Bodies with nothing listed have no own service in the
+# index yet; the fill wave is the place to add them.
 
 global:
-  - NASA (GIBS, FIRMS, Earthdata GIS, Disasters Program)
-  - Copernicus / ESA (Land via EEA, Marine, Emergency Management: EFFIS, GloFAS)
-  - European Environment Agency
-  - JRC (GHSL, EFFIS, GloFAS)
-  - EMODnet
-  - GEBCO
-  - UNEP-WCMC
-  - Global Energy Monitor
-  - FAO
-  - EUMETSAT
-  - GBIF
-  - WRI / Global Forest Watch
-  - ISRIC (SoilGrids)
-  - HydroSHEDS
-  - Overture Maps
-  - World Bank
-  - Smithsonian Global Volcanism Program
-usa: [NOAA, USGS, US Census Bureau, EPA, BLM, BOEM, USFWS]
-uk: [BGS, NSTA, Ordnance Survey, Natural England, Environment Agency, JNCC, Met Office, SEPA, NatureScot, NRW, Historic England, Historic Environment Scotland, DAERA]
-australia: [Geoscience Australia, CSIRO, DCCEEW, Bureau of Meteorology]
-netherlands: [PDOK (Kadaster), Rijkswaterstaat, KNMI, TNO / NLOG]
+  - {name: NASA, hosts: [nasa.gov]}
+  - {name: Copernicus / ESA, hosts: [copernicus.eu, esa.int]}
+  - {name: European Environment Agency, hosts: [eea.europa.eu]}
+  - {name: JRC, hosts: [jrc.ec.europa.eu, efas.eu, globalfloods.eu]}
+  - {name: EMODnet, hosts: [emodnet.eu, emodnet-humanactivities.eu, emodnet-seabedhabitats.eu, emodnet-physics.eu,
+      emodnet-bathymetry.eu, emodnet-geology.eu, emodnet-chemistry.eu, emodnet-biology.eu, emodnet.ec.europa.eu]}
+  - {name: GEBCO, hosts: [gebco.net]}
+  - {name: UNEP-WCMC, hosts: [unep-wcmc.org, protectedplanet.net]}
+  - {name: Global Energy Monitor, hosts: [globalenergymonitor.org],
+      paths: [https://pushpingeo.github.io/ai-living-world-atlas/data/f/gem-]}
+  - {name: FAO, hosts: [fao.org]}
+  - {name: EUMETSAT, hosts: [eumetsat.int]}
+  - {name: GBIF, hosts: [gbif.org]}
+  - {name: WRI / Global Forest Watch, hosts: [wri.org, globalforestwatch.org]}
+  - {name: ISRIC (SoilGrids), hosts: [isric.org]}
+  - {name: HydroSHEDS, hosts: [hydrosheds.org]}
+  - {name: Overture Maps, hosts: [overturemaps.org]}
+  - {name: World Bank, hosts: [worldbank.org]}
+  - {name: Smithsonian Global Volcanism Program, hosts: [volcano.si.edu]}
+usa:
+  - {name: NOAA, hosts: [noaa.gov]}
+  - {name: USGS, hosts: [usgs.gov, nationalmap.gov]}
+  - {name: US Census Bureau, hosts: [census.gov]}
+  - {name: EPA, hosts: [epa.gov]}
+  - {name: BLM, hosts: [blm.gov]}
+  - {name: BOEM, hosts: [boem.gov]}
+  - {name: USFWS, hosts: [fws.gov]}
+uk:
+  - {name: BGS, hosts: [bgs.ac.uk]}
+  - {name: NSTA, agol_orgs: [OZMfUznmLTnWccBc]}
+  - {name: Ordnance Survey, hosts: [os.uk, ordnancesurvey.co.uk]}
+  # Defra's data services platform and the Defra group's ArcGIS Online organisation carry Natural England, the EA and
+  # their sister bodies, all on this list.
+  - {name: Natural England and Environment Agency (Defra group), hosts: [environment.data.gov.uk], agol_orgs: [JJzESW51TqeY9uat]}
+  - {name: JNCC, hosts: [jncc.gov.uk]}
+  - {name: Met Office, agol_orgs: [Lq3V5RFuTBC9I7kv]}
+  - {name: SEPA, hosts: [sepa.org.uk]}
+  - {name: NatureScot, hosts: [nature.scot], agol_orgs: [LM9GyVFsughzHdbO]}
+  - {name: NRW, agol_orgs: [hQoYDJEEJMaPw8Sy]}
+  - {name: Historic England, agol_orgs: [ZOdPfBS3aqqDYPUQ]}
+  - {name: Historic Environment Scotland, hosts: [hes.scot]}
+  - {name: DAERA, hosts: [gis.daera-ni.gov.uk], agol_orgs: [kswen6BYexuc1SUk]}
+australia:
+  - {name: Geoscience Australia, hosts: [ga.gov.au, ausseabed.gov.au]}
+  - {name: CSIRO, hosts: [csiro.au]}
+  - {name: DCCEEW, hosts: [dcceew.gov.au]}
+  - {name: Bureau of Meteorology, hosts: [bom.gov.au]}
+netherlands:
+  - {name: PDOK (Kadaster), hosts: [pdok.nl, kadaster.nl]}
+  - {name: Rijkswaterstaat, hosts: [rijkswaterstaat.nl]}
+  - {name: KNMI, hosts: [knmi.nl]}
+  - {name: TNO / NLOG, hosts: [nlog.nl, tno.nl]}

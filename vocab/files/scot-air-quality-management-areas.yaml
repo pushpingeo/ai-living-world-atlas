@@ -1,8 +1,8 @@
 # Written 30 Nov 2026 (Rob's yes, 30 Nov, to the pollution group of Spatial Hub layers). Air Quality Management Areas - Scotland, published on the Spatial Hub
 # under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
 # downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
-# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
-# until the source's fields have been read for anything personal.
+# requests from Tobler, and never write the filled-in URL anywhere. Fields chosen from the source's
+# field list (run 1, 30 Nov); anything that could name a person is left out.
 id: scot-air-quality-management-areas
 title: Air Quality Management Areas, Scotland (councils' AQMAs, via the Spatial Hub)
 publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -21,13 +21,24 @@ data_date: download
 columns:
 - id
 - site_name
+- pollutant
+- date_designated
+- url
 - local_authority
 - la_s_code
 - last_published_on
 endpoint_info:
+  name_field: site_name
+  link_field: url
   nation: Scotland
   completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness_note: 7 of 32 councils (11 features, download of 30 Nov 2026). None from Aberdeenshire, Angus, Argyll
+    and Bute, Clackmannanshire, Dumfries and Galloway, East Ayrshire, East Renfrewshire, Falkirk, Fife, Highland,
+    Inverclyde, Midlothian, Moray, Na h-Eileanan an Iar, North Ayrshire, North Lanarkshire, Orkney Islands,
+    Renfrewshire, Scottish Borders, Shetland Islands, South Ayrshire, South Lanarkshire, Stirling, West Dunbartonshire,
+    West Lothian; for those this is "not checked", not "none". AQMAs are declared only where objectives aren't met, so
+    most councils have none; the layer can't confirm which, so treat the rest as "not checked". pollutant names the
+    pollutant.
 concepts_hint:
 - air-quality-area
 - pollution-source

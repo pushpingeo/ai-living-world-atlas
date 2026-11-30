@@ -1,8 +1,8 @@
 # Written 30 Nov 2026 (Rob's yes, 30 Nov, to the land group of Spatial Hub layers). Housing Land Supply - Scotland, published on the Spatial Hub
 # under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
 # downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
-# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
-# until the source's fields have been read for anything personal.
+# requests from Tobler, and never write the filled-in URL anywhere. Fields chosen from the source's
+# field list (run 1, 30 Nov); anything that could name a person is left out.
 id: scot-housing-land-supply
 title: Housing Land Supply, Scotland (councils' housing land audit sites, via the Spatial Hub)
 publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -20,14 +20,19 @@ tile_deg: 0.5
 data_date: download
 columns:
 - id
-- site_name
+- site_reference
+- hla_year
 - local_authority
 - la_s_code
 - last_published_on
 endpoint_info:
+  name_field: site_reference
+  code_field: site_reference
   nation: Scotland
-  completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness: complete
+  completeness_note: All 32 councils and Loch Lomond and Trossachs National Park (6,166 features, download of 30 Nov
+    2026). Only the site reference and audit year are published on the Spatial Hub; capacity and phasing are in each
+    council's housing land audit.
 concepts_hint:
 - land-use-plan
 - uk-screening-pack

@@ -1,8 +1,8 @@
 # Written 30 Nov 2026 (Rob's yes, 30 Nov, to the places group of Spatial Hub layers). Renewable Energy Sites - Scotland, published on the Spatial Hub
 # under OGL v3 (dataset record, probe round 64: licence "uk-ogl", "Open"). Same route as scot-local-landscape-areas.yaml:
 # downloaded with Rob's Spatial Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live
-# requests from Tobler, and never write the filled-in URL anywhere. Run 1 keeps only the standard Spatial Hub fields
-# until the source's fields have been read for anything personal.
+# requests from Tobler, and never write the filled-in URL anywhere. Fields chosen from the source's
+# field list (run 1, 30 Nov); anything that could name a person is left out.
 id: scot-renewable-energy-sites-areas
 title: "Renewable Energy Sites, Scotland: areas (councils' renewable energy planning applications, via the Spatial Hub)"
 publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
@@ -25,9 +25,16 @@ columns:
 - la_s_code
 - last_published_on
 endpoint_info:
+  name_field: site_name
   nation: Scotland
   completeness: partial
-  completeness_note: Councils covered to be counted from the first download (30 Nov 2026).
+  completeness_note: 6 of 32 councils (1,015 features, download of 30 Nov 2026). None from Aberdeen City,
+    Aberdeenshire, Angus, Argyll and Bute, City of Edinburgh, Dumfries and Galloway, Dundee City, East Dunbartonshire,
+    East Lothian, East Renfrewshire, Falkirk, Fife, Glasgow City, Highland, Inverclyde, Midlothian, Moray, Na h-Eileanan
+    an Iar, North Ayrshire, North Lanarkshire, Orkney Islands, Renfrewshire, Shetland Islands, Stirling, West
+    Dunbartonshire, West Lothian; for those this is "not checked", not "none". Only councils that categorise renewable
+    energy planning applications send them, so coverage is uneven; Energy Consents Unit (section 36) schemes may be
+    missing. Only the site name is published.
 concepts_hint:
 - power-plant
 - uk-screening-pack
