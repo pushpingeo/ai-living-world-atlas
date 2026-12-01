@@ -1,0 +1,60 @@
+{
+  "note": "Resolved from the shipped artifacts, not from the yaml templates in this directory. Where the two disagree, this file is correct.",
+  "track_a_ml": {
+    "n_features": 15,
+    "features": [
+      "pop",
+      "built_s",
+      "majority_smod",
+      "road_length",
+      "ntl",
+      "tri",
+      "elevation",
+      "sedac",
+      "year",
+      "country_code",
+      "mobile_subs_per_100",
+      "internet_users_pct",
+      "pop_buffer_10km",
+      "pop_x_arpu_buffer_10km",
+      "built_buffer_10km"
+    ],
+    "categorical_features": [
+      "majority_smod",
+      "country_code"
+    ],
+    "dropped_from_feature_spill": [
+      "majority_class"
+    ],
+    "dropped_reason": "ESA WorldCover tile store is not version-pinned and is no longer available; without it the layer degrades to a no-tile sentinel that the learner treats as a real settlement class.",
+    "source": "midsave/track_a_models_v14/features.json"
+  },
+  "track_b_structural": {
+    "radius_km": {
+      "2G": 12.0,
+      "3G": 7.0,
+      "4G": 5.0
+    },
+    "source": "coverage_gaps.tracks.sim.parameters.SimParameters"
+  },
+  "track_c_dl": {
+    "per_technology": {
+      "2G": {
+        "epochs": 30,
+        "discriminator_active": false,
+        "in_channels": 9
+      },
+      "3G": {
+        "epochs": 30,
+        "discriminator_active": false,
+        "in_channels": 9
+      },
+      "4G": {
+        "epochs": 30,
+        "discriminator_active": false,
+        "in_channels": 9
+      }
+    },
+    "source": "midsave/track_c_models_v14"
+  }
+}

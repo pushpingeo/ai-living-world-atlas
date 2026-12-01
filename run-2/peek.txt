@@ -1,0 +1,7 @@
+# What to look inside (.github/workflows/peek.yml, atlas/peek.py). Edit and push to run; results on results/peek.
+#   ZENODO <record id> <regex> [max]   record JSON, small text files, each zip's listing; opens up to max members matching regex
+#   FIGSHARE <article id> [regex]      article JSON; describes each .tif whose name matches regex
+#   TIF <url>                          describes one remote GeoTIFF
+# run 1 (1 Dec night): Tobler's CAP request: the coverage record (Koebe and others) and the travel-time record (Nelson and others).
+# run 2 (2 Dec): the latest years for the UK and NL (is 2024 like 2025?), band 1's size on its own, and the build's settings.
+ZENODO 21594337 (combined/\dG/(GBR|NLD)_\dG_(2016|2020|2024|2025)_v1|config_snapshot/(resolved_settings\.json|README\.md|grid\.yaml|reliability\.yaml)) 40

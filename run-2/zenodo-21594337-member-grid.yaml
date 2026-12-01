@@ -1,0 +1,21 @@
+crs: "EPSG:4326"
+cell_size_km: 1.0
+year_range: [1999, 2030]
+# Phase 1 of the legacy-MCE extension: bumped from [2010, 2030] to
+# [2008, 2030]. Why 2008 specifically: the existing reliable_coverages.csv
+# already contains MCE_2G=2008/2009 (41 rows) and MCE_3G=2008/2009 (26 rows)
+# sourced from the MCE 2010 publication's operator metadata — those rows
+# were silently dropped by the old year filter. Phase 2 will further extend
+# to [1999, 2030] using the harmonized legacy LEG_*.tif rasters with a
+# substitute reliability filter (see reliability_legacy.py).
+
+# Bug #1 fix (audit): never inject random noise into zero-pop pixels.
+# `preserve_mask` keeps zero-pop pixels in the grid by extracting them via
+# a deterministic mask in the rasterisation step.
+zero_pop_handling: "preserve_mask"
+
+# Bug #4 fix (audit): MCE coverage TIFF encodes 1=covered, 3=nodata. The
+# previous `1 if stat['mean'] is not None else 0` rule conflated "any data
+# returned" with "covered". Use an explicit threshold instead.
+mce_label_threshold: 0.5
+mce_resampling_aggregation: "majority"

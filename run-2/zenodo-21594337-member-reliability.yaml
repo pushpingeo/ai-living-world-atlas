@@ -1,0 +1,26 @@
+# Defines what counts as a "reliable" MCE coverage map.
+#
+# Major operator: in a country, any operator with at least
+# `operator_share_threshold` × max-cell-count of any operator (per OpenCellID).
+#
+# Reliable coverage map: a country-tech-pubyear triple is reliable if a major
+# operator's last update for that tech is within `recency_window_years` of the
+# pub_year. Used for both Track A (labels) and Track B (calibration target).
+operator_share_threshold: 0.75
+recency_window_years: 2
+
+technologies: ["2G", "3G", "4G"]
+pub_year_range: [2010, 2021]
+
+# Territories with incomplete OCI/MCE matching that we exclude from the
+# reliability table. From archive/09_reliable_coverage_maps.ipynb.
+problematic_iso2:
+  - GU   # Guam
+  - IM   # Isle of Man
+  - JE   # Jersey
+  - MP   # Northern Mariana Islands
+  - NF   # Norfolk Island
+  - PS   # Palestine
+  - VU   # Vanuatu
+  - SX   # Sint Maarten
+  - CW   # Curaçao
