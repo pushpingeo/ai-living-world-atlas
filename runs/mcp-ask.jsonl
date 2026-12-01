@@ -1,3 +1,12 @@
-# 30 Nov: the AU OpenStreetMap copy record, live
-{"label": "AU OSM copy record", "tool": "get_dataset", "args": {"id": "3c927c4124dbf7f1"}}
-{"label": "Parramatta, text OpenStreetMap", "tool": "find_datasets", "args": {"lon": 151.003, "lat": -33.815, "radius_km": 5, "text": "OpenStreetMap", "limit": 10}}
+# 1 Dec: the curated tier is live (spike-curated in published.txt): Tobler's sources, NL and AU packs
+{"label": "Tobler source: Round 5 PDAs or similar", "tool": "get_dataset", "args": {"id": "4d4f3f1290943689"}}
+{"label": "EEA Natura 2000 habitats (curated copy failing; crawled copy should stand)", "tool": "get_dataset", "args": {"id": "2764f9d94e700980"}}
+{"label": "native_crs on a curated record", "tool": "get_dataset", "args": {"id": "a9cad137cd6e2466"}}
+{"label": "EMODnet Natura 2000 (retitled)", "tool": "get_dataset", "args": {"id": "2edf9cd303464f05"}}
+{"label": "NL pack fetch 1", "tool": "fetch_features", "args": {"id": "edb54a87113dd2bb", "lon": 4.33, "lat": 51.75, "radius_km": 3, "limit": 3}}
+{"label": "NL pack fetch 2", "tool": "fetch_features", "args": {"id": "b52247b4ddfd1745", "lon": 4.33, "lat": 51.75, "radius_km": 5, "limit": 3}}
+{"label": "EMODnet Natura 2000 fetch", "tool": "fetch_features", "args": {"id": "2edf9cd303464f05", "lon": 4.33, "lat": 51.75, "radius_km": 10, "limit": 3}}
+{"label": "AU NNTT determinations fetch", "tool": "fetch_features", "args": {"id": "8fa7060f008aa060", "lon": 146.5, "lat": -38.2, "radius_km": 30, "limit": 3}}
+{"label": "AU VHR fetch", "tool": "fetch_features", "args": {"id": "b4f5f4ab73f3734f", "lon": 146.5, "lat": -38.2, "radius_km": 30, "limit": 3}}
+{"label": "GBRMP zoning", "tool": "get_dataset", "args": {"id": "541ead1d03884da2"}}
+{"label": "NL pack by keyword near Hoeksche Waard", "tool": "find_datasets", "args": {"lon": 4.33, "lat": 51.75, "radius_km": 5, "text": "nl-pack", "limit": 30}}
