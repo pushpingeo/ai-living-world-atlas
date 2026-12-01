@@ -120,13 +120,31 @@ def describe(path: str, label: str) -> str:
                          + (f" {u.tolist()}" if u.size <= 40 else f"; lowest {u[:6].tolist()} highest {u[-6:].tolist()}"))
             else:
                 L.append(f"band {b} ({where}): no valid cells of {a.size}")
-            raw = np.unique(a[~np.isfinite(a)] if a.dtype.kind == "f" else a[a == nd] if nd is not None else a[:0])
-            L.append(f"band {b}: cells equal to nodata or not finite: {a.size - ok.size}; such values {raw[:5].tolist()}")
+            L.append(f"band {b}: cells equal to nodata or not finite: {a.size - ok.size}")
         for name, lon, lat in POINTS:
             xs, ys = warp("EPSG:4326", ds.crs, [lon], [lat]) if ds.crs else ([lon], [lat])
             if ds.bounds.left <= xs[0] <= ds.bounds.right and ds.bounds.bottom <= ys[0] <= ds.bounds.top:
                 L.append(f"at {name} ({lon}, {lat}): {[v.tolist() for v in ds.sample([(xs[0], ys[0])])][0]}")
     return "\n".join(L)
+
+
+def repack(path: str) -> str:
+    """How big band 1 alone would be as a cloud-optimised GeoTIFF: as float32, and as whole percent in a byte."""
+    import os
+    import numpy as np
+    import rasterio
+    with rasterio.open(path) as ds:
+        a, prof, nd = ds.read(1), ds.profile, ds.nodatavals[0]
+    out = []
+    for name, arr, extra in (("float32", a, {"dtype": "float32", "nodata": nd, "predictor": 3}),
+                             ("percent in a byte (nodata 255)", np.where(a == nd, 255, np.clip(np.rint(a * 100), 0, 100)).astype("uint8"),
+                              {"dtype": "uint8", "nodata": 255, "predictor": 2})):
+        with tempfile.NamedTemporaryFile(suffix=".tif") as t:
+            with rasterio.open(t.name, "w", driver="COG", width=prof["width"], height=prof["height"], count=1, crs=prof["crs"],
+                               transform=prof["transform"], compress="deflate", **extra) as o:
+                o.write(arr, 1)
+            out.append(f"{name}: {os.path.getsize(t.name)} bytes")
+    return "band 1 alone, repacked as a COG (measured, nothing kept): " + "; ".join(out)
 
 
 def zenodo(rec: str, pattern: str, limit: int, out: Path) -> None:
@@ -170,6 +188,10 @@ def zenodo(rec: str, pattern: str, limit: int, out: Path) -> None:
                                 t.write(z.read(i))
                                 t.flush()
                                 L.append("\n" + describe(t.name, f"{key} :: {i.filename} ({i.compress_size} bytes in the zip, {i.file_size} unpacked, method {i.compress_type})"))
+                                try:
+                                    L.append(repack(t.name))
+                                except Exception as e:
+                                    L.append(f"repack failed: {type(e).__name__}: {e}")
                         else:
                             (out / f"zenodo-{rec}-member-{Path(i.filename).name}").write_bytes(z.read(i)[:2_000_000])
                             L.append(f"\nkept member {i.filename} ({i.file_size} bytes)")
