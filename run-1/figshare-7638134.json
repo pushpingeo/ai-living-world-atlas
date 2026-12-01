@@ -1,0 +1,381 @@
+{
+ "files": [
+  {
+   "id": 14189804,
+   "name": "travel_time_to_cities_1.tif",
+   "size": 451133922,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189804",
+   "supplied_md5": "6c672ce02310d7b60cbab986b7801c53",
+   "computed_md5": "6c672ce02310d7b60cbab986b7801c53",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189807,
+   "name": "travel_time_to_cities_2.tif",
+   "size": 441652102,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189807",
+   "supplied_md5": "4ab1d88e1e2f0f1e4818663e74f57bfa",
+   "computed_md5": "4ab1d88e1e2f0f1e4818663e74f57bfa",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189810,
+   "name": "travel_time_to_cities_3.tif",
+   "size": 442038696,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189810",
+   "supplied_md5": "8a7b924d6532fbaa9cbaf68d6d6cfce3",
+   "computed_md5": "8a7b924d6532fbaa9cbaf68d6d6cfce3",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189816,
+   "name": "travel_time_to_cities_4.tif",
+   "size": 435220807,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189816",
+   "supplied_md5": "60c2640e51f7c3f13bae17c227fe8480",
+   "computed_md5": "60c2640e51f7c3f13bae17c227fe8480",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189819,
+   "name": "travel_time_to_cities_5.tif",
+   "size": 431762883,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189819",
+   "supplied_md5": "88913d3ea738191bba7952648ed66667",
+   "computed_md5": "88913d3ea738191bba7952648ed66667",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189825,
+   "name": "travel_time_to_cities_6.tif",
+   "size": 426715454,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189825",
+   "supplied_md5": "84a92251fc4bf45dd012fcd32cd33ae7",
+   "computed_md5": "84a92251fc4bf45dd012fcd32cd33ae7",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189831,
+   "name": "travel_time_to_cities_7.tif",
+   "size": 418515893,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189831",
+   "supplied_md5": "5ff0a2e3187aa552c386a73d20ee130d",
+   "computed_md5": "5ff0a2e3187aa552c386a73d20ee130d",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189837,
+   "name": "travel_time_to_cities_8.tif",
+   "size": 415391003,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189837",
+   "supplied_md5": "05301b86a66f64e3712557951433235c",
+   "computed_md5": "05301b86a66f64e3712557951433235c",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189840,
+   "name": "travel_time_to_cities_9.tif",
+   "size": 412028412,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189840",
+   "supplied_md5": "ad1b4943d999de38e1466ae224373648",
+   "computed_md5": "ad1b4943d999de38e1466ae224373648",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189843,
+   "name": "travel_time_to_cities_10.tif",
+   "size": 411514170,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189843",
+   "supplied_md5": "05f58022f40a223db77e3538953999e5",
+   "computed_md5": "05f58022f40a223db77e3538953999e5",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189849,
+   "name": "travel_time_to_cities_11.tif",
+   "size": 420516009,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189849",
+   "supplied_md5": "befbda61c99903bd831147414fba7378",
+   "computed_md5": "befbda61c99903bd831147414fba7378",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189852,
+   "name": "travel_time_to_cities_12.tif",
+   "size": 402462348,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189852",
+   "supplied_md5": "33512c3f14698354e99832f6959fbf54",
+   "computed_md5": "33512c3f14698354e99832f6959fbf54",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189855,
+   "name": "travel_time_to_cities_metadata.pdf",
+   "size": 70010,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189855",
+   "supplied_md5": "13a85aa253673e0966f74a90104e95c2",
+   "computed_md5": "13a85aa253673e0966f74a90104e95c2",
+   "mimetype": "application/pdf"
+  },
+  {
+   "id": 14189864,
+   "name": "travel_time_to_ports_1.tif",
+   "size": 453863053,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189864",
+   "supplied_md5": "61fbc9b349b6ab42668d8665385f1af1",
+   "computed_md5": "61fbc9b349b6ab42668d8665385f1af1",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189870,
+   "name": "travel_time_to_ports_2.tif",
+   "size": 450488010,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189870",
+   "supplied_md5": "4bb1f099483085381973f9d369ee51ef",
+   "computed_md5": "4bb1f099483085381973f9d369ee51ef",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189873,
+   "name": "travel_time_to_ports_3.tif",
+   "size": 446652960,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189873",
+   "supplied_md5": "ff7898db17a2553d61480a0df5cbb602",
+   "computed_md5": "ff7898db17a2553d61480a0df5cbb602",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189879,
+   "name": "travel_time_to_ports_4.tif",
+   "size": 445276909,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189879",
+   "supplied_md5": "414e1e260fd4d0fede2c1f8c60d87798",
+   "computed_md5": "414e1e260fd4d0fede2c1f8c60d87798",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189885,
+   "name": "travel_time_to_ports_5.tif",
+   "size": 442467991,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189885",
+   "supplied_md5": "e5b06432241fe74e2cddeea7822b2877",
+   "computed_md5": "e5b06432241fe74e2cddeea7822b2877",
+   "mimetype": "image/tiff"
+  },
+  {
+   "id": 14189888,
+   "name": "travel_time_to_ports_metadata.pdf",
+   "size": 99160,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/14189888",
+   "supplied_md5": "b452c5afd9ff8db762e35ebff66dd7df",
+   "computed_md5": "b452c5afd9ff8db762e35ebff66dd7df",
+   "mimetype": "application/pdf"
+  },
+  {
+   "id": 15157445,
+   "name": "global_access_map_Rscript.zip",
+   "size": 2450,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/15157445",
+   "supplied_md5": "46ef4135496defb4ad0a490418c7c1ff",
+   "computed_md5": "46ef4135496defb4ad0a490418c7c1ff",
+   "mimetype": "application/zip"
+  },
+  {
+   "id": 15157454,
+   "name": "validation.zip",
+   "size": 6758584,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/15157454",
+   "supplied_md5": "8a0924593dfc116d909a79c6da646d9f",
+   "computed_md5": "8a0924593dfc116d909a79c6da646d9f",
+   "mimetype": "application/zip"
+  },
+  {
+   "id": 15157457,
+   "name": "zones.zip",
+   "size": 197222,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/15157457",
+   "supplied_md5": "1dd7e64defdeaca33ad4bdd4edf0e772",
+   "computed_md5": "1dd7e64defdeaca33ad4bdd4edf0e772",
+   "mimetype": "application/zip"
+  },
+  {
+   "id": 37847109,
+   "name": "README.txt",
+   "size": 7918,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/37847109",
+   "supplied_md5": "49b5c76ddce126730e7bb23447fbaa24",
+   "computed_md5": "49b5c76ddce126730e7bb23447fbaa24",
+   "mimetype": "application/octet-stream"
+  },
+  {
+   "id": 37847112,
+   "name": "Metadata_Travel time to the cities and the ports in the year 2015__V02.csv",
+   "size": 5518,
+   "is_link_only": false,
+   "download_url": "https://ndownloader.figshare.com/files/37847112",
+   "supplied_md5": "c3e69a2cb9449edbe421f83c85886a86",
+   "computed_md5": "c3e69a2cb9449edbe421f83c85886a86",
+   "mimetype": "text/plain"
+  }
+ ],
+ "folder_structure": {},
+ "authors": [
+  {
+   "id": 6269309,
+   "full_name": "Andy Nelson",
+   "first_name": "Andy",
+   "last_name": "Nelson",
+   "is_active": true,
+   "url_name": "Andy_Nelson",
+   "orcid_id": "0000-0002-7249-3778"
+  }
+ ],
+ "custom_fields": [],
+ "figshare_url": "https://figshare.com/articles/dataset/Travel_time_to_cities_and_ports_in_the_year_2015/7638134",
+ "download_disabled": false,
+ "description": "<p><strong>The dataset and the validation are fully described in a Nature Scientific Data Descriptor </strong><a href=\"https://www.nature.com/articles/s41597-019-0265-5\" target=\"_blank\"><strong>https://www.nature.com/articles/s41597-019-0265-5</strong></a><strong><br>\n</strong></p>\n<p><strong>If you want to use this dataset in an interactive environment, then use this link</strong></p>\n<p><a href=\"https://mybinder.org/v2/gh/GeographerAtLarge/TravelTime/HEAD\" target=\"_blank\"><strong>https://mybinder.org/v2/gh/GeographerAtLarge/TravelTime/HEAD</strong></a></p>\n<p><br></p>\n<p>The following text is a summary of the information in the above Data Descriptor.</p>\n<p><br></p>\n<p>The dataset is a suite of global travel-time accessibility indicators for the year 2015, at approximately one-kilometre spatial resolution for the entire globe. The indicators show an estimated (and validated), land-based travel time to the nearest city and nearest port for a range of city and port sizes.</p>\n<p><br></p>\n<p>The datasets are in GeoTIFF format and are suitable for use in Geographic Information Systems and statistical packages for mapping access to cities and ports and for spatial and statistical analysis of the inequalities in access by different segments of the population.</p>\n<p><br></p>\n<p>These maps represent a unique global representation of physical access to essential services offered by cities and ports.</p>\n<p><br></p>\n<p><strong>The datasets</strong></p>\n<p>travel_time_to_cities_x.tif (where x has values from 1 to 12)</p>\n<p>The value of each pixel is the estimated travel time in minutes to the nearest urban area in 2015. There are 12 data layers based on different sets of urban areas, defined by their population in year 2015 (see PDF report).<br>\n</p>\n<p><br></p>\n<p>travel_time_to_ports_x (x ranges from 1 to 5)<br>\n</p>\n<p>The value of each pixel is the estimated travel time to the nearest port in 2015. There are 5 data layers based on different port sizes.<br>\n</p>\n<p><br></p>\n<p><strong>Format </strong>Raster Dataset, GeoTIFF, LZW compressed</p>\n<p><strong>Unit </strong>Minutes<br>\n</p>\n<p><strong>Data type </strong>Byte (16 bit Unsigned Integer)<br>\n</p>\n<p><strong>No data value </strong>65535<br>\n</p>\n<p><strong>Flags </strong>None<br>\n</p>\n<p><strong>Spatial resolution</strong> 30 arc seconds<br>\n</p>\n<p><strong>Spatial extent<br>\n</strong></p>\n<p>Upper left -180, 85<br>\n</p>\n<p>Lower left -180, -60</p>\n<p>Upper right 180, 85</p>\n<p>Lower right 180, -60</p>\n<p><strong>Spatial Reference System (SRS) </strong>EPSG:4326 - WGS84 - Geographic Coordinate System (lat/long)<br>\n</p>\n<p><strong>Temporal resolution </strong>2015<br>\n</p>\n<p><strong>Temporal extent </strong>Updates may follow for future years, but these are dependent on the availability of updated inputs on travel times and city locations and populations.</p>\n<p><br></p>\n<p><strong>Methodology </strong>Travel time to the nearest city or port was estimated using an accumulated cost function (accCost) in the gdistance R package (van Etten, 2018). This function requires two input datasets: (i) a set of locations to estimate travel time to and (ii) a transition matrix that represents the cost or time to travel across a surface.<br>\n</p>\n<p><br></p>\n<p>The set of locations were based on populated urban areas in the 2016 version of the Joint Research Centre\u2019s Global Human Settlement Layers (GHSL) datasets (Pesaresi and Freire, 2016) that represent low density (LDC) urban clusters and high density (HDC) urban areas (https://ghsl.jrc.ec.europa.eu/datasets.php). These urban areas were represented by points, spaced at 1km distance around the perimeter of each urban area.</p>\n<p><br></p>\n<p>Marine ports were extracted from the 26th edition of the World Port Index (NGA, 2017) which contains the location and physical characteristics of approximately 3,700 major ports and terminals. Ports are represented as single points</p>\n<p><br></p>\n<p>The transition matrix was based on the friction surface (https://map.ox.ac.uk/research-project/accessibility_to_cities) from the 2015 global accessibility map (Weiss et al, 2018).</p>\n<p><br></p>\n<p><strong>Code</strong></p>\n<p>The R code used to generate the 12 travel time maps is included in the zip file that can be downloaded with these data layers. The processing zones are also available.</p>\n<p><br></p>\n<p><strong>Validation</strong></p>\n<p>The underlying friction surface was validated by comparing travel times between 47,893 pairs of locations against journey times from a Google API. Our estimated journey times were generally shorter than those from the Google API. Across the tiles, the median journey time from our estimates was 88\u2009minutes within an interquartile range of 48 to 143\u2009minutes while the median journey time estimated by the Google API was 106\u2009minutes within an interquartile range of 61 to 167\u2009minutes. Across all tiles, the differences were skewed to the left and our travel time estimates were shorter than those reported by the Google API in 72% of the tiles. The median difference was \u221213.7\u2009minutes within an interquartile range of \u221235.5 to 2.0\u2009minutes while the absolute difference was 30\u2009minutes or less for 60% of the tiles and 60\u2009minutes or less for 80% of the tiles. The median percentage difference was \u221216.9% within an interquartile range of \u221230.6% to 2.7% while the absolute percentage difference was 20% or less in 43% of the tiles and 40% or less in 80% of the tiles.</p>\n<p><br></p>\n<p>This process and results are included in the validation zip file.</p>\n<p><br></p>\n<p><strong>Usage Notes</strong></p>\n<p>The accessibility layers can be visualised and analysed in many Geographic Information Systems or remote sensing software such as QGIS, GRASS, ENVI, ERDAS or ArcMap, and also by statistical and modelling packages such as R or MATLAB. They can also be used in cloud-based tools for geospatial analysis such as Google Earth Engine.</p>\n<p><br></p>\n<p>The nine layers represent travel times to human settlements of different population ranges. Two or more layers can be combined into one layer by recording the minimum pixel value across the layers. For example, a map of travel time to the nearest settlement of 5,000 to 50,000 people could be generated by taking the minimum of the three layers that represent the travel time to settlements with populations between 5,000 and 10,000, 10,000 and 20,000 and, 20,000 and 50,000 people.</p>\n<p><br></p>\n<p>The accessibility layers also permit user-defined hierarchies that go beyond computing the minimum pixel value across layers. A user-defined complete hierarchy can be generated when the union of all categories adds up to the global population, and the intersection of any two categories is empty. Everything else is up to the user in terms of logical consistency with the problem at hand.</p>\n<p><br></p>\n<p>The accessibility layers are relative measures of the ease of access from a given location to the nearest target. While the validation demonstrates that they do correspond to typical journey times, they cannot be taken to represent actual travel times. Errors in the friction surface will be accumulated as part of the accumulative cost function and it is likely that locations that are further away from targets will have greater a divergence from a plausible travel time than those that are closer to the targets. Care should be taken when referring to travel time to the larger cities when the locations of interest are extremely remote, although they will still be plausible representations of relative accessibility. Furthermore, a key assumption of the model is that all journeys will use the fastest mode of transport and take the shortest path.</p>",
+ "funding": "CGIAR Platform for Big Data in Agriculture - CSI Mini-Grants for Open Geospatial Datasets (2018)",
+ "funding_list": [
+  {
+   "id": 13663568,
+   "title": "CGIAR Platform for Big Data in Agriculture - CSI Mini-Grants for Open Geospatial Datasets (2018)",
+   "grant_code": "",
+   "funder_name": null,
+   "is_user_defined": 1
+  }
+ ],
+ "version": 4,
+ "status": "public",
+ "size": 7354841484,
+ "created_date": "2022-10-13T06:27:38Z",
+ "modified_date": "2023-05-30T12:05:15Z",
+ "is_public": true,
+ "is_confidential": false,
+ "is_metadata_record": false,
+ "confidential_reason": "",
+ "metadata_reason": "",
+ "license": {
+  "value": 1,
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "tags": [
+  "travel time",
+  "access",
+  "accessibility",
+  "CSI",
+  "GIS",
+  "geotiff",
+  "cities",
+  "ports",
+  "markets",
+  "Geospatial Information Systems"
+ ],
+ "keywords": [
+  "travel time",
+  "access",
+  "accessibility",
+  "CSI",
+  "GIS",
+  "geotiff",
+  "cities",
+  "ports",
+  "markets",
+  "Geospatial Information Systems"
+ ],
+ "categories": [
+  {
+   "id": 26629,
+   "title": "Geospatial information systems and geospatial data modelling",
+   "parent_id": 26623,
+   "path": "/26212/26623/26629",
+   "source_id": "401302",
+   "taxonomy_id": 100
+  }
+ ],
+ "references": [
+  "https://www.nature.com/articles/nature25181",
+  "https://map.ox.ac.uk/research-project/accessibility_to_cities/",
+  "https://www.nature.com/articles/s41597-019-0265-5"
+ ],
+ "has_linked_file": false,
+ "citation": "Nelson, Andy (2019). Travel time to cities and ports in the year 2015. figshare. Dataset. https://doi.org/10.6084/m9.figshare.7638134.v4",
+ "related_materials": [
+  {
+   "id": 818390,
+   "identifier": "https://www.nature.com/articles/nature25181",
+   "title": "",
+   "relation": "References",
+   "identifier_type": "URL",
+   "is_linkout": false,
+   "link": "https://www.nature.com/articles/nature25181"
+  },
+  {
+   "id": 818393,
+   "identifier": "https://map.ox.ac.uk/research-project/accessibility_to_cities/",
+   "title": "",
+   "relation": "References",
+   "identifier_type": "URL",
+   "is_linkout": false,
+   "link": "https://map.ox.ac.uk/research-project/accessibility_to_cities/"
+  },
+  {
+   "id": 818396,
+   "identifier": "https://www.nature.com/articles/s41597-019-0265-5",
+   "title": "",
+   "relation": "References",
+   "identifier_type": "URL",
+   "is_linkout": false,
+   "link": "https://www.nature.com/articles/s41597-019-0265-5"
+  }
+ ],
+ "is_embargoed": false,
+ "embargo_date": null,
+ "embargo_type": "article",
+ "embargo_title": "",
+ "embargo_reason": "",
+ "embargo_options": [],
+ "id": 7638134,
+ "title": "Travel time to cities and ports in the year 2015",
+ "doi": "10.6084/m9.figshare.7638134.v4",
+ "handle": "",
+ "url": "https://api.figshare.com/v2/articles/7638134",
+ "published_date": "2022-10-13T06:27:38Z",
+ "thumb": "https://s3-eu-west-1.amazonaws.com/pfigshare-u-previews/14189888/thumb.png",
+ "defined_type": 3,
+ "defined_type_name": "dataset",
+ "group_id": null,
+ "url_private_api": "https://api.figshare.com/v2/account/articles/7638134",
+ "url_public_api": "https://api.figshare.com/v2/articles/7638134",
+ "url_private_html": "https://figshare.com/account/articles/7638134",
+ "url_public_html": "https://figshare.com/articles/dataset/Travel_time_to_cities_and_ports_in_the_year_2015/7638134",
+ "timeline": {
+  "posted": "2022-10-13T06:27:38",
+  "firstOnline": "2019-01-28"
+ },
+ "resource_title": null,
+ "resource_doi": null
+}

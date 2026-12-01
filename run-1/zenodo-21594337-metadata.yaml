@@ -1,0 +1,34 @@
+identifier: filling-coverage-gaps-v1
+title: Global 1 km mobile-coverage maps with uncertainty, 1999-2030
+license: CC-BY-4.0
+spatial:
+  resolution_km: 1.0
+  crs: EPSG:4326
+  bbox:
+  - -180
+  - -90
+  - 180
+  - 90
+temporal:
+  year_range:
+  - 1999
+  - 2030
+technologies:
+- 2G
+- 3G
+- 4G
+n_countries: 214
+n_archives: 22
+file_schema:
+  distribution: 'one ZIP per UN M49 subregion: {subregion}.zip (22 archives);
+    regions.csv maps each ISO3 to its archive'
+  pattern_within_archive: '{folder}/{tech}/{ISO3}_{tech}_{year}_v{N}.tif'
+  format: COG (Cloud-Optimized GeoTIFF)
+  combined: '3 bands: mean, lower_5pct, upper_95pct'
+  single_track: '1 band: mean'
+  dtype: float32
+  nodata: -9999.0
+build_date: '2026-08-26'
+git_sha: 0939e506642093373e59ebe778b2d0202f15394c
+version: '1'
+n_files: 82176

@@ -1,0 +1,430 @@
+{
+ "created": "2026-08-29T00:21:36.732626+00:00",
+ "modified": "2026-08-29T00:27:31.271850+00:00",
+ "id": 21594337,
+ "conceptrecid": "21594336",
+ "doi": "10.5281/zenodo.21594337",
+ "conceptdoi": "10.5281/zenodo.21594336",
+ "doi_url": "https://doi.org/10.5281/zenodo.21594337",
+ "metadata": {
+  "title": "A global mobile network coverage raster product at 1km resolution, 1999--2030",
+  "doi": "10.5281/zenodo.21594337",
+  "publication_date": "2026-08-29",
+  "description": "<p>This is the dataset accompanying the paper \"A global mobile network coverage raster product at 1km resolution, 1999--2030\". For details on the dataset, read the README.md.</p>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Koebe, Till",
+    "affiliation": null,
+    "orcid": "0000-0001-5635-8878"
+   },
+   {
+    "name": "Aidoo, Theophilus",
+    "affiliation": "Saarland University"
+   },
+   {
+    "name": "El Chami, Ali",
+    "affiliation": "Saarland University"
+   },
+   {
+    "name": "Kanso, Ali",
+    "affiliation": "Saarland University"
+   },
+   {
+    "name": "Maurya, Akansh",
+    "affiliation": "Saarland University"
+   },
+   {
+    "name": "Sharma, Purushottam",
+    "affiliation": "Indian Institute of Technology Delhi"
+   },
+   {
+    "name": "Weber, Ingmar",
+    "affiliation": "Saarland University",
+    "orcid": "0000-0003-4169-2579"
+   },
+   {
+    "name": "Kashyap, Ridhi",
+    "affiliation": "University of Oxford",
+    "orcid": "0000-0003-0615-2868"
+   }
+  ],
+  "version": "v1",
+  "custom": {
+   "code:codeRepository": "https://github.com/Societal-Computing/coverage_maps"
+  },
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "21594336"
+     }
+    }
+   ]
+  }
+ },
+ "title": "A global mobile network coverage raster product at 1km resolution, 1999--2030",
+ "links": {
+  "self": "https://zenodo.org/api/records/21594337",
+  "self_html": "https://zenodo.org/records/21594337",
+  "preview_html": "https://zenodo.org/records/21594337?preview=1",
+  "doi": "https://doi.org/10.5281/zenodo.21594337",
+  "self_doi": "https://doi.org/10.5281/zenodo.21594337",
+  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.21594337",
+  "reserve_doi": "https://zenodo.org/api/records/21594337/draft/pids/doi",
+  "parent": "https://zenodo.org/api/records/21594336",
+  "parent_html": "https://zenodo.org/records/21594336",
+  "parent_doi": "https://doi.org/10.5281/zenodo.21594336",
+  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.21594336",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:21594337/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:21594337/sequence/default",
+  "files": "https://zenodo.org/api/records/21594337/files",
+  "media_files": "https://zenodo.org/api/records/21594337/media-files",
+  "latest": "https://zenodo.org/api/records/21594337/versions/latest",
+  "latest_html": "https://zenodo.org/records/21594337/latest",
+  "versions": "https://zenodo.org/api/records/21594337/versions",
+  "draft": "https://zenodo.org/api/records/21594337/draft",
+  "access_links": "https://zenodo.org/api/records/21594337/access/links",
+  "access_grants": "https://zenodo.org/api/records/21594337/access/grants",
+  "access_users": "https://zenodo.org/api/records/21594337/access/users",
+  "access_request": "https://zenodo.org/api/records/21594337/access/request",
+  "access": "https://zenodo.org/api/records/21594337/access",
+  "communities": "https://zenodo.org/api/records/21594337/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/21594337/communities-suggestions",
+  "request_deletion": "https://zenodo.org/api/records/21594337/request-deletion",
+  "file_modification": "https://zenodo.org/api/records/21594337/file-modification",
+  "quota_increase": "https://zenodo.org/api/records/21594337/quota-increase",
+  "requests": "https://zenodo.org/api/records/21594337/requests"
+ },
+ "updated": "2026-08-29T00:27:31.271850+00:00",
+ "recid": "21594337",
+ "revision": 6,
+ "files": [
+  {
+   "id": "4cf28d4f-96f5-4f51-a9f4-6eec2016c1fa",
+   "key": "reliable_legacy_report.csv",
+   "size": 47421,
+   "checksum": "md5:fc24585eda27e23a027a3246dc3832ee",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/reliable_legacy_report.csv/content"
+   }
+  },
+  {
+   "id": "c1b721ba-7f9e-4cae-bfec-5003fda2dbfb",
+   "key": "micronesia.zip",
+   "size": 24945947,
+   "checksum": "md5:c88bbd45a25fdae319e57a5f6ecbc61f",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/micronesia.zip/content"
+   }
+  },
+  {
+   "id": "ff7fcb10-ff95-4322-b349-bcc506ad74cf",
+   "key": "northern_africa.zip",
+   "size": 5246750362,
+   "checksum": "md5:fc53475b7b47a1d79690e6bf1429d54d",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/northern_africa.zip/content"
+   }
+  },
+  {
+   "id": "36a5404f-ab97-4786-b071-2a7f763d7ec0",
+   "key": "middle_africa.zip",
+   "size": 4394307757,
+   "checksum": "md5:ca26cef322321c9bad45eb36d796151c",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/middle_africa.zip/content"
+   }
+  },
+  {
+   "id": "a14f05ea-1fe2-4cbb-b4d5-de6ad9c4f789",
+   "key": "CITATION.cff",
+   "size": 328,
+   "checksum": "md5:e3ef8bc2cbc3e62fac3997ae14355b8b",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/CITATION.cff/content"
+   }
+  },
+  {
+   "id": "7b0fbeef-178d-4ee5-b0ef-68615ac4ef64",
+   "key": "australia_and_new_zealand.zip",
+   "size": 8219334776,
+   "checksum": "md5:bc07e5080b2129a6d77c37721663c266",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/australia_and_new_zealand.zip/content"
+   }
+  },
+  {
+   "id": "80666031-ea11-42c0-b5a7-af820cae2473",
+   "key": "caribbean.zip",
+   "size": 304775934,
+   "checksum": "md5:5f5d184772741da26703511eb140f856",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/caribbean.zip/content"
+   }
+  },
+  {
+   "id": "cbd419a7-0f5e-428f-b624-dd3065bcd4f9",
+   "key": "central_america.zip",
+   "size": 2914333964,
+   "checksum": "md5:486cec5e0e4f1e0bee2f2edc645be205",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/central_america.zip/content"
+   }
+  },
+  {
+   "id": "5212f99b-1bc6-4593-821d-31477943d435",
+   "key": "eastern_asia.zip",
+   "size": 11326066983,
+   "checksum": "md5:ca508baa38002a7b3291162c273eb6b1",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/eastern_asia.zip/content"
+   }
+  },
+  {
+   "id": "09a0c530-74dc-42e1-85a8-55368fe57483",
+   "key": "melanesia.zip",
+   "size": 658416318,
+   "checksum": "md5:4e512dfe238563b27137fb075870a2db",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/melanesia.zip/content"
+   }
+  },
+  {
+   "id": "3b9870fb-7026-4da2-b7d5-af9f21e8a259",
+   "key": "launch_year_provenance.csv",
+   "size": 322367,
+   "checksum": "md5:b922946078cec5b3edb1b2ae3818707e",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/launch_year_provenance.csv/content"
+   }
+  },
+  {
+   "id": "79a7668b-6d61-4c65-82a5-a02d147c4611",
+   "key": "manifest.csv",
+   "size": 3759,
+   "checksum": "md5:be1abdf756395dbad2f617bacd4dfe10",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/manifest.csv/content"
+   }
+  },
+  {
+   "id": "8f15a9c7-83d5-402c-bd68-b938900378e4",
+   "key": "index.csv",
+   "size": 60606,
+   "checksum": "md5:12faad6501ee4af43a17a5d1c86557d9",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/index.csv/content"
+   }
+  },
+  {
+   "id": "96bd1b63-f6f7-4d6b-9ec0-66cc9818e06e",
+   "key": "metadata.yaml",
+   "size": 788,
+   "checksum": "md5:e5f05100a5ac7d43fb209912b6cfe4b2",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/metadata.yaml/content"
+   }
+  },
+  {
+   "id": "ddea1175-269a-469f-a97a-d71262ef27e2",
+   "key": "northern_america.zip",
+   "size": 30406189163,
+   "checksum": "md5:e676948f7d0205c54837c79822249f7f",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/northern_america.zip/content"
+   }
+  },
+  {
+   "id": "d53da7e0-7ff6-4f25-9c74-ad231622ceb9",
+   "key": "polynesia.zip",
+   "size": 69390911,
+   "checksum": "md5:e4deca7a9d549d38dfc2400a2c4e1cf8",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/polynesia.zip/content"
+   }
+  },
+  {
+   "id": "62e6af02-8da7-4fc2-bd0e-7527a79175c1",
+   "key": "northern_europe.zip",
+   "size": 3799298725,
+   "checksum": "md5:383d00888de4498b3ff4becbab1ad7a0",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/northern_europe.zip/content"
+   }
+  },
+  {
+   "id": "aefba350-3a43-453c-8ac4-2c0bfda40928",
+   "key": "population_total_correction.csv",
+   "size": 46957,
+   "checksum": "md5:873fe62517727ef3ee2d70f8685435a3",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/population_total_correction.csv/content"
+   }
+  },
+  {
+   "id": "1f84f69b-89f1-42df-8ce5-19730cadf37a",
+   "key": "regions.csv",
+   "size": 8132,
+   "checksum": "md5:22cc4c0c6082fa7f0a37ac386efbca38",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/regions.csv/content"
+   }
+  },
+  {
+   "id": "fe73839f-b8a2-4868-814f-afac36414ca5",
+   "key": "south_america.zip",
+   "size": 17046785644,
+   "checksum": "md5:a67241eca528562c3c1061fa3b399ac1",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/south_america.zip/content"
+   }
+  },
+  {
+   "id": "78bf1cb9-ee25-4694-b59d-9952ed1f905d",
+   "key": "reliable_coverages.csv",
+   "size": 42031,
+   "checksum": "md5:b3e40b605a99af8c32a8d39980a9880c",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/reliable_coverages.csv/content"
+   }
+  },
+  {
+   "id": "893c5c3e-f5d5-4ba3-bf98-7a20ed03f444",
+   "key": "southern_asia.zip",
+   "size": 7050165325,
+   "checksum": "md5:2ac9371c207d28c5d55ff9d1715444fd",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/southern_asia.zip/content"
+   }
+  },
+  {
+   "id": "21c144b8-92dd-4b6f-9d86-09d75b1a6490",
+   "key": "southern_africa.zip",
+   "size": 2783696638,
+   "checksum": "md5:31e1ce3a6b7df00c0a9c191080294d7e",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/southern_africa.zip/content"
+   }
+  },
+  {
+   "id": "f26f2b5a-569f-4bda-9cf8-baaa58e63ace",
+   "key": "southern_europe.zip",
+   "size": 1736640708,
+   "checksum": "md5:8d6911156b2cc23529959d27a2095ac0",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/southern_europe.zip/content"
+   }
+  },
+  {
+   "id": "270d5407-a0d3-4ac1-b0e9-a168baf19014",
+   "key": "south_eastern_asia.zip",
+   "size": 4660018778,
+   "checksum": "md5:d4a29d4cf89cac87e80e89da73686e02",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/south_eastern_asia.zip/content"
+   }
+  },
+  {
+   "id": "41c6714e-7471-4b35-baab-7c02e51897e8",
+   "key": "western_africa.zip",
+   "size": 4512199866,
+   "checksum": "md5:6b6f0bdf3295f566c3f26154e0da9be4",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/western_africa.zip/content"
+   }
+  },
+  {
+   "id": "b05ce781-7140-45cf-bed3-80da9bd4de2d",
+   "key": "supplementary.zip",
+   "size": 99075,
+   "checksum": "md5:6884d7e9690b2a5f22227a5b637a99b5",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/supplementary.zip/content"
+   }
+  },
+  {
+   "id": "8c40d1de-a0f3-4eb5-9ce9-0caaa6c5c995",
+   "key": "western_asia.zip",
+   "size": 4771026954,
+   "checksum": "md5:2013d125dfda381642cbecac894fc451",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/western_asia.zip/content"
+   }
+  },
+  {
+   "id": "193607bc-3eda-460c-9701-f29d909dfc07",
+   "key": "western_europe.zip",
+   "size": 1473594514,
+   "checksum": "md5:fd6932b411098c8e76f52090ad5203e8",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/western_europe.zip/content"
+   }
+  },
+  {
+   "id": "aae401fe-697f-4b43-9ce4-d34335f0c728",
+   "key": "central_asia.zip",
+   "size": 4091742596,
+   "checksum": "md5:c980fcea0e6ea80d384c0f46454f4f4a",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/central_asia.zip/content"
+   }
+  },
+  {
+   "id": "791b7f03-e7df-4294-b3e4-b828e1c05550",
+   "key": "eastern_africa.zip",
+   "size": 5534736131,
+   "checksum": "md5:e5ff1f15c4b9df7994e010a562d22c12",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/eastern_africa.zip/content"
+   }
+  },
+  {
+   "id": "e9ab2474-b135-49fe-a703-3f2c999efa94",
+   "key": "eastern_europe.zip",
+   "size": 33181669680,
+   "checksum": "md5:3f192808160cfedd96114eee3adb1aed",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/eastern_europe.zip/content"
+   }
+  },
+  {
+   "id": "1e169d08-a479-436b-8d7d-1212081df773",
+   "key": "README.md",
+   "size": 2956,
+   "checksum": "md5:6d417893a3a5eeae00adc6c5aa7776d8",
+   "links": {
+    "self": "https://zenodo.org/api/records/21594337/files/README.md/content"
+   }
+  }
+ ],
+ "swh": {},
+ "owners": [
+  {
+   "id": "1780575"
+  }
+ ],
+ "status": "published",
+ "stats": {
+  "downloads": 3004,
+  "unique_downloads": 1285,
+  "views": 795,
+  "unique_views": 664,
+  "version_downloads": 3004,
+  "version_unique_downloads": 1285,
+  "version_unique_views": 664,
+  "version_views": 795
+ },
+ "state": "done",
+ "submitted": true
+}
