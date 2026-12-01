@@ -1,15 +1,6 @@
 spike-files
 spike-osm
-spike-values
-spike-ukprotected
-spike-ukpack
-spike-ukground
-spike-ukpollution
-spike-uscontamination
-spike-nlpollution
-spike-aupollution
-spike-ukwaterpeat
-spike-zones
+spike-curated
 spike-emodnet
 spike-gb
 spike-global
