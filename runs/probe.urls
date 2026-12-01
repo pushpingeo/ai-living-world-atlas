@@ -1,15 +1,10 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 72 (30 Nov): Australia data pack: WA State Register (DPLH-006) and Aboriginal Cultural Heritage Register
-# (DPLH-099) from the runners (Perth hills box); licences for those two, Victoria's cultural heritage sensitivity, NNTT.
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7?f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7/query?where=1%3D1&returnCountOnly=true&f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/7/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18?f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18/query?where=1%3D1&returnCountOnly=true&f=json
-https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/People_and_Society/MapServer/18/query?where=1%3D1&geometry=115.9,-32.1,116.2,-31.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=geojson&resultRecordCount=3&maxAllowableOffset=0.001&geometryPrecision=5&returnGeometry=true
-https://catalogue.data.wa.gov.au/api/3/action/package_search?q=DPLH-006&rows=2
-https://catalogue.data.wa.gov.au/api/3/action/package_search?q=DPLH-099&rows=2
-https://discover.data.vic.gov.au/api/3/action/package_search?q=cultural%20heritage%20sensitivity&rows=3
-https://data.gov.au/data/api/3/action/package_search?q=%22Native%20Title%20Determinations%22%20NNTT&rows=2
+# round 73 (1 Dec): size the EEA downloads for Rob's hosting call 2: Natura 2000 (2024 release) and Nationally designated
+# areas (CDDA v23, Aug 2025). Folder listings on the EEA's webdav store, the direct-download links, the catalogue records.
+https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00/
+https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natda-poly_p_2024-2025_v23_r00/
+RANGE https://sdi.eea.europa.eu/data/81f265d0-0734-4315-af0f-63721e937f57
+https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8/formatters/json
+https://sdi.eea.europa.eu/webdav/datastore/public/
