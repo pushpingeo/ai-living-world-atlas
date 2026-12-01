@@ -1,10 +1,70 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 73 (1 Dec): size the EEA downloads for Rob's hosting call 2: Natura 2000 (2024 release) and Nationally designated
-# areas (CDDA v23, Aug 2025). Folder listings on the EEA's webdav store, the direct-download links, the catalogue records.
-https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00/
-https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natda-poly_p_2024-2025_v23_r00/
-RANGE https://sdi.eea.europa.eu/data/81f265d0-0734-4315-af0f-63721e937f57
-https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8/formatters/json
-https://sdi.eea.europa.eu/webdav/datastore/public/
+# round 74 (1 Dec night): Tobler's CAP request (docs/atlas-requests.md, 1 Dec). Tag counts per market for the new
+# OpenStreetMap kinds (Geofabrik's taginfo), road counts in three 40 km boxes (public Overpass), and the two world lists.
+# Round 73 (the EEA downloads for hosting call 2) is in git history: rerun it when sdi.eea.europa.eu is back.
+https://taginfo.geofabrik.de/europe:great-britain/api/4/key/values?key=highway&sortname=count_ways&sortorder=desc&rp=30&page=1
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=amenity&value=police
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=amenity&value=fire_station
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=amenity&value=ferry_terminal
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=man_made&value=mast
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=man_made&value=tower
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=tower%3Atype&value=communication
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=landuse&value=port
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=harbour&value=yes
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/stats?key=industrial&value=port
+https://taginfo.geofabrik.de/europe:great-britain/api/4/key/stats?key=iata
+https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/combinations?key=tower%3Atype&value=communication&rp=10&page=1&sortname=together_count&sortorder=desc
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/key/values?key=highway&sortname=count_ways&sortorder=desc&rp=30&page=1
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=amenity&value=police
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=amenity&value=fire_station
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=amenity&value=ferry_terminal
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=man_made&value=mast
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=man_made&value=tower
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=tower%3Atype&value=communication
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=landuse&value=port
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=harbour&value=yes
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/stats?key=industrial&value=port
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/key/stats?key=iata
+https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/combinations?key=tower%3Atype&value=communication&rp=10&page=1&sortname=together_count&sortorder=desc
+https://taginfo.geofabrik.de/europe:netherlands/api/4/key/values?key=highway&sortname=count_ways&sortorder=desc&rp=30&page=1
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=amenity&value=police
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=amenity&value=fire_station
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=amenity&value=ferry_terminal
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=man_made&value=mast
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=man_made&value=tower
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=tower%3Atype&value=communication
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=landuse&value=port
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=harbour&value=yes
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=industrial&value=port
+https://taginfo.geofabrik.de/europe:netherlands/api/4/key/stats?key=iata
+https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/combinations?key=tower%3Atype&value=communication&rp=10&page=1&sortname=together_count&sortorder=desc
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/key/values?key=highway&sortname=count_ways&sortorder=desc&rp=30&page=1
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=amenity&value=police
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=amenity&value=fire_station
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=amenity&value=ferry_terminal
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=man_made&value=mast
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=man_made&value=tower
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=tower%3Atype&value=communication
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=landuse&value=port
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=harbour&value=yes
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=industrial&value=port
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/key/stats?key=iata
+https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/combinations?key=tower%3Atype&value=communication&rp=10&page=1&sortname=together_count&sortorder=desc
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%29%24%22%5D%2851.3273%2C-0.4167%2C51.6867%2C0.1607%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2851.3273%2C-0.4167%2C51.6867%2C0.1607%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%29%24%22%5D%2857.1203%2C-5.2326%2C57.4797%2C-4.5674%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2857.1203%2C-5.2326%2C57.4797%2C-4.5674%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%29%24%22%5D%2852.1903%2C4.6057%2C52.5497%2C5.1943%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2852.1903%2C4.6057%2C52.5497%2C5.1943%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28motorway%7Ctrunk%7Cprimary%7Csecondary%29%24%22%5D%2851.3273%2C-0.4167%2C51.6867%2C0.1607%29%3Bout%20count%3B
+https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2851.4890%2C-0.1569%2C51.5250%2C-0.0991%29%3Bout%20count%3B
+https://msi.nga.mil/Publications/WPI
+FULL https://msi.nga.mil/api/publications/download?type=view&key=16920959/SFH00000/UpdatedPub150.csv
+https://msi.nga.mil/api/publications/world-port-index?output=json
+https://www.nga.mil/resources/Disclaimer.html
+https://ourairports.com/data/
+https://ourairports.com/about.html
+https://zenodo.org/api/records/21594337
+https://api.figshare.com/v2/articles/7638134

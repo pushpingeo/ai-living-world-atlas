@@ -1,0 +1,8 @@
+# What to look inside (.github/workflows/peek.yml, atlas/peek.py). Edit and push to run; results on results/peek.
+#   ZENODO <record id> <regex> [max]   record JSON, small text files, each zip's listing; opens up to max members matching regex
+#   FIGSHARE <article id> [regex]      article JSON; describes each .tif whose name matches regex
+#   TIF <url>                          describes one remote GeoTIFF
+# run 1 (1 Dec night): Tobler's CAP request. Mobile coverage (Koebe and others): the record, its README, every zip's
+# listing and a few UK files. Travel time (Nelson and others): the licence as stated and each GeoTIFF's layout.
+ZENODO 21594337 (?i)(GBR|united.?kingdom|great.?britain) 8
+FIGSHARE 7638134

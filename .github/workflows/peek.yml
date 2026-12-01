@@ -1,0 +1,36 @@
+name: peek
+# Look inside remote archives and rasters without downloading them whole (atlas/peek.py): a zip's listing and single
+# members by HTTP range, a GeoTIFF's layout, nodata and values at a few points. Text only, on results/peek (one folder
+# per run). Nothing is hosted or kept. Edit runs/peek.txt and push to run.
+on:
+  push:
+    branches: [main]
+    paths: ['runs/peek.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: peek
+  cancel-in-progress: false
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install requests rasterio numpy
+      - name: Read what runs/peek.txt lists
+        run: python -m atlas.peek runs/peek.txt /tmp/out; ls -la /tmp/out
+      - name: Publish to results/peek (a new folder per run; earlier runs kept)
+        run: |
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          cp runs/peek.txt /tmp/out/peek.txt; date -u > /tmp/out/when.txt
+          if git fetch -q --depth 1 origin results/peek 2>/dev/null; then git checkout -q -B results/peek FETCH_HEAD; else git checkout -q --orphan results/peek && git rm -rfq . && git clean -fdxq; fi
+          mkdir -p "run-${GITHUB_RUN_NUMBER}" && cp /tmp/out/* "run-${GITHUB_RUN_NUMBER}/"
+          git add "run-${GITHUB_RUN_NUMBER}" && git commit -qm "peek run ${GITHUB_RUN_NUMBER}" && git push -q origin HEAD:refs/heads/results/peek
