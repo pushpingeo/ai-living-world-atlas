@@ -106,7 +106,12 @@ back on `results/*` branches.
 - `constraints.txt` pins every Python package (3.12; `PIP_CONSTRAINT` in every workflow). wrangler `4.169.0`. A new
   package installs unpinned until added there.
 
-## Current state (30 Nov)
+## Current state (30 Nov; see the two notes below for 1 and 2 Dec)
+
+- **1 Dec: the curated tier is live** (decisions.md, 2026-12-01): `spike-curated` replaced the ten curated waves in
+  `published.txt`, 264,984 datasets, live checks green. The table, the 1 Dec rows under "Due" and queue items 3, 3b and
+  3c below were written before that run and still describe it as to do: read them with decisions.md.
+- **2 Dec: Tobler's CAP request is scoped** (queue item 3d, Rob's calls 4 to 7). Nothing built or hosted.
 
 | Wave | Datasets | Passing | Notes |
 |---|---|---|---|
