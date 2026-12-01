@@ -1719,3 +1719,30 @@ records in `vocab/seeds/au-pack.yaml` (keyword `au-pack`), joining the merged cu
 - Terms recorded: NNTT's disclaimer (not to be relied on for cultural heritage matters); Victoria's RAP contact fields can
   name a person; WA's custom terms and restricted-place flags.
 - `tests/test_curated_check.py` now covers `au-pack` (ids, pins, GBRMP's new id).
+
+## 2026-12-01 (evening): the curated tier goes live
+
+- **Sweep, 1 Dec:** clean. First night at the full 45,000 services; resolving 98.1% (98.4% on 30 Nov); re-tag 441 of 441
+  ($0.04); no retirements. The ping step still said "no HEALTHCHECKS_PING_URL secret": Rob had saved it on the Tobler
+  repo; moved to this one at 20:36. Check the 2 Dec log.
+- **spike-curated** (runs 46737918900, 46739827609, 46741368959): 269 records, 266 passing, ids all held, 232 stored
+  CRS reads, none carried.
+- **A curated title tripped the junk-title rule.** "…(EMODnet Human Activities copy of the EEA dataset)" matched
+  `copy of` in `JUNK_TITLE` (quality.py), so the record failed the bar at score 95. Retitled ("…, from the EEA
+  dataset"); same id. No other curated title matches. The rule was written for crawled layers; exempting curated
+  records is in the queue (it changes the publish golden file).
+- **The three EEA records fail in the curated wave** (HTTP 503) and so are filtered out at publish; their passing
+  copies in spike-global (same ids) stand. Checked live: `get_dataset` on `2764f9d94e700980` answers, without the
+  curated `nation`/`completeness`.
+- **The EEA is down for everyone, not blocking GitHub** (probe round 73): every sdi.eea.europa.eu address, the
+  catalogue included, returns 503 with a page titled "Temporary disruption to European Environment Agency online
+  services". Earlier notes ("times out from GitHub and Tobler's Worker") were this outage. Sizing the Natura 2000
+  (2024 release, `eea_v_3035_100_k_natura2000_p_2024_v01_r00`) and CDDA v23 (Aug 2025,
+  `eea_v_3035_100_k_natda-poly_p_2024-2025_v23_r00`, CC BY 4.0) downloads waits on it; `runs/probe.urls` holds the list.
+- **Tagged** 30 new records (tags-curated, run 46751711621, under a cent). **Published** at 21:49 (pages) and 22:00
+  (deploy-mcp 46754207075): spike-curated replaces the ten curated waves in published.txt; 264,984 datasets.
+- **Live checks** (mcp-ask run 46755319463, mcp-check 46755319491, both green): `fetch_features` on NL pack
+  `edb54a87113dd2bb` and `b52247b4ddfd1745` (the Worker's WFS 1.1.0 / CRS84 request works), EMODnet Natura 2000, NNTT
+  `8fa7060f008aa060`, VHR `b4f5f4ab73f3734f`; `get_dataset` on GBRMP `541ead1d03884da2` and `4d4f3f1290943689`;
+  `a9cad137cd6e2466` has `native_crs` EPSG:27700; a text search for nl-pack near Hoeksche Waard finds 31. Not
+  checked: the viewer in a browser.

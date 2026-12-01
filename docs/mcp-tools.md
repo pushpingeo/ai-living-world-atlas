@@ -195,8 +195,10 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     CDDA record is EEA's small-scale viewing layer (generalised boundaries; releases 18 and 21, current is 23): the
     atlas will look at repointing it.
 
-- (29 Nov afternoon, **planned, not yet live: Tobler's 22 crawled sources become curated records; the curated waves
-  merge**) Nothing should change for Tobler: ids, keywords, fields and tool shapes stay the same. Noting it before it runs
+- (29 Nov afternoon; **live 1 Dec 22:00 UTC**: Tobler's 22 crawled sources become curated records; the curated waves
+  merge. Three EEA records (`2764f9d94e700980`, `68cb5df76ffaecad`, `26326b863be227ce`) are still served from their
+  crawled copies, without `nation`/`completeness`, until the EEA's services answer again; the EMODnet Natura 2000 record
+  `2edf9cd303464f05` was retitled "Natura 2000 sites, Europe (EMODnet Human Activities, from the EEA dataset)", same id) Nothing should change for Tobler: ids, keywords, fields and tool shapes stay the same. Noting it before it runs
   (about 2 Dec), as the contract asks.
   - 22 of the atlas ids in `catalogue/checks.json` were crawled datasets, whose ids aren't fixed (a regroup can change
     one, a retirement can drop it). They become curated records with **the same ids** (`vocab/seeds/tobler-sources.yaml`,
