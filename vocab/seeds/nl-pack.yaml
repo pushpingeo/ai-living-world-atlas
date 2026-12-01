@@ -61,7 +61,7 @@ sources:
     url: https://www.aerius.nl/
 - kind: record
   id: eu-emodnet-natura2000
-  title: Natura 2000 sites, Europe (EMODnet Human Activities copy of the EEA dataset)
+  title: Natura 2000 sites, Europe (EMODnet Human Activities, from the EEA dataset)
   publisher: EMODnet Human Activities (Cogea), from the European Environment Agency
   publisher_type: central-gov
   country: NL
