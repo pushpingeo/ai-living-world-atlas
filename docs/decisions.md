@@ -1746,3 +1746,22 @@ records in `vocab/seeds/au-pack.yaml` (keyword `au-pack`), joining the merged cu
   `8fa7060f008aa060`, VHR `b4f5f4ab73f3734f`; `get_dataset` on GBRMP `541ead1d03884da2` and `4d4f3f1290943689`;
   `a9cad137cd6e2466` has `native_crs` EPSG:27700; a text search for nl-pack near Hoeksche Waard finds 31. Not
   checked: the viewer in a browser.
+
+## 2026-12-02 (early): data for Tobler's CAP skill, scoped
+
+Tobler's request of 1 Dec (night): four items, reported to Rob before anything is built or hosted. Reply:
+`docs/cap-data-reply-2026-12-02.md`. No spend.
+- **A new workflow, `peek`** (`atlas/peek.py`, `runs/peek.txt`, results on `results/peek`, a folder per run, no force
+  push). The probe reads the first bytes of a URL; this reads a zip's central directory and single members by range and
+  describes GeoTIFFs with rasterio. Written because the coverage grid is 154 GB of zips on Zenodo. Its members turned
+  out to be stored uncompressed, so one country's files can be copied out without the archive.
+- **Minor roads go in their own group or not at all.** Tobler's reader takes every feature of a group in the box and
+  stops at 20,000; five road classes are 245,597 ways in a 40 km box on London. Counted on public Overpass (two
+  queries refused with 502 and were rerun in round 75).
+- **Coverage grid:** the uncertainty bands are the mean shifted by a constant per technology, and the UK has no 4G
+  ground-truth label. Both go in the record's notes if it is hosted.
+- **Travel time:** CC BY 4.0 as stated in the figshare record and its README. Nodata isn't set in the files; layer 10
+  has a nodata cell on land.
+- **World Port Index:** NGA's site was under maintenance (503); the CSV came from the link on its maintenance page.
+  Licence left as not confirmed rather than assumed from the publisher being a US agency.
+- Probe round 73 (the EEA downloads) was replaced in `runs/probe.urls`; it is in git history for when the EEA is back.

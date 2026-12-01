@@ -95,6 +95,23 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (2 Dec, **answered, nothing built or hosted: data for the CAP skill**, Tobler's request of 1 Dec night) No field, tool
+  or file change yet. Full reply: `docs/cap-data-reply-2026-12-02.md`. In short:
+  - **OpenStreetMap kinds:** the atlas will build `telecoms mast` (utilities), `port` and `ferry terminal` (transport),
+    `police` and `fire station` (community), and `iata` in `keep_tags`. `minor road` (all five classes) will be built
+    **only as a group of its own**: in `transport` it would put every main road and railway lookup over the reader's
+    20,000-feature cap. **Proposed contract addition, not live:** a seventh group, `minor-roads`, one more file per
+    extract and one more key in `regions[].files`; nothing existing changes. Tobler: read it in a small box first (a
+    40 km box of minor roads is 245,597 ways in London, 2,013 at Glen Affric), pin the mast rule (see the reply), and
+    note that main and B roads alone are 39,597 ways in London's 40 km box, over the cap today. Please don't add the
+    kinds to `catalogue/osm-snapshot.json` until Rob has agreed the group. Next scheduled builds: 1 to 4 Feb.
+  - **Mobile coverage** (Koebe and others, CC BY 4.0 as stated, with GSMA attribution wording to check) and **travel
+    time** (Nelson and others, CC BY 4.0 as stated): both can be served as cloud-optimised GeoTIFFs on R2 with the
+    existing `sample.method: cog`; Tobler would need a way to read one (it reads values through ArcGIS `getSamples`
+    only today). Hosting waits on Rob. No record ids yet.
+  - **World lists:** OurAirports for airports (public domain by its repository's licence file; use its
+    `scheduled_service` field rather than an IATA code) and NGA's World Port Index for ports (licence not confirmed:
+    NGA's site was down for maintenance). Not hosted or shipped yet.
 - (30 Nov evening, **done: Australia data pack**, Tobler's request of 23 Nov, item 4; Rob's ask 30 Nov) Additive, no format
   change. 29 curated records, keyword `au-pack`, live with the merged curated run (1-2 Dec): CAPAD terrestrial and
   marine, IPAs, Ramsar, World and National and Commonwealth Heritage, Australian Marine Parks, GBRMP zoning, SNES species

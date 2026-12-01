@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (30 Nov 2026)
+# AI Living World Atlas: handover (2 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/mcp-tools.md` if the work touches what Tobler reads. History and
 reasons are in `docs/decisions.md` (newest at the bottom); the run-by-run notes that used to live here are at its end,
@@ -83,6 +83,7 @@ back on `results/*` branches.
 | `curated-refresh` | `runs/curated-refresh.env`; quarterly, 15 Feb/May/Aug/Nov | Re-reads every curated endpoint's count, fields, geometry and licence text; results on `results/curated-refresh`. `ONLY=` for a trial (not published) |
 | `mcp-check` / `mcp-ask` | `runs/mcp-check.env` / `runs/mcp-ask.jsonl` | Live test of the three tools Tobler uses / quick live MCP calls (results on `results/mcp-ask`) |
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
+| `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): listings, one member, layout, nodata, values at a few points. Text only, on `results/peek` (a folder per run) |
 
 **Workspace notes**
 - The workspace reaches GitHub, package registries and `*.arcgis.com` only. Everything else (Geofabrik, data.asktobler.com,
@@ -212,6 +213,19 @@ In order. Pick from the top unless Rob says otherwise.
 3a. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local
    Nature Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL, not in the atlas yet),
    national trails. Seeds can join the merged curated run (~2 Dec) if ready; otherwise the run after. Then Rob's calls.
+3d. **Data for Tobler's CAP skill** (Tobler, 1 Dec night; reply `docs/cap-data-reply-2026-12-02.md`, contract note
+   2 Dec). Scoped and reported, nothing built or hosted. Left, each waiting on a call below:
+   - OSM kinds: copy Tobler's spec once it adds mast, port, ferry terminal, police, fire station, `iata` and minor road
+     in a new `minor-roads` group; `build.py` and the manifest need the seventh group; mark the contract note live;
+     dry build one market first and compare sizes with the reply's estimates.
+   - Coverage slice (Zenodo 21594337): copy `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` out of the zips by range (members
+     are stored uncompressed; `atlas/peek.py` has the reader) to `atlas-data/coverage/2024/`, one values record,
+     `sample.method: cog`. Ask the authors what the GSMA attribution wording is.
+   - Travel time (figshare 7638134): convert ports 1 to 5 and cities 11 and 12 to COGs (nodata 65535 isn't set in the
+     source), two values records. Layer 10 has a nodata cell on land at Linlithgow: leave it out.
+   - World lists: OurAirports (scheduled only, 4,337 rows) and the World Port Index (3,809) through the `files` route or
+     as files Tobler ships. **Read NGA's terms when msi.nga.mil is back** (503, maintenance, on 1 Dec) before the port
+     list goes anywhere.
 4. **Ranking** (Rob's pick for the next build, 30 Nov). Built 30 Nov, offline: `atlas/trust.py` (automatic trusted
    rule and best-in-class matching; `tests/test_trust.py`; `python -m atlas.trust /tmp/pub/datasets.parquet` prints the
    counts) and `vocab/best_in_class.yaml` with each body's hosts and organisations. Planned contract note in
@@ -253,6 +267,15 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 3. **Host South Australia's heritage places** (30 Nov): the LocationSA service refuses GitHub's runners (403);
    data.sa.gov.au has them as a CC BY 4.0 GeoJSON download, updated daily. Small file, `files` route, monthly refresh.
+
+4. **CAP, OSM minor roads** (2 Dec): build all five classes as a new `minor-roads` group (recommended), tertiary and
+   unclassified only, or not at all. And whether the new kinds wait for the February builds or get an earlier one.
+5. **CAP, host the coverage slice** (2 Dec): UK + NL + AU as shipped (224 MB), the world (4.27 GB, about 6 cents a
+   month), or wait for the authors' cloud copy.
+6. **CAP, host the travel-time layers** (2 Dec): ports 1 to 5 and cities 11 and 12 as COGs (about 3 GB, about 5 cents a
+   month).
+7. **CAP, the world lists** (2 Dec): OurAirports and the World Port Index, hosted by the atlas or shipped in Tobler; the
+   port list only once NGA's terms are read.
 
 Answered 30 Nov: re-save the healthchecks secret (Rob); curated run after the 1 Dec sweep; all four
 groups of extra Spatial Hub layers (done); ranking next. Put new ones to Rob as a batch of select-one questions.
