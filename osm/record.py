@@ -20,13 +20,15 @@ ROOT = HERE.parent
 COUNTRY = {"uk": "GB", "nl": "NL", "au": "AU", "us": "US"}
 # Kinds named for people, per group (the spec's names, in the order a reader would look for them).
 GROUP_WORDS = {
-    "transport": "main roads (motorway, trunk, primary), railways and aerodromes",
-    "utilities": "power lines, substations, pipelines and wind turbines",
+    "transport": "main roads (motorway, trunk, primary), B roads (secondary), railways, aerodromes, ports and ferry terminals",
+    "utilities": "power lines, substations, pipelines, wind turbines and telecoms masts",
     "water": "water bodies (lakes, reservoirs, basins) and watercourses (rivers, streams, canals, ditches, drains)",
     "landuse": "residential land",
-    "community": "schools, colleges and nurseries, and hospitals, clinics and care homes",
+    "community": "schools, colleges and nurseries, hospitals, clinics and care homes, police and fire stations",
     "buildings": "every building",
+    "minor-roads": "minor roads (tertiary, unclassified, residential, service roads and tracks), kept apart so main road lookups stay small",
 }
+NUMBER = {6: "Six", 7: "Seven", 8: "Eight"}
 OUTLINE_MAX_CHARS = 6000  # the record keeps a coarse outline; the manifest has the exact one
 
 
@@ -61,7 +63,7 @@ def entry(market, spec, manifest, report, url):
     words = "; ".join(f"{g}: {GROUP_WORDS.get(g, ', '.join(groups.get(g, [])))}" for g in spec["groups"])
     abstract = (
         f"A copy of the OpenStreetMap features that site screening asks about, for {mk['name']}, hosted by the atlas "
-        f"so checks don't depend on the public Overpass servers. Six files per Geofabrik extract, one per group: {words}. "
+        f"so checks don't depend on the public Overpass servers. {NUMBER.get(len(spec['groups']), len(spec['groups']))} files per Geofabrik extract, one per group: {words}. "
         "The tags are the same ones Tobler's Overpass queries use, so a lookup in the copy gives the same answer as a "
         "live query, as of the copy's data date. Areas are whole polygons, including multipolygon relations. Each file "
         "is FlatGeobuf with a packed Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range "
@@ -97,7 +99,7 @@ def entry(market, spec, manifest, report, url):
     return {
         "kind": "record",
         "id": f"osm-copy-{market}",
-        "title": f"OpenStreetMap copy for site checks: {mk['name']} (roads, rail, utilities, water, land use, community, buildings)",
+        "title": f"OpenStreetMap copy for site checks: {mk['name']} (roads, rail, utilities, water, land use, community, buildings{', minor roads' if 'minor-roads' in spec['groups'] else ''})",
         "publisher": "OpenStreetMap contributors",
         "publisher_type": "civil-society",
         "country": COUNTRY.get(market, ""),

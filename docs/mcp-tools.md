@@ -58,7 +58,9 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 | `osm/<release>/<extract id>/<group>.parquet` | GeoParquet 1.1 (bbox covering column, zstd), same features | immutable |
 
 - `<release>` is the build day, `YYYY-MM-DD` (UTC). `<extract id>` is Geofabrik's id and may contain a slash
-  (`us/texas`). Groups: `transport`, `utilities`, `water`, `landuse`, `community`, `buildings`.
+  (`us/texas`). Groups: `transport`, `utilities`, `water`, `landuse`, `community`, `buildings`, and `minor-roads`
+  from spec version 2 (2 Dec). A release built from spec version 1 has no `minor-roads` file and no key for it in
+  `regions[].files`: read that as "not in this copy", not as "none". `spec_version` in the manifest says which.
 - The manifest is uploaded **last**, after every file of the release, so a reader never sees half a release. A
   release folder is never written into once it exists (the build refuses), and an older release is kept for as
   long as a manifest may still point into it (see `carried`). The bucket's lifecycle rule deletes release folders
@@ -95,6 +97,17 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (2 Dec night, **done in the spec, not yet built: OSM kinds spec version 2**, Tobler's `8e0e91b`) `osm/spec.json` now
+  matches Tobler's `catalogue/osm-snapshot.json` version 2 (`check_spec.py` passes against Tobler's main). New kinds:
+  `telecoms mast` (utilities; `man_made` = mast or tower with `tower:type=communication`, or
+  `communication:mobile_phone=yes`), `port` (`harbour=yes` or `industrial=port`) and `ferry terminal` (transport),
+  `police` and `fire station` (community), and `minor road` in the seventh group `minor-roads`. `keep_tags` adds
+  `tower:type`, `communication:mobile_phone`, `harbour`, `industrial` and `iata`. **Contract:** one more file per
+  extract, `<group>` = `minor-roads`, and one more key in `regions[].files`; nothing existing changes. Releases already
+  live (uk `2026-11-29`, nl `2026-11-27`, au `2026-11-30`) are spec version 1 and have neither the new kinds nor the
+  file until each market is rebuilt. Order: NL dry build first (sizes against the CAP reply's estimates), then publish
+  uk, nl and au on separate days. Each publish will be noted here with its release date.
+
 - (2 Dec night, **done: the briefing's voice model hosted**, Tobler's request of 2 Dec night) New files on
   `data.asktobler.com`, nothing else changed. Base `https://data.asktobler.com/voice/kokoro-82m-v1.0/`, same names as
   `onnx-community/Kokoro-82M-v1.0-ONNX` at revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`:
@@ -126,7 +139,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
   - **OpenStreetMap kinds:** the atlas will build `telecoms mast` (utilities), `port` and `ferry terminal` (transport),
     `police` and `fire station` (community), and `iata` in `keep_tags`. `minor road` (all five classes) will be built
     **only as a group of its own**: in `transport` it would put every main road and railway lookup over the reader's
-    20,000-feature cap. **Proposed contract addition, not live:** a seventh group, `minor-roads`, one more file per
+    20,000-feature cap. **Live in the spec 2 Dec night (see the entry above); first files with the next build:** a seventh group, `minor-roads`, one more file per
     extract and one more key in `regions[].files`; nothing existing changes. Tobler: read it in a small box first (a
     40 km box of minor roads is 245,597 ways in London, 2,013 at Glen Affric), pin the mast rule (see the reply), and
     note that main and B roads alone are 39,597 ways in London's 40 km box, over the cap today. Please don't add the

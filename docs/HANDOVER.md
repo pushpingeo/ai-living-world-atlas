@@ -134,6 +134,8 @@ back on `results/*` branches.
 
 - **Published: 264,984 datasets** (deploy-mcp 46754207075, 1 Dec 22:00 UTC). `mcp-check` and `mcp-ask` green after it;
   `fetch_features` checked live on the NL and AU packs. The viewer was not checked in a browser after this publish.
+- **2 Dec night: OSM spec version 2 copied from Tobler** (new kinds and the `minor-roads` group); nothing built or
+  published yet, so the live OSM releases are still spec version 1.
 - **2 Dec night: Tobler's voice model is hosted** at `data.asktobler.com/voice/kokoro-82m-v1.0/` (92.9 MB in all, HF
   revision `1939ad2`, Apache 2.0); see mcp-tools.md.
 - **2 Dec evening: Tobler's 2 Dec request (Eskdalemuir, Local Landscape Areas) fully answered**, logged in
@@ -204,9 +206,8 @@ In order. Pick from the top unless Rob says otherwise.
    national trails. Add as a 14th seed file to `runs/spike-curated.env` and bump `RUN`. Then Rob's calls.
 3d. **Data for Tobler's CAP skill** (Tobler, 1 Dec night; reply `docs/cap-data-reply-2026-12-02.md`; contract note
    2 Dec). Scoped and reported, nothing built or hosted. Left, each waiting on one of Rob's calls 4 to 7:
-   - **OSM kinds**: copy Tobler's spec once it adds mast, port, ferry terminal, police, fire station, `iata` and minor
-     road in a new `minor-roads` group. `build.py` and the manifest need the seventh group; mark the contract note
-     live; dry build one market first and compare sizes with the reply's estimates.
+   - **OSM kinds**: spec version 2 copied 2 Dec night (see 3e). Left: dry build NL and compare sizes with the
+     reply's estimates, then publish uk, nl, au on separate days.
    - **Coverage slice** (Zenodo 21594337): copy `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` out of the zips by range
      (members are stored uncompressed; `atlas/peek.py` has the reader) to `atlas-data/coverage/2024/`, one values
      record, `sample.method: cog`. Ask the authors what the GSMA attribution wording is. Put in the record's notes:
@@ -215,10 +216,13 @@ In order. Pick from the top unless Rob says otherwise.
      the source), two values records. Layer 10 has a nodata cell on land at Linlithgow: leave it out.
    - **World lists**: OurAirports (scheduled only, 4,337 rows) and the World Port Index (3,809) through the `files`
      route or as files Tobler ships. Read NGA's terms first (see "Due").
-3e. **Rob's yeses of 2 Dec night, in this order:** (i) the OSM kinds: Tobler adds mast, port, ferry terminal,
-   police, fire station, `iata`, `tower:type`, `communication:mobile_phone` and the `minor-roads` group to its
-   `catalogue/osm-snapshot.json` first (Rob passes this on); then copy the spec, add the seventh group to build.py and
-   the manifest, mark the contract note live, dry-build NL, then publish uk, nl, au on separate days. (ii) The four
+3e. **Rob's yeses of 2 Dec night, in this order:** (i) the OSM kinds. **Done 2 Dec night:** Tobler's spec version 2
+   (`8e0e91b`) copied into `osm/spec.json`; build.py and the manifest needed no change (they take groups from the
+   spec; a test extract built all seven files); record.py's wording updated; contract note live in mcp-tools.md.
+   **Next:** NL dry build (`runs/osm.env` MARKET=nl, PUBLISH=no, bump RUN; read `by_group` sizes, minor-roads
+   against the CAP reply's estimates), then publish uk, nl, au on separate days (each `PUBLISH=yes` is Rob's go; note
+   each in mcp-tools.md). Until a market is rebuilt its live release is spec version 1 (no masts, ports,
+   police, fire or minor roads in it). (ii) The four
    small files (NNN, BRO soil, provincial landscape policy, SA heritage). (iii) Coverage, world, 2024, 2G/3G/4G
    `combined`, by range from the Zenodo zips. (iv) Travel time, seven COGs. (v) OurAirports. Then 3d's notes still apply.
 4. **Ranking** (Rob's pick for the next build, 30 Nov). Built 30 Nov, offline: `atlas/trust.py` (automatic trusted

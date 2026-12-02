@@ -1783,3 +1783,15 @@ builds (about 3 GB more on R2 across uk, nl and au, about 5 cents a month; build
 slice for the whole world (4.27 GB, about 6 cents a month) rather than three markets; the travel-time layers; and the
 world lists. The minor-roads build waits on Tobler adding the kinds to its spec, because check_spec stops a build
 whose spec differs from Tobler's. Still open: the EEA hosting (EEA down) and the Eskdalemuir circles.
+
+## 2 Dec night: OSM spec version 2 copied from Tobler
+
+Tobler pushed `catalogue/osm-snapshot.json` version 2 (`8e0e91b`) with the CAP kinds, and the atlas copied its kinds,
+groups, keep_tags and version into `osm/spec.json`; markets unchanged. build.py, publish.py and the manifest already
+take their groups from the spec, so the seventh group `minor-roads` needed no code change: a hand-made test extract
+(masts with and without `tower:type`, police, fire, ferry, harbour, a residential street, an A road and a footway)
+built seven files with every feature in the expected group and the plain mast, the footway and `landuse=port` left
+out. record.py's group wording updated ("Seven files", ports, masts, police and fire, B roads, which it had missed
+since 29 Nov) and the title gains "minor roads"; this rewords the three OSM records at their next publish, so they get
+re-tagged then (pennies). No build or publish yet: NL dry build is next.
+
