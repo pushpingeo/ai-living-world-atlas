@@ -1,0 +1,121 @@
+name: voice
+# Copies Tobler's voice model (Kokoro-82M, ONNX) from Hugging Face to R2 at data.asktobler.com/<PREFIX>/, same file names
+# as the Hugging Face repo, plus manifest.json (size, SHA-256, source revision, licence). Files first, manifest last.
+# Refuses to overwrite a file that is already there with different bytes. Then reads everything back through
+# data.asktobler.com with both Tobler origins and a range request. Report on results/voice.
+on:
+  push:
+    branches: [main]
+    paths: ['runs/voice.env']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: voice, cancel-in-progress: false }
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BUCKET: atlas-data
+      BASE: https://data.asktobler.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the run file
+        run: grep -E '^[A-Z_]+=' runs/voice.env >> "$GITHUB_ENV"
+      - name: Download from Hugging Face and check against its own hashes
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v /tmp/r
+          curl -sfL "https://huggingface.co/api/models/$REPO?blobs=true" -o /tmp/r/hf-model.json
+          REV=${REVISION:-$(jq -r .sha /tmp/r/hf-model.json)}
+          [ -n "$REVISION" ] && curl -sfL "https://huggingface.co/api/models/$REPO/revision/$REV?blobs=true" -o /tmp/r/hf-model.json
+          echo "REV=$REV" >> "$GITHUB_ENV"
+          LIC=$(jq -r '.cardData.license // (.tags[]? | select(startswith("license:")) | sub("license:";"")) // "unknown"' /tmp/r/hf-model.json | head -1)
+          echo "LIC=$LIC" >> "$GITHUB_ENV"
+          echo "revision $REV, licence $LIC" | tee /tmp/r/report.md
+          [ "$LIC" = "apache-2.0" ] || { echo "::error::Licence is '$LIC', not apache-2.0 as Tobler's request says. Stopping."; exit 1; }
+          for f in $FILES; do
+            mkdir -p "/tmp/v/$(dirname "$f")"
+            curl -sfL --retry 3 "https://huggingface.co/$REPO/resolve/$REV/$f" -o "/tmp/v/$f"
+            want=$(jq -r --arg f "$f" '.siblings[] | select(.rfilename==$f) | (.lfs.sha256 // "")' /tmp/r/hf-model.json)
+            got=$(sha256sum "/tmp/v/$f" | cut -d' ' -f1)
+            if [ -n "$want" ] && [ "$want" != "$got" ]; then echo "::error::$f: SHA-256 $got, Hugging Face says $want"; exit 1; fi
+            echo "- $f: $(stat -c%s "/tmp/v/$f") bytes, sha256 $got ${want:+(matches Hugging Face)}" | tee -a /tmp/r/report.md
+          done
+      - name: Write the manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from datetime import datetime, timezone
+          files = os.environ["FILES"].split()
+          out = {
+              "name": "Kokoro-82M v1.0 (ONNX), for Tobler's video briefings",
+              "source": {"repo": "https://huggingface.co/" + os.environ["REPO"], "revision": os.environ["REV"]},
+              "licence": "Apache License 2.0 (model card: apache-2.0)",
+              "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+              "attribution": "Kokoro-82M by hexgrad; ONNX conversion by onnx-community (Hugging Face).",
+              "hosted_by": "AI Living World Atlas (R2 bucket atlas-data)",
+              "copied": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "base_url": os.environ["BASE"] + "/" + os.environ["PREFIX"] + "/",
+              "files": [],
+          }
+          total = 0
+          for f in files:
+              p = "/tmp/v/" + f
+              b = open(p, "rb").read()
+              out["files"].append({"path": f, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()})
+              total += len(b)
+          out["total_bytes"] = total
+          json.dump(out, open("/tmp/v/manifest.json", "w"), indent=1)
+          print(json.dumps(out, indent=1))
+          PY
+          cp /tmp/v/manifest.json /tmp/r/
+      - name: Upload (files first, manifest last; never overwrite different bytes)
+        if: env.PUBLISH == 'yes'
+        run: |
+          set -euo pipefail
+          S3ENV=$(osm/r2-s3-env.sh) || exit 1; eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          for f in $FILES; do
+            key="$PREFIX/$f"
+            if aws s3api head-object --bucket "$BUCKET" --key "$key" --endpoint-url "$R2_ENDPOINT" >/dev/null 2>&1; then
+              curl -sf "$BASE/$key" -o /tmp/existing
+              if cmp -s /tmp/existing "/tmp/v/$f"; then echo "- $key already there, same bytes" | tee -a /tmp/r/report.md; continue; fi
+              echo "::error::$key is already there with different bytes. A new version needs a new PREFIX."; exit 1
+            fi
+            ct=application/octet-stream; case "$f" in *.json) ct=application/json;; esac
+            aws s3 cp "/tmp/v/$f" "s3://$BUCKET/$key" --endpoint-url "$R2_ENDPOINT" --content-type "$ct" \
+              --cache-control "public, max-age=31536000, immutable" --only-show-errors
+            echo "- uploaded $key" | tee -a /tmp/r/report.md
+          done
+          aws s3 cp /tmp/v/manifest.json "s3://$BUCKET/$PREFIX/manifest.json" --endpoint-url "$R2_ENDPOINT" \
+            --content-type application/json --cache-control "public, max-age=300" --only-show-errors
+          echo "- uploaded $PREFIX/manifest.json (cache 5 min)" | tee -a /tmp/r/report.md
+      - name: Read it back through data.asktobler.com
+        if: env.PUBLISH == 'yes'
+        run: |
+          set -uo pipefail
+          bad=0
+          echo -e "\n## Read back\n" >> /tmp/r/report.md
+          for f in $FILES manifest.json; do
+            u="$BASE/$PREFIX/$f"
+            got=$(curl -sf "$u" | sha256sum | cut -d' ' -f1)
+            want=$(sha256sum "/tmp/v/$f" | cut -d' ' -f1)
+            [ "$got" = "$want" ] && s=ok || { s=MISMATCH; bad=1; }
+            echo "- $f: $s" | tee -a /tmp/r/report.md
+          done
+          for o in https://asktobler.com https://pushpingeo.github.io; do
+            h=$(curl -s -D - -o /dev/null -H "Origin: $o" -H "Range: bytes=0-1023" "$BASE/$PREFIX/onnx/model_quantized.onnx")
+            code=$(echo "$h" | head -1 | tr -d '\r'); acao=$(echo "$h" | grep -i '^access-control-allow-origin' | tr -d '\r')
+            cc=$(echo "$h" | grep -i '^cache-control' | tr -d '\r')
+            echo "- range 0-1023 from $o: $code; ${acao:-NO CORS HEADER}; $cc" | tee -a /tmp/r/report.md
+            echo "$code" | grep -q 206 || bad=1; [ -n "$acao" ] || bad=1
+          done
+          exit $bad
+      - name: Publish report
+        if: always()
+        run: |
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > /tmp/r/RUN.txt
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan tmp && git rm -rfq . && git clean -fdxq
+          cp /tmp/r/* . && git add -A && git commit -qm "Voice model copy" && git push -qf origin HEAD:refs/heads/results/voice
