@@ -95,6 +95,21 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (2 Dec, **answered, nothing changed: Eskdalemuir zones and Scotland's Local Landscape Areas**, Tobler's request of
+  2 Dec) No field or tool change. Full reply in the project doc `claude/eskdalemuir-lla-handback-2026-12-02.md`.
+  - **Eskdalemuir:** no public body publishes the zones as data. The array's crossing point is published as a grid
+    reference (E 326500, N 604964, British National Grid by inference; DESNZ consultation Annex 14, 7 Jul 2026). In
+    force: 50 km consultation zone (2005 Direction) and a 10 km exclusion zone in MOD practice; 15 km is proposed only
+    (consultation closed 5 Aug 2026, no response yet). Drawing circles is Rob's call.
+  - **Local Landscape Areas `23e9f9f5e575b7f3`, checked live 2 Dec 18:50 (`mcp-ask`):** Dumfries and Galloway is in
+    the layer, 18 areas within 45 km of (-3.9, 55.1), Moffat Hills among them (`pub_llandd.78`). Fields on its
+    features: `site_name`, `local_authority`, `la_s_code`, `sh_date_uploaded` (2017-01-04 for D&G), `last_published_on`
+    and three Spatial Hub ids. **There is no designation-type field**, and "Regional Scenic Area" appears nowhere: the
+    name is just "Moffat Hills". `policy_ref` and `url`, which the record names as `code_field` and `link_field`, are
+    empty for D&G (the converter drops empty fields); other councils not checked. So Tobler shows `site_name` and
+    `local_authority`, and labels the designation itself ("local landscape designation", or the council's own term if
+    Tobler keeps a short table). D&G's areas were last sent to the Spatial Hub in 2017.
+
 - (2 Dec, **answered, nothing built or hosted: data for the CAP skill**, Tobler's request of 1 Dec night) No field, tool
   or file change yet. Full reply: `docs/cap-data-reply-2026-12-02.md`. In short:
   - **OpenStreetMap kinds:** the atlas will build `telecoms mast` (utilities), `port` and `ferry terminal` (transport),

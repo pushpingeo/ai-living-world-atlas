@@ -88,6 +88,11 @@ back on `results/*` branches.
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
 
 **Workspace notes**
+- **A push from a chat session doesn't start the push-triggered workflows** (2 Dec evening: the mcp-ask and probe
+  run files went to main and nothing ran). Dispatch them by hand: `gh api -X POST repos/pushpingeo/ai-living-world-atlas/actions/workflows/<file>/dispatches -f ref=main`.
+- **probe writes the previous URL's body under a failed fetch** (round 76: NGA and TCEQ lines show the EEA page).
+  Read the RESULT line, not the body, when it says 000. Fix in probe.yml when next touched.
+- `mcp-ask` calls sometimes die in the TLS handshake after 120 s (2 of 4 on 2 Dec evening); rerun those lines.
 - The workspace reaches GitHub, package registries and `*.arcgis.com` only. Everything else (Geofabrik, data.asktobler.com,
   government hosts) goes through `probe`. Hosts that refuse GitHub's runners too are listed in decisions.md (23 Nov).
 - `gh api` REST works once the repo is attached with push access (read-only git access has no Actions API); GraphQL is
@@ -127,6 +132,8 @@ back on `results/*` branches.
 
 - **Published: 264,984 datasets** (deploy-mcp 46754207075, 1 Dec 22:00 UTC). `mcp-check` and `mcp-ask` green after it;
   `fetch_features` checked live on the NL and AU packs. The viewer was not checked in a browser after this publish.
+- **2 Dec evening: Tobler's 2 Dec request (Eskdalemuir, Local Landscape Areas) fully answered**, logged in
+  mcp-tools.md. Nothing published changed.
 - **2 Dec: Tobler's CAP request is scoped, nothing built or hosted** (queue item 3d, Rob's calls 4 to 7; reply
   `docs/cap-data-reply-2026-12-02.md`). No spend. Nothing published changed.
 - **The EEA is down for everyone** (probe round 73, 1 Dec): every sdi.eea.europa.eu address returns 503 with a
@@ -155,10 +162,10 @@ back on `results/*` branches.
 
 | When | Check |
 |---|---|
-| 3 Dec | Sweep log: the ping step says "pinged (ok)". 2 Dec: the secret was found but the ping failed after 5 retries. If it fails again, check the URL in the secret (Rob) and whether healthchecks.io answers from the runners (probe) |
-| 3 Dec | REPORT.md top: curated not answering. If TCEQ still doesn't resolve, probe both hosts; if it's gone for good, find where TCEQ moved the capture zones. GBRMPA hub (404, new 2 Dec) and LandMark (404 since 19 Nov): repoint or drop the landing pages |
-| 2 Dec | **Rerun probe round 73.** `runs/probe.urls` now holds round 75 (the CAP request); round 73's five EEA lines are in commit `657ffe3`'s copy of the file: put them back. If the EEA is back, read the two folder listings for file sizes and formats (Rob's call 2), then rerun spike-curated (bump `RUN`) so the three EEA records pass |
-| 2 Dec | In the same probe round: `https://msi.nga.mil/Publications/WPI`. If NGA's site is back, read its terms for the World Port Index (Rob's call 7) |
+| 3 Dec | Sweep log: the ping step says "pinged (ok)". **healthchecks.io answers from the runners** (round 76: hc-ping.com 200), so if it fails again the URL in the secret is the likely fault (Rob). 2 Dec: the secret was found but the ping failed after 5 retries. If it fails again, check the URL in the secret (Rob) and whether healthchecks.io answers from the runners (probe) |
+| 3 Dec | REPORT.md top: curated not answering. TCEQ in round 76 (2 Dec 18:49): www.tceq.texas.gov failed at once, gisweb timed out at 60 s. If it still fails, if it's gone for good, find where TCEQ moved the capture zones. GBRMPA hub (404, new 2 Dec) and LandMark (404 since 19 Nov): repoint or drop the landing pages |
+| 3 Dec+ | **EEA still down** (probe round 76, 2 Dec 18:49: every sdi.eea.europa.eu address 503, same notice). Round 76's first five lines are the EEA ones: rerun probe until they answer, then read the folder listings for sizes (Rob's call 2) and rerun spike-curated (bump `RUN`) |
+| 3 Dec+ | **NGA unreachable** from the runners (round 76: msi.nga.mil timed out, no answer). Retry in the next probe round; read the World Port Index terms when it answers (Rob's call 7) |
 | 2 Dec | Carried over, not done 1 Dec: Victoria EPA priority sites WFS stays off the curated list; UK `2026-11-29` B-road count |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
