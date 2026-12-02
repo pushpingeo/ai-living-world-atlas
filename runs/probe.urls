@@ -1,14 +1,16 @@
 # Probe list: one URL per line; results on results/probe (numbered from 1, comments skipped). Older rounds are in git history.
 # Prefixes: "RANGE " first 16 KB only; "FULL " keep the whole answer (up to 20 MB) as N.bin. Don't FULL files with personal
 # data: the results branch is public.
-# round 75 (2 Dec): the World Port Index download NGA offers while its site is under maintenance, the travel-time
-# record's own README and metadata files, and the two road counts public Overpass refused in round 74.
-FULL https://msi.nga.mil/apology_objects/WPI.zip
-FULL https://ndownloader.figshare.com/files/37847109
-FULL https://ndownloader.figshare.com/files/37847112
-FULL https://ndownloader.figshare.com/files/14189855
-FULL https://ndownloader.figshare.com/files/14189888
-https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2857.1203%2C-5.2326%2C57.4797%2C-4.5674%29%3Bout%20count%3B
-https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2851.4890%2C-0.1569%2C51.5250%2C-0.0991%29%3Bout%20count%3B
-https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%29%24%22%5D%2851.4890%2C-0.1569%2C51.5250%2C-0.0991%29%3Bout%20count%3B
-https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A50%5D%3Bway%5Bhighway~%22%5E%28tertiary%7Cunclassified%7Cresidential%7Cservice%7Ctrack%29%24%22%5D%2855.80%2C-3.92%2C56.16%2C-3.28%29%3Bout%20count%3B
+# round 76 (2 Dec evening): round 73 again (is the EEA back? size Natura 2000 and CDDA for Rob's call 2); NGA's World
+# Port Index page and terms (Tobler's CAP world lists, Rob's call 7); TCEQ's two hosts (curated, DNS failed 2 Dec);
+# healthchecks.io from the runners (the dead man's switch ping failed 2 Dec; base URL only, never the secret).
+https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00/
+https://sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natda-poly_p_2024-2025_v23_r00/
+RANGE https://sdi.eea.europa.eu/data/81f265d0-0734-4315-af0f-63721e937f57
+https://sdi.eea.europa.eu/catalogue/srv/api/records/91357f39-7866-41ce-b447-43905c364ec8/formatters/json
+https://sdi.eea.europa.eu/webdav/datastore/public/
+https://msi.nga.mil/Publications/WPI
+https://msi.nga.mil/
+https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer?f=json
+https://www.tceq.texas.gov/
+https://hc-ping.com/
