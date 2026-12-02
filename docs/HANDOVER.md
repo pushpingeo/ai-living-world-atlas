@@ -170,7 +170,7 @@ back on `results/*` branches.
 In order. Pick from the top unless Rob says otherwise.
 
 1. **Checks that fail a run.** Built 29 Nov: `atlas/watch.py`, run by the sweep (see "Components"). Left to do:
-   - **Dead man's switch**: the secret is now on the right repo (1 Dec). Check the 2 Dec log.
+   - **Dead man's switch**: the secret is now on the right repo (1 Dec), but the 2 Dec ping failed (see "Due").
    - **Exempt curated records from the junk-title rule** (1 Dec): `JUNK_TITLE` in quality.py failed a curated record
      whose title said "copy of". Curated titles are hand-written; skip the rule for `discovered_via == "curated"`. It
      changes the publish golden file, so update that in the same commit.
