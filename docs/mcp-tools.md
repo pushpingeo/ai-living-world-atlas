@@ -95,6 +95,17 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (2 Dec night, **done: the briefing's voice model hosted**, Tobler's request of 2 Dec night) New files on
+  `data.asktobler.com`, nothing else changed. Base `https://data.asktobler.com/voice/kokoro-82m-v1.0/`, same names as
+  `onnx-community/Kokoro-82M-v1.0-ONNX` at revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`:
+  `onnx/model_quantized.onnx` (92,361,116 bytes), `config.json`, `tokenizer.json`, `tokenizer_config.json`,
+  `voices/bf_lily.bin` and `voices/bm_daniel.bin` (522,240 bytes each). `manifest.json` lists each file's `path`,
+  `bytes`, `sha256`, plus `source.repo`, `source.revision`, `licence` (Apache 2.0), `attribution`, `total_bytes`
+  (93,409,250). SHA-256 of the model and voices match Hugging Face's own. Files: `Cache-Control: public,
+  max-age=31536000, immutable`; manifest: 5 minutes. Range requests answer 206 with CORS for `https://asktobler.com` and
+  `https://pushpingeo.github.io` (checked from GitHub's runners). **Contract:** a version's files never change; a new
+  model or voice comes under a new folder, noted here first. Workflow `voice.yml`, report on `results/voice`.
+
 - (2 Dec, **answered, nothing changed: Eskdalemuir zones and Scotland's Local Landscape Areas**, Tobler's request of
   2 Dec) No field or tool change. Full reply in the project doc `claude/eskdalemuir-lla-handback-2026-12-02.md`.
   - **Eskdalemuir:** no public body publishes the zones as data. The array's crossing point is published as a grid

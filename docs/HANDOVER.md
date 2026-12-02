@@ -86,10 +86,12 @@ back on `results/*` branches.
 | `mcp-check` / `mcp-ask` | `runs/mcp-check.env` / `runs/mcp-ask.jsonl` | Live test of the three tools Tobler uses / quick live MCP calls (results on `results/mcp-ask`) |
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
+| `voice` | `runs/voice.env` | Copies Tobler's voice model (Kokoro-82M ONNX, two voices) from Hugging Face to `atlas-data/voice/<version>/` with a manifest; never overwrites a version's files; reads back with both Tobler origins. Report on `results/voice`. Added 2 Dec |
 
 **Workspace notes**
-- **A push from a chat session doesn't start the push-triggered workflows** (2 Dec evening: the mcp-ask and probe
-  run files went to main and nothing ran). Dispatch them by hand: `gh api -X POST repos/pushpingeo/ai-living-world-atlas/actions/workflows/<file>/dispatches -f ref=main`.
+- **Push-triggered workflows can start late** (2 Dec evening: mcp-ask and probe started 17 minutes after the push).
+  To get a result sooner, dispatch by hand: `gh api -X POST repos/pushpingeo/ai-living-world-atlas/actions/workflows/<file>/dispatches -f ref=main`.
+  Then both runs happen; harmless for mcp-ask, probe and voice.
 - **probe writes the previous URL's body under a failed fetch** (round 76: NGA and TCEQ lines show the EEA page).
   Read the RESULT line, not the body, when it says 000. Fix in probe.yml when next touched.
 - `mcp-ask` calls sometimes die in the TLS handshake after 120 s (2 of 4 on 2 Dec evening); rerun those lines.
@@ -132,6 +134,8 @@ back on `results/*` branches.
 
 - **Published: 264,984 datasets** (deploy-mcp 46754207075, 1 Dec 22:00 UTC). `mcp-check` and `mcp-ask` green after it;
   `fetch_features` checked live on the NL and AU packs. The viewer was not checked in a browser after this publish.
+- **2 Dec night: Tobler's voice model is hosted** at `data.asktobler.com/voice/kokoro-82m-v1.0/` (92.9 MB in all, HF
+  revision `1939ad2`, Apache 2.0); see mcp-tools.md.
 - **2 Dec evening: Tobler's 2 Dec request (Eskdalemuir, Local Landscape Areas) fully answered**, logged in
   mcp-tools.md. Nothing published changed.
 - **2 Dec: Tobler's CAP request is scoped, nothing built or hosted** (queue item 3d, Rob's calls 4 to 7; reply
