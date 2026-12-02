@@ -1773,3 +1773,13 @@ retired. Two of the three expected failures (Rutgers OPeNDAP, gis1.mgipu.hr) rec
 which restarted its count, so it is still failing rather than retired. The retire rule behaved as designed. mcp-check
 green afterwards. Same night: curated not answering rose from 4 to 14 (TCEQ DNS failure across six records, GBRMPA
 hub page 404) and the healthchecks.io ping failed; both left as "Due" for 3 Dec.
+
+## 2 Dec night: Rob's calls on hosting (CAP data, Dutch and SA files)
+
+Rob answered the open calls in one sitting. Yes to: the Dutch NNN, BRO soil map and provincial landscape policy
+downloads, and South Australia's heritage places, through the files route; minor roads (tertiary, unclassified,
+residential, service, track) as a seventh OSM group `minor-roads`, built now rather than waiting for the February
+builds (about 3 GB more on R2 across uk, nl and au, about 5 cents a month; builds are free); the mobile coverage
+slice for the whole world (4.27 GB, about 6 cents a month) rather than three markets; the travel-time layers; and the
+world lists. The minor-roads build waits on Tobler adding the kinds to its spec, because check_spec stops a build
+whose spec differs from Tobler's. Still open: the EEA hosting (EEA down) and the Eskdalemuir circles.

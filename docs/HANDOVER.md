@@ -215,6 +215,12 @@ In order. Pick from the top unless Rob says otherwise.
      the source), two values records. Layer 10 has a nodata cell on land at Linlithgow: leave it out.
    - **World lists**: OurAirports (scheduled only, 4,337 rows) and the World Port Index (3,809) through the `files`
      route or as files Tobler ships. Read NGA's terms first (see "Due").
+3e. **Rob's yeses of 2 Dec night, in this order:** (i) the OSM kinds: Tobler adds mast, port, ferry terminal,
+   police, fire station, `iata`, `tower:type`, `communication:mobile_phone` and the `minor-roads` group to its
+   `catalogue/osm-snapshot.json` first (Rob passes this on); then copy the spec, add the seventh group to build.py and
+   the manifest, mark the contract note live, dry-build NL, then publish uk, nl, au on separate days. (ii) The four
+   small files (NNN, BRO soil, provincial landscape policy, SA heritage). (iii) Coverage, world, 2024, 2G/3G/4G
+   `combined`, by range from the Zenodo zips. (iv) Travel time, seven COGs. (v) OurAirports. Then 3d's notes still apply.
 4. **Ranking** (Rob's pick for the next build, 30 Nov). Built 30 Nov, offline: `atlas/trust.py` (automatic trusted
    rule and best-in-class matching; `tests/test_trust.py`; `python -m atlas.trust /tmp/pub/datasets.parquet` prints the
    counts) and `vocab/best_in_class.yaml` with each body's hosts and organisations. Planned contract note in
@@ -248,24 +254,14 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 
 ## Rob's calls (open)
 
-1. **Host three Dutch national downloads** that have no live service (30 Nov): NNN (PDOK, CC0; BIJ12's national WFS
-   doesn't answer GitHub), BRO soil map (CC0), Provinciaal Landschapsbeleid (CC BY 4.0). Small files, `files` route.
-2. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default (30 Nov). Rob, 1 Dec: size
-   them first. Not sized: the EEA's whole site is down (see "Current state"). Known: Natura 2000's 2024 release is a
-   shapefile and GeoPackage, one release a year; CDDA's public vector release is version 23 (19 Aug 2025), GeoPackage
-   and GDB. The outage is itself the case for hosting. Put sizes to Rob when the probe answers. EMODnet's Natura 2000
-   is the fallback meanwhile; CDDA has none.
-3. **Host South Australia's heritage places** (30 Nov): the LocationSA service refuses GitHub's runners (403);
-   data.sa.gov.au has them as a CC BY 4.0 GeoJSON download, updated daily. Small file, `files` route, monthly refresh.
-4. **CAP, minor roads in the OSM copy** (2 Dec): all five classes as a new `minor-roads` group (recommended),
-   tertiary and unclassified only, or not at all. And whether the new kinds wait for February's builds or get an
-   earlier one (three publishes on three days, free).
-5. **CAP, host the coverage slice** (2 Dec): UK + NL + AU as shipped (224 MB), the world (4.27 GB, about 6 cents a
-   month), or wait for the authors' cloud copy.
-6. **CAP, host the travel-time layers** (2 Dec): ports 1 to 5 and cities 11 and 12 as COGs (about 3 GB, about 5 cents a
-   month).
-7. **CAP, the world lists** (2 Dec): OurAirports and the World Port Index, hosted by the atlas or shipped inside
-   Tobler. The port list only once NGA's terms are read.
+1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Size them first; waits on the
+   EEA, whose whole site is down (round 76, 2 Dec 18:49). EMODnet's Natura 2000 is the fallback; CDDA has none.
+2. **Eskdalemuir circles** (mostly the Tobler chat's): does Tobler draw them, and show 15 km as proposed.
+
+**Answered 2 Dec night (Rob), now in the queue as item 3e:** host the three Dutch downloads and SA heritage (files
+route, monthly); minor roads, all five classes, as their own `minor-roads` group, **built now, not in February**;
+mobile coverage for **the whole world** (4.27 GB); travel time (ports 1 to 5, cities 11 and 12); the world lists
+(OurAirports now, the World Port Index once NGA's terms are read).
 
 Answered 1 Dec: go on tagging and publishing the curated tier (done). Put new ones to Rob as a batch of select-one questions.
 
