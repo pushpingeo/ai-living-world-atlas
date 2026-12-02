@@ -1765,3 +1765,11 @@ Tobler's request of 1 Dec (night): four items, reported to Rob before anything i
 - **World Port Index:** NGA's site was under maintenance (503); the CSV came from the link on its maintenance page.
   Licence left as not confirmed rather than assumed from the publisher being a US agency.
 - Probe round 73 (the EEA downloads) was replaced in `runs/probe.urls`; it is in git history for when the EEA is back.
+
+## 2026-12-02: first sweep retirements
+47 endpoints retired on 2 Dec, the first night the 14-day window allowed. All real failures (21 dados.gov.pt
+timeouts, 7 Tulare County DNS, token-required or removed services, one layer gone). Nothing curated, hosted or slow
+retired. Two of the three expected failures (Rutgers OPeNDAP, gis1.mgipu.hr) recovered; Cook County answered on 20 Nov,
+which restarted its count, so it is still failing rather than retired. The retire rule behaved as designed. mcp-check
+green afterwards. Same night: curated not answering rose from 4 to 14 (TCEQ DNS failure across six records, GBRMPA
+hub page 404) and the healthchecks.io ping failed; both left as "Due" for 3 Dec.

@@ -138,22 +138,30 @@ back on `results/*` branches.
 - OSM copy: UK release `2026-11-29` (with B roads), NL `2026-11-27` (no B roads until 2 Feb; Rob's call), AU `2026-11-30`.
   All three are in `runs/osm-quarterly.env`. US on hold (Rob). Resetting `runs/osm.env` to `PUBLISH=no` after a publish
   starts a dry build: cancel it, or reset it in the next push that changes the market.
-- Liveness: 578k endpoints; resolving 98.1% on 1 Dec, the first night at the full 45,000 services (98.4% on 30 Nov).
-  Nothing has retired yet. Curated not answering: 4 (PDOK WKPB page, DAERA consents 403, NSW contaminated land page,
-  LandMark page); the merged run repointed the landing pages, so the 2 Dec report should show fewer.
+- Liveness (2 Dec): 578k endpoints, all checked at least once (first full pass done 20 Nov; a sweep line every day
+  16 Nov-2 Dec). Resolving 98.0%. **First retirements: 47 on 2 Dec**, all real: 21 dados.gov.pt (timeouts), 7 Tulare
+  County (DNS gone), token-required, "service not found" and "not started" services in the US and Canada, one layer
+  gone from ARPA Veneto. Nothing curated, hosted or slow-but-alive retired: GEM (42 hosted endpoints), Overture's S3
+  folder, the Petroleum Authority of Uganda (18, `fetch_features` 29 s but returns), ANPG and HES all ok. Of the three
+  expected: Rutgers and gis1.mgipu.hr answer again (ok); Cook County fails but answered on 20 Nov, so its run restarted
+  (first fail 26 Nov; retires ~10 Dec if it stays down). `mcp-check` green after the retirements (2 Dec 12:10).
+- **2 Dec sweep run red: curated not answering 14 (was 4).** 12 are TCEQ's two addresses on six records
+  (gisweb.tceq.texas.gov and www.tceq.texas.gov: DNS failed, new today), plus GBRMPA's hub page (404, new) and
+  LandMark's data page (404 since 19 Nov). The **dead man's switch ping failed** on 2 Dec ("ping failed" after 5
+  retries; the secret is present).
 - Record ids, keywords and fields for every curated record: `docs/mcp-tools.md`.
 
 ## Due
 
 | When | Check |
 |---|---|
-| 2 Dec | Sweep log: the ping step says "pinged (ok)". On 30 Nov and 1 Dec it said "no HEALTHCHECKS_PING_URL secret": Rob had saved it on the Tobler repo, and moved it here on 1 Dec 20:36. healthchecks.io shows `atlas sweep` green |
-| 2 Dec | REPORT.md top: curated not answering, now that spike-curated is the curated wave (expect the four to drop; the three EEA records may appear while the EEA is down) |
+| 3 Dec | Sweep log: the ping step says "pinged (ok)". 2 Dec: the secret was found but the ping failed after 5 retries. If it fails again, check the URL in the secret (Rob) and whether healthchecks.io answers from the runners (probe) |
+| 3 Dec | REPORT.md top: curated not answering. If TCEQ still doesn't resolve, probe both hosts; if it's gone for good, find where TCEQ moved the capture zones. GBRMPA hub (404, new 2 Dec) and LandMark (404 since 19 Nov): repoint or drop the landing pages |
 | 2 Dec | **Rerun probe round 73.** `runs/probe.urls` now holds round 75 (the CAP request); round 73's five EEA lines are in commit `657ffe3`'s copy of the file: put them back. If the EEA is back, read the two folder listings for file sizes and formats (Rob's call 2), then rerun spike-curated (bump `RUN`) so the three EEA records pass |
 | 2 Dec | In the same probe round: `https://msi.nga.mil/Publications/WPI`. If NGA's site is back, read its terms for the World Port Index (Rob's call 7) |
 | 2 Dec | Carried over, not done 1 Dec: Victoria EPA priority sites WFS stays off the curated list; UK `2026-11-29` B-road count |
-| ~2 Dec | First retirements (~47). Expected real ones: oceandata.rad.rutgers.edu, gis1.mgipu.hr, gis12.cookcountyil.gov. No curated endpoint listed as due |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
+| ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au; us once added) |
 
