@@ -88,15 +88,19 @@ sources:
       extracts: 12
       extracts_missing: []
       extracts_carried:
+      - drenthe
+      - flevoland
+      - friesland
+      - gelderland
+      - groningen
+      - limburg
       - noord-brabant
-      features:
-        buildings: 9713686
-        community: 12714
-        landuse: 31282
-        minor-roads: 1206609
-        transport: 155080
-        utilities: 24824
-        water: 526832
+      - noord-holland
+      - overijssel
+      - utrecht
+      - zeeland
+      - zuid-holland
+      features: {}
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.

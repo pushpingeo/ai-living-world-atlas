@@ -1,188 +1,30 @@
 {
  "market": "nl",
  "release": "2026-12-03",
- "built_at": "2026-12-03T09:37:45Z",
+ "built_at": "2026-12-03T09:53:58Z",
  "extracts": 12,
- "built": 11,
+ "built": 0,
  "carried": [
-  "noord-brabant"
+  "drenthe",
+  "flevoland",
+  "friesland",
+  "gelderland",
+  "groningen",
+  "limburg",
+  "noord-brabant",
+  "noord-holland",
+  "overijssel",
+  "utrecht",
+  "zeeland",
+  "zuid-holland"
  ],
  "missing": [],
- "source_bytes": 1207228989,
- "filtered_bytes": 706524288,
- "fgb_bytes": 3870149448,
- "parquet_bytes": 1566344675,
- "features": 11671027,
- "manifest_bytes": 40496,
- "by_group": {
-  "buildings": {
-   "features": 9713686,
-   "fgb_bytes": 3141491504,
-   "parquet_bytes": 1189822456
-  },
-  "community": {
-   "features": 12714,
-   "fgb_bytes": 5082592,
-   "parquet_bytes": 2573395
-  },
-  "landuse": {
-   "features": 31282,
-   "fgb_bytes": 21455480,
-   "parquet_bytes": 14273912
-  },
-  "minor-roads": {
-   "features": 1206609,
-   "fgb_bytes": 335939784,
-   "parquet_bytes": 140240864
-  },
-  "transport": {
-   "features": 155080,
-   "fgb_bytes": 48832464,
-   "parquet_bytes": 18748535
-  },
-  "utilities": {
-   "features": 24824,
-   "fgb_bytes": 6620992,
-   "parquet_bytes": 2383793
-  },
-  "water": {
-   "features": 526832,
-   "fgb_bytes": 310726632,
-   "parquet_bytes": 198301720
-  }
- },
- "regions": [
-  {
-   "region": "drenthe",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 63995521,
-   "filtered_bytes": 33736852,
-   "read_s": 36.3,
-   "total_s": 38.6,
-   "max_rss_mb": 612,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "flevoland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 36713559,
-   "filtered_bytes": 19583947,
-   "read_s": 35.6,
-   "total_s": 37.4,
-   "max_rss_mb": 564,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "noord-holland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 190857118,
-   "filtered_bytes": 112345819,
-   "read_s": 189.5,
-   "total_s": 199.1,
-   "max_rss_mb": 852,
-   "skipped": {
-    "bad_geometry": 2
-   }
-  },
-  {
-   "region": "friesland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 89322664,
-   "filtered_bytes": 51358303,
-   "read_s": 57.9,
-   "total_s": 61.5,
-   "max_rss_mb": 661,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "overijssel",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 114722788,
-   "filtered_bytes": 64314386,
-   "read_s": 82.0,
-   "total_s": 87.0,
-   "max_rss_mb": 642,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "gelderland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 196067851,
-   "filtered_bytes": 110278664,
-   "read_s": 127.3,
-   "total_s": 135.4,
-   "max_rss_mb": 858,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "utrecht",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 100018935,
-   "filtered_bytes": 60505362,
-   "read_s": 68.4,
-   "total_s": 72.7,
-   "max_rss_mb": 660,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "groningen",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 56834103,
-   "filtered_bytes": 32793639,
-   "read_s": 53.4,
-   "total_s": 56.3,
-   "max_rss_mb": 637,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "zeeland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 44399122,
-   "filtered_bytes": 27439491,
-   "read_s": 47.9,
-   "total_s": 50.4,
-   "max_rss_mb": 590,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "limburg",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 101039495,
-   "filtered_bytes": 61527014,
-   "read_s": 89.3,
-   "total_s": 95.1,
-   "max_rss_mb": 697,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "zuid-holland",
-   "data_as_of": "2026-12-01T20:58:13Z",
-   "source_bytes": 213257833,
-   "filtered_bytes": 132640811,
-   "read_s": 202.0,
-   "total_s": 214.5,
-   "max_rss_mb": 960,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  }
- ]
+ "source_bytes": 0,
+ "filtered_bytes": 0,
+ "fgb_bytes": 0,
+ "parquet_bytes": 0,
+ "features": 0,
+ "manifest_bytes": 40629,
+ "by_group": {},
+ "regions": []
 }
