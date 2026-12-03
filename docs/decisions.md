@@ -1816,3 +1816,19 @@ in the same push as the probe edit, so `[skip ci]` (which GitHub reads only on t
 and a dry build started; cancelled within a minute. Watch-out added to the handover. Probe round 77 and mcp-check
 green.
 
+
+## 3 Dec 2026: planning applications and marine licences, scoped (no publish)
+
+Rob passed on a Tobler user's question: can Tobler show planning applications near a site, and offshore the equivalents
+(marine licences, notices to mariners). Read-only scan of the published waves, probe round 78 and an mcp-ask; full notes
+in the project doc `claude/planning-and-permits-scan-2026-12-03.md`.
+- The `planning-application` concept already finds crawled council layers (about 10 GB councils pass, plus the ACT,
+  Moreton Bay, Sunshine Coast, a few US counties). Live: Nottingham and Canberra found by concept; Spelthorne and ACT
+  return features; Nottingham's polygons layer moved (82 to 91) and fails.
+- planning.data.gov.uk's `planning-application` dataset returns count 0 (entity API, 3 Dec): no national England source.
+- Spatial Hub planning applications (Scotland, OGL, all 34 authorities daily) answer 403 without the key, so only the
+  `files` route can carry them. Rob's call (handover call 4).
+- MMO marine licence cases by status are on the MMO's ArcGIS Online (edited 19 Feb 2026); the older `MCMS_Data` service
+  stopped in 2019. Candidate curated records; Rob's call (handover call 3).
+- No open source found for notices to mariners (UKHO terms; Kingfisher has no open feed found; NGA unreachable).
+- A `marine-activity` search at the Tyne mouth returns Scottish fishing and aquaculture layers first: ranking (queue 4).
