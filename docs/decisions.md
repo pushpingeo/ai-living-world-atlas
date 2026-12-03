@@ -1832,3 +1832,15 @@ in the project doc `claude/planning-and-permits-scan-2026-12-03.md`.
   stopped in 2019. Candidate curated records; Rob's call (handover call 3).
 - No open source found for notices to mariners (UKHO terms; Kingfisher has no open feed found; NGA unreachable).
 - A `marine-activity` search at the Tyne mouth returns Scottish fishing and aquaculture layers first: ranking (queue 4).
+
+## 3 Dec 2026 (afternoon): MMO marine licence records published; Scotland planning applications parked
+
+Rob's yes to both (select-one questions). (a) `vocab/seeds/uk-marine-licences.yaml`, 8 records written by a one-off
+script from the MMO's live services (the variation-requested lines need a token: left out). Extents of the decided
+areas and points were near-world (bad coordinates in a few applications), set by hand to the MMO area. spike-curated
+run 4: 277 present, 274 passing (only the known EEA three fail); tag run 8 requests, $0.00, all `marine-activity`;
+a concept rule adds `planning-application`. Live: fetch_features returns cases at the Tyne mouth and Pagham. In a
+`marine-activity` search at the Tyne mouth they rank 5th and 6th behind Scottish layers (ranking, queue 4).
+(b) The Spatial Hub layer's first trial (a council CQL filter got HTTP 400; then the first 2,000 features) showed the
+open version has one attribute, `local_auth`. Without reference, dates or status it can't answer "what is going on
+now", so it isn't worth a weekly copy. Trial layers taken out (spike-files run 7); specs kept for later.

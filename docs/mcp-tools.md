@@ -97,16 +97,30 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (3 Dec, **in progress: marine licence cases (MMO), 8 curated records**; Rob's yes 3 Dec) Additive. New seed
-  `vocab/seeds/uk-marine-licences.yaml`: the MMO's case system by status (submitted, decided, variation requested) and
-  geometry (areas, lines, points), on the MMO's own ArcGIS Online. Fields: `caseref`, `projtitle` (name), `orgname`,
-  `projectty`, `licencety`, `casestatus`, `submitdate`, start and end dates, `link` (the case on the MMO public
-  register). OGL, acknowledge the MMO. **A periodic extract, not live** (data last edited 19 Feb 2026):
-  `details.completeness_note` says so; a report should give the case link and the extract date, never "current status".
-  Scottish waters (Marine Directorate) and Welsh inshore (NRW) are not in it: "not checked" there. Ids and concepts
-  are added here once the run and tagging are done. Also known, no change: `concept: "planning-application"` already
-  finds the crawled council layers (about 10 GB councils, the ACT, Moreton Bay, Sunshine Coast); there is no national
-  England source (planning.data.gov.uk's dataset is empty).
+- (3 Dec, **published: marine licence cases (MMO), 8 curated records**; Rob's yes 3 Dec) Additive. Seed
+  `vocab/seeds/uk-marine-licences.yaml`: the MMO's case system by status and geometry, on the MMO's own ArcGIS Online.
+  Concepts `marine-activity` and `planning-application` (a hand rule, so a planning search near the coast finds them).
+  Fields: `caseref`, `projtitle` (name), `orgname`, `projectty`, `licencety`, `casestatus`, `submitdate`, start and
+  end dates, `link` (the case on the MMO public register). OGL, acknowledge the MMO. **A periodic extract, not live**
+  (data last edited 19 Feb 2026): `details.completeness_note` says so; a report should give the case link and the
+  extract date, never "current status". Scottish waters (Marine Directorate) and Welsh inshore (NRW) aren't in it:
+  "not checked" there. Checked live 3 Dec: `fetch_features` returns cases at the Tyne mouth and Pagham Harbour.
+
+  | Record | Id | Features |
+  |---|---|---|
+  | Submitted: areas | `d33c818a897c56dd` | 266 |
+  | Submitted: lines | `118c6bde6bc207ff` | 3 |
+  | Submitted: points | `6461b1ce838a8022` | 50 |
+  | Decided: areas | `028bdb29de1f33a8` | 11,562 |
+  | Decided: lines | `b7423730aabbd728` | 280 |
+  | Decided: points | `85a60173fd5b13cb` | 666 |
+  | Variation requested: areas | `0562a51a0b1b989c` | 199 |
+  | Variation requested: points | `6b929e863c0f0d17` | 38 |
+
+  Also known, no change: `concept: "planning-application"` already finds the crawled council layers (about 10 GB
+  councils, the ACT, Moreton Bay, Sunshine Coast); there's no national England source (planning.data.gov.uk's dataset
+  is empty). Scotland's Spatial Hub planning applications are **not** hosted: the open version carries only the
+  council name (no reference, dates or status), so it can't say what is going on now.
 
 - (3 Dec, **published: NL OSM release `2026-12-03`, spec version 2**) `osm/nl.json` now has `spec_version: 2` and the
   seventh file `minor-roads` for 11 of 12 provinces. **Noord-Brabant is `carried`** from release `2026-11-27` (its R2

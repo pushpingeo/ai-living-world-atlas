@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (2 Dec 2026)
+# AI Living World Atlas: handover (3 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/mcp-tools.md` if the work touches what Tobler reads. History and
 reasons are in `docs/decisions.md` (newest at the bottom); the run-by-run notes that used to live here are at its end,
@@ -37,7 +37,7 @@ downloads), with metadata, standard tags, an honest quality score and rolling li
 through a key-protected MCP server, and a product in its own right. It now has three tiers with different upkeep:
 
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
-2. **Curated records**: 269 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
+2. **Curated records**: 277 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
    US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
 3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
@@ -174,6 +174,7 @@ back on `results/*` branches.
 | 3 Dec+ | **NGA unreachable** from the runners (round 76: msi.nga.mil timed out, no answer). Retry in the next probe round; read the World Port Index terms when it answers (Rob's call 7) |
 | 2 Dec | Carried over, not done 1 Dec: Victoria EPA priority sites WFS stays off the curated list; UK `2026-11-29` B-road count |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
+| 4 Dec | After spike-files run 7: `vocab/seeds/files.yaml` has 42 records and no `scot-planning-applications-*`; mcp-check green |
 | 4 Dec+ | Nottingham's planning layers moved (polygons layer 82 is now 91; `fetch_features` HTTP 400 on 3 Dec). The sweep should mark them missing; recrawl or repoint. Northumberland's "IDOX Planning Apps" extent reaches Nottingham (bad features): it shows up in Midlands searches |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
@@ -227,21 +228,14 @@ In order. Pick from the top unless Rob says otherwise.
    police, fire or minor roads in it). (ii) The four
    small files (NNN, BRO soil, provincial landscape policy, SA heritage). (iii) Coverage, world, 2024, 2G/3G/4G
    `combined`, by range from the Zenodo zips. (iv) Travel time, seven COGs. (v) OurAirports. Then 3d's notes still apply.
-3f. **Planning applications and marine licences** (Rob, 3 Dec, from a Tobler user: "is anything going on in the vicinity",
-   onshore and offshore). Scan in the project doc `claude/planning-and-permits-scan-2026-12-03.md`; probe round 78 and an
-   mcp-ask on 3 Dec. Nothing published changed. Facts: `find_datasets` with `concept: "planning-application"` already
-   finds the crawled council layers (Nottingham, Canberra checked live); `fetch_features` works on Spelthorne and the ACT.
-   No national England source (planning.data.gov.uk's `planning-application` returns count 0). Left, each on a Rob's call
-   (3 and 4 below): **(a) MMO marine licence records**, curated, on the MMO's own ArcGIS Online services
-   `MCMS_Data_CaseStatus_{SUBMITTED,COMPLETED,VARIATION_REQUESTED}_{Polygon,Polyline,Multipoint}` (org
-   `JJzESW51TqeY9uat`; data edited 19 Feb 2026; OGL with MMO acknowledgement per its data.gov.uk records; `orgname` holds
-   organisations in the rows read; native CRS 3035). Write them as `kind: record` for clean titles, concept
-   `marine-activity`, licence rule by host and service name. Not `MCMS_Data` (frozen 2019), not `Marine_Licence_Applications`
-   (1 feature), not the exemptions feed (`TEST_` layer with `ApplicantName`). **(b) Spatial Hub planning applications,
-   Scotland** (OGL, all 34 authorities daily, `sh_plnapp:pub_plnapppnt` / `pub_plnapppol`, 403 without the key) through
-   `files` with a weekly refresh. First run with safe fields only; read the "source fields" lines for applicant names.
-   Also: NRW marine licences (type name `inspire-nrw:MarineLicences` is wrong; find the real one), London Datahub (licence
-   unknown), Kingfisher (ask Seafish for a feed and terms).
+3f. **Planning applications and marine licences** (Rob, 3 Dec; scan in the project doc
+   `claude/planning-and-permits-scan-2026-12-03.md`; decisions.md 3 Dec). **(a) Done 3 Dec:** 8 MMO marine licence
+   records published (spike-curated run 4, tag run $0.00, concept rule adds `planning-application`; ids in
+   mcp-tools.md). **(b) Parked:** Scotland's Spatial Hub planning applications. The open version has one attribute
+   (`local_auth`): no reference, dates or status; the details are in the Restricted premium version. Trial taken out
+   (spike-files run 7); specs kept in `vocab/files/scot-planning-applications-*.yaml`, licence rules kept. Rob's call 3.
+   Left, low priority: NRW marine licences (find the real type name), London Datahub (licence unknown), Kingfisher (ask
+   Seafish), the MMO's `MCMS_Data_CaseStatus_VARIATION_REQUESTED_Polyline` (token required).
 4. **Ranking** (Rob's pick for the next build, 30 Nov). Built 30 Nov, offline: `atlas/trust.py` (automatic trusted
    rule and best-in-class matching; `tests/test_trust.py`; `python -m atlas.trust /tmp/pub/datasets.parquet` prints the
    counts) and `vocab/best_in_class.yaml` with each body's hosts and organisations. Planned contract note in
@@ -278,10 +272,9 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Size them first; waits on the
    EEA, whose whole site is down (round 76, 2 Dec 18:49). EMODnet's Natura 2000 is the fallback; CDDA has none.
 2. **Eskdalemuir circles** (mostly the Tobler chat's): does Tobler draw them, and show 15 km as proposed.
-3. **MMO marine licence records** (queue 3f(a)): add about 9 curated records, rerun spike-curated (publishes) and a tag
-   run under a cent.
-4. **Scotland's planning applications** (queue 3f(b)): use the Spatial Hub key for them, and how often to refresh (weekly
-   suggested; monthly is too stale for "what's going on now").
+3. **Scotland's planning applications** (queue 3f(b)): the open Spatial Hub layer is location and council only.
+   Ask the Improvement Service whether the premium fields (reference, dates, status, description) can be used, or
+   drop it. Until then Scotland has no planning-application source beyond the renewable energy sites.
 
 **Answered 2 Dec night (Rob), now in the queue as item 3e:** host the three Dutch downloads and SA heritage (files
 route, monthly); minor roads, all five classes, as their own `minor-roads` group, **built now, not in February**;
