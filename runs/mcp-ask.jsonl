@@ -1,6 +1,3 @@
-# 3 Dec afternoon: the eight MMO marine licence records, live after spike-curated run 4 and their tag run.
-{"label": "marine-activity, Tyne mouth", "tool": "find_datasets", "args": {"lon": -1.42, "lat": 55.01, "radius_km": 5, "concept": "marine-activity"}}
-{"label": "text marine licence, Thames estuary", "tool": "find_datasets", "args": {"lon": 0.8, "lat": 51.5, "radius_km": 20, "text": "marine licence"}}
-{"label": "MMO decided areas, Tyne mouth", "tool": "fetch_features", "args": {"id": "028bdb29de1f33a8", "lon": -1.42, "lat": 55.01, "radius_km": 2, "limit": 5}}
-{"label": "MMO submitted areas, Pagham", "tool": "fetch_features", "args": {"id": "d33c818a897c56dd", "lon": -0.76, "lat": 50.77, "radius_km": 3, "limit": 5}}
-{"label": "MMO decided record", "tool": "get_dataset", "args": {"id": "028bdb29de1f33a8"}}
+# 3 Dec 14:00: after the concept rule (MMO records also planning-application) and spike-files run 7.
+{"label": "planning-application, Pagham Harbour", "tool": "find_datasets", "args": {"lon": -0.76, "lat": 50.77, "radius_km": 5, "concept": "planning-application"}}
+{"label": "planning text, Linlithgow (trial layer gone)", "tool": "find_datasets", "args": {"lon": -3.60, "lat": 55.98, "radius_km": 10, "text": "planning applications"}}
