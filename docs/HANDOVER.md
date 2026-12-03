@@ -174,7 +174,6 @@ back on `results/*` branches.
 | 3 Dec+ | **NGA unreachable** from the runners (round 76: msi.nga.mil timed out, no answer). Retry in the next probe round; read the World Port Index terms when it answers (Rob's call 7) |
 | 2 Dec | Carried over, not done 1 Dec: Victoria EPA priority sites WFS stays off the curated list; UK `2026-11-29` B-road count |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
-| 3 Dec | NL OSM dry build for spec v2 (Rob's go 2 Dec night; set for ~07:40 after the sweep). Read `by_group`, minor-roads against the CAP reply's estimates. Publish is Rob's go |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au; us once added) |
@@ -220,8 +219,8 @@ In order. Pick from the top unless Rob says otherwise.
 3e. **Rob's yeses of 2 Dec night, in this order:** (i) the OSM kinds. **Done 2 Dec night:** Tobler's spec version 2
    (`8e0e91b`) copied into `osm/spec.json`; build.py and the manifest needed no change (they take groups from the
    spec; a test extract built all seven files); record.py's wording updated; contract note live in mcp-tools.md.
-   **Next:** NL dry build (`runs/osm.env` MARKET=nl, PUBLISH=no, bump RUN; read `by_group` sizes, minor-roads
-   against the CAP reply's estimates), then publish uk, nl, au on separate days (each `PUBLISH=yes` is Rob's go; note
+   **NL dry build done 3 Dec** (run 47060061691, 12 of 12 after one refused shard was rerun; decisions.md 3 Dec).
+   **Next:** publish uk, nl, au on separate days (each `PUBLISH=yes` is Rob's go; note
    each in mcp-tools.md). Until a market is rebuilt its live release is spec version 1 (no masts, ports,
    police, fire or minor roads in it). (ii) The four
    small files (NNN, BRO soil, provincial landscape policy, SA heritage). (iii) Coverage, world, 2024, 2G/3G/4G

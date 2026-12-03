@@ -1795,3 +1795,14 @@ out. record.py's group wording updated ("Seven files", ports, masts, police and 
 since 29 Nov) and the title gains "minor roads"; this rewords the three OSM records at their next publish, so they get
 re-tagged then (pennies). No build or publish yet: NL dry build is next.
 
+## 3 Dec: NL dry build of OSM spec version 2
+
+Run 47060061691, publish=no, release folder 2026-12-03 (not uploaded). 12 of 12 extracts. Shard 4's runner was refused
+by Geofabrik (Groningen, Zeeland, HTTP 000); cancelled during its 30-minute wait and rerun on a fresh runner, which
+built both: the waits again rescued nothing. Against the 27 Nov release: minor-roads 1,400,844 features (estimate
+1.39M), 389 MB FlatGeobuf and 162 MB GeoParquet; utilities +10,483 (masts, estimate 11-13k); community +1,483 (police
+463 + fire 1,014 estimated, 1,477); transport +78,097, nearly all B roads, which the 27 Nov NL release didn't have
+(ports and ferry terminals were estimated at about 1,000). Other groups moved by OSM edits only. Manifest says
+spec_version 2 with seven files per extract. NL as a whole: 13.9M features, 4.6 GB FlatGeobuf, 1.9 GB GeoParquet
+(+417 MB and +173 MB). Publishing NL brings its B roads forward from February too.
+
