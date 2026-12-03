@@ -129,11 +129,14 @@ back on `results/*` branches.
 | `spike-africa` | 17.6k | 8.7k | National-authority rule (trial, Africa only) |
 | `spike-fill` | 5.1k | 463 | Best-in-class fill (NASA, USGS, Met Office...); last in publish order |
 | `spike-emodnet` | 4.2k | 2.5k | First of the crawled waves in publish order |
-| `spike-curated` | 269 | 266 | **Live 1 Dec.** One wave from 13 seed files; replaced the ten curated waves in `published.txt` (their run files and branches are kept). Third in publish order, after `spike-files` and `spike-osm`. Failing: the three EEA records (below) |
+| `spike-curated` | 277 | 274 | **Live 1 Dec; run 4 on 3 Dec added the 8 MMO marine licence records.** One wave from 14 seed files; replaced the ten curated waves in `published.txt` (their run files and branches are kept). Third in publish order, after `spike-files` and `spike-osm`. Failing: the three EEA records (below) |
 | `spike-files` | | | Hosted downloads: GEM (18), JNCC offshore MPAs, NSIP, EA permits and incidents, AU NPI, and 18 Scotland-wide Spatial Hub layers (ids in mcp-tools.md) |
 
 - **Published: 264,984 datasets** (deploy-mcp 46754207075, 1 Dec 22:00 UTC). `mcp-check` and `mcp-ask` green after it;
   `fetch_features` checked live on the NL and AU packs. The viewer was not checked in a browser after this publish.
+- **3 Dec afternoon: 8 MMO marine licence records live** (queue 3f); spike-files run 7 took out the Scotland
+  planning trial. `mcp-check` green after the deploy (14:00 UTC); `fetch_features` returns MMO cases at the Tyne
+  mouth and Pagham, and a `planning-application` search at Pagham finds them. Viewer not checked in a browser.
 - **3 Dec: NL OSM release `2026-12-03` live on spec version 2** (new kinds, `minor-roads` group), Noord-Brabant
   carried from 27 Nov after an R2 upload error (fills on NL's next build). UK and AU are still spec version 1.
 - **2 Dec night: Tobler's voice model is hosted** at `data.asktobler.com/voice/kokoro-82m-v1.0/` (92.9 MB in all, HF
@@ -174,7 +177,6 @@ back on `results/*` branches.
 | 3 Dec+ | **NGA unreachable** from the runners (round 76: msi.nga.mil timed out, no answer). Retry in the next probe round; read the World Port Index terms when it answers (Rob's call 7) |
 | 2 Dec | Carried over, not done 1 Dec: Victoria EPA priority sites WFS stays off the curated list; UK `2026-11-29` B-road count |
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
-| 4 Dec | After spike-files run 7: `vocab/seeds/files.yaml` has 42 records and no `scot-planning-applications-*`; mcp-check green |
 | 4 Dec+ | Nottingham's planning layers moved (polygons layer 82 is now 91; `fetch_features` HTTP 400 on 3 Dec). The sweep should mark them missing; recrawl or repoint. Northumberland's "IDOX Planning Apps" extent reaches Nottingham (bad features): it shows up in Midlands searches |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
