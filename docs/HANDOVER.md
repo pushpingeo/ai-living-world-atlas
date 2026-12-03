@@ -278,11 +278,11 @@ republishing after launch; name index parked; requester-pays AWS datasets listed
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Size them first; waits on the
    EEA, whose whole site is down (round 76, 2 Dec 18:49). EMODnet's Natura 2000 is the fallback; CDDA has none.
 2. **Eskdalemuir circles** (mostly the Tobler chat's): does Tobler draw them, and show 15 km as proposed.
-
 3. **MMO marine licence records** (queue 3f(a)): add about 9 curated records, rerun spike-curated (publishes) and a tag
    run under a cent.
 4. **Scotland's planning applications** (queue 3f(b)): use the Spatial Hub key for them, and how often to refresh (weekly
    suggested; monthly is too stale for "what's going on now").
+
 **Answered 2 Dec night (Rob), now in the queue as item 3e:** host the three Dutch downloads and SA heritage (files
 route, monthly); minor roads, all five classes, as their own `minor-roads` group, **built now, not in February**;
 mobile coverage for **the whole world** (4.27 GB); travel time (ports 1 to 5, cities 11 and 12); the world lists
