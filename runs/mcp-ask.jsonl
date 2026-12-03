@@ -1,6 +1,9 @@
-# 2 Dec evening: Tobler's 2 Dec request, item 2 (Local Landscape Areas, 23e9f9f5e575b7f3): is D&G in the layer, do its
-# Regional Scenic Areas carry that name, and which fields hold name and type.
-{"label": "LLA at Moffat Hills", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.33, "lat": 55.42, "radius_km": 3, "limit": 5}}
-{"label": "LLA across D&G", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.9, "lat": 55.1, "radius_km": 45, "limit": 50}}
-{"label": "LLA text Moffat", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.6, "lat": 55.2, "radius_km": 80, "limit": 50, "text": "Moffat"}}
-{"label": "LLA text Scenic", "tool": "fetch_features", "args": {"id": "23e9f9f5e575b7f3", "lon": -3.6, "lat": 55.2, "radius_km": 80, "limit": 50, "text": "Scenic"}}
+# 3 Dec midday: planning applications (RD10's feedback via Rob; scan in claude/planning-and-permits-scan-2026-12-03.md).
+# Does find_datasets by concept find the crawled council layers, and does fetch_features return applications?
+{"label": "plan apps concept, Nottingham", "tool": "find_datasets", "args": {"lon": -1.15, "lat": 52.95, "radius_km": 5, "concept": "planning-application"}}
+{"label": "plan apps concept, Linlithgow", "tool": "find_datasets", "args": {"lon": -3.60, "lat": 55.98, "radius_km": 10, "concept": "planning-application"}}
+{"label": "plan apps concept, Canberra", "tool": "find_datasets", "args": {"lon": 149.13, "lat": -35.28, "radius_km": 5, "concept": "planning-application"}}
+{"label": "Nottingham polygons, city centre", "tool": "fetch_features", "args": {"id": "83445f21e3ba2f6a", "lon": -1.15, "lat": 52.95, "radius_km": 0.5, "limit": 5}}
+{"label": "ACT active DAs, Civic", "tool": "fetch_features", "args": {"id": "6349d29a509e8687", "lon": 149.13, "lat": -35.28, "radius_km": 1, "limit": 5}}
+{"label": "Spelthorne current, Staines", "tool": "fetch_features", "args": {"id": "a10967524b8e4386", "lon": -0.51, "lat": 51.43, "radius_km": 1, "limit": 5}}
+{"label": "marine-activity concept, Tyne mouth", "tool": "find_datasets", "args": {"lon": -1.42, "lat": 55.01, "radius_km": 5, "concept": "marine-activity"}}
