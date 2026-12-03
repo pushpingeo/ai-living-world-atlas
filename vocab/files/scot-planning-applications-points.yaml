@@ -2,7 +2,7 @@
 # Official - Scotland, published on the Spatial Hub under OGL v3 (dataset record, probe round 78: licence "uk-ogl",
 # "Open"; all 34 planning authorities daily). Same route as scot-housing-land-supply.yaml: downloaded with Rob's Spatial
 # Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live requests from Tobler, and never write
-# the filled-in URL anywhere. Run 1 is a trial for West Lothian only (CQL filter), to read the source fields and size the
+# the filled-in URL anywhere. Run 1 is a trial of the first 2,000 features (a West Lothian CQL filter got HTTP 400), to read the source fields and size the
 # whole layer before choosing columns; applicant and agent names must stay out.
 id: scot-planning-applications-points
 title: "Planning applications, Scotland: points (councils' development management, via the Spatial Hub)"
@@ -12,7 +12,7 @@ country: GB
 licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
 landing_page: https://data.spatialhub.scot/dataset/planning_applications_official-is
 source: planning-applications-points.geojson
-source_url: https://geo.spatialhub.scot/geoserver/sh_plnapp/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_plnapp:pub_plnapppnt&outputFormat=application/json&cql_filter=local_authority%3D%27West%20Lothian%27&authkey=${SCOT_DATA_HUB}
+source_url: https://geo.spatialhub.scot/geoserver/sh_plnapp/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_plnapp:pub_plnapppnt&outputFormat=application/json&count=2000&authkey=${SCOT_DATA_HUB}
 attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
 citation: Planning Applications - Official - Scotland, Spatial Hub Scotland (Improvement Service)
 release: weekly download
@@ -26,8 +26,8 @@ columns:
 endpoint_info:
   nation: Scotland
   completeness: partial
-  completeness_note: Trial download for West Lothian only (3 Dec 2026); the whole of Scotland follows once the fields are
-    checked. Other councils are not checked yet.
+  completeness_note: Trial download of the first 2,000 features only (3 Dec 2026), to check the fields; the whole of
+    Scotland follows. Treat any area as not checked until this note changes.
 concepts_hint:
 - planning-application
 - uk-screening-pack
