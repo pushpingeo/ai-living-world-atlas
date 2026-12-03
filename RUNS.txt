@@ -12,3 +12,4 @@ au release 2026-11-30, run 46361710247, publish=no, 2026-11-30T08:05:55Z
 au release 2026-11-30, run 46394741159, publish=yes, 2026-11-30T10:05:00Z
 au release 2026-11-30, run 46398971532, publish=no, 2026-11-30T10:20:58Z
 au: run 46398971532 was a dry build started by resetting runs/osm.env after the publish; cancelled, its report replaced by the publish run's (46394741159), 2026-11-30T10:25Z
+nl release 2026-12-03, run 47060061691, publish=no, 2026-12-03T08:31:49Z
