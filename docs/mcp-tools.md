@@ -97,6 +97,17 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (3 Dec, **in progress: marine licence cases (MMO), 8 curated records**; Rob's yes 3 Dec) Additive. New seed
+  `vocab/seeds/uk-marine-licences.yaml`: the MMO's case system by status (submitted, decided, variation requested) and
+  geometry (areas, lines, points), on the MMO's own ArcGIS Online. Fields: `caseref`, `projtitle` (name), `orgname`,
+  `projectty`, `licencety`, `casestatus`, `submitdate`, start and end dates, `link` (the case on the MMO public
+  register). OGL, acknowledge the MMO. **A periodic extract, not live** (data last edited 19 Feb 2026):
+  `details.completeness_note` says so; a report should give the case link and the extract date, never "current status".
+  Scottish waters (Marine Directorate) and Welsh inshore (NRW) are not in it: "not checked" there. Ids and concepts
+  are added here once the run and tagging are done. Also known, no change: `concept: "planning-application"` already
+  finds the crawled council layers (about 10 GB councils, the ACT, Moreton Bay, Sunshine Coast); there is no national
+  England source (planning.data.gov.uk's dataset is empty).
+
 - (3 Dec, **published: NL OSM release `2026-12-03`, spec version 2**) `osm/nl.json` now has `spec_version: 2` and the
   seventh file `minor-roads` for 11 of 12 provinces. **Noord-Brabant is `carried`** from release `2026-11-27` (its R2
   upload failed with a multipart error): until NL is rebuilt, its `files` have six groups and no `minor-roads` key, and

@@ -1,0 +1,399 @@
+# Marine licence cases, MMO (3 Dec 2026). Rob's yes, 3 Dec, to curating them (handover queue 3f(a); scan in the project
+# doc claude/planning-and-permits-scan-2026-12-03.md), from a Tobler user's question: is anything going on near a site.
+# Written by a one-off script from the MMO's live ArcGIS Online services (org JJzESW51TqeY9uat, read from the workspace).
+# Licence: the services' items carry none; the MMO's data.gov.uk records for this data say OGL with acknowledgement of the
+# MMO (rule in vocab/licence_overrides.yaml, "^mmo-marine-licence-"). orgname holds organisations in the rows read on
+# 3 Dec. Left out on purpose: MCMS_Data (stopped Sept 2019), Marine_Licence_Applications (1 feature), the WITHDRAWN cases,
+# and the Marine_Exemptions live feed (a TEST_ layer carrying ApplicantName).
+# Extents: the decided areas and points layers report near-world extents from a few bad coordinates; set by hand to the
+# MMO area (-9.0, 49.0, 3.5, 56.5).
+defaults:
+  publisher_type: central-gov
+  country: GB
+sources:
+- kind: record
+  id: mmo-marine-licence-submitted-areas
+  title: 'Marine licence cases, submitted: areas, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status SUBMITTED, as areas, from its Marine
+    Case Management System (applications submitted and not yet decided). The MMO licenses most activities in English inshore
+    and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals, construction, dredging, cables,
+    surveys). Locations are digitised from the coordinates given in applications, so accuracy varies. Fields: case reference
+    caseref, project title projtitle, organisation orgname, project type projectty, licence type licencety, status casestatus,
+    submitted submitdate, project and licence start and end dates, sector projsector, and link (the case on the MMO public
+    register). 266 features on 3 Dec 2026; submitted dates 2023-07-28 to 2026-01-23; data last edited 2026-02-19 (a periodic
+    extract, not live). A curated record (3 Dec 2026) for ''what is going on near this site'' offshore: the MMO''s own service,
+    read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -7.57548
+  - 50.01735
+  - 2.90503
+  - 56.48275
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polygon/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polygon/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2026-01-23; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polygon/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: mmo-marine-licence-submitted-lines
+  title: 'Marine licence cases, submitted: lines, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status SUBMITTED, as lines, from its Marine
+    Case Management System (applications submitted and not yet decided). The MMO licenses most activities in English inshore
+    and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals, construction, dredging, cables,
+    surveys). Locations are digitised from the coordinates given in applications, so accuracy varies. Fields: case reference
+    caseref, project title projtitle, organisation orgname, project type projectty, licence type licencety, status casestatus,
+    submitted submitdate, project and licence start and end dates, sector projsector, and link (the case on the MMO public
+    register). 3 features on 3 Dec 2026; submitted dates 2025-04-11 to 2025-04-11; data last edited 2026-02-19 (a periodic
+    extract, not live). A curated record (3 Dec 2026) for ''what is going on near this site'' offshore: the MMO''s own service,
+    read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - 1.55723
+  - 52.1307
+  - 1.72465
+  - 52.33715
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polyline/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polyline/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2025-04-11; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Polyline/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: line
+- kind: record
+  id: mmo-marine-licence-submitted-points
+  title: 'Marine licence cases, submitted: points, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status SUBMITTED, as points, from its Marine
+    Case Management System (applications submitted and not yet decided). The MMO licenses most activities in English inshore
+    and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals, construction, dredging, cables,
+    surveys). Locations are digitised from the coordinates given in applications, so accuracy varies. Fields: case reference
+    caseref, project title projtitle, organisation orgname, project type projectty, licence type licencety, status casestatus,
+    submitted submitdate, project and licence start and end dates, sector projsector, and link (the case on the MMO public
+    register). 50 features on 3 Dec 2026; submitted dates 2025-03-20 to 2026-01-06; data last edited 2026-02-19 (a periodic
+    extract, not live). A curated record (3 Dec 2026) for ''what is going on near this site'' offshore: the MMO''s own service,
+    read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -1.26259
+  - 50.72114
+  - 2.82359
+  - 52.89316
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Multipoint/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Multipoint/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2026-01-06; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_SUBMITTED_Multipoint/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: point
+- kind: record
+  id: mmo-marine-licence-completed-areas
+  title: 'Marine licence cases, decided: areas, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status COMPLETED, as areas, from its Marine
+    Case Management System (cases the MMO has completed (licences issued, and some refused or closed)). The MMO licenses most
+    activities in English inshore and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals,
+    construction, dredging, cables, surveys). Locations are digitised from the coordinates given in applications, so accuracy
+    varies. Fields: case reference caseref, project title projtitle, organisation orgname, project type projectty, licence
+    type licencety, status casestatus, submitted submitdate, project and licence start and end dates, sector projsector, and
+    link (the case on the MMO public register). 11,562 features on 3 Dec 2026; submitted dates 2002-08-27 to 2026-02-18; data
+    last edited 2026-02-19 (a periodic extract, not live). A curated record (3 Dec 2026) for ''what is going on near this
+    site'' offshore: the MMO''s own service, read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -9.0
+  - 49.0
+  - 3.5
+  - 56.5
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polygon/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polygon/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2026-02-18; locations as given by applicants; a few features lie far
+        outside UK waters (coordinate errors in applications), so the extent here is set by hand to the MMO area
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polygon/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: mmo-marine-licence-completed-lines
+  title: 'Marine licence cases, decided: lines, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status COMPLETED, as lines, from its Marine
+    Case Management System (cases the MMO has completed (licences issued, and some refused or closed)). The MMO licenses most
+    activities in English inshore and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals,
+    construction, dredging, cables, surveys). Locations are digitised from the coordinates given in applications, so accuracy
+    varies. Fields: case reference caseref, project title projtitle, organisation orgname, project type projectty, licence
+    type licencety, status casestatus, submitted submitdate, project and licence start and end dates, sector projsector, and
+    link (the case on the MMO public register). 280 features on 3 Dec 2026; submitted dates 2005-11-08 to 2025-01-23; data
+    last edited 2026-02-19 (a periodic extract, not live). A curated record (3 Dec 2026) for ''what is going on near this
+    site'' offshore: the MMO''s own service, read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -8.26512
+  - 49.71654
+  - 3.22655
+  - 55.98497
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polyline/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polyline/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2025-01-23; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Polyline/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: line
+- kind: record
+  id: mmo-marine-licence-completed-points
+  title: 'Marine licence cases, decided: points, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status COMPLETED, as points, from its Marine
+    Case Management System (cases the MMO has completed (licences issued, and some refused or closed)). The MMO licenses most
+    activities in English inshore and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals,
+    construction, dredging, cables, surveys). Locations are digitised from the coordinates given in applications, so accuracy
+    varies. Fields: case reference caseref, project title projtitle, organisation orgname, project type projectty, licence
+    type licencety, status casestatus, submitted submitdate, project and licence start and end dates, sector projsector, and
+    link (the case on the MMO public register). 666 features on 3 Dec 2026; submitted dates 2002-12-13 to 2025-09-26; data
+    last edited 2026-02-19 (a periodic extract, not live). A curated record (3 Dec 2026) for ''what is going on near this
+    site'' offshore: the MMO''s own service, read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -9.0
+  - 49.0
+  - 3.5
+  - 56.5
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Multipoint/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Multipoint/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2025-09-26; locations as given by applicants; a few features lie far
+        outside UK waters (coordinate errors in applications), so the extent here is set by hand to the MMO area
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_COMPLETED_Multipoint/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: point
+- kind: record
+  id: mmo-marine-licence-variation-requested-areas
+  title: 'Marine licence cases, variation requested: areas, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status VARIATION_REQUESTED, as areas, from
+    its Marine Case Management System (issued licences with a variation requested). The MMO licenses most activities in English
+    inshore and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals, construction, dredging,
+    cables, surveys). Locations are digitised from the coordinates given in applications, so accuracy varies. Fields: case
+    reference caseref, project title projtitle, organisation orgname, project type projectty, licence type licencety, status
+    casestatus, submitted submitdate, project and licence start and end dates, sector projsector, and link (the case on the
+    MMO public register). 199 features on 3 Dec 2026; submitted dates 2005-06-08 to 2025-05-08; data last edited 2026-02-19
+    (a periodic extract, not live). A curated record (3 Dec 2026) for ''what is going on near this site'' offshore: the MMO''s
+    own service, read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -7.00666
+  - 50.09766
+  - 2.13431
+  - 56.42464
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Polygon/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Polygon/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2025-05-08; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Polygon/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: polygon
+- kind: record
+  id: mmo-marine-licence-variation-requested-points
+  title: 'Marine licence cases, variation requested: points, England and UK offshore (MMO)'
+  publisher: Marine Management Organisation (MMO)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'The Marine Management Organisation''s marine licence cases with case status VARIATION_REQUESTED, as points, from
+    its Marine Case Management System (issued licences with a variation requested). The MMO licenses most activities in English
+    inshore and offshore waters and in Welsh and Northern Irish offshore waters (deposits, removals, construction, dredging,
+    cables, surveys). Locations are digitised from the coordinates given in applications, so accuracy varies. Fields: case
+    reference caseref, project title projtitle, organisation orgname, project type projectty, licence type licencety, status
+    casestatus, submitted submitdate, project and licence start and end dates, sector projsector, and link (the case on the
+    MMO public register). 38 features on 3 Dec 2026; submitted dates 2019-03-13 to 2025-07-28; data last edited 2026-02-19
+    (a periodic extract, not live). A curated record (3 Dec 2026) for ''what is going on near this site'' offshore: the MMO''s
+    own service, read from the atlas workspace.'
+  licence: Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required.
+  landing_page: https://www.data.gov.uk/dataset/7a9aa8cd-63cf-4f5e-b3cc-f4a55a50925e/marine-management-organisation-marine-licences-and-applications-polygon
+  bbox:
+  - -8.09046
+  - 49.89219
+  - 2.11661
+  - 55.40334
+  concepts_hint:
+  - marine-activity
+  - planning-application
+  - marine-licence
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Multipoint/FeatureServer/0
+    service_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Multipoint/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      supports_statistics: true
+      name_field: projtitle
+      code_field: caseref
+      nation: England (inshore and offshore); Wales and Northern Ireland offshore
+      completeness: partial
+      completeness_note: MMO cases only (Scottish waters are the Marine Directorate's, Welsh inshore NRW's); a periodic extract,
+        data last edited 2026-02-19, newest submission 2025-07-28; locations as given by applicants
+    check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data_CaseStatus_VARIATION_REQUESTED_Multipoint/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+  geometry_type: point

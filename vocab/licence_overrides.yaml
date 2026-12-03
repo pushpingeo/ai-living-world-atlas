@@ -1700,6 +1700,18 @@ rules:
     terms: "A record of a dataset that isn't published. A check should report it as not available, never as none."
     source: State Water Board public GIS server folders read in probe round 58, 26 Nov 2026 (no DWSAP zone layer); DWSAP programme page
 
+  # MMO marine licence cases (vocab/seeds/uk-marine-licences.yaml, 3 Dec 2026). The ArcGIS Online items carry no licence
+  # text; the MMO's own data.gov.uk records for the same Marine Case Management System extracts state OGL with
+  # acknowledgement of the MMO.
+  - host: services.arcgis.com
+    layers: '^mmo-marine-licence-'
+    licence: "Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required."
+    open: true
+    attribution: "Contains public sector information licensed under the Open Government Licence v3.0. Source: Marine Management Organisation."
+    terms: >-
+      A periodic extract of the MMO's case system, not live: check the case on the MMO public register (the link field)
+      before relying on its status. Locations are as given by applicants.
+    source: data.gov.uk records "Marine Management Organisation Marine Licences and Applications" (polygon, point, WFS), licence field, read 3 Dec 2026
   # The 22 crawled datasets Tobler's checks name, made curated records on 29 Nov 2026 (vocab/seeds/tobler-sources.yaml).
   # Licences read by hand on 29 Nov 2026 (afternoon); the Crown Estate Scotland (OGL), EMODnet (CC BY 4.0) and Native
   # Land (CC0) records already read as open and need no rule. Rules matching by `url` reach the crawled copies too.
