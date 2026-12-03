@@ -1806,3 +1806,13 @@ built both: the waits again rescued nothing. Against the 27 Nov release: minor-r
 spec_version 2 with seven files per extract. NL as a whole: 13.9M features, 4.6 GB FlatGeobuf, 1.9 GB GeoParquet
 (+417 MB and +173 MB). Publishing NL brings its B roads forward from February too.
 
+## 3 Dec: NL OSM publish, spec version 2
+
+Rob's go 09:20. Run 47075142550: 12 extracts built, 11 uploaded. Noord-Brabant's `buildings.parquet` failed R2's
+CompleteMultipartUpload (`InvalidPart`); the upload step left the extract out and publish carried its 27 Nov entry, as
+designed. Not rerun in place: re-running the shard would rewrite files in a release folder a live manifest already
+points at. It fills on NL's next build (a new release folder). Then the reset of `runs/osm.env` to PUBLISH=no went up
+in the same push as the probe edit, so `[skip ci]` (which GitHub reads only on the push's newest commit) didn't apply
+and a dry build started; cancelled within a minute. Watch-out added to the handover. Probe round 77 and mcp-check
+green.
+

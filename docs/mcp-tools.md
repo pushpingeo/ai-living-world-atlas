@@ -97,6 +97,13 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (3 Dec, **published: NL OSM release `2026-12-03`, spec version 2**) `osm/nl.json` now has `spec_version: 2` and the
+  seventh file `minor-roads` for 11 of 12 provinces. **Noord-Brabant is `carried`** from release `2026-11-27` (its R2
+  upload failed with a multipart error): until NL is rebuilt, its `files` have six groups and no `minor-roads` key, and
+  none of the new kinds. Checked from GitHub's runners: manifest 200, `2026-12-03/utrecht/minor-roads.fgb` answers a
+  range request (206) with `access-control-allow-origin: https://asktobler.com`; `mcp-check` green after deploy-mcp.
+  UK and AU are still spec version 1.
+
 - (2 Dec night, **done in the spec, not yet built: OSM kinds spec version 2**, Tobler's `8e0e91b`) `osm/spec.json` now
   matches Tobler's `catalogue/osm-snapshot.json` version 2 (`check_spec.py` passes against Tobler's main). New kinds:
   `telecoms mast` (utilities; `man_made` = mast or tower with `tower:type=communication`, or
