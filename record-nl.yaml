@@ -80,22 +80,23 @@ sources:
         minor-roads:
         - minor road
       release: '2026-12-03'
-      data_date: '2026-12-01'
+      data_date: '2026-11-26'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-12-01T20:58:13Z'
+        oldest: '2026-11-26T21:21:01Z'
         newest: '2026-12-01T20:58:13Z'
       extracts: 12
       extracts_missing: []
-      extracts_carried: []
+      extracts_carried:
+      - noord-brabant
       features:
-        buildings: 11665625
-        community: 14526
-        landuse: 33416
-        minor-roads: 1400844
-        transport: 177799
-        utilities: 28508
-        water: 591148
+        buildings: 9713686
+        community: 12714
+        landuse: 31282
+        minor-roads: 1206609
+        transport: 155080
+        utilities: 24824
+        water: 526832
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
