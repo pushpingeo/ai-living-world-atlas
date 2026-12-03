@@ -1171,6 +1171,78 @@ sources:
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
 - kind: record
+  id: scot-planning-applications-points
+  title: 'Planning applications, Scotland: points (councils'' development management, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's planning authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Planning applications from Scotland''s planning authorities (points), collected daily by the Improvement Service
+    from each council''s development management system and published as one national layer on the Spatial Hub. Shows what
+    has been applied for, decided or is pending near a site; the case itself is on the council''s planning portal. Hosted
+    by the atlas because the Spatial Hub''s own service needs a login. Release: weekly download. 2,000 features. Hosted by
+    the atlas as a copy of the publisher''s download; cite as: Planning Applications - Official - Scotland, Spatial Hub Scotland
+    (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/planning_applications_official-is
+  bbox:
+  - -4.566
+  - 55.7071
+  - -2.3512
+  - 57.4449
+  geometry_type: point
+  concepts_hint:
+  - planning-application
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-planning-applications-points/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Trial download of the first 2,000 features only (3 Dec 2026), to check the fields; the whole of Scotland
+        follows. Treat any area as not checked until this note changes.
+      data_date: '2026-12-03'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/planning_applications_official-is
+- kind: record
+  id: scot-planning-applications-polygons
+  title: 'Planning applications, Scotland: areas (councils'' development management, via the Spatial Hub)'
+  publisher: Improvement Service (Spatial Hub Scotland), from Scotland's planning authorities
+  publisher_type: public-body
+  country: GB
+  abstract: 'Planning applications from Scotland''s planning authorities (areas), collected daily by the Improvement Service
+    from each council''s development management system and published as one national layer on the Spatial Hub. Shows what
+    has been applied for, decided or is pending near a site; the case itself is on the council''s planning portal. Hosted
+    by the atlas because the Spatial Hub''s own service needs a login. Release: weekly download. 2,000 features. Hosted by
+    the atlas as a copy of the publisher''s download; cite as: Planning Applications - Official - Scotland, Spatial Hub Scotland
+    (Improvement Service).'
+  licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+  landing_page: https://data.spatialhub.scot/dataset/planning_applications_official-is
+  bbox:
+  - -2.3342
+  - 57.0838
+  - -2.0706
+  - 57.2246
+  geometry_type: polygon
+  concepts_hint:
+  - planning-application
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-planning-applications-polygons/index.json
+    format: GeoJSON tiles
+    info:
+      nation: Scotland
+      completeness: partial
+      completeness_note: Trial download of the first 2,000 features only (3 Dec 2026), to check the fields; the whole of Scotland
+        follows. Treat any area as not checked until this note changes.
+      data_date: '2026-12-03'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.spatialhub.scot/dataset/planning_applications_official-is
+- kind: record
   id: scot-renewable-energy-sites-areas
   title: 'Renewable Energy Sites, Scotland: areas (councils'' renewable energy planning applications, via the Spatial Hub)'
   publisher: Improvement Service (Spatial Hub Scotland), from Scotland's local authorities
