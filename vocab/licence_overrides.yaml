@@ -403,6 +403,22 @@ rules:
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Article 4 Directions, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
     source: data.spatialhub.scot/dataset/article_4_directions-is (licence "uk-ogl", "Open"), read 30 Nov 2026 by probe round 64
+  # Planning applications, Scotland (points), hosted from the Spatial Hub (3 Dec 2026, weekly). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-planning-applications-points/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own development management data, copied weekly from the Spatial Hub; the case and its current status are on the council's planning portal.
+    source: data.spatialhub.scot/dataset/planning_applications_official-is (licence "uk-ogl", "Open"), read 3 Dec 2026 by probe round 78
+  # Planning applications, Scotland (areas), hosted from the Spatial Hub (3 Dec 2026, weekly). OGL v3 on the dataset record.
+  - host: pushpingeo.github.io
+    url: /data/f/scot-planning-applications-polygons/
+    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
+    terms: Councils' own development management data, copied weekly from the Spatial Hub; the case and its current status are on the council's planning portal.
+    source: data.spatialhub.scot/dataset/planning_applications_official-is (licence "uk-ogl", "Open"), read 3 Dec 2026 by probe round 78
   # Vacant and Derelict Land, Scotland (the Scottish Vacant and Derelict Land Survey, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-vacant-and-derelict-land/

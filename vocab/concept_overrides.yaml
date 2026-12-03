@@ -3,6 +3,11 @@
 # match; not_publisher / not_title leave matches out; or ids), then set: the concepts the dataset gets instead. Keep rules few and say why.
 
 rules:
+  # Rob, 3 Dec: a Tobler user asked whether anything is going on near a site. Marine licence applications are the
+  # offshore planning applications, so a planning-application search near the coast should find them too.
+  - why: marine licence cases are the offshore equivalent of planning applications
+    match: {ids: ["028bdb29de1f33a8", "b7423730aabbd728", "85a60173fd5b13cb", "d33c818a897c56dd", "118c6bde6bc207ff", "6461b1ce838a8022", "0562a51a0b1b989c", "6b929e863c0f0d17"]}
+    set: [marine-activity, planning-application]
   # Tobler, 22 Nov: a search for offshore platforms near Dogger Bank (concept oil-gas) asked NSTA seismic line and
   # survey layers. Seismic surveys are geophysical data coverage, not oil and gas assets: geology, as the concept's
   # definition already covers subsurface data. Licensing-round prospects and areas stay oil-gas (they are licensing).

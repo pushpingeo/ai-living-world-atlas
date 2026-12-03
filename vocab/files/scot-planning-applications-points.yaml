@@ -1,0 +1,38 @@
+# Written 3 Dec 2026 (Rob's yes, 3 Dec: host Scotland's planning applications, refreshed weekly). Planning Applications:
+# Official - Scotland, published on the Spatial Hub under OGL v3 (dataset record, probe round 78: licence "uk-ogl",
+# "Open"; all 34 planning authorities daily). Same route as scot-housing-land-supply.yaml: downloaded with Rob's Spatial
+# Hub API key (Actions secret SCOT_DATA_HUB), only for this download, never for live requests from Tobler, and never write
+# the filled-in URL anywhere. Run 1 is a trial for West Lothian only (CQL filter), to read the source fields and size the
+# whole layer before choosing columns; applicant and agent names must stay out.
+id: scot-planning-applications-points
+title: "Planning applications, Scotland: points (councils' development management, via the Spatial Hub)"
+publisher: Improvement Service (Spatial Hub Scotland), from Scotland's planning authorities
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+landing_page: https://data.spatialhub.scot/dataset/planning_applications_official-is
+source: planning-applications-points.geojson
+source_url: https://geo.spatialhub.scot/geoserver/sh_plnapp/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sh_plnapp:pub_plnapppnt&outputFormat=application/json&cql_filter=local_authority%3D%27West%20Lothian%27&authkey=${SCOT_DATA_HUB}
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
+citation: Planning Applications - Official - Scotland, Spatial Hub Scotland (Improvement Service)
+release: weekly download
+simplify_deg: 0.00005
+tile_deg: 0.25
+data_date: download
+columns:
+- id
+- local_authority
+- la_s_code
+endpoint_info:
+  nation: Scotland
+  completeness: partial
+  completeness_note: Trial download for West Lothian only (3 Dec 2026); the whole of Scotland follows once the fields are
+    checked. Other councils are not checked yet.
+concepts_hint:
+- planning-application
+- uk-screening-pack
+abstract: >-
+  Planning applications from Scotland's planning authorities (points), collected daily by the Improvement Service from each
+  council's development management system and published as one national layer on the Spatial Hub. Shows what has been
+  applied for, decided or is pending near a site; the case itself is on the council's planning portal. Hosted by the
+  atlas because the Spatial Hub's own service needs a login.
