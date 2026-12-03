@@ -134,8 +134,8 @@ back on `results/*` branches.
 
 - **Published: 264,984 datasets** (deploy-mcp 46754207075, 1 Dec 22:00 UTC). `mcp-check` and `mcp-ask` green after it;
   `fetch_features` checked live on the NL and AU packs. The viewer was not checked in a browser after this publish.
-- **2 Dec night: OSM spec version 2 copied from Tobler** (new kinds and the `minor-roads` group); nothing built or
-  published yet, so the live OSM releases are still spec version 1.
+- **3 Dec: NL OSM release `2026-12-03` live on spec version 2** (new kinds, `minor-roads` group), Noord-Brabant
+  carried from 27 Nov after an R2 upload error (fills on NL's next build). UK and AU are still spec version 1.
 - **2 Dec night: Tobler's voice model is hosted** at `data.asktobler.com/voice/kokoro-82m-v1.0/` (92.9 MB in all, HF
   revision `1939ad2`, Apache 2.0); see mcp-tools.md.
 - **2 Dec evening: Tobler's 2 Dec request (Eskdalemuir, Local Landscape Areas) fully answered**, logged in
@@ -176,6 +176,7 @@ back on `results/*` branches.
 | 3 Dec | First monthly files refresh: EA files, NSIP and the 18 Spatial Hub layers through `SCOT_DATA_HUB`. Check all 23 converted, counts near 30 Nov's, and the "source fields" lines show no new personal fields. watch.py fails the sweep if any file passes 38 days |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | 1,000-2,100 retirements a night projected: under the 3,000 cap, but look at the first big night |
+| 4 Dec+ | OSM spec v2 publishes: UK, AU, and NL again for Noord-Brabant, one a day, each Rob's go |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au; us once added) |
 
 ## The queue
@@ -219,8 +220,8 @@ In order. Pick from the top unless Rob says otherwise.
 3e. **Rob's yeses of 2 Dec night, in this order:** (i) the OSM kinds. **Done 2 Dec night:** Tobler's spec version 2
    (`8e0e91b`) copied into `osm/spec.json`; build.py and the manifest needed no change (they take groups from the
    spec; a test extract built all seven files); record.py's wording updated; contract note live in mcp-tools.md.
-   **NL dry build done 3 Dec** (run 47060061691, 12 of 12 after one refused shard was rerun; decisions.md 3 Dec).
-   **Next:** publish uk, nl, au on separate days (each `PUBLISH=yes` is Rob's go; note
+   **NL published 3 Dec** (release `2026-12-03`; Noord-Brabant carried; decisions.md 3 Dec). **Next:** publish uk
+   and au on separate days, and rebuild NL once more to fill Noord-Brabant (each `PUBLISH=yes` is Rob's go; note
    each in mcp-tools.md). Until a market is rebuilt its live release is spec version 1 (no masts, ports,
    police, fire or minor roads in it). (ii) The four
    small files (NNN, BRO soil, provincial landscape policy, SA heritage). (iii) Coverage, world, 2024, 2G/3G/4G
@@ -295,6 +296,8 @@ Answered 1 Dec: go on tagging and publishing the curated tier (done). Put new on
   The manifest goes up last; never overwrite a release's files.
 - **Tobler's reader takes every feature of a group inside its box, up to 20,000** (`MAX_PER_GROUP`). A dense new kind
   in an existing group breaks the kinds already there: size a kind by features in a 40 km box, not by file size (2 Dec).
+- **`[skip ci]` counts only on the newest commit of a push.** Push the `runs/osm.env` reset to PUBLISH=no on its own,
+  or a dry build starts (3 Dec).
 - **Geofabrik refuses some runner addresses.** A refused plan job plans from the kept plan on results/osm; a refused whole
   job: rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`, or `POST .../actions/jobs/<job id>/rerun` for a job that
   "succeeded" with extracts left out), don't wait. Refusal is all-or-nothing per runner: the in-job 15/30-minute waits
