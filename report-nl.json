@@ -1,55 +1,52 @@
 {
  "market": "nl",
  "release": "2026-12-03",
- "built_at": "2026-12-03T08:31:48Z",
+ "built_at": "2026-12-03T08:35:39Z",
  "extracts": 12,
- "built": 10,
- "carried": [
-  "groningen",
-  "zeeland"
- ],
+ "built": 12,
+ "carried": [],
  "missing": [],
- "source_bytes": 1313853877,
- "filtered_bytes": 778145839,
- "fgb_bytes": 4274768928,
- "parquet_bytes": 1721209047,
- "features": 12908359,
- "manifest_bytes": 40367,
+ "source_bytes": 1415087102,
+ "filtered_bytes": 838378969,
+ "fgb_bytes": 4606102864,
+ "parquet_bytes": 1858020232,
+ "features": 13911866,
+ "manifest_bytes": 40640,
  "by_group": {
   "buildings": {
-   "features": 10837902,
-   "fgb_bytes": 3514601504,
-   "parquet_bytes": 1331814603
+   "features": 11665625,
+   "fgb_bytes": 3782024128,
+   "parquet_bytes": 1435893929
   },
   "community": {
-   "features": 13522,
-   "fgb_bytes": 5420304,
-   "parquet_bytes": 2722429
+   "features": 14526,
+   "fgb_bytes": 5808744,
+   "parquet_bytes": 2923281
   },
   "landuse": {
-   "features": 31016,
-   "fgb_bytes": 21519704,
-   "parquet_bytes": 14302605
+   "features": 33416,
+   "fgb_bytes": 23131200,
+   "parquet_bytes": 15373578
   },
   "minor-roads": {
-   "features": 1291158,
-   "fgb_bytes": 358457200,
-   "parquet_bytes": 149177498
+   "features": 1400844,
+   "fgb_bytes": 389289136,
+   "parquet_bytes": 162054298
   },
   "transport": {
-   "features": 163534,
-   "fgb_bytes": 50972016,
-   "parquet_bytes": 19463971
+   "features": 177799,
+   "fgb_bytes": 55542608,
+   "parquet_bytes": 21243726
   },
   "utilities": {
-   "features": 25227,
-   "fgb_bytes": 6808216,
-   "parquet_bytes": 2486017
+   "features": 28508,
+   "fgb_bytes": 7693008,
+   "parquet_bytes": 2817582
   },
   "water": {
-   "features": 546000,
-   "fgb_bytes": 316989984,
-   "parquet_bytes": 201241924
+   "features": 591148,
+   "fgb_bytes": 342614040,
+   "parquet_bytes": 217713838
   }
  },
  "regions": [
@@ -145,6 +142,30 @@
    "read_s": 67.7,
    "total_s": 71.9,
    "max_rss_mb": 642,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "groningen",
+   "data_as_of": "2026-12-01T20:58:13Z",
+   "source_bytes": 56834103,
+   "filtered_bytes": 32793639,
+   "read_s": 34.4,
+   "total_s": 36.7,
+   "max_rss_mb": 634,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "zeeland",
+   "data_as_of": "2026-12-01T20:58:13Z",
+   "source_bytes": 44399122,
+   "filtered_bytes": 27439491,
+   "read_s": 30.9,
+   "total_s": 32.9,
+   "max_rss_mb": 646,
    "skipped": {
     "bad_geometry": 0
    }

@@ -80,24 +80,22 @@ sources:
         minor-roads:
         - minor road
       release: '2026-12-03'
-      data_date: '2026-11-26'
+      data_date: '2026-12-01'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-11-26T21:21:01Z'
+        oldest: '2026-12-01T20:58:13Z'
         newest: '2026-12-01T20:58:13Z'
       extracts: 12
       extracts_missing: []
-      extracts_carried:
-      - groningen
-      - zeeland
+      extracts_carried: []
       features:
-        buildings: 10837902
-        community: 13522
-        landuse: 31016
-        minor-roads: 1291158
-        transport: 163534
-        utilities: 25227
-        water: 546000
+        buildings: 11665625
+        community: 14526
+        landuse: 33416
+        minor-roads: 1400844
+        transport: 177799
+        utilities: 28508
+        water: 591148
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
