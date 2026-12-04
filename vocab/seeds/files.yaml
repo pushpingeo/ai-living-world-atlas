@@ -91,7 +91,7 @@ sources:
         expired), not only current ones
       terms: Operator names and street addresses are left out of this copy because some operators are private individuals;
         look a permit up on the EA's public register by its number if the operator is needed. Re-read the licence by Nov 2027.
-      data_date: '2026-11-24'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://www.data.gov.uk/dataset/b5b5a07f-c646-4d99-a210-e337fcc60470/environmental-permitting-regulations-industrial-sites
@@ -150,7 +150,7 @@ sources:
       terms: Licence holder names, contact details and street addresses are left out of this copy because some holders are
         private individuals; look a permit up on the EA's public register by its number if the holder is needed. Re-read the
         licence by Nov 2027.
-      data_date: '2026-11-24'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://www.data.gov.uk/dataset/e2cc8101-d8b7-434d-a26a-9115061bb57c/environmental-permitting-regulations-waste-sites
@@ -200,7 +200,7 @@ sources:
         or air. Minor incidents aren't in it
       terms: An incident at or near a site does not mean the site's owner or operator caused it. Re-read the licence by Nov
         2027.
-      data_date: '2026-11-24'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://www.data.gov.uk/dataset/c8625e18-c329-4032-b4c7-444b33af6780/environmental-pollution-incidents-category-1-and-2
@@ -705,7 +705,7 @@ sources:
   - -7.0655
   - 48.9354
   - 3.3809
-  - 56.987
+  - 57.4966
   geometry_type: polygon
   concepts_hint:
   - planning-application
@@ -763,7 +763,7 @@ sources:
         Borders, Shetland Islands, South Ayrshire, South Lanarkshire, Stirling, West Dunbartonshire, West Lothian; for those
         this is "not checked", not "none". AQMAs are declared only where objectives aren't met, so most councils have none;
         the layer can't confirm which, so treat the rest as "not checked". pollutant names the pollutant.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/air_quality_management_areas-is
@@ -806,7 +806,7 @@ sources:
         Highland, Na h-Eileanan an Iar, North Ayrshire, North Lanarkshire, Orkney Islands, Renfrewshire, Scottish Borders,
         South Ayrshire, Stirling, West Lothian; for those this is "not checked", not "none". restrictions says which permitted
         development rights are removed.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/article_4_directions-is
@@ -844,7 +844,7 @@ sources:
       completeness: complete
       completeness_note: All 32 councils and the Cairngorms National Park (681 areas, download of 30 Nov 2026). Boundaries
         are the councils' own digitising; for the legal boundary, check the council's designation map
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/conservation_areas-is
@@ -887,7 +887,7 @@ sources:
         Kinross, Renfrewshire, Shetland Islands, South Ayrshire, Stirling, West Lothian; for those this is "not checked",
         not "none". Only land formally determined under Part IIA is listed, and few councils have determined any; none found
         is not the same as clean, and potentially contaminated land is far wider.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/contaminated_land-is
@@ -927,7 +927,7 @@ sources:
       completeness_note: All 32 councils and both national parks (36,478 paths, download of 30 Nov 2026). Core paths are a
         subset of where access rights apply, so none near a site doesn't mean no public access. Lines simplified to about
         5 m
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/core_paths-is
@@ -966,7 +966,7 @@ sources:
         City of Edinburgh, Dumfries and Galloway, Highland, Inverclyde, Moray, Na h-Eileanan an Iar, Orkney Islands, Perth
         and Kinross, Scottish Borders, Shetland Islands; for those this is "not checked", not "none". Only some councils have
         country parks.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/country_parks-is
@@ -1004,7 +1004,7 @@ sources:
       completeness_note: 28 of 32 councils (1,927 features, download of 30 Nov 2026). None from Aberdeen City, Dundee City,
         Na h-Eileanan an Iar, Orkney Islands; for those this is "not checked", not "none". Only the site reference is published
         on the Spatial Hub; status and size are in each council's employment land audit.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/employment_land_supply-is
@@ -1045,7 +1045,7 @@ sources:
         Dundee City, East Ayrshire, Highland, Moray, Na h-Eileanan an Iar, North Ayrshire, Orkney Islands, Scottish Borders,
         Shetland Islands, South Ayrshire. Many of these have no green belt in their plan, but the layer doesn't say which,
         so for those councils this is "not checked", not "none". policy names the plan's policy; url links to it
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/green_belt-is
@@ -1083,7 +1083,7 @@ sources:
       completeness_note: All 32 councils and Loch Lomond and Trossachs National Park (6,166 features, download of 30 Nov 2026).
         Only the site reference and audit year are published on the Spatial Hub; capacity and phasing are in each council's
         housing land audit.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/housing_land_supply-is
@@ -1127,7 +1127,7 @@ sources:
         Renfrewshire or Na h-Eileanan Siar; some may have no local designation, others may not have sent theirs to the Spatial
         Hub, so for those councils this is "not checked", not "none". Names and policy wording differ by council (Special
         Landscape Area, Local Landscape Area, Area of Great Landscape Value); local_authority names the council
-      data_date: '2026-11-29'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/local_landscape_areas-is
@@ -1166,7 +1166,7 @@ sources:
       completeness_note: 28 of 32 councils (3,261 sites, download of 30 Nov 2026). None from Fife, Highland, Na h-Eileanan
         an Iar or South Lanarkshire, nor the Cairngorms National Park; for those this is "not checked", not "none". type says
         whether a site is for biodiversity, geodiversity or both
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/local_nature_conservation_sites-is
@@ -1207,7 +1207,7 @@ sources:
         for those this is "not checked", not "none". Only councils that categorise renewable energy planning applications
         send them, so coverage is uneven; Energy Consents Unit (section 36) schemes may be missing. Only the site name is
         published.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
@@ -1248,7 +1248,7 @@ sources:
         Stirling, West Dunbartonshire, West Lothian; for those this is "not checked", not "none". Only councils that categorise
         renewable energy planning applications send them, so coverage is uneven; Energy Consents Unit (section 36) schemes
         may be missing. Only the site name is published.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/renewable_energy_sites-is
@@ -1287,7 +1287,7 @@ sources:
       completeness_note: 18 of 32 councils (178 features, download of 30 Nov 2026). None from Aberdeen City, Aberdeenshire,
         Angus, Argyll and Bute, East Lothian, Falkirk, Highland, Midlothian, Moray, Na h-Eileanan an Iar, Orkney Islands,
         Perth and Kinross, Shetland Islands, South Ayrshire; for those this is "not checked", not "none".
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/smoke_control_areas-is
@@ -1324,7 +1324,7 @@ sources:
       completeness_note: 29 of 32 councils (414 features, download of 30 Nov 2026). None from Renfrewshire, Shetland Islands,
         Stirling; for those this is "not checked", not "none". type is the centre's place in the council's network (town centre,
         local centre, commercial centre...).
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/town_centres-is
@@ -1338,12 +1338,12 @@ sources:
     Town and Country Planning (Scotland) Act 1997. Work on protected trees needs the council''s consent. The Spatial Hub notes
     that orders are not always digitised accurately: check the order with the council before relying on a boundary. The Spatial
     Hub gathers every council''s data into one national layer. Hosted by the atlas because the Spatial Hub''s own service
-    needs a login. Release: monthly download. 4,936 features. Hosted by the atlas as a copy of the publisher''s download;
+    needs a login. Release: monthly download. 4,794 features. Hosted by the atlas as a copy of the publisher''s download;
     cite as: Tree Preservation Orders - Scotland, Spatial Hub Scotland (Improvement Service).'
   licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
   landing_page: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
   bbox:
-  - -6.4219
+  - -6.5784
   - 55.1759
   - -1.1527
   - 60.1541
@@ -1363,7 +1363,7 @@ sources:
       completeness_note: 28 of 32 councils and Loch Lomond and Trossachs National Park (4,936 features, download of 30 Nov
         2026). None from Aberdeenshire, Dumfries and Galloway, Highland, South Lanarkshire; for those this is "not checked",
         not "none". Councils warn digitising may be rough; check the order itself. The free-text notes field is left out.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
@@ -1406,7 +1406,7 @@ sources:
         Borders, Shetland Islands, South Ayrshire, Stirling, West Dunbartonshire, West Lothian; for those this is "not checked",
         not "none". Most councils map their orders as areas only, so use the areas record too. Councils warn digitising may
         be rough; check the order itself. The free-text notes field is left out.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
@@ -1445,7 +1445,7 @@ sources:
       completeness_note: All 32 councils and Loch Lomond and Trossachs National Park (3,091 features, download of 30 Nov 2026).
         site_type is vacant or derelict; previous_use and development_potential as the council records them. Owner names and
         addresses in the source are left out. Not a contamination record.
-      data_date: '2026-11-30'
+      data_date: '2026-12-04'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
