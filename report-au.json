@@ -1,214 +1,187 @@
 {
  "market": "au",
- "release": "2026-11-30",
- "built_at": "2026-11-30T10:04:46Z",
+ "release": "2026-12-05",
+ "built_at": "2026-12-05T19:37:02Z",
  "extracts": 14,
- "built": 14,
- "carried": [],
+ "built": 11,
+ "carried": [
+  "act",
+  "new-south-wales",
+  "victoria"
+ ],
  "missing": [],
- "source_bytes": 996240752,
- "filtered_bytes": 428397176,
- "fgb_bytes": 2323253432,
- "parquet_bytes": 1178572583,
- "features": 5710493,
- "manifest_bytes": 26567,
+ "source_bytes": 459753695,
+ "filtered_bytes": 299936904,
+ "fgb_bytes": 1454497536,
+ "parquet_bytes": 775107086,
+ "features": 3537781,
+ "manifest_bytes": 28474,
  "by_group": {
   "buildings": {
-   "features": 4151106,
-   "fgb_bytes": 1370586840,
-   "parquet_bytes": 569415130
+   "features": 1795268,
+   "fgb_bytes": 584562456,
+   "parquet_bytes": 241789474
   },
   "community": {
-   "features": 19098,
-   "fgb_bytes": 8323392,
-   "parquet_bytes": 4076788
+   "features": 9556,
+   "fgb_bytes": 3918536,
+   "parquet_bytes": 1893651
   },
   "landuse": {
-   "features": 107008,
-   "fgb_bytes": 57738240,
-   "parquet_bytes": 34183280
+   "features": 54191,
+   "fgb_bytes": 27540384,
+   "parquet_bytes": 15766249
+  },
+  "minor-roads": {
+   "features": 930810,
+   "fgb_bytes": 352749464,
+   "parquet_bytes": 194922378
   },
   "transport": {
-   "features": 335468,
-   "fgb_bytes": 114216784,
-   "parquet_bytes": 53876588
+   "features": 150874,
+   "fgb_bytes": 54104504,
+   "parquet_bytes": 26875567
   },
   "utilities": {
-   "features": 37397,
-   "fgb_bytes": 15260320,
-   "parquet_bytes": 8461684
+   "features": 19267,
+   "fgb_bytes": 7228304,
+   "parquet_bytes": 3877901
   },
   "water": {
-   "features": 1060416,
-   "fgb_bytes": 757127856,
-   "parquet_bytes": 508559113
+   "features": 577815,
+   "fgb_bytes": 424393888,
+   "parquet_bytes": 289981866
   }
  },
  "regions": [
   {
-   "region": "act",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 19469337,
-   "filtered_bytes": 6576266,
-   "read_s": 9.4,
-   "total_s": 10.0,
-   "max_rss_mb": 356,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "new-south-wales",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 272444360,
-   "filtered_bytes": 113150370,
-   "read_s": 127.5,
-   "total_s": 135.6,
-   "max_rss_mb": 1211,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "victoria",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 245073609,
-   "filtered_bytes": 96926698,
-   "read_s": 134.7,
-   "total_s": 143.7,
-   "max_rss_mb": 1090,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
    "region": "ashmore-cartier",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 22634,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 22640,
    "filtered_bytes": 213,
    "read_s": 0.0,
    "total_s": 0.0,
-   "max_rss_mb": 164,
+   "max_rss_mb": 163,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "norfolk-island",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 336633,
-   "filtered_bytes": 158667,
-   "read_s": 0.2,
-   "total_s": 0.3,
-   "max_rss_mb": 226,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 336639,
+   "filtered_bytes": 219101,
+   "read_s": 0.3,
+   "total_s": 0.4,
+   "max_rss_mb": 230,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "western-australia",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 116701283,
-   "filtered_bytes": 42510367,
-   "read_s": 31.8,
-   "total_s": 34.3,
-   "max_rss_mb": 791,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 116861650,
+   "filtered_bytes": 65759815,
+   "read_s": 52.2,
+   "total_s": 56.1,
+   "max_rss_mb": 935,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "christmas-island",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 222788,
-   "filtered_bytes": 55844,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 222918,
+   "filtered_bytes": 97356,
    "read_s": 0.1,
-   "total_s": 0.3,
-   "max_rss_mb": 217,
+   "total_s": 0.1,
+   "max_rss_mb": 219,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "northern-territory",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 17862879,
-   "filtered_bytes": 7444151,
-   "read_s": 7.4,
-   "total_s": 8.0,
-   "max_rss_mb": 391,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 17894522,
+   "filtered_bytes": 12370670,
+   "read_s": 5.4,
+   "total_s": 5.8,
+   "max_rss_mb": 426,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "cocos-islands",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 265291,
-   "filtered_bytes": 29460,
-   "read_s": 0.0,
-   "total_s": 0.1,
-   "max_rss_mb": 213,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 265295,
+   "filtered_bytes": 42957,
+   "read_s": 0.1,
+   "total_s": 0.2,
+   "max_rss_mb": 218,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "queensland",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 200403896,
-   "filtered_bytes": 105758904,
-   "read_s": 68.1,
-   "total_s": 73.4,
-   "max_rss_mb": 1107,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 200597895,
+   "filtered_bytes": 142037037,
+   "read_s": 104.8,
+   "total_s": 112.0,
+   "max_rss_mb": 1241,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "coral-sea-islands",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 182493,
-   "filtered_bytes": 721,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 182499,
+   "filtered_bytes": 953,
    "read_s": 0.0,
    "total_s": 0.1,
-   "max_rss_mb": 204,
+   "max_rss_mb": 200,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "south-australia",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 68733891,
-   "filtered_bytes": 30134918,
-   "read_s": 29.2,
-   "total_s": 31.5,
-   "max_rss_mb": 661,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 68778918,
+   "filtered_bytes": 45664382,
+   "read_s": 58.1,
+   "total_s": 61.8,
+   "max_rss_mb": 767,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "heard-mcdonald",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 99013,
-   "filtered_bytes": 24243,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 99018,
+   "filtered_bytes": 24301,
    "read_s": 0.0,
    "total_s": 0.1,
-   "max_rss_mb": 202,
+   "max_rss_mb": 208,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "tasmania",
-   "data_as_of": "2026-11-29T21:21:19Z",
-   "source_bytes": 54422645,
-   "filtered_bytes": 25626354,
-   "read_s": 27.9,
-   "total_s": 30.0,
-   "max_rss_mb": 641,
+   "data_as_of": "2026-12-04T21:21:30Z",
+   "source_bytes": 54491701,
+   "filtered_bytes": 33720119,
+   "read_s": 29.7,
+   "total_s": 31.8,
+   "max_rss_mb": 667,
    "skipped": {
     "bad_geometry": 0
    }

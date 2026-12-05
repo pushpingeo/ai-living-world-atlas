@@ -5,23 +5,25 @@ defaults:
 sources:
 - kind: record
   id: osm-copy-au
-  title: 'OpenStreetMap copy for site checks: Australia (roads, rail, utilities, water, land use, community, buildings)'
+  title: 'OpenStreetMap copy for site checks: Australia (roads, rail, utilities, water, land use, community, buildings, minor
+    roads)'
   publisher: OpenStreetMap contributors
   publisher_type: civil-society
   country: AU
   abstract: 'A copy of the OpenStreetMap features that site screening asks about, for Australia, hosted by the atlas so checks
-    don''t depend on the public Overpass servers. Six files per Geofabrik extract, one per group: transport: main roads (motorway,
-    trunk, primary), railways and aerodromes; utilities: power lines, substations, pipelines and wind turbines; water: water
-    bodies (lakes, reservoirs, basins) and watercourses (rivers, streams, canals, ditches, drains); landuse: residential land;
-    community: schools, colleges and nurseries, and hospitals, clinics and care homes; buildings: every building. The tags
-    are the same ones Tobler''s Overpass queries use, so a lookup in the copy gives the same answer as a live query, as of
-    the copy''s data date. Areas are whole polygons, including multipolygon relations. Each file is FlatGeobuf with a packed
-    Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range requests, and GeoParquet 1.1 with a bbox
-    column for DuckDB or QGIS. Start from the manifest (this endpoint): it lists every extract with its bounding box, data
-    date and file paths (relative to the manifest), and the outline the copy covers, drawn about 1 km inside the extracts
-    so it never claims ground it doesn''t hold. Rebuilt every three months from Geofabrik. OpenStreetMap is mapped by volunteers:
-    coverage is good for roads, railways and power lines, and uneven for buildings and land use. A feature missing here may
-    exist on the ground.'
+    don''t depend on the public Overpass servers. Seven files per Geofabrik extract, one per group: transport: main roads
+    (motorway, trunk, primary), B roads (secondary), railways, aerodromes, ports and ferry terminals; utilities: power lines,
+    substations, pipelines, wind turbines and telecoms masts; water: water bodies (lakes, reservoirs, basins) and watercourses
+    (rivers, streams, canals, ditches, drains); landuse: residential land; community: schools, colleges and nurseries, hospitals,
+    clinics and care homes, police and fire stations; buildings: every building; minor-roads: minor roads (tertiary, unclassified,
+    residential, service roads and tracks), kept apart so main road lookups stay small. The tags are the same ones Tobler''s
+    Overpass queries use, so a lookup in the copy gives the same answer as a live query, as of the copy''s data date. Areas
+    are whole polygons, including multipolygon relations. Each file is FlatGeobuf with a packed Hilbert R-tree, so a reader
+    fetches only the parts near a site with HTTP range requests, and GeoParquet 1.1 with a bbox column for DuckDB or QGIS.
+    Start from the manifest (this endpoint): it lists every extract with its bounding box, data date and file paths (relative
+    to the manifest), and the outline the copy covers, drawn about 1 km inside the extracts so it never claims ground it doesn''t
+    hold. Rebuilt every three months from Geofabrik. OpenStreetMap is mapped by volunteers: coverage is good for roads, railways
+    and power lines, and uneven for buildings and land use. A feature missing here may exist on the ground.'
   licence: Open Database License (ODbL) 1.0. © OpenStreetMap contributors (https://www.openstreetmap.org/copyright).
   landing_page: https://www.openstreetmap.org/copyright
   bbox:
@@ -55,11 +57,14 @@ sources:
         - b road
         - railway
         - aerodrome
+        - port
+        - ferry terminal
         utilities:
         - power line
         - substation
         - pipeline
         - wind turbine
+        - telecoms mast
         water:
         - water body
         - watercourse
@@ -68,32 +73,32 @@ sources:
         community:
         - school
         - health care
+        - police
+        - fire station
         buildings:
         - building
-      release: '2026-11-30'
+        minor-roads:
+        - minor road
+      release: '2026-12-05'
       data_date: '2026-11-29'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
         oldest: '2026-11-29T21:21:19Z'
-        newest: '2026-11-29T21:21:19Z'
+        newest: '2026-12-04T21:21:30Z'
       extracts: 14
       extracts_missing: []
       extracts_carried:
       - act
-      - ashmore-cartier
-      - christmas-island
-      - cocos-islands
-      - coral-sea-islands
-      - heard-mcdonald
       - new-south-wales
-      - norfolk-island
-      - northern-territory
-      - queensland
-      - south-australia
-      - tasmania
       - victoria
-      - western-australia
-      features: {}
+      features:
+        buildings: 1795268
+        community: 9556
+        landuse: 54191
+        minor-roads: 930810
+        transport: 150874
+        utilities: 19267
+        water: 577815
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
