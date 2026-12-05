@@ -1068,18 +1068,21 @@ sources:
   geometry_type: polygon
 - kind: record
   id: noaa-nmfs-critical-habitat
-  title: Critical Habitat Areas by NMFS
-  publisher: NOAA Coast
+  title: ESA critical habitat designated by NOAA Fisheries (NMFS), areas
+  publisher: NOAA Fisheries (National Marine Fisheries Service)
   publisher_type: central-gov
   country: US
   abstract: 'Critical habitat is habitat needed to support recovery of listed species. When a species is listed under the
     Endangered Species Act, NOAA Fisheries is required to determine whether there are areas that meet the definition of
     critical habitat. Once critical habitat is designated, other federal agencies consult with NOAA Fisheries to ensure
-    actions they fund, authorize, or undertake are not likely to destroy or adversely modify the critical habitat. Critical
-    habitat is defined as: Specific areas within the geographical area occupied by the species at the time of listing that
-    contain physical or biological features essential to conservation of the species and that may require special management
-    considerations or protection; and Specific areas outside the geographical area occupied by the species if the agency
-    determines that the area itself is essential for conservation.'
+    actions they fund, authorize, or undertake are not likely to destroy or adversely modify the critical habitat. This
+    is NOAA Fisheries'' own standardised compilation of its designations (final and proposed), as areas. Fields: name field
+    COMNAME (species), code field LISTENTITY, class field CHSTATUS (final or proposed); FR and ECFR give the rule. 2,114
+    features on 5 Dec 2026. Not the legal definition: the Federal Register rules and 50 CFR 226 are. Repointed 5 Dec 2026
+    from NOAA Coast''s OceanReports copy, which now asks for a token.'
+  licence: 'US federal government work (NOAA Fisheries); no licence stated. NOAA notes these data are not the official
+    legal definitions of critical habitat.'
+  landing_page: https://www.arcgis.com/home/item.html?id=c898337a1072461aacbdd9ac1e67c840
   bbox:
   - -179.99999
   - -14.93019
@@ -1091,13 +1094,12 @@ sources:
   - protected-area
   - tobler-source
   endpoints:
-  - protocol: arcgis-mapserver
-    url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer/0
-    service_url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer
+  - protocol: arcgis-featureserver
+    url: https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NMFS_ESA_Critical_Habitat_gdb/FeatureServer/1
+    service_url: https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NMFS_ESA_Critical_Habitat_gdb/FeatureServer
     capabilities:
-    - render
     - query
-    - tiles
+    - download
     info:
       max_record_count: 2000
       paging: true
@@ -1105,19 +1107,17 @@ sources:
       - JSON
       - geoJSON
       - PBF
-      supports_statistics: true
-      tile_crs: 3857
-      web_mercator_standard: true
-      tile_size: 256
-      zoom_min: 0
-      zoom_max: 23
-      tile_format: PNG
-      tiles_only: false
+      name_field: COMNAME
+      code_field: LISTENTITY
+      class_field: CHSTATUS
       nation: United States
       completeness: complete
-      completeness_note: critical habitat designated by NOAA Fisheries (NMFS), as compiled for MarineCadastre; USFWS designations
-        are a separate layer, and the Federal Register is the legal boundary
-    check_url: https://coast.noaa.gov/arcgismc/rest/services/OceanReports/CriticalHabitatAreasNMFS/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+      completeness_note: critical habitat designated by NOAA Fisheries (NMFS) as areas; designations drawn as river and stream
+        lines (most salmon, steelhead and sturgeon) are in layer 0 of the same service, USFWS designations are separate,
+        and the Federal Register is the legal boundary
+    check_url: https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NMFS_ESA_Critical_Habitat_gdb/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://www.arcgis.com/home/item.html?id=c898337a1072461aacbdd9ac1e67c840
   geometry_type: polygon
 - kind: record
   id: tce-gas-storage-pipeline-agreements-ewni

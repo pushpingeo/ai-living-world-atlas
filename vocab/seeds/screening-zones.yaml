@@ -230,7 +230,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -256,7 +256,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/11/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-tx-tceq-capture-zone-5yr
   title: Public water supply well capture zones, 5-year time of travel, Texas (TCEQ)
@@ -272,7 +272,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -298,7 +298,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/12/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-tx-tceq-capture-zone-20yr
   title: Public water supply well capture zones, 20-year time of travel, Texas (TCEQ)
@@ -314,7 +314,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -340,7 +340,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/14/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-tx-tceq-capture-zone-50yr
   title: Public water supply well capture zones, 50-year time of travel, Texas (TCEQ)
@@ -356,7 +356,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -382,7 +382,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/15/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-tx-tceq-capture-zone-100yr
   title: Public water supply well capture zones, 100-year time of travel, Texas (TCEQ)
@@ -398,7 +398,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -424,7 +424,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/16/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-tx-tceq-capture-zone-half-mile
   title: Public water supply well capture zones, half-mile fixed radius, Texas (TCEQ)
@@ -440,7 +440,7 @@ sources:
     (probe round 57) to return features for a bounding box.'
   licence: 'Licence not stated by the publisher. TCEQ''s map services carry a disclaimer that they are for informational
     purposes and may not be suitable for legal, engineering or surveying purposes.'
-  landing_page: https://www.tceq.texas.gov/gis/swaview
+  landing_page: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
   bbox:
   - -106.65
   - 25.84
@@ -466,7 +466,7 @@ sources:
         aren't in it
     check_url: https://gisweb.tceq.texas.gov/arcgis/rest/services/SWAPV/SourceWaterAssessment_PRD/MapServer/17/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://www.tceq.texas.gov/gis/swaview
+    url: https://experience.arcgis.com/experience/159a573b1012497eab3240693d0b3190
 - kind: record
   id: us-ca-dwsap-protection-areas
   title: Drinking water source protection areas, California (State Water Board; not published as data)

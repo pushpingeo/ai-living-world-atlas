@@ -24,7 +24,7 @@ emodnet-wind-farms-polygons: f70f5adfc354d387
 gem-active-faults: 0b6ff37a18b1aab2
 iucn-imma-marine-mammal-areas: f89a739e0de5befe
 native-land-territories: 33835b94806a7d64
-noaa-nmfs-critical-habitat: 06ab03dddac3cdd2
+noaa-nmfs-critical-habitat: 06ab03dddac3cdd2  # repointed 5 Dec 2026 to NOAA Fisheries' own layer (OceanReports asks for a token)
 tce-gas-storage-pipeline-agreements-ewni: d562171a3698a42b
 tce-offshore-wind-round5-pdas: b19662f3493ef9a3
 tce-wind-cable-agreements-ewni: 0db236263e88622b

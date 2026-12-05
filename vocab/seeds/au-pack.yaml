@@ -1152,7 +1152,7 @@ sources:
     data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
     box in the reef off Gladstone (151.2-152.2 E, 23.2-23.9 S).'
   licence: © Great Barrier Reef Marine Park Authority 2023
-  landing_page: https://geohub-gbrmpa.hub.arcgis.com/
+  landing_page: https://www.arcgis.com/home/item.html?id=bb4a38f3624b4cc7be61dcec91c0807a
   bbox:
   - 142.5315
   - -24.4985
@@ -1179,7 +1179,7 @@ sources:
       completeness_note: the whole Marine Park; Queensland's own marine park zoning (state waters) is in CAPAD marine
     check_url: https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Marine_Park_Zoning/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://geohub-gbrmpa.hub.arcgis.com/
+    url: https://www.arcgis.com/home/item.html?id=bb4a38f3624b4cc7be61dcec91c0807a
 - kind: record
   id: au-nsw-state-heritage-register
   title: State Heritage Register curtilages, New South Wales
