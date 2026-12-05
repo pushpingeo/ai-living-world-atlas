@@ -41,7 +41,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 2. **Curated records**: 277 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
    US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
-3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
+2. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
 
 ## Where things live
 
@@ -74,8 +74,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 - **OSM spec v2 publishes:** Rob's go (5 Dec) for AU, UK and NL Noord-Brabant, one a day. **AU published** 19:49,
   release `2026-12-05`: 11 of 14 on v2; ACT, NSW and Victoria carried from 30 Nov (v1) after Geofabrik refused the runner.
   Run file back to `PUBLISH=no`.
-- **WA heritage stays not open.** Rob said accept it, but DataWA's own terms text (read 5 Dec) is internal use only /
-  non-commercial; put back before any publish. Back to Rob (call 2).
+- **WA heritage registers open on Rob's decision** (5 Dec 20:27): State Register on its service's CC BY 3.0 AU;
+  Aboriginal register with no open licence stated (DataWA: non-commercial). Both records say it was Rob's call.
 - **Published: ~265k datasets.** 277 curated, 274 passing (the three EEA). Tagging spend to date **$30.35**.
 - **Liveness (5 Dec):** 578k endpoints; resolving 98.0%; 533 retired so far. Dead man's switch pinging (ok).
 - **Curated not answering: 16 endpoints on 10 records** (TCEQ host down for everyone; Derby's layer gone 4 Dec; the
@@ -129,15 +129,15 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    or `get_dataset` by address, with or without the layer number; an address table in D1); one contract note and one
    full reload. GIBS descriptions via CMR first. Test cases: Natura 2000 NL 18th near Nijkerk, NFHL not in Houston's
    top 20, the OSM copy 9th for roads, MMO cases 5th-6th at the Tyne mouth. Then retire publisher issues #2-#13.
-4. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
+3. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
    Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL), national trails. A 15th seed
    file in `runs/spike-curated.env`, bump `RUN`, tag run.
-5. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
+4. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
    `info.cql`: box inside the CQL filter, for Victoria's GeoServer), then `au-flood.yaml` (NSW, QLD, VIC x2, TAS
    values, ACT), curated run, tag, publish, fetch_features in each capital. **Curated tier upkeep:** the three EEA
    records once the EEA answers; repoint CDDA to the current release (v23 Aug 2025, or July 2026 if out), probed first.
    AU gaps left after flood: SA heritage (in 2(ii)), NT/ACT heritage, QLD/SA bushfire, national TECs.
-6. **UK planning applications** (`docs/uk-planning-applications-plan-2026-12-05.md`; waits on Rob's calls 3-5):
+5. **UK planning applications** (`docs/uk-planning-applications-plan-2026-12-05.md`; waits on Rob's calls 3-5):
    step 1 is atlas work (REPD hosted quarterly, council layers curated as `uk-planning-apps`, an LPA coverage file);
    step 3 a `find_applications` tool. Also low priority: NRW marine licences (find the real type name), Kingfisher
    (ask Seafish), the MMO's `VARIATION_REQUESTED` polyline (token).
@@ -166,15 +166,12 @@ Take them into the queue when Rob passes them on.
 
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first; waits on the EEA
    (still 503 on 5 Dec).
-2. **WA heritage registers** (State Register, Aboriginal Cultural Heritage Register): DataWA's terms, read 5 Dec, allow
-   internal use only (State Register) and non-commercial use with DPLH's approval for external use (ACH Register).
-   Kept not open. Rob to say if he has other terms from DPLH, or whether to ask DPLH for permission.
-3. **UK planning applications, step 1:** host REPD, curate the council layers, publish an LPA coverage file?
-4. **UK planning applications, step 2:** send licence emails to PlanIt, the GLA (London Datahub) and the Improvement
+2. **UK planning applications, step 1:** host REPD, curate the council layers, publish an LPA coverage file?
+3. **UK planning applications, step 2:** send licence emails to PlanIt, the GLA (London Datahub) and the Improvement
    Service (Scotland's premium fields; was call 3)? Drafts on request.
-5. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
+4. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
    site boundaries in the open subset?
-6. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
+5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
 
 ## Ideas (not in the queue yet)

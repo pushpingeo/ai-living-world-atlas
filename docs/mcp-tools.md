@@ -103,12 +103,13 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
   ports, police or fire) because Geofabrik refused the runner. They're listed in the manifest's `carried`. Tobler's reader
   should treat a missing group file as "not in this release" for those regions. A separate publish for the three follows
   on a later day (like NL's Noord-Brabant).
-- (5 Dec evening) **WA heritage registers: no change in the end.** Marked open at 18:33 on Rob's reading, then put
-  back at 19:20 before any publish, after DataWA's own terms text was read: DPLH's agreement for the State Register limits
-  use to internal purposes ("not for any external or further display"), and the Aboriginal Cultural Heritage Register's
-  is a non-commercial agreement needing DPLH's approval for external use. `open_licence` stays false; `licence` and
-  `terms` now quote that. Back to Rob. The NOAA repoint below is live (deploy 15:13; 38 features within 10 km of
-  Seattle, mcp-ask 18:31).
+- (5 Dec, 20:30, **WA heritage registers now open, on Rob's decision**) `au-wa-state-heritage-register`
+  (`3b3efd78f912f886`) and `au-wa-aboriginal-heritage-register` (`a79dc68d784ed6b8`): `open_licence` true. The State
+  Register's service says CC BY 3.0 AU; the Aboriginal Cultural Heritage Register has no open licence stated (DataWA lists
+  DPLH's non-commercial terms), so its `licence` and `terms` say the call is Rob's, not a stated licence. Tobler should
+  show `terms` with any finding from the Aboriginal register: the sensitivity flags, "not clearance under the Act", and
+  the enquiry form for errors. Ids and fields unchanged. Live at the next publish (tonight's sweep or any push that
+  rebuilds pages). The NOAA repoint below is live (deploy 15:13; 38 features within 10 km of Seattle).
 - (5 Dec, **live since the 15:13 deploy: NOAA critical habitat repointed**; same id `06ab03dddac3cdd2`)
   NOAA Coast's OceanReports folder now asks for a token (since 4 Dec), so the record points at NOAA Fisheries' own
   layer: `NMFS_ESA_Critical_Habitat_gdb/FeatureServer/1` on services2.arcgis.com (all designations drawn as areas,

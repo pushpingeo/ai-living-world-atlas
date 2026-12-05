@@ -1897,3 +1897,7 @@ Rob answered the open calls (18:29).
   Shard 0 was refused by Geofabrik (`act`, `new-south-wales`: HTTP 000), so ACT, NSW and Victoria are carried from
   2026-11-30 (v1). Not rerun the same evening (no back-to-back builds): a separate AU publish for the three, like
   Noord-Brabant. pages and deploy-mcp ran after it (both green). Run file back to `PUBLISH=no` with `[skip ci]`.
+- **WA heritage, final (20:27):** Rob read the WA statements (PlanWA's purpose, wa.gov.au terms, ACHIS's copyright
+  notice) and decided both registers are fine for Tobler's use. Both marked open; the licence text says the State
+  Register rests on its service's CC BY 3.0 AU statement and the Aboriginal register on Rob's decision (no open licence
+  stated; DataWA lists non-commercial terms). Revisit if DPLH says otherwise. Call 2 closed.
