@@ -1,7 +1,7 @@
 # STAC APIs, the AWS Registry of Open Data and Source Cooperative: atlas scope
 
 *Written 28 Nov 2026 in the atlas chat (project doc `claude/stac-and-aws-registry-scope-2026-11-28.md`); moved into the
-repo 29 Nov. Nothing built. Queue item 6 in the handover.*
+repo 29 Nov. Nothing built. In the handover queue ("STAC and registries").*
 
 ## Why
 Lowest-overhead way to cover satellite imagery, DEMs and other big cloud datasets: we link, we don't copy. Others already run the scene-level indexes (millions of items, updated within hours). The atlas records that each collection exists, who publishes it, its licence, and whether the API answers. Tobler already plans to read Earth Search directly for eye in the sky (project doc `claude/eye-in-the-sky-build-brief.md`).

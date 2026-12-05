@@ -1,7 +1,7 @@
 """Who a dataset can be trusted to come from, and whether it is a best-in-class source (30 Nov 2026).
 
 Computed at publish time from what we already hold (no recrawl). Not wired into the publish yet: it arrives with the
-ranking release (handover queue item 4), which adds the columns to D1 in one full reload, with a contract note first.
+ranking release (handover queue, "Ranking"), which adds the columns to D1 in one full reload, with a contract note first.
 
 `trust` per dataset, first rule that applies:
   curated   a hand-picked record (layer named "<record id>:<n>"), on the body's own service or hosted by the atlas

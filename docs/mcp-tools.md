@@ -97,6 +97,18 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (5 Dec, **staged, live at the next successful deploy: NOAA critical habitat repointed**; same id `06ab03dddac3cdd2`)
+  NOAA Coast's OceanReports folder now asks for a token (since 4 Dec), so the record points at NOAA Fisheries' own
+  layer: `NMFS_ESA_Critical_Habitat_gdb/FeatureServer/1` on services2.arcgis.com (all designations drawn as areas,
+  final and proposed, 2,114 features). **Fields change:** `COMNAME` (name_field, species), `LISTENTITY` (code_field),
+  `CHSTATUS` (class_field: Final or Proposed), plus `SCIENAME`, `FR`, `ECFR`, `PUBDATE`, `EFFECTDATE`. Designations drawn as
+  river lines (most salmon, steelhead, sturgeon) are in layer 0 of the same service and are **not** in this record: a
+  screen near a salmon river should say so. Checked 5 Dec: a box over Puget Sound returns 47 features (Chinook,
+  bocaccio, yelloweye rockfish). Also: GBRMPA zoning (`541ead1d03884da2`) and the six TCEQ capture-zone records keep
+  their data endpoints; only their landing pages moved (GBRMPA's hub is gone; TCEQ's site was reorganised). TCEQ's
+  `gisweb` host is down for everyone since 2 Dec (TCEQ's own viewer uses it): Tobler's Texas groundwater check should
+  report "not checked" until it answers. Derby's contaminated sites (`5ef41092de2010de`) is gone from Derby's WFS (4 Dec,
+  most of its layers went); kept for a week in case it comes back.
 - (3 Dec, **published: marine licence cases (MMO), 8 curated records**; Rob's yes 3 Dec) Additive. Seed
   `vocab/seeds/uk-marine-licences.yaml`: the MMO's case system by status and geometry, on the MMO's own ArcGIS Online.
   Concepts `marine-activity` and `planning-application` (a hand rule, so a planning search near the coast finds them).

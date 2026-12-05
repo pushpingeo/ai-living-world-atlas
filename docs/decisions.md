@@ -1844,3 +1844,28 @@ a concept rule adds `planning-application`. Live: fetch_features returns cases a
 (b) The Spatial Hub layer's first trial (a council CQL filter got HTTP 400; then the first 2,000 features) showed the
 open version has one attribute, `local_auth`. Without reference, dates or status it can't answer "what is going on
 now", so it isn't worth a weekly copy. Trial layers taken out (spike-files run 7); specs kept for later.
+
+## 5 Dec 2026: curated repoints, deploy token, skipped sweep slots, plan review
+- **deploy-mcp has failed since 4 Dec 22:44** (`Authentication error [code: 10000]` on `wrangler d1 list`). The same
+  secret still writes to R2 (backup at 09:16 copied its files), so the token works but lacks D1. Likely the atlas's
+  `CLOUDFLARE_API_TOKEN` was replaced with, or edited to match, Tobler's new `tobler-deploy` token (Workers template:
+  Workers and R2, no D1) on 4 Dec ~21:22. Rob's to fix (add D1 Edit, or restore the atlas token). The live MCP serves
+  the 4 Dec 18:16 load meanwhile. deploy-mcp now stops with a plain message when Cloudflare refuses the token.
+- **Skipped sweep slots cancel themselves.** A slot that found today's sweep done finished "success", which set off
+  pages, backup and deploy-mcp three extra times a day. `due` now cancels the run (needs `actions: write`); pages,
+  backup and deploy-mcp ignore cancelled or skipped upstream runs.
+- **Dead man's switch works**: "pinged (ok)" on 4 and 5 Dec. Nothing changed; the 2 Dec failure didn't recur.
+- **Curated titles skip the junk-title rule** (queue item 1): hand-written titles. `tests/test_quality_curated.py`;
+  golden file unchanged (no fixture record affected).
+- **spike-curated run 5:** NOAA critical habitat repointed from NOAA Coast's OceanReports (token required since 4 Dec)
+  to NOAA Fisheries' own `NMFS_ESA_Critical_Habitat_gdb` layer 1, id pinned; GBRMPA landing page to the ArcGIS Online
+  item (hub site gone); TCEQ landing pages to TCEQ's SWAP viewer (old page 404). TCEQ's data host is down for everyone,
+  TCEQ's own viewer included: wait, don't repoint. Derby's layer gone with most of its WFS on 4 Dec: wait a week, then
+  drop. LandMark's repoint is in global.yaml since 29 Nov but takes effect only when spike-global next runs (not since
+  16 Nov); landing page only, not worth a rerun on its own. Result: 274 of 277 passing (the three EEA, as before).
+- **NSIP's `release` text** no longer names 22 Nov; the conversion date is in `converted`. Next monthly run.
+- **Plan review** (Rob asked): HANDOVER.md had grown to 39 KB against its own 20 KB rule. Split: reference material
+  (how it runs, workspace notes, tests, watch-outs, components) moved to `docs/OPERATIONS.md`; HANDOVER keeps state,
+  due, queue, calls. Proposed, not done (touches Tobler's side): split mcp-tools.md into the current contract and a
+  change log.
+
