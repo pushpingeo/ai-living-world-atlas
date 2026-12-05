@@ -19,6 +19,8 @@ env:
   PIP_CONSTRAINT: constraints.txt
 jobs:
   build:
+    # an upstream run that was cancelled (a sweep slot that wasn't due) or skipped changes nothing (5 Dec)
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     outputs:
       site_mb: ${{ steps.size.outputs.mb }}

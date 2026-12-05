@@ -27,6 +27,9 @@ env:
 jobs:
   due:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write  # to cancel this run when the slot isn't due (5 Dec)
     outputs:
       run: ${{ steps.d.outputs.run }}
     steps:
@@ -40,6 +43,12 @@ jobs:
           fi
           if [ "$done_today" = yes ]; then echo "run=false" >> $GITHUB_OUTPUT; echo "Today's sweep already ran: skipping this slot."
           else echo "run=true" >> $GITHUB_OUTPUT; fi
+      # A skipped slot used to finish as "success", which set off pages, backup and a Worker deploy three extra times
+      # a day (4 Dec). Cancelling the run makes it finish as "cancelled", which those workflows ignore.
+      - if: steps.d.outputs.run == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel ${{ github.run_id }} -R ${{ github.repository }}
   sweep:
     needs: due
     if: needs.due.outputs.run == 'true'

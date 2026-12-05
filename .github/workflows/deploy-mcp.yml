@@ -19,6 +19,8 @@ env:
   PIP_CONSTRAINT: constraints.txt
 jobs:
   deploy:
+    # an upstream run that was cancelled (a sweep slot that wasn't due) or skipped changes nothing (5 Dec)
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -59,6 +61,8 @@ jobs:
         working-directory: worker
         run: |
           npm i -g wrangler@4.169.0 >/dev/null
+          # a refused token showed up as a JSON traceback (4-5 Dec); say what it is
+          wrangler d1 list --json > /tmp/d1list.json || { echo "::error::Cloudflare refused the API token (d1 list failed). Check the CLOUDFLARE_API_TOKEN secret: expired, rolled or lost its D1 permission."; exit 1; }
           ID=$(wrangler d1 list --json | python3 -c "import json,sys; print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas'),''))")
           if [ -z "$ID" ]; then wrangler d1 create atlas >/dev/null; ID=$(wrangler d1 list --json | python3 -c "import json,sys; print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='atlas'))"); fi
           sed -i "s/REPLACED_BY_DEPLOY/$ID/" wrangler.toml
