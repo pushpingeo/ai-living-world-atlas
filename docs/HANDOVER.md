@@ -66,31 +66,29 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (5 Dec, 10:00)
+## Current state (5 Dec, 19:30)
 
-- **The live MCP is stale since 4 Dec 18:16, and deploy-mcp fails** (since 22:44): Cloudflare refuses the token on D1
-  (`code 10000`) while R2 still works. Rob's fix (call 1). Until then nothing new reaches Tobler: last night's 193
-  retirements, curated run 5 below, and any publish. After the fix, any push or the next sweep deploys; then run
-  `mcp-check` and `fetch_features` on the NOAA record.
-- **Curated run 5 done, staged** (5 Dec): NOAA critical habitat repointed to NOAA Fisheries' own layer (same id; fields
-  change, contract note 5 Dec), GBRMPA and TCEQ landing pages repointed. 274 of 277 passing (the three EEA).
-- **Published: ~265k datasets.** 277 curated, 274 passing. Tagging spend to date **$30.35**.
-- **Liveness (5 Dec):** 578k endpoints; resolving 98.0% (target 98%); 533 retired so far (80, 213, 193 a night on 3-5 Dec,
-  well under the 3,000 cap). Dead man's switch pinging (ok) on 4 and 5 Dec.
-- **Curated not answering: 16 endpoints on 10 records.** TCEQ's six (host down for everyone since 2 Dec; wait), NOAA
-  (fixed in run 5, clears after deploy), GBRMPA hub and TCEQ landing pages (fixed in run 5), LandMark landing page (fixed
-  in global.yaml, waits for a spike-global run), Derby's layer (gone 4 Dec; wait a week).
-- **EEA still down** (all discomap and sdi hosts). The three EEA curated records serve their spike-global copies.
-- **OSM copy:** NL `2026-12-03` on spec v2 (Noord-Brabant carried from 27 Nov); UK `2026-11-29` and AU `2026-11-30` on
-  spec v1 (no masts, ports, police, fire or minor roads). US on hold.
-- **Monthly files refresh ran 4 Dec:** 22 files, all counts unchanged except Scotland's TPO areas (4,936 to 4,794).
-- **Hosted:** Tobler's voice model at `data.asktobler.com/voice/kokoro-82m-v1.0/`.
+- **The live MCP is current again.** Rob replaced the Cloudflare token; deploy-mcp green at 15:13 (curated run 5 and the
+  193 retirements live). mcp-check green 18:39. NOAA critical habitat answers from its new layer (38 features near
+  Seattle).
+- **OSM spec v2 publishes:** Rob's go (5 Dec) for AU, UK and NL Noord-Brabant, one a day. AU running since 18:30
+  (osm run 10). `runs/osm.env` must go back to `PUBLISH=no` with `[skip ci]` on its own commit after it.
+- **WA heritage stays not open.** Rob said accept it, but DataWA's own terms text (read 5 Dec) is internal use only /
+  non-commercial; put back before any publish. Back to Rob (call 2).
+- **Published: ~265k datasets.** 277 curated, 274 passing (the three EEA). Tagging spend to date **$30.35**.
+- **Liveness (5 Dec):** 578k endpoints; resolving 98.0%; 533 retired so far. Dead man's switch pinging (ok).
+- **Curated not answering: 16 endpoints on 10 records** (TCEQ host down for everyone; Derby's layer gone 4 Dec; the
+  rest fixed in run 5 and now live).
+- **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
+- **OSM copy:** NL `2026-12-03` on spec v2 (Noord-Brabant carried from 27 Nov); UK `2026-11-29` on v1; AU publishing v2.
+- **Scoped, not built:** Australian flood (`docs/au-flood-scope-2026-12-05.md`), UK planning applications
+  (`docs/uk-planning-applications-plan-2026-12-05.md`).
 
 ## Due
 
 | When | Check |
 |---|---|
-| After Rob's token fix | deploy-mcp green; `mcp-check`; `fetch_features` on `06ab03dddac3cdd2` near Puget Sound (47 features on 5 Dec) |
+| 6 Dec | AU OSM publish result (manifest `osm/au.json`, record, pages, deploy-mcp); then the UK publish; 7 Dec NL (Noord-Brabant) |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
 | ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
@@ -98,7 +96,6 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
-| On Rob's go | OSM spec v2: UK, AU, and NL again for Noord-Brabant, one a day |
 | 3 Jan | Monthly files refresh: 22 files converted, counts near today's, no new personal fields in the "source fields" lines |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
@@ -113,8 +110,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    writes the previous URL's body under a failed fetch. Then **a week or two unattended**, watching; that blocks new
    waves, not the items below.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
-   - (i) OSM kinds spec v2: NL published 3 Dec. **Left:** UK and AU, and NL again for Noord-Brabant, separate days,
-     each Rob's `PUBLISH=yes` go; note each in mcp-tools.md.
+   - (i) OSM kinds spec v2: NL published 3 Dec; AU started 5 Dec. **Left:** UK, then NL again for Noord-Brabant, one a
+     day (Rob's go 5 Dec); note each in mcp-tools.md.
    - (ii) Four small files: NNN, BRO soil, provincial landscape policy, SA heritage (files route, monthly).
    - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
      `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` members out of the zips by range (stored uncompressed; `atlas/peek.py` has
@@ -133,12 +130,15 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 4. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
    Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL), national trails. A 15th seed
    file in `runs/spike-curated.env`, bump `RUN`, tag run.
-5. **Curated tier upkeep:** the three EEA records once the EEA answers (rerun spike-curated); repoint CDDA to EEA's
-   current release (version 23, Aug 2025), probed first; `curated-refresh` for the EEA's six endpoints. AU gaps: SA
-   heritage (in 2(ii)), NT/ACT heritage, QLD/SA bushfire, national TECs, flood.
-6. **Planning and marine licences, low priority** (decisions.md 3 Dec): NRW marine licences (find the real type name),
-   London Datahub (licence unknown), Kingfisher (ask Seafish), the MMO's `VARIATION_REQUESTED` polyline (token).
-   Scotland's Spatial Hub planning applications parked (Rob's call 3).
+5. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
+   `info.cql`: box inside the CQL filter, for Victoria's GeoServer), then `au-flood.yaml` (NSW, QLD, VIC x2, TAS
+   values, ACT), curated run, tag, publish, fetch_features in each capital. **Curated tier upkeep:** the three EEA
+   records once the EEA answers; repoint CDDA to the current release (v23 Aug 2025, or July 2026 if out), probed first.
+   AU gaps left after flood: SA heritage (in 2(ii)), NT/ACT heritage, QLD/SA bushfire, national TECs.
+6. **UK planning applications** (`docs/uk-planning-applications-plan-2026-12-05.md`; waits on Rob's calls 3-5):
+   step 1 is atlas work (REPD hosted quarterly, council layers curated as `uk-planning-apps`, an LPA coverage file);
+   step 3 a `find_applications` tool. Also low priority: NRW marine licences (find the real type name), Kingfisher
+   (ask Seafish), the MMO's `VARIATION_REQUESTED` polyline (token).
 7. **Detail files to R2**: ends the Worker's reliance on the viewer's layout on Pages and Pages' 1 GB cap (site ~203 MB).
    Contract change. Fits Tobler's own move off Pages.
 8. **STAC and registries** (`docs/stac-and-registries-scope.md`): CORS probe on ~20 AWS buckets, then a STAC wave at
@@ -162,14 +162,18 @@ Take them into the queue when Rob passes them on.
 
 ## Rob's calls (open)
 
-1. **Cloudflare token (urgent, 5 Dec).** The atlas repo's `CLOUDFLARE_API_TOKEN` is refused on D1 since 4 Dec 22:44,
-   though R2 still works. Probably replaced by, or edited to match, Tobler's new `tobler-deploy` token (Workers template:
-   no D1). Add **D1 Edit** to the token in the atlas repo's secret, or put the atlas's own token back.
-2. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first; waits on the EEA.
-3. **Scotland's planning applications:** ask the Improvement Service whether the premium fields can be used, or drop it.
-4. **Eskdalemuir circles** (mostly the Tobler chat's): does Tobler draw them, and show 15 km as proposed.
-5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log, so the Tobler chat reads less to
-   find a field. Needs the Tobler chat to agree, since it's their contract too (5 Dec plan review).
+1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first; waits on the EEA
+   (still 503 on 5 Dec).
+2. **WA heritage registers** (State Register, Aboriginal Cultural Heritage Register): DataWA's terms, read 5 Dec, allow
+   internal use only (State Register) and non-commercial use with DPLH's approval for external use (ACH Register).
+   Kept not open. Rob to say if he has other terms from DPLH, or whether to ask DPLH for permission.
+3. **UK planning applications, step 1:** host REPD, curate the council layers, publish an LPA coverage file?
+4. **UK planning applications, step 2:** send licence emails to PlanIt, the GLA (London Datahub) and the Improvement
+   Service (Scotland's premium fields; was call 3)? Drafts on request.
+5. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
+   site boundaries in the open subset?
+6. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
+   agree (5 Dec plan review).
 
 ## Ideas (not in the queue yet)
 

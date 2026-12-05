@@ -1869,3 +1869,27 @@ now", so it isn't worth a weekly copy. Trial layers taken out (spike-files run 7
   due, queue, calls. Proposed, not done (touches Tobler's side): split mcp-tools.md into the current contract and a
   change log.
 
+
+## 5 Dec 2026 (evening): Rob's calls answered; WA heritage licence; AU flood and UK planning scoped
+Rob answered the open calls (18:29).
+- **Cloudflare token:** replaced by Rob during the day. deploy-mcp green at 15:13 (curated run 5 and the 193 retirements
+  live). mcp-check green (18:39). NOAA critical habitat returns 38 features within 10 km of Seattle (mcp-ask 18:31).
+- **OSM spec v2:** go for AU, UK and NL Noord-Brabant, one a day. AU publish started 18:30 (osm run 10).
+- **WA heritage:** Rob said accept the licence. Marked open at 18:33, then put back at 19:20 before any publish:
+  DataWA's own `custom_license_text` (read from its API) for the State Register limits use to internal purposes, "not
+  for any external or further display", and the Aboriginal Cultural Heritage Register's is a "Non-commercial licensing
+  agreement" with external use needing DPLH's approval. The overrides now quote that. Back to Rob. DWER's flood layers
+  are under the same kind of agreement.
+- **Eskdalemuir circles:** dropped (Rob). Off the calls list.
+- **EEA downloads' sizes:** still unknown. sdi.eea.europa.eu answers 503 with the outage notice (probe round 79). Known
+  from the catalogue: Natura 2000 end-2024 (published 1 Dec 2025, SHP and GeoPackage) and Nationally designated areas
+  v23 (Aug 2025, GeoPackage and GDB; a July 2026 release is listed on the EEA site). Sizes when the host answers.
+- **Australian flood:** Rob's yes "if we can find state level data". Scoped in `docs/au-flood-scope-2026-12-05.md`:
+  NSW EPI flood planning, Queensland's floodplain assessment overlay (CC BY 4.0, 118 sub-basins), Victoria's planning
+  flood overlays (LSIO/FO/SBO from `plan_overlay`, 42,607, CC BY 4.0; needs the Worker to put the box inside a
+  CQL filter), Tasmania's TSFM rasters (values at a point), the ACT extent (moved to ArcGIS Online). WA not open; SA and
+  NT have no statewide layer. Not built: queue item 5.
+- **UK planning applications:** Rob asked for a coherent plan, including non-spatial sources and AI tools to make site
+  plans spatial. `docs/uk-planning-applications-plan-2026-12-05.md`: four steps (open sources now, incl. REPD; licence
+  emails to PlanIt, GLA, Improvement Service; a `find_applications` tool; boundaries from site plans on demand, staged
+  as in Plan2Map). Replaces call 3 (Spatial Hub). Calls for Rob in the doc.
