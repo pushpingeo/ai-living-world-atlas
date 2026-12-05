@@ -1,3 +1,3 @@
-# 3 Dec 14:00: after the concept rule (MMO records also planning-application) and spike-files run 7.
-{"label": "planning-application, Pagham Harbour", "tool": "find_datasets", "args": {"lon": -0.76, "lat": 50.77, "radius_km": 5, "concept": "planning-application"}}
-{"label": "planning text, Linlithgow (trial layer gone)", "tool": "find_datasets", "args": {"lon": -3.60, "lat": 55.98, "radius_km": 10, "text": "planning applications"}}
+# 5 Dec 18:40: after Rob's token fix (deploy-mcp green 15:13); NOAA repoint check (47 features on 5 Dec).
+{"label": "NOAA critical habitat, Puget Sound", "tool": "fetch_features", "args": {"id": "06ab03dddac3cdd2", "lon": -122.45, "lat": 47.6, "radius_km": 10}}
+{"label": "WA heritage register, Perth hills", "tool": "get_dataset", "args": {"id": "3b3efd78f912f886"}}
