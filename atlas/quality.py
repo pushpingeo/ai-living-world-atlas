@@ -184,7 +184,10 @@ def score(row: dict) -> dict:
 
     licence = 10 if is_open_licence(lic) else 5 if lic.strip() else 0
 
-    flags = [name for rx, name in JUNK_TITLE if rx.search(title)]
+    # Curated titles are written by hand, so the junk-title patterns don't apply (1 Dec: a curated title containing
+    # "copy of" failed as test-or-draft).
+    curated = (row.get("discovered_via") or "") == "curated"
+    flags = [] if curated else [name for rx, name in JUNK_TITLE if rx.search(title)]
     if re.match(r"^(topp|sf|tiger|nurc|cite|it\.geosolutions):", str(row.get("layer_name") or ""), re.I) and "demo-data" not in flags:
         flags.append("demo-data")
     total = authority + metadata + liveness + licence

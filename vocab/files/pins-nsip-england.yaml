@@ -12,7 +12,7 @@ landing_page: https://www.planning.data.gov.uk/dataset/infrastructure-project
 source: infrastructure-project.geojson
 source_url: https://files.planning.data.gov.uk/dataset/infrastructure-project.geojson
 citation: Infrastructure project, planning.data.gov.uk (Planning Inspectorate)
-release: download of 22 November 2026 (the collector runs daily)
+release: monthly download (the collector runs daily; the conversion date is in "converted")
 simplify_deg: 0.0001
 endpoint_info:
   name_field: name
