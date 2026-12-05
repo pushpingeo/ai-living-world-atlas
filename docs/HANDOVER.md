@@ -83,6 +83,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 - **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
 - **OSM copy:** NL `2026-12-03` and AU `2026-12-05` on spec v2 (carried on v1: Noord-Brabant; ACT, NSW, Victoria). UK
   `2026-11-29` on v1.
+- **US (Rob's go, 22:11):** OSM copy for six states (TX, CA, NY, WA, CO, ME), dry build running since 22:12 (osm
+  run 11, `PUBLISH=no`); a US federal pack and six state packs queued (item 5b).
 - **AU and NL check sources** handed to the Tobler chat (`docs/au-nl-check-sources-2026-12-05.md`): Tobler had no AU
   or NL sources in `checks.json` and no `"au"` in its OSM markets. Joint design chat on per-country defaults to come.
 - **Scoped, not built:** Australian flood (`docs/au-flood-scope-2026-12-05.md`), UK planning applications
@@ -92,6 +94,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
+| 6 Dec | US dry build result (osm run 11): memory peak per extract (California, Texas), sizes, any Geofabrik refusals. If clean, the US publish goes in the one-a-day line after AU's rerun (Rob's go covers it) |
 | 6 Dec | UK OSM publish (spec v2), then 7 Dec NL again (Noord-Brabant), 8 Dec AU again (ACT, NSW, Victoria). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
@@ -147,7 +150,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    Contract change. Fits Tobler's own move off Pages.
 8. **STAC and registries** (`docs/stac-and-registries-scope.md`): CORS probe on ~20 AWS buckets, then a STAC wave at
    collection level, the AWS registry core set, Source Cooperative, a static STAC catalogue of our hosted data.
-9. **OSM copy:** US when Rob lifts the hold. In osm.yml, swap the in-job 15/30-minute waits for a retry job on a fresh
+9. **OSM copy:** US is six states (Rob, 5 Dec); more states by adding roots in `osm/spec.json`. In osm.yml, swap the in-job 15/30-minute waits for a retry job on a fresh
    runner (refusals are per runner).
 10. **Later, roughly in order:** spike-global rerun (picks up LandMark's repoint); US data.gov and Hub joins (real
    licences and descriptions); pollution follow-ups (EU industrial emissions register, BRO soil decisions); other US

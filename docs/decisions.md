@@ -1907,3 +1907,11 @@ Rob answered the open calls (18:29).
   atlas ids, with name and code fields read from live `fetch_features` (mcp-ask 21:39, 21:56; all AU and NL records
   answered, three with no features near the test point). Rob's next step: a joint design chat on per-country defaults
   users can change (atlas publishes defaults, Tobler keeps user changes).
+- **US (Rob, 21:50-22:11).** Tobler's US checks are pollution-only (5 checks: NMFS critical habitat, TRI/ICIS-Air,
+  NPDES, Superfund, RCRA/brownfields); the atlas's 32 US curated records are mostly EPA, plus FEMA NFHL (curated but not
+  wired to `water.flood-zones`), FUDS, sole-source aquifers, Texas capture zones. HIFLD Open was taken offline 25 Aug
+  2025 (SeerAI keeps a CC BY 4.0 archive on Source Cooperative). Rob's go: (1) **US OSM copy for six states** (Texas,
+  California, New York, Washington, Colorado, Maine): `osm/spec.json` US roots set to those states (was all of `us`
+  minus the regional bundles). Cost: extracts ~3.1 GB, ~13-15 GB a release, ~$0.45/month for two releases on R2. Dry
+  build started 22:12 (osm run 11, `PUBLISH=no`): plan gave 7 extracts in 6 shards. (2) **A US federal pack plus state
+  packs for those six states** (queue item 5b). The hold on the US OSM copy is lifted for these states only.
