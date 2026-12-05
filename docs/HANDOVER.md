@@ -41,7 +41,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 2. **Curated records**: 277 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
    US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
-2. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
+3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
 
 ## Where things live
 
@@ -134,15 +134,21 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    or `get_dataset` by address, with or without the layer number; an address table in D1); one contract note and one
    full reload. GIBS descriptions via CMR first. Test cases: Natura 2000 NL 18th near Nijkerk, NFHL not in Houston's
    top 20, the OSM copy 9th for roads, MMO cases 5th-6th at the Tyne mouth. Then retire publisher issues #2-#13.
-3. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
+4. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
    Reserves (3), conservation areas England (HE) and Wales, Peatlands of Wales (NRW, OGL), national trails. A 15th seed
    file in `runs/spike-curated.env`, bump `RUN`, tag run.
-4. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
+5. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
    `info.cql`: box inside the CQL filter, for Victoria's GeoServer), then `au-flood.yaml` (NSW, QLD, VIC x2, TAS
    values, ACT), curated run, tag, publish, fetch_features in each capital. **Curated tier upkeep:** the three EEA
    records once the EEA answers; repoint CDDA to the current release (v23 Aug 2025, or July 2026 if out), probed first.
    AU gaps left after flood: SA heritage (in 2(ii)), NT/ACT heritage, QLD/SA bushfire, national TECs.
-5. **UK planning applications** (`docs/uk-planning-applications-plan-2026-12-05.md`; waits on Rob's calls 3-5):
+5b. **US packs** (Rob's go 5 Dec 22:11): a federal pack, about 15 records: PAD-US, NWI wetlands, USFWS critical habitat
+   (onshore), National Register of Historic Places, Census AIANNH tribal areas, NPS boundaries, USFS wildfire hazard
+   potential, NLCD land cover, 3DEP elevation, power lines (HIFLD archive on Source Cooperative, CC BY 4.0, or OSM). Then
+   state packs for TX, CA, NY, WA, CO, ME (heritage, groundwater, permits, state protected areas). Then a US version of
+   `docs/au-nl-check-sources-2026-12-05.md` for Tobler, including FEMA NFHL `043582eb571bb87f` for `water.flood-zones`
+   (curated already, not wired) and `"us"` in Tobler's `osmSnapshotMarkets` once published.
+6. **UK planning applications** (`docs/uk-planning-applications-plan-2026-12-05.md`; waits on Rob's calls 3-5):
    step 1 is atlas work (REPD hosted quarterly, council layers curated as `uk-planning-apps`, an LPA coverage file);
    step 3 a `find_applications` tool. Also low priority: NRW marine licences (find the real type name), Kingfisher
    (ask Seafish), the MMO's `VARIATION_REQUESTED` polyline (token).
