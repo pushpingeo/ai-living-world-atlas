@@ -17,3 +17,4 @@ nl release 2026-12-03, run 47060061691, publish=no, 2026-12-03T08:35:40Z
 nl release 2026-12-03, run 47075142550, publish=yes, 2026-12-03T09:38:05Z
 nl release 2026-12-03, run 47080367137, publish=no, 2026-12-03T09:53:59Z
 au release 2026-12-05, run 47554165386, publish=yes, 2026-12-05T19:37:19Z
+us release 2026-12-05, run 47575563914, publish=no, 2026-12-05T22:45:17Z

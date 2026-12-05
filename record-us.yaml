@@ -1,0 +1,804 @@
+# Written by osm/record.py after each OpenStreetMap copy build (.github/workflows/osm.yml): one record per market
+# copy the atlas hosts in the R2 bucket atlas-data. Don't edit by hand; change osm/record.py instead.
+defaults:
+  publisher_type: civil-society
+sources:
+- kind: record
+  id: osm-copy-us
+  title: 'OpenStreetMap copy for site checks: United States (six states) (roads, rail, utilities, water, land use, community,
+    buildings, minor roads)'
+  publisher: OpenStreetMap contributors
+  publisher_type: civil-society
+  country: US
+  abstract: 'A copy of the OpenStreetMap features that site screening asks about, for United States (six states), hosted by
+    the atlas so checks don''t depend on the public Overpass servers. Seven files per Geofabrik extract, one per group: transport:
+    main roads (motorway, trunk, primary), B roads (secondary), railways, aerodromes, ports and ferry terminals; utilities:
+    power lines, substations, pipelines, wind turbines and telecoms masts; water: water bodies (lakes, reservoirs, basins)
+    and watercourses (rivers, streams, canals, ditches, drains); landuse: residential land; community: schools, colleges and
+    nurseries, hospitals, clinics and care homes, police and fire stations; buildings: every building; minor-roads: minor
+    roads (tertiary, unclassified, residential, service roads and tracks), kept apart so main road lookups stay small. The
+    tags are the same ones Tobler''s Overpass queries use, so a lookup in the copy gives the same answer as a live query,
+    as of the copy''s data date. Areas are whole polygons, including multipolygon relations. Each file is FlatGeobuf with
+    a packed Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range requests, and GeoParquet 1.1 with
+    a bbox column for DuckDB or QGIS. Start from the manifest (this endpoint): it lists every extract with its bounding box,
+    data date and file paths (relative to the manifest), and the outline the copy covers, drawn about 1 km inside the extracts
+    so it never claims ground it doesn''t hold. Rebuilt every three months from Geofabrik. OpenStreetMap is mapped by volunteers:
+    coverage is good for roads, railways and power lines, and uneven for buildings and land use. A feature missing here may
+    exist on the ground.'
+  licence: Open Database License (ODbL) 1.0. © OpenStreetMap contributors (https://www.openstreetmap.org/copyright).
+  landing_page: https://www.openstreetmap.org/copyright
+  bbox:
+  - -126.7234
+  - 25.7055
+  - -66.8823
+  - 48.9971
+  concepts_hint:
+  - road
+  - rail
+  - port-airport
+  - power-line
+  - pipeline
+  - power-plant
+  - river
+  - settlement
+  - school
+  - health-facility
+  - building
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/osm/us.json
+    format: FlatGeobuf and GeoParquet, with a JSON manifest
+    info:
+      manifest: https://data.asktobler.com/osm/us.json
+      layout: '<market>.json is the manifest; files at <release>/<extract id>/<group>.fgb (and .parquet), relative to it.
+        Contract: docs/mcp-tools.md, Hosted OpenStreetMap copy.'
+      groups:
+        transport:
+        - main road
+        - b road
+        - railway
+        - aerodrome
+        - port
+        - ferry terminal
+        utilities:
+        - power line
+        - substation
+        - pipeline
+        - wind turbine
+        - telecoms mast
+        water:
+        - water body
+        - watercourse
+        landuse:
+        - homes
+        community:
+        - school
+        - health care
+        - police
+        - fire station
+        buildings:
+        - building
+        minor-roads:
+        - minor road
+      release: '2026-12-05'
+      data_date: '2026-12-04'
+      data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
+      data_as_of:
+        oldest: '2026-12-04T21:21:30Z'
+        newest: '2026-12-04T21:21:30Z'
+      extracts: 7
+      extracts_missing: []
+      extracts_carried: []
+      features:
+        buildings: 25254935
+        community: 64733
+        landuse: 348628
+        minor-roads: 9056756
+        transport: 913411
+        utilities: 218515
+        water: 2438941
+      completeness: partial
+      completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
+        and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
+      attribution: © OpenStreetMap contributors
+      terms: 'Open Database License 1.0: attribute OpenStreetMap contributors; a database made from it and shared must be
+        shared under the ODbL too. Maps and other produced works need only the attribution.'
+      refresh: quarterly
+      coverage_outline:
+        type: MultiPolygon
+        coordinates:
+        - - - - -70.809
+              - 43.242
+            - - -70.978
+              - 43.381
+            - - -70.942
+              - 43.551
+            - - -71.079
+              - 45.303
+            - - -71.009
+              - 45.339
+            - - -70.951
+              - 45.33
+            - - -70.861
+              - 45.223
+            - - -70.793
+              - 45.424
+            - - -70.639
+              - 45.376
+            - - -70.629
+              - 45.425
+            - - -70.736
+              - 45.497
+            - - -70.671
+              - 45.583
+            - - -70.393
+              - 45.73
+            - - -70.41
+              - 45.791
+            - - -70.256
+              - 45.893
+            - - -70.259
+              - 45.963
+            - - -70.31
+              - 45.97
+            - - -70.305
+              - 46.068
+            - - -70.242
+              - 46.151
+            - - -70.29
+              - 46.184
+            - - -70.206
+              - 46.331
+            - - -70.05
+              - 46.415
+            - - -69.99
+              - 46.691
+            - - -69.222
+              - 47.452
+            - - -69.045
+              - 47.422
+            - - -69.039
+              - 47.238
+            - - -68.888
+              - 47.178
+            - - -68.579
+              - 47.281
+            - - -68.391
+              - 47.282
+            - - -68.374
+              - 47.351
+            - - -68.247
+              - 47.353
+            - - -67.958
+              - 47.192
+            - - -67.794
+              - 47.063
+            - - -67.785
+              - 45.945
+            - - -67.759
+              - 45.917
+            - - -67.803
+              - 45.865
+            - - -67.763
+              - 45.821
+            - - -67.792
+              - 45.689
+            - - -67.56
+              - 45.595
+            - - -67.427
+              - 45.6
+            - - -67.417
+              - 45.507
+            - - -67.486
+              - 45.467
+            - - -67.418
+              - 45.371
+            - - -67.48
+              - 45.27
+            - - -67.343
+              - 45.12
+            - - -67.276
+              - 45.183
+            - - -67.145
+              - 45.152
+            - - -66.969
+              - 44.913
+            - - -66.984
+              - 44.854
+            - - -66.882
+              - 44.785
+            - - -66.946
+              - 44.228
+            - - -70.014
+              - 42.865
+            - - -70.584
+              - 42.911
+            - - -70.7
+              - 43.082
+            - - -70.817
+              - 43.131
+            - - -70.809
+              - 43.242
+        - - - - -73.36
+              - 44.991
+            - - -73.348
+              - 44.919
+            - - -73.384
+              - 44.843
+            - - -73.334
+              - 44.797
+            - - -73.363
+              - 44.756
+            - - -73.369
+              - 44.587
+            - - -73.302
+              - 44.44
+            - - -73.32
+              - 44.256
+            - - -73.398
+              - 44.195
+            - - -73.446
+              - 44.047
+            - - -73.381
+              - 43.875
+            - - -73.4
+              - 43.818
+            - - -73.361
+              - 43.771
+            - - -73.436
+              - 43.635
+            - - -73.417
+              - 43.612
+            - - -73.313
+              - 43.619
+            - - -73.25
+              - 43.531
+            - - -73.299
+              - 42.802
+            - - -73.276
+              - 42.745
+            - - -73.516
+              - 42.088
+            - - -73.498
+              - 42.001
+            - - -73.559
+              - 41.296
+            - - -73.497
+              - 41.216
+            - - -73.734
+              - 41.096
+            - - -73.632
+              - 40.955
+            - - -71.933
+              - 41.303
+            - - -71.788
+              - 41.174
+            - - -71.676
+              - 40.979
+            - - -73.557
+              - 40.449
+            - - -74.082
+              - 40.51
+            - - -74.225
+              - 40.486
+            - - -74.25
+              - 40.507
+            - - -74.195
+              - 40.626
+            - - -74.048
+              - 40.648
+            - - -73.888
+              - 41.002
+            - - -74.69
+              - 41.364
+            - - -74.738
+              - 41.421
+            - - -74.979
+              - 41.489
+            - - -75.063
+              - 41.605
+            - - -75.047
+              - 41.737
+            - - -75.109
+              - 41.833
+            - - -75.254
+              - 41.872
+            - - -75.272
+              - 41.943
+            - - -75.357
+              - 42.007
+            - - -79.752
+              - 42.007
+            - - -79.755
+              - 42.568
+            - - -78.952
+              - 42.829
+            - - -78.899
+              - 42.9
+            - - -78.928
+              - 42.96
+            - - -79.013
+              - 42.988
+            - - -79.0
+              - 43.062
+            - - -79.063
+              - 43.083
+            - - -79.036
+              - 43.141
+            - - -79.049
+              - 43.256
+            - - -79.201
+              - 43.45
+            - - -78.671
+              - 43.642
+            - - -76.776
+              - 43.675
+            - - -76.439
+              - 44.091
+            - - -76.31
+              - 44.191
+            - - -76.005
+              - 44.343
+            - - -75.949
+              - 44.341
+            - - -75.82
+              - 44.425
+            - - -75.807
+              - 44.479
+            - - -75.308
+              - 44.829
+            - - -74.98
+              - 44.975
+            - - -74.834
+              - 45.008
+            - - -73.36
+              - 44.991
+        - - - - -97.145
+              - 25.956
+            - - -97.346
+              - 25.919
+            - - -97.376
+              - 25.842
+            - - -97.406
+              - 25.841
+            - - -97.582
+              - 25.938
+            - - -97.666
+              - 26.024
+            - - -97.95
+              - 26.07
+            - - -98.07
+              - 26.042
+            - - -98.188
+              - 26.059
+            - - -98.339
+              - 26.158
+            - - -98.593
+              - 26.259
+            - - -98.663
+              - 26.241
+            - - -98.811
+              - 26.357
+            - - -99.036
+              - 26.42
+            - - -99.083
+              - 26.405
+            - - -99.108
+              - 26.434
+            - - -99.091
+              - 26.483
+            - - -99.168
+              - 26.547
+            - - -99.227
+              - 26.733
+            - - -99.442
+              - 27.019
+            - - -99.442
+              - 27.226
+            - - -99.535
+              - 27.313
+            - - -99.472
+              - 27.483
+            - - -99.518
+              - 27.506
+            - - -99.508
+              - 27.566
+            - - -99.537
+              - 27.61
+            - - -99.665
+              - 27.641
+            - - -99.843
+              - 27.773
+            - - -99.998
+              - 28.003
+            - - -100.284
+              - 28.256
+            - - -100.345
+              - 28.435
+            - - -100.641
+              - 28.918
+            - - -100.66
+              - 29.078
+            - - -100.77
+              - 29.168
+            - - -100.779
+              - 29.218
+            - - -101.01
+              - 29.377
+            - - -101.074
+              - 29.462
+            - - -101.265
+              - 29.531
+            - - -101.458
+              - 29.761
+            - - -102.65
+              - 29.732
+            - - -102.862
+              - 29.22
+            - - -103.129
+              - 28.954
+            - - -103.406
+              - 29.009
+            - - -104.17
+              - 29.384
+            - - -104.257
+              - 29.489
+            - - -104.527
+              - 29.649
+            - - -104.71
+              - 29.974
+            - - -104.715
+              - 30.218
+            - - -104.861
+              - 30.388
+            - - -104.915
+              - 30.565
+            - - -105.12
+              - 30.734
+            - - -105.398
+              - 30.852
+            - - -105.573
+              - 31.0
+            - - -105.633
+              - 31.096
+            - - -105.766
+              - 31.169
+            - - -105.954
+              - 31.356
+            - - -106.208
+              - 31.472
+            - - -106.375
+              - 31.737
+            - - -106.45
+              - 31.773
+            - - -106.486
+              - 31.756
+            - - -106.629
+              - 31.869
+            - - -106.618
+              - 31.992
+            - - -103.062
+              - 31.997
+            - - -103.035
+              - 36.493
+            - - -99.978
+              - 36.508
+            - - -99.996
+              - 34.589
+            - - -99.915
+              - 34.569
+            - - -99.7
+              - 34.38
+            - - -99.601
+              - 34.371
+            - - -99.582
+              - 34.41
+            - - -99.532
+              - 34.415
+            - - -99.418
+              - 34.376
+            - - -99.382
+              - 34.453
+            - - -99.358
+              - 34.449
+            - - -99.193
+              - 34.323
+            - - -99.182
+              - 34.223
+            - - -98.99
+              - 34.218
+            - - -98.746
+              - 34.136
+            - - -98.581
+              - 34.151
+            - - -98.476
+              - 34.064
+            - - -98.373
+              - 34.155
+            - - -98.175
+              - 34.116
+            - - -98.1
+              - 34.149
+            - - -98.098
+              - 34.009
+            - - -97.953
+              - 33.99
+            - - -97.961
+              - 33.878
+            - - -97.849
+              - 33.86
+            - - -97.657
+              - 34.007
+            - - -97.168
+              - 33.89
+            - - -97.173
+              - 33.748
+            - - -97.115
+              - 33.721
+            - - -97.088
+              - 33.851
+            - - -96.987
+              - 33.954
+            - - -96.92
+              - 33.959
+            - - -96.874
+              - 33.864
+            - - -96.739
+              - 33.821
+            - - -96.68
+              - 33.902
+            - - -96.602
+              - 33.89
+            - - -96.632
+              - 33.837
+            - - -96.43
+              - 33.777
+            - - -96.337
+              - 33.687
+            - - -96.29
+              - 33.767
+            - - -96.191
+              - 33.75
+            - - -96.151
+              - 33.83
+            - - -95.644
+              - 33.903
+            - - -95.592
+              - 33.936
+            - - -95.54
+              - 33.894
+            - - -95.306
+              - 33.887
+            - - -95.219
+              - 33.962
+            - - -95.059
+              - 33.912
+            - - -95.05
+              - 33.867
+            - - -94.961
+              - 33.862
+            - - -94.854
+              - 33.751
+            - - -94.789
+              - 33.754
+            - - -94.376
+              - 33.584
+            - - -94.162
+              - 33.592
+            - - -94.05
+              - 33.555
+            - - -94.05
+              - 32.005
+            - - -93.9
+              - 31.891
+            - - -93.821
+              - 31.781
+            - - -93.785
+              - 31.562
+            - - -93.718
+              - 31.508
+            - - -93.644
+              - 31.371
+            - - -93.588
+              - 31.198
+            - - -93.535
+              - 31.177
+            - - -93.505
+              - 31.035
+            - - -93.557
+              - 30.814
+            - - -93.684
+              - 30.588
+            - - -93.701
+              - 30.06
+            - - -93.898
+              - 29.787
+            - - -93.75
+              - 29.53
+            - - -93.031
+              - 25.709
+            - - -94.716
+              - 25.706
+            - - -96.865
+              - 25.951
+            - - -97.145
+              - 25.956
+        - - - - -102.046
+              - 37.001
+            - - -109.036
+              - 37.009
+            - - -109.042
+              - 40.993
+            - - -102.057
+              - 40.994
+            - - -102.046
+              - 37.001
+        - - - - -125.883
+              - 41.98
+            - - -122.332
+              - 42.006
+            - - -120.002
+              - 41.99
+            - - -120.006
+              - 38.997
+            - - -117.276
+              - 37.052
+            - - -114.638
+              - 34.999
+            - - -114.634
+              - 34.86
+            - - -114.479
+              - 34.711
+            - - -114.386
+              - 34.527
+            - - -114.383
+              - 34.448
+            - - -114.187
+              - 34.351
+            - - -114.14
+              - 34.267
+            - - -114.424
+              - 34.096
+            - - -114.446
+              - 34.019
+            - - -114.522
+              - 33.942
+            - - -114.532
+              - 33.811
+            - - -114.503
+              - 33.706
+            - - -114.549
+              - 33.593
+            - - -114.537
+              - 33.544
+            - - -114.639
+              - 33.423
+            - - -114.727
+              - 33.406
+            - - -114.705
+              - 33.358
+            - - -114.734
+              - 33.292
+            - - -114.681
+              - 33.262
+            - - -114.708
+              - 33.111
+            - - -114.678
+              - 33.052
+            - - -114.532
+              - 33.025
+            - - -114.476
+              - 32.958
+            - - -114.477
+              - 32.848
+            - - -114.537
+              - 32.799
+            - - -114.536
+              - 32.759
+            - - -114.703
+              - 32.754
+            - - -114.735
+              - 32.72
+            - - -117.751
+              - 32.497
+            - - -121.43
+              - 32.494
+            - - -121.433
+              - 35.803
+            - - -125.81
+              - 35.838
+            - - -125.883
+              - 41.98
+        - - - - -117.035
+              - 48.992
+            - - -117.067
+              - 46.347
+            - - -116.99
+              - 46.298
+            - - -116.927
+              - 46.167
+            - - -116.922
+              - 46.003
+            - - -118.986
+              - 46.005
+            - - -119.127
+              - 45.938
+            - - -119.601
+              - 45.928
+            - - -119.667
+              - 45.86
+            - - -119.836
+              - 45.845
+            - - -120.209
+              - 45.73
+            - - -120.492
+              - 45.697
+            - - -120.616
+              - 45.75
+            - - -120.893
+              - 45.65
+            - - -121.072
+              - 45.657
+            - - -121.156
+              - 45.614
+            - - -121.191
+              - 45.621
+            - - -121.215
+              - 45.676
+            - - -121.312
+              - 45.707
+            - - -121.405
+              - 45.697
+            - - -121.532
+              - 45.731
+            - - -121.814
+              - 45.712
+            - - -122.267
+              - 45.549
+            - - -122.439
+              - 45.573
+            - - -122.752
+              - 45.659
+            - - -122.81
+              - 45.964
+            - - -122.901
+              - 46.087
+            - - -123.115
+              - 46.19
+            - - -123.31
+              - 46.144
+            - - -123.4
+              - 46.159
+            - - -123.47
+              - 46.268
+            - - -123.88
+              - 46.238
+            - - -125.154
+              - 46.254
+            - - -126.723
+              - 48.525
+            - - -125.018
+              - 48.553
+            - - -124.928
+              - 48.514
+            - - -124.613
+              - 48.491
+            - - -123.577
+              - 48.241
+            - - -123.257
+              - 48.29
+            - - -123.18
+              - 48.447
+            - - -123.264
+              - 48.692
+            - - -123.011
+              - 48.77
+            - - -123.019
+              - 48.835
+            - - -123.316
+              - 48.997
+            - - -117.035
+              - 48.992
+      coverage_outline_note: simplified (0.02 degrees) from the manifest's outline; test coverage against the manifest's
+  - protocol: landing
+    url: https://www.openstreetmap.org/copyright
