@@ -1915,3 +1915,9 @@ Rob answered the open calls (18:29).
   minus the regional bundles). Cost: extracts ~3.1 GB, ~13-15 GB a release, ~$0.45/month for two releases on R2. Dry
   build started 22:12 (osm run 11, `PUBLISH=no`): plan gave 7 extracts in 6 shards. (2) **A US federal pack plus state
   packs for those six states** (queue item 5b). The hold on the US OSM copy is lifted for these states only.
+- **US OSM dry build** (osm run 11, 22:12-22:45, `PUBLISH=no`): 7 of 7 extracts built (Texas, NorCal, SoCal, New York,
+  Washington, Colorado, Maine), none refused or carried. 38.3 million features. Peak memory 2.35 GB (Texas; SoCal
+  2.24 GB, NorCal 1.82 GB) on 16 GB runners, so no further split needed. Size per release: FlatGeobuf 13.5 GB +
+  GeoParquet 6.2 GB = **19.7 GB**, above the 13-15 GB estimate because spec v2's `minor-roads` adds 4.6 GB (buildings
+  12.1 GB). Two releases kept: ~39 GB, about **$0.60 a month** on R2. Ready to publish in the one-a-day order (after
+  AU's rerun, 8 Dec), Rob's go of 22:11 covering it.
