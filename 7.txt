@@ -1,0 +1,8 @@
+URL: https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=open-data-platform:flood_extent_1pc_aep
+RESULT: 400 1.025894s 601B https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=open-data-platform:flood_extent_1pc_aep
+HEADERS: content-type: application/xml;access-control-allow-origin: *;
+<?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.0.0" xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://opendata.maps.vic.gov.au/geoserver/schemas/ows/1.1.0/owsAll.xsd">
+  <ows:Exception exceptionCode="InvalidParameterValue" locator="DescribeFeatureType">
+    <ows:ExceptionText>Could not find type: {http://www.delwp.vic.gov.au/open-data-platform}flood_extent_1pc_aep</ows:ExceptionText>
+  </ows:Exception>
+</ows:ExceptionReport>

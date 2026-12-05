@@ -1,0 +1,8 @@
+URL: https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform:flood_extent_1pc_aep&resultType=hits
+RESULT: 400 0.801617s 561B https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform:flood_extent_1pc_aep&resultType=hits
+HEADERS: content-type: application/xml;access-control-allow-origin: *;
+<?xml version="1.0" encoding="UTF-8"?><ows:ExceptionReport xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.0.0" xsi:schemaLocation="http://www.opengis.net/ows/1.1 http://opendata.maps.vic.gov.au/geoserver/schemas/ows/1.1.0/owsAll.xsd">
+  <ows:Exception exceptionCode="InvalidParameterValue" locator="typeName">
+    <ows:ExceptionText>Feature type open-data-platform:flood_extent_1pc_aep unknown</ows:ExceptionText>
+  </ows:Exception>
+</ows:ExceptionReport>

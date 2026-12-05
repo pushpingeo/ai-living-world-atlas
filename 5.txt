@@ -1,0 +1,4 @@
+URL: https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/15/query?where=1%3D1&returnCountOnly=true&f=json
+RESULT: 200 0.847209s 13B https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdminBoundariesFramework/MapServer/15/query?where=1%3D1&returnCountOnly=true&f=json
+HEADERS: content-type: application/json;charset=UTF-8;content-length: 13;access-control-allow-origin: https://asktobler.com;
+{"count":118}

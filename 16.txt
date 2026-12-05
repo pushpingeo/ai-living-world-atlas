@@ -1,0 +1,4 @@
+URL: https://data4.actmapi.act.gov.au/arcgis/rest/services/ACT_EMERGENCY_MANAGEMENT/flood_extent_v14/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+RESULT: 200 0.898124s 65B https://data4.actmapi.act.gov.au/arcgis/rest/services/ACT_EMERGENCY_MANAGEMENT/flood_extent_v14/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
+HEADERS: content-type: application/json;charset=UTF-8;content-length: 65;access-control-allow-origin: https://asktobler.com;
+{"error":{"code":404,"message":"Service not found","details":[]}}

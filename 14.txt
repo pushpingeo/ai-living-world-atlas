@@ -1,0 +1,4 @@
+URL: https://services.thelist.tas.gov.au/arcgis/rest/services/Public/FloodMappingPublic/MapServer?f=json
+RESULT: 200 0.988267s 102B https://services.thelist.tas.gov.au/arcgis/rest/services/Public/FloodMappingPublic/MapServer?f=json
+HEADERS: Access-Control-Allow-Origin: https://asktobler.com;Content-Type: application/json;charset=UTF-8;Content-Length: 102;
+{"error":{"code":404,"message":"Service Public/FloodMappingPublic/MapServer not found ","details":[]}}
