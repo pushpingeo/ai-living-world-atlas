@@ -295,18 +295,16 @@
       ]
     },
     "us": {
-      "name": "United States",
+      "name": "United States (six states)",
       "roots": [
-        "us"
+        "us/texas",
+        "us/california",
+        "us/new-york",
+        "us/washington",
+        "us/colorado",
+        "us/maine"
       ],
-      "skip": [
-        "us-midwest",
-        "us-northeast",
-        "us-pacific",
-        "us-south",
-        "us-west"
-      ],
-      "why": "Geofabrik lists both regional bundles and the states under the US; the bundles are skipped so each state is built once."
+      "why": "Rob, 5 Dec 2026: Tobler's first US states, not the whole country (about 3.1 GB of extracts; R2 about $0.45 a month for two releases). Add states here; Geofabrik's sub-regions under a state (e.g. California's) are built as separate extracts."
     }
   }
 }
