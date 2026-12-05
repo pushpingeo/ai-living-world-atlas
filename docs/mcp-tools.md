@@ -97,6 +97,12 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (5 Dec, 19:49, **OSM copy, Australia: spec version 2 published**, release `2026-12-05`; Rob's go 5 Dec) Manifest
+  `osm/au.json` now says `spec_version: 2`. 11 of 14 extracts are built on v2 (seven groups, `minor-roads` included).
+  **ACT, New South Wales and Victoria are carried** from `2026-11-30` (spec v1: six groups, no `minor-roads`, no masts,
+  ports, police or fire) because Geofabrik refused the runner. They're listed in the manifest's `carried`. Tobler's reader
+  should treat a missing group file as "not in this release" for those regions. A separate publish for the three follows
+  on a later day (like NL's Noord-Brabant).
 - (5 Dec evening) **WA heritage registers: no change in the end.** Marked open at 18:33 on Rob's reading, then put
   back at 19:20 before any publish, after DataWA's own terms text was read: DPLH's agreement for the State Register limits
   use to internal purposes ("not for any external or further display"), and the Aboriginal Cultural Heritage Register's

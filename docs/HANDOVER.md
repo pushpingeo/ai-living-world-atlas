@@ -71,8 +71,9 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 - **The live MCP is current again.** Rob replaced the Cloudflare token; deploy-mcp green at 15:13 (curated run 5 and the
   193 retirements live). mcp-check green 18:39. NOAA critical habitat answers from its new layer (38 features near
   Seattle).
-- **OSM spec v2 publishes:** Rob's go (5 Dec) for AU, UK and NL Noord-Brabant, one a day. AU running since 18:30
-  (osm run 10). `runs/osm.env` must go back to `PUBLISH=no` with `[skip ci]` on its own commit after it.
+- **OSM spec v2 publishes:** Rob's go (5 Dec) for AU, UK and NL Noord-Brabant, one a day. **AU published** 19:49,
+  release `2026-12-05`: 11 of 14 on v2; ACT, NSW and Victoria carried from 30 Nov (v1) after Geofabrik refused the runner.
+  Run file back to `PUBLISH=no`.
 - **WA heritage stays not open.** Rob said accept it, but DataWA's own terms text (read 5 Dec) is internal use only /
   non-commercial; put back before any publish. Back to Rob (call 2).
 - **Published: ~265k datasets.** 277 curated, 274 passing (the three EEA). Tagging spend to date **$30.35**.
@@ -80,7 +81,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 - **Curated not answering: 16 endpoints on 10 records** (TCEQ host down for everyone; Derby's layer gone 4 Dec; the
   rest fixed in run 5 and now live).
 - **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
-- **OSM copy:** NL `2026-12-03` on spec v2 (Noord-Brabant carried from 27 Nov); UK `2026-11-29` on v1; AU publishing v2.
+- **OSM copy:** NL `2026-12-03` and AU `2026-12-05` on spec v2 (carried on v1: Noord-Brabant; ACT, NSW, Victoria). UK
+  `2026-11-29` on v1.
 - **Scoped, not built:** Australian flood (`docs/au-flood-scope-2026-12-05.md`), UK planning applications
   (`docs/uk-planning-applications-plan-2026-12-05.md`).
 
@@ -88,7 +90,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| 6 Dec | AU OSM publish result (manifest `osm/au.json`, record, pages, deploy-mcp); then the UK publish; 7 Dec NL (Noord-Brabant) |
+| 6 Dec | UK OSM publish (spec v2), then 7 Dec NL again (Noord-Brabant), 8 Dec AU again (ACT, NSW, Victoria). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
 | ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
@@ -110,8 +112,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    writes the previous URL's body under a failed fetch. Then **a week or two unattended**, watching; that blocks new
    waves, not the items below.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
-   - (i) OSM kinds spec v2: NL published 3 Dec; AU started 5 Dec. **Left:** UK, then NL again for Noord-Brabant, one a
-     day (Rob's go 5 Dec); note each in mcp-tools.md.
+   - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec. **Left:** UK, then NL again for Noord-Brabant, then AU again
+     for ACT, NSW and Victoria, one a day (Rob's go 5 Dec); note each in mcp-tools.md.
    - (ii) Four small files: NNN, BRO soil, provincial landscape policy, SA heritage (files route, monthly).
    - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
      `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` members out of the zips by range (stored uncompressed; `atlas/peek.py` has

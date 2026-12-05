@@ -1893,3 +1893,7 @@ Rob answered the open calls (18:29).
   plans spatial. `docs/uk-planning-applications-plan-2026-12-05.md`: four steps (open sources now, incl. REPD; licence
   emails to PlanIt, GLA, Improvement Service; a `find_applications` tool; boundaries from site plans on demand, staged
   as in Plan2Map). Replaces call 3 (Spatial Hub). Calls for Rob in the doc.
+- **AU OSM publish** (osm run 10, 18:30-19:49): release `2026-12-05`, spec v2, 14 extracts, 3.54 million features.
+  Shard 0 was refused by Geofabrik (`act`, `new-south-wales`: HTTP 000), so ACT, NSW and Victoria are carried from
+  2026-11-30 (v1). Not rerun the same evening (no back-to-back builds): a separate AU publish for the three, like
+  Noord-Brabant. pages and deploy-mcp ran after it (both green). Run file back to `PUBLISH=no` with `[skip ci]`.
