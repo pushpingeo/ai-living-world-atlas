@@ -1,0 +1,3 @@
+cell keys: 1877866 for 264696 datasets
+geometry types known for 134159 datasets; home country set for 250370
+incremental: 264696 datasets, 3 to write, 0 to delete, 277510 tags; 0.01 MB of SQL
