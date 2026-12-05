@@ -1635,7 +1635,7 @@ sources:
     are separate DPLH layers. Fields: name field name, code field ach_identifier, class field place_type. 15,289 features
     on 30 Nov 2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from
     GitHub''s runners to return lon/lat features for a box in the Perth hills, WA (115.9-116.2 E, 31.8-32.1 S).'
-  licence: '"Custom (Active Acceptance)", stated on DataWA. Not open'
+  licence: '"Custom (Active Acceptance)", stated on DataWA; terms read and accepted by Rob Dunfey, 5 Dec 2026'
   landing_page: https://catalogue.data.wa.gov.au/dataset/aboriginal-cultural-heritage-register
   bbox:
   - 112.8915

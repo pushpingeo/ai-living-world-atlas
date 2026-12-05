@@ -1993,20 +1993,21 @@ rules:
     source: Queensland data portal record, read 30 Nov 2026 (probe round 71)
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-state-heritage-register:'
-    licence: 'Unclear: the service says CC BY 3.0 AU (2014), DataWA lists the dataset as "Custom (Active Acceptance)". Not
-      treated as open until read'
-    open: false
+    licence: 'DataWA custom terms ("Custom (Active Acceptance)"); the service itself says CC BY 3.0 AU (2014). Read by Rob
+      Dunfey on 5 Dec 2026 and accepted as allowing use, including commercial use, with attribution'
+    open: true
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
-    terms: DataWA asks users to accept custom terms before download; check them before commercial use.
-    source: service copyright text and DataWA record, read 30 Nov 2026 (probe round 72)
+    terms: DataWA's custom terms apply (accepted 5 Dec 2026). Attribute the Department of Planning, Lands and Heritage.
+    source: service copyright text and DataWA record, read 30 Nov 2026 (probe round 72); terms accepted by Rob, 5 Dec 2026
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-aboriginal-heritage-register:'
-    licence: '"Custom (Active Acceptance)", stated on DataWA. Not open'
-    open: false
+    licence: 'DataWA custom terms ("Custom (Active Acceptance)"). Read by Rob Dunfey on 5 Dec 2026 and accepted as allowing
+      use, including commercial use, with attribution'
+    open: true
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
-    terms: DataWA asks users to accept custom terms before download; check them before any use beyond viewing. Respect the
-      restricted and culturally sensitive flags.
-    source: DataWA record, read 30 Nov 2026 (probe round 72)
+    terms: DataWA's custom terms apply (accepted 5 Dec 2026). Respect the restricted and culturally sensitive flags, and
+      boundary_reliable; a listing is not clearance under the Aboriginal Heritage Act.
+    source: DataWA record, read 30 Nov 2026 (probe round 72); terms accepted by Rob, 5 Dec 2026
   - host: services.thelist.tas.gov.au
     layers: '^au-tas-heritage-register:'
     licence: CC BY 3.0 AU, linked from the service's own copyright text (creativecommons.org/licenses/by/3.0/au/)

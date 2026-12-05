@@ -97,7 +97,14 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (5 Dec, **staged, live at the next successful deploy: NOAA critical habitat repointed**; same id `06ab03dddac3cdd2`)
+- (5 Dec evening, **WA heritage registers now open**; Rob read DataWA's terms and accepted them, 5 Dec 18:29)
+  `au-wa-state-heritage-register` (`3b3efd78f912f886`) and `au-wa-aboriginal-heritage-register` (`a79dc68d784ed6b8`):
+  `open_licence` becomes true and `licence` names DataWA's custom terms as accepted. Ids and fields unchanged. `terms` on
+  the Aboriginal register still says to respect the restricted and culturally sensitive flags and `boundary_reliable`,
+  and that a listing is not clearance under the Aboriginal Heritage Act. Live with the next publish (the AU OSM publish
+  of 5 Dec reruns pages and deploy-mcp). The NOAA repoint below is live (deploy 15:13; 38 features within 10 km of
+  Seattle, mcp-ask 18:31).
+- (5 Dec, **live since the 15:13 deploy: NOAA critical habitat repointed**; same id `06ab03dddac3cdd2`)
   NOAA Coast's OceanReports folder now asks for a token (since 4 Dec), so the record points at NOAA Fisheries' own
   layer: `NMFS_ESA_Critical_Habitat_gdb/FeatureServer/1` on services2.arcgis.com (all designations drawn as areas,
   final and proposed, 2,114 features). **Fields change:** `COMNAME` (name_field, species), `LISTENTITY` (code_field),
