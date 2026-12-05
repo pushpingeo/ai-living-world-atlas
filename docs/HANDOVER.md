@@ -83,6 +83,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 - **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
 - **OSM copy:** NL `2026-12-03` and AU `2026-12-05` on spec v2 (carried on v1: Noord-Brabant; ACT, NSW, Victoria). UK
   `2026-11-29` on v1.
+- **AU and NL check sources** handed to the Tobler chat (`docs/au-nl-check-sources-2026-12-05.md`): Tobler had no AU
+  or NL sources in `checks.json` and no `"au"` in its OSM markets. Joint design chat on per-country defaults to come.
 - **Scoped, not built:** Australian flood (`docs/au-flood-scope-2026-12-05.md`), UK planning applications
   (`docs/uk-planning-applications-plan-2026-12-05.md`).
 
@@ -176,6 +178,6 @@ Take them into the queue when Rob passes them on.
 
 ## Ideas (not in the queue yet)
 
-- **Per-country topic sources (Rob, 29 Nov).** Every country gets a default set of atlas services for each of Tobler's
+- **Per-country topic sources (Rob, 29 Nov; again 5 Dec).** First hand-written set: `docs/au-nl-check-sources-2026-12-05.md`. Every country gets a default set of atlas services for each of Tobler's
   topics and checks, proposed by the model and checked by rules; users swap services in and out. Needs a joint design
   with the Tobler chat; depends on ranking (item 3). Thinking so far in decisions.md, 29 Nov.

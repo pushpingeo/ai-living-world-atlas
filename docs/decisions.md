@@ -1901,3 +1901,9 @@ Rob answered the open calls (18:29).
   notice) and decided both registers are fine for Tobler's use. Both marked open; the licence text says the State
   Register rests on its service's CC BY 3.0 AU statement and the Aboriginal register on Rob's decision (no open licence
   stated; DataWA lists non-commercial terms). Revisit if DPLH says otherwise. Call 2 closed.
+- **AU and NL check sources for Tobler (21:37-22:05).** Rob's Perth log: 3 topics, 14 of 19 checks not checked. Cause is
+  wiring, not data: Tobler's `checks.json` has no AU or NL sources, and `osmSnapshotMarkets` is `["uk","nl"]`, so AU's
+  OSM checks went to Overpass (down). Wrote `docs/au-nl-check-sources-2026-12-05.md`: each check mapped to curated
+  atlas ids, with name and code fields read from live `fetch_features` (mcp-ask 21:39, 21:56; all AU and NL records
+  answered, three with no features near the test point). Rob's next step: a joint design chat on per-country defaults
+  users can change (atlas publishes defaults, Tobler keeps user changes).
