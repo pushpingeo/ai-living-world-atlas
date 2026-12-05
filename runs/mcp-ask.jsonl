@@ -1,9 +1,9 @@
-# 5 Dec 19:00: flood-risk datasets the atlas already returns in each Australian state and territory capital.
-{"label": "flood-risk, Sydney/Parramatta", "tool": "find_datasets", "args": {"lon": 151.0, "lat": -33.82, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Brisbane", "tool": "find_datasets", "args": {"lon": 153.02, "lat": -27.47, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Melbourne", "tool": "find_datasets", "args": {"lon": 144.96, "lat": -37.81, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Perth", "tool": "find_datasets", "args": {"lon": 115.86, "lat": -31.95, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Adelaide", "tool": "find_datasets", "args": {"lon": 138.6, "lat": -34.93, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Hobart", "tool": "find_datasets", "args": {"lon": 147.33, "lat": -42.88, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Darwin", "tool": "find_datasets", "args": {"lon": 130.84, "lat": -12.46, "radius_km": 15, "concept": "flood-risk"}}
-{"label": "flood-risk, Canberra", "tool": "find_datasets", "args": {"lon": 149.13, "lat": -35.28, "radius_km": 15, "concept": "flood-risk"}}
+# 5 Dec 19:30: endpoints and licences of the crawled AU flood layers (for an AU flood pack).
+{"label": "ACT 1% AEP extent", "tool": "get_dataset", "args": {"id": "171e0e02a823e5a3"}}
+{"label": "ACT depth", "tool": "get_dataset", "args": {"id": "05110083533f54af"}}
+{"label": "NSW Flood Planning", "tool": "get_dataset", "args": {"id": "030884c30eeb31c8"}}
+{"label": "NSW Flood Planning Map", "tool": "get_dataset", "args": {"id": "5f6e05bf9b04db56"}}
+{"label": "NSW 1 in 100 extents", "tool": "get_dataset", "args": {"id": "65df6b2999353e48"}}
+{"label": "NSW Floods DCS", "tool": "get_dataset", "args": {"id": "e602c40595734264"}}
+{"label": "TAS TasWater", "tool": "get_dataset", "args": {"id": "126d916106764a13"}}
+{"label": "QLD Brisbane superseded", "tool": "get_dataset", "args": {"id": "7e14744841862f5a"}}
