@@ -97,12 +97,11 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (5 Dec evening, **WA heritage registers now open**; Rob read DataWA's terms and accepted them, 5 Dec 18:29)
-  `au-wa-state-heritage-register` (`3b3efd78f912f886`) and `au-wa-aboriginal-heritage-register` (`a79dc68d784ed6b8`):
-  `open_licence` becomes true and `licence` names DataWA's custom terms as accepted. Ids and fields unchanged. `terms` on
-  the Aboriginal register still says to respect the restricted and culturally sensitive flags and `boundary_reliable`,
-  and that a listing is not clearance under the Aboriginal Heritage Act. Live with the next publish (the AU OSM publish
-  of 5 Dec reruns pages and deploy-mcp). The NOAA repoint below is live (deploy 15:13; 38 features within 10 km of
+- (5 Dec evening) **WA heritage registers: no change in the end.** Marked open at 18:33 on Rob's reading, then put
+  back at 19:20 before any publish, after DataWA's own terms text was read: DPLH's agreement for the State Register limits
+  use to internal purposes ("not for any external or further display"), and the Aboriginal Cultural Heritage Register's
+  is a non-commercial agreement needing DPLH's approval for external use. `open_licence` stays false; `licence` and
+  `terms` now quote that. Back to Rob. The NOAA repoint below is live (deploy 15:13; 38 features within 10 km of
   Seattle, mcp-ask 18:31).
 - (5 Dec, **live since the 15:13 deploy: NOAA critical habitat repointed**; same id `06ab03dddac3cdd2`)
   NOAA Coast's OceanReports folder now asks for a token (since 4 Dec), so the record points at NOAA Fisheries' own

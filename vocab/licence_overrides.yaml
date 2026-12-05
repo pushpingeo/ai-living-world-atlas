@@ -1993,21 +1993,22 @@ rules:
     source: Queensland data portal record, read 30 Nov 2026 (probe round 71)
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-state-heritage-register:'
-    licence: 'DataWA custom terms ("Custom (Active Acceptance)"); the service itself says CC BY 3.0 AU (2014). Read by Rob
-      Dunfey on 5 Dec 2026 and accepted as allowing use, including commercial use, with attribution'
-    open: true
+    licence: 'DataWA custom terms (DPLH "Data Licensing Agreement", Active Acceptance): internal business or personal use
+      only, not for external or further display, distribution or sale. The service itself says CC BY 3.0 AU (2014). Not open'
+    open: false
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
-    terms: DataWA's custom terms apply (accepted 5 Dec 2026). Attribute the Department of Planning, Lands and Heritage.
-    source: service copyright text and DataWA record, read 30 Nov 2026 (probe round 72); terms accepted by Rob, 5 Dec 2026
+    terms: DataWA's agreement limits use to internal purposes; showing it to third parties needs DPLH's permission. Products
+      must acknowledge DPLH. Read from DataWA's API on 5 Dec 2026.
+    source: service copyright text (30 Nov 2026, probe round 72); DataWA custom_license_text read 5 Dec 2026
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-aboriginal-heritage-register:'
-    licence: 'DataWA custom terms ("Custom (Active Acceptance)"). Read by Rob Dunfey on 5 Dec 2026 and accepted as allowing
-      use, including commercial use, with attribution'
-    open: true
+    licence: 'DataWA custom terms (DPLH "Non-commercial licensing agreement", Active Acceptance): external use only once
+      notified to and approved by DPLH; commercial use beyond that is not granted. Not open'
+    open: false
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
-    terms: DataWA's custom terms apply (accepted 5 Dec 2026). Respect the restricted and culturally sensitive flags, and
-      boundary_reliable; a listing is not clearance under the Aboriginal Heritage Act.
-    source: DataWA record, read 30 Nov 2026 (probe round 72); terms accepted by Rob, 5 Dec 2026
+    terms: External use needs DPLH's approval. Respect the restricted and culturally sensitive flags and boundary_reliable;
+      a listing is not clearance under the Aboriginal Heritage Act.
+    source: DataWA record (30 Nov 2026, probe round 72); DataWA custom_license_text read 5 Dec 2026
   - host: services.thelist.tas.gov.au
     layers: '^au-tas-heritage-register:'
     licence: CC BY 3.0 AU, linked from the service's own copyright text (creativecommons.org/licenses/by/3.0/au/)
