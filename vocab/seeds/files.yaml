@@ -48,6 +48,53 @@ sources:
   - protocol: landing
     url: https://data.gov.au/data/dataset/npi
 - kind: record
+  id: au-sa-heritage-places
+  title: Heritage places, South Australia (State, Local and Contributory)
+  publisher: Government of South Australia, Department for Housing and Urban Development
+  publisher_type: regional-gov
+  country: AU
+  abstract: 'South Australia''s heritage places: State Heritage Places entered in the South Australian Heritage Register,
+    Local Heritage Places listed in council planning rules, and Contributory items within historic areas. Each outline is
+    the land parcel or building footprint the listing applies to, with its heritage number, a short description, class, register
+    status and date, building type, suburb, council and, for some, the extent of listing and statement of significance. Development
+    affecting a State or Local Heritage Place needs heritage assessment. LocationSA''s service doesn''t answer cloud machines,
+    so the atlas hosts the state''s download. GDA2020, treated as WGS84 (within 3 m). Release: monthly download (source file
+    of 28 June 2026 at the first copy). 23,229 features. Hosted by the atlas as a copy of the publisher''s download; cite
+    as: SA Heritage Places, Department for Housing and Urban Development, Government of South Australia (data.sa.gov.au).'
+  licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0
+    AU)
+  landing_page: https://data.sa.gov.au/data/dataset/sa-heritage-places
+  bbox:
+  - 129.8265
+  - -38.0565
+  - 141.003
+  - -26.0776
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - au-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/au-sa-heritage-places/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: details
+      code_field: heritagenr
+      class_field: heritage_1
+      date_field: shrstatusd
+      nation: Australia
+      completeness: complete
+      completeness_note: 'every heritage place in South Australia''s register: State Heritage Places (heritage_1 "State"),
+        Local Heritage Places ("Local") and Contributory items in historic area overlays ("Contributory", not listed one by
+        one). A place with two classes gives the second in heritage_3. Outlines are land parcels or building footprints (polygont_1);
+        accuracyde gives the location confidence. State Heritage Areas are a separate dataset, not in this one.'
+      terms: Street addresses, parcel and valuation numbers are left out of the atlas copy, because most places are private
+        houses; suburb and council are kept.
+      data_date: '2026-12-07'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://data.sa.gov.au/data/dataset/sa-heritage-places
+- kind: record
   id: ea-epr-industrial-sites
   title: Environmental permits for industrial installations, England (Environment Agency)
   publisher: Environment Agency
@@ -686,6 +733,138 @@ sources:
       data_date_source: JNCC's version number (20251203)
   - protocol: landing
     url: https://hub.jncc.gov.uk/assets/ade43f34-54d6-4084-b66a-64f0b4a5ef27
+- kind: record
+  id: nl-bro-soil-map
+  title: Soil map of the Netherlands 1:50,000 (BRO Bodemkaart), national (Wageningen Environmental Research, via PDOK)
+  publisher: Wageningen Environmental Research, for the Basisregistratie Ondergrond (BRO)
+  publisher_type: research
+  country: NL
+  abstract: 'The national soil map of the Netherlands at 1:50,000 from the Basisregistratie Ondergrond, made by Wageningen
+    Environmental Research. Each area gives its main soil unit (soil_code, e.g. "Vc" or "pVb"), the unit''s name and its main
+    class (soil_class: peat soils, sea clay, river clay, podzols and so on), with a link to the official legend; other_soil_codes
+    lists a second unit where an area has one. The national answer for peat soils and for ground conditions at screening level.
+    Published only as a download on PDOK; the atlas hosts a copy. Source coordinates RD New (EPSG:28992), turned into WGS84
+    with PROJ''s 1 m transformation and simplified to about 5 m. Release: monthly download (BRO version V2025-1 at the first
+    copy). 48,025 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Wageningen Environmental
+    Research (2025). Bodemkaart van Nederland (BRO Bodemkaart, SGM), via PDOK.'
+  licence: Creative Commons Attribution 4.0 (Nationaal Georegister dataset record; the PDOK atom feed says CC0)
+  landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/ed960299-a147-4c1a-bc57-41ff83a2264f
+  bbox:
+  - 3.3586
+  - 50.7506
+  - 7.2278
+  - 53.5536
+  geometry_type: polygon
+  concepts_hint:
+  - soil
+  - nl-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/nl-bro-soil-map/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: soil_name
+      code_field: soil_code
+      class_field: soil_class
+      link_field: legend_url
+      nation: Netherlands
+      completeness: complete
+      completeness_note: 'the whole country at 1:50,000, mapped between the 1960s and 1995 and partly updated since (maparea_collection
+        says how each area was mapped). Built-up areas, water and dug or raised ground are mostly not classified. Peat: soil_class
+        "Veengronden" (peat soils) and "Moerige gronden" (soils with a thin peat layer); peat has shrunk since mapping, so
+        a mapped peat area may now be thinner or gone. A 1:50,000 map: read it at the scale of a field, not a plot.'
+      data_date: '2026-12-07'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/ed960299-a147-4c1a-bc57-41ff83a2264f
+- kind: record
+  id: nl-nnn-national
+  title: Natuurnetwerk Nederland (NNN), national, from the provinces (Interprovinciaal Overleg, via PDOK)
+  publisher: Interprovinciaal Overleg (IPO), for the twelve provinces
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'The Natuurnetwerk Nederland (formerly the Ecologische Hoofdstructuur): the national network of existing and new
+    nature areas that each province designates and protects in its environmental regulation (omgevingsverordening). Development
+    in or next to it is tested against the province''s rules for its "wezenlijke kenmerken en waarden". This is the provinces''
+    national compilation, published by the Interprovinciaal Overleg as an INSPIRE protected-sites download on PDOK; the atlas
+    hosts a copy because there is no national query service. A record for Dutch site screening. Source coordinates ETRS89-LAEA
+    (EPSG:3035), turned into WGS84 with PROJ''s 1 m transformation and simplified to about 5 m. Release: monthly download
+    (PDOK feed updated 19 October 2026 at the first copy). 46,967 features. Hosted by the atlas as a copy of the publisher''s
+    download; cite as: Natuurnetwerk Nederland - Provincies (INSPIRE geharmoniseerd), Interprovinciaal Overleg, PDOK.'
+  licence: Creative Commons Attribution 4.0 (PDOK atom feed; the Nationaal Georegister record also states Public Domain Mark)
+  landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/c7d8d77b-8c47-4309-8c58-9b12b086407f
+  bbox:
+  - 3.3079
+  - 50.7514
+  - 7.2174
+  - 53.5764
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - habitat
+  - nl-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/nl-nnn-national/index.json
+    format: GeoJSON tiles
+    info:
+      code_field: localId
+      class_field: text
+      date_field: legalFoundationDate
+      nation: Netherlands
+      completeness: complete
+      completeness_note: 'all twelve provinces'' parts of the NNN in one national layer, as harmonised for INSPIRE. The class
+        (text) is each province''s own label, such as "bestaande natuur" or "Gelders natuurnetwerk"; about half the parcels
+        have none. There is no name or province field: it is a network of parcels, not named sites. The provinces'' own layers
+        can be newer between PDOK updates.'
+      data_date: '2026-12-07'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/c7d8d77b-8c47-4309-8c58-9b12b086407f
+- kind: record
+  id: nl-provincial-landscape-policy
+  title: Provinciaal Landschapsbeleid (formerly Nationale Landschappen), Netherlands (Interprovinciaal Overleg, via PDOK)
+  publisher: Interprovinciaal Overleg (IPO), for the provinces
+  publisher_type: regional-gov
+  country: NL
+  abstract: 'The Netherlands'' former National Landscapes (Nationale Landschappen), which the provinces took over in 2012
+    and still protect for their core qualities (kernkwaliteiten) in their own landscape policy. Development in one is tested
+    against the province''s rules, so this is the national starting point for a landscape check, not the rule itself. A compilation
+    by the Interprovinciaal Overleg, published only as an INSPIRE download on PDOK; the atlas hosts a copy. A record for Dutch
+    site screening. Source coordinates ETRS89-LAEA (EPSG:3035), turned into WGS84 with PROJ''s 1 m transformation and simplified
+    to about 5 m. Release: monthly download (PDOK feed updated 14 July 2025 at the first copy). 35 features. Hosted by the
+    atlas as a copy of the publisher''s download; cite as: Provinciaal Landschapsbeleid (voorheen Nationale Landschappen)
+    - Provincies (INSPIRE geharmoniseerd), Interprovinciaal Overleg, PDOK.'
+  licence: Public Domain Mark 1.0 (PDOK atom feed and Nationaal Georegister record), which also names attribution (CC BY 4.0);
+    recorded as CC BY 4.0
+  landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/60a2a7c2-d5b3-4ad5-b562-c448695357fb
+  bbox:
+  - 4.2133
+  - 50.7504
+  - 7.0728
+  - 53.3213
+  geometry_type: polygon
+  concepts_hint:
+  - protected-area
+  - nl-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/nl-provincial-landscape-policy/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: text
+      code_field: localId
+      date_field: legalFoundationDate
+      nation: Netherlands
+      completeness: complete
+      completeness_note: the provinces' landscape areas that carry on the former Nationale Landschappen (35 areas, such as
+        Groene Hart, Hoeksche Waard, Nieuwe Hollandse Waterlinie, Veluwe). Since 2012 these are provincial policy, so the
+        rules, and any newer provincial landscape designations, are in each province's omgevingsverordening, not here. Three
+        areas have no name in the source.
+      data_date: '2026-12-07'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/60a2a7c2-d5b3-4ad5-b562-c448695357fb
 - kind: record
   id: pins-nsip-england
   title: Nationally Significant Infrastructure Projects, site boundaries (Planning Inspectorate, England and Wales)
