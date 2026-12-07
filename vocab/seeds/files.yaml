@@ -1542,7 +1542,7 @@ sources:
       completeness_note: 28 of 32 councils and Loch Lomond and Trossachs National Park (4,936 features, download of 30 Nov
         2026). None from Aberdeenshire, Dumfries and Galloway, Highland, South Lanarkshire; for those this is "not checked",
         not "none". Councils warn digitising may be rough; check the order itself. The free-text notes field is left out.
-      data_date: '2026-12-04'
+      data_date: '2026-12-07'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
@@ -1585,7 +1585,7 @@ sources:
         Borders, Shetland Islands, South Ayrshire, Stirling, West Dunbartonshire, West Lothian; for those this is "not checked",
         not "none". Most councils map their orders as areas only, so use the areas record too. Councils warn digitising may
         be rough; check the order itself. The free-text notes field is left out.
-      data_date: '2026-12-04'
+      data_date: '2026-12-07'
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/tree_preservation_orders-is
