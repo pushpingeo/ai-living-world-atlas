@@ -53,7 +53,7 @@ TILE_DEG = 10  # grid cell size for tiles; a feature goes in the cell of its fir
 
 
 def clean(v):
-    if v is None or (isinstance(v, float) and math.isnan(v)):
+    if v is None or v is pd.NaT or (isinstance(v, float) and math.isnan(v)):  # NaT: a missing date (7 Dec: was "NaT")
         return None
     if isinstance(v, (pd.Timestamp, date)):
         return v.isoformat()[:10]

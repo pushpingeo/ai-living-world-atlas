@@ -77,3 +77,8 @@ def test_without_failed_file_a_failure_still_stops(tmp_path, monkeypatch):
     gone.write_text(yaml.safe_dump({**SPEC, "source": "moved.gpkg"}))
     with pytest.raises(Exception):
         files.main(["--source-dir", str(tmp_path), str(gone)])
+
+
+def test_missing_dates_are_left_out_not_written_as_nat():
+    s = pd.Series(pd.to_datetime(["2020-01-01", None]))
+    assert [files.clean(v) for v in s] == ["2020-01-01", None]
