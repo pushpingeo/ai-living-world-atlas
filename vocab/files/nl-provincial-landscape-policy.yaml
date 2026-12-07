@@ -1,0 +1,43 @@
+# Written 7 Dec 2026 (Rob's yes, via Tobler's docs/atlas-requests.md, 7 Dec ~13:05). Provinciaal Landschapsbeleid
+# (formerly the Nationale Landschappen): PDOK serves it only as an INSPIRE download (GML, EPSG:3035, 4 MB), so the atlas
+# hosts a copy. Licence read 7 Dec 2026: the PDOK atom feed and the Nationaal Georegister record (60a2a7c2-…) say Public
+# Domain Mark 1.0; the record also names "naamsvermelding 4.0". Commercial use is open either way; the stricter reading
+# (CC BY 4.0, with attribution) is recorded. The 30 Nov pack reply said CC BY 4.0 alone. Coordinates: ETRS89-LAEA to
+# WGS84, PROJ's "ETRS89 to WGS 84 (1)", 1 m. Refreshed monthly (the source changes rarely; monthly costs nothing).
+id: nl-provincial-landscape-policy
+title: Provinciaal Landschapsbeleid (formerly Nationale Landschappen), Netherlands (Interprovinciaal Overleg, via PDOK)
+publisher: Interprovinciaal Overleg (IPO), for the provinces
+publisher_type: regional-gov
+country: NL
+licence: Public Domain Mark 1.0 (PDOK atom feed and Nationaal Georegister record), which also names attribution (CC BY 4.0); recorded as CC BY 4.0
+landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/60a2a7c2-d5b3-4ad5-b562-c448695357fb
+source: inspire-pv-ps.nlps-nl.gml
+source_url: https://service.pdok.nl/provincies/provinciaal-landschapsbeleid/atom/downloads/inspire-pv-ps.nlps-nl.gml
+attribution: Provinciaal Landschapsbeleid (voorheen Nationale Landschappen), provincies (Interprovinciaal Overleg), via PDOK.
+citation: Provinciaal Landschapsbeleid (voorheen Nationale Landschappen) - Provincies (INSPIRE geharmoniseerd), Interprovinciaal Overleg, PDOK
+release: monthly download (PDOK feed updated 14 July 2025 at the first copy)
+columns: [localId, text, legalFoundationDate]
+simplify_deg: 0.00005
+tile_deg: 0.25
+data_date: download
+endpoint_info:
+  name_field: text
+  code_field: localId
+  date_field: legalFoundationDate
+  nation: Netherlands
+  completeness: complete
+  completeness_note: >-
+    the provinces' landscape areas that carry on the former Nationale Landschappen (35 areas, such as Groene Hart,
+    Hoeksche Waard, Nieuwe Hollandse Waterlinie, Veluwe). Since 2012 these are provincial policy, so the rules, and
+    any newer provincial landscape designations, are in each province's omgevingsverordening, not here. Three areas
+    have no name in the source.
+concepts_hint:
+- protected-area
+- nl-pack
+abstract: >-
+  The Netherlands' former National Landscapes (Nationale Landschappen), which the provinces took over in 2012 and still
+  protect for their core qualities (kernkwaliteiten) in their own landscape policy. Development in one is tested
+  against the province's rules, so this is the national starting point for a landscape check, not the rule itself. A
+  compilation by the Interprovinciaal Overleg, published only as an INSPIRE download on PDOK; the atlas hosts a copy.
+  A record for Dutch site screening. Source coordinates ETRS89-LAEA (EPSG:3035), turned into WGS84 with PROJ's 1 m
+  transformation and simplified to about 5 m.

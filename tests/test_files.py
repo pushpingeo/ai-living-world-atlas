@@ -1,0 +1,79 @@
+"""atlas/files.py: joins from other tables in a GeoPackage (7 Dec, the BRO soil map), and the monthly refresh going
+past a spec that fails, keeping that spec's old copy."""
+import json
+
+import geopandas as gpd
+import pandas as pd
+import pyogrio
+import pytest
+import yaml
+from shapely.geometry import box
+
+from atlas import files
+
+
+def _gpkg(path):
+    areas = gpd.GeoDataFrame({"maparea_id": ["a1", "a2", "a3"]},
+                             geometry=[box(5, 52, 5.01, 52.01), box(5.02, 52, 5.03, 52.01), box(5.04, 52, 5.05, 52.01)],
+                             crs=4326)
+    pyogrio.write_dataframe(areas, path, layer="soilarea")
+    links = pd.DataFrame({"maparea_id": ["a1", "a2", "a2", "a3"], "soilunit_code": ["Vc", "Mn15A", "pVb", None],
+                          "soilunit_sequencenumber": [0, 0, 1, 0]})
+    pyogrio.write_dataframe(links, path, layer="soilarea_soilunit")
+    units = pd.DataFrame({"code": ["Vc", "Mn15A", "pVb"], "mainsoilclassification": ["Veengronden", "Zeekleigronden", "Veengronden"]})
+    pyogrio.write_dataframe(units, path, layer="soil_units")
+
+
+SPEC = {
+    "id": "t-soil", "title": "t", "publisher": "p", "licence": "CC BY 4.0", "abstract": "a", "source": "s.gpkg",
+    "layer": "soilarea",
+    "join": [
+        {"table": "soilarea_soilunit", "key": "maparea_id", "column": "soilunit_code", "into": "soil_code",
+         "where": {"soilunit_sequencenumber": 0}, "first": True},
+        {"table": "soil_units", "key": "soil_code", "other_key": "code", "column": "mainsoilclassification",
+         "into": "soil_class", "first": True},
+        {"table": "soilarea_soilunit", "key": "maparea_id", "column": "soilunit_code", "into": "other_codes",
+         "where": {"soilunit_sequencenumber": 1}},
+    ],
+    "columns": ["maparea_id", "soil_code", "soil_class", "other_codes"],
+}
+
+
+def test_gpkg_layer_and_chained_joins(tmp_path):
+    _gpkg(tmp_path / "s.gpkg")
+    feats, stats, _ = files.convert(SPEC, tmp_path)
+    props = {f["properties"]["maparea_id"]: f["properties"] for f in feats}
+    assert props["a1"] == {"maparea_id": "a1", "soil_code": "Vc", "soil_class": "Veengronden"}
+    assert props["a2"]["soil_code"] == "Mn15A" and props["a2"]["soil_class"] == "Zeekleigronden"
+    assert props["a2"]["other_codes"] == "pVb"
+    assert "soil_code" not in props["a3"]  # an area with no unit gets no value, not a guess
+    assert stats["rows"] == 3
+
+
+def test_keep_going_keeps_the_old_copy(tmp_path, monkeypatch):
+    monkeypatch.setattr(files, "ROOT", tmp_path)
+    (tmp_path / "vocab" / "seeds").mkdir(parents=True)
+    old = {"kind": "record", "id": "t-gone", "title": "old copy"}
+    (tmp_path / "vocab" / "seeds" / "files.yaml").write_text(yaml.safe_dump({"sources": [old]}))
+    src = tmp_path / "src"
+    src.mkdir()
+    _gpkg(src / "s.gpkg")
+    good, gone = tmp_path / "good.yaml", tmp_path / "gone.yaml"
+    good.write_text(yaml.safe_dump(SPEC))
+    gone.write_text(yaml.safe_dump({**SPEC, "id": "t-gone", "source": "moved.gpkg"}))
+    failed = tmp_path / "failed.txt"
+    files.main(["--source-dir", str(src), "--failed-file", str(failed), str(gone), str(good)])
+    assert failed.read_text().startswith(f"{gone} (conversion failed:")
+    recs = {r["id"]: r for r in yaml.safe_load((tmp_path / "vocab" / "seeds" / "files.yaml").read_text())["sources"]}
+    assert recs["t-gone"] == old  # untouched
+    assert recs["t-soil"]["endpoints"][0]["url"].endswith("t-soil/index.json")
+    assert json.loads((tmp_path / "files" / "t-soil" / "index.json").read_text())["count"] == 3
+
+
+def test_without_failed_file_a_failure_still_stops(tmp_path, monkeypatch):
+    monkeypatch.setattr(files, "ROOT", tmp_path)
+    (tmp_path / "vocab" / "seeds").mkdir(parents=True)
+    gone = tmp_path / "gone.yaml"
+    gone.write_text(yaml.safe_dump({**SPEC, "source": "moved.gpkg"}))
+    with pytest.raises(Exception):
+        files.main(["--source-dir", str(tmp_path), str(gone)])

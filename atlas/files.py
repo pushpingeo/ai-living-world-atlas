@@ -17,7 +17,9 @@ Spec keys: id, title, publisher, publisher_type, licence, citation, release, lan
   source_url    where the `files` workflow downloads the source from (publishers whose download is open, e.g. JNCC);
                 saved under the zip's name from `source`
   table         MS Access (.accdb) sources: the table to read (pure-Python access-parser, no ODBC)
-  join          list of joins from other tables in the same database, each {table, key, other_key (default: key), column,
+  layer         vector sources with several layers (a GeoPackage, a zipped pair of shapefiles): the layer to read
+  join          list of joins from other tables in the same database or GeoPackage, applied in order, each
+                {table, key, other_key (default: key), column,
                 into, where {col: value} (optional), first (one value) or else every distinct value joined with "; "}
   easting, northing, source_crs   projected coordinate columns (e.g. British National Grid, 27700), turned into WGS84
   columns       the fields to keep (personal fields are left out by not listing them)
@@ -113,8 +115,14 @@ def read_access(f, name: str, spec: dict) -> pd.DataFrame:
         f = tmp.name
     db = AccessParser(str(f))
     df = pd.DataFrame(db.parse_table(spec["table"]))
-    for j in spec.get("join") or []:
-        o = pd.DataFrame(db.parse_table(j["table"]))
+    return apply_joins(df, spec.get("join") or [], lambda name: pd.DataFrame(db.parse_table(name)))
+
+
+def apply_joins(df, joins: list, read_table):
+    """The spec's joins, in order (a later join may use a column an earlier one added). read_table(name) gives a
+    DataFrame for another table in the same source (an Access database or a GeoPackage)."""
+    for j in joins:
+        o = read_table(j["table"])
         for col, val in (j.get("where") or {}).items():
             o = o[o[col].astype(str) == str(val)]
         key = j.get("other_key", j["key"])
@@ -206,7 +214,10 @@ def vector_to_features(f, spec: dict, stats: dict) -> list:
     import geopandas as gpd
     from shapely.geometry import mapping
 
-    g = gpd.read_file(f)
+    g = gpd.read_file(f, layer=spec["layer"]) if spec.get("layer") else gpd.read_file(f)
+    if spec.get("join"):
+        import pyogrio
+        g = apply_joins(g, spec["join"], lambda name: pyogrio.read_dataframe(f, layer=name, read_geometry=False))
     if g.crs and g.crs.to_epsg() != 4326:
         g = g.to_crs(4326)
     tol = float(spec.get("simplify_deg", 0.0005))
@@ -322,17 +333,34 @@ def record(spec: dict, index: dict, feats: list) -> dict:
     }
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("specs", nargs="+")
     ap.add_argument("--source-dir", required=True)
-    args = ap.parse_args()
+    ap.add_argument("--failed-file", help="keep going past a spec that fails or converts to nothing: append "
+                    "'<spec> (<reason>)' here and leave its old tiles and record as they are (the monthly refresh)")
+    args = ap.parse_args(argv)
     seeds = ROOT / "vocab" / "seeds" / "files.yaml"
     doc = yaml.safe_load(seeds.read_text()) if seeds.exists() else {"defaults": {"publisher_type": "civil-society"}, "sources": []}
+
+    def failed(p, why):
+        if not args.failed_file:
+            return False
+        print(f"::error::{p}: {why}; its old copy stays")
+        with open(args.failed_file, "a") as fh:
+            fh.write(f"{p} ({why})\n")
+        return True
+
     for p in args.specs:
         spec = yaml.safe_load(Path(p).read_text())
-        feats, stats, about = convert(spec, Path(args.source_dir))
+        try:
+            feats, stats, about = convert(spec, Path(args.source_dir))
+        except Exception as e:  # a moved file that now answers with a web page, a changed layout
+            if failed(p, f"conversion failed: {type(e).__name__}: {str(e)[:200]}"):
+                continue
+            raise
         if not feats:
+            failed(p, "no features")
             print(f"{spec['id']}: no features, skipped")
             continue
         index = write_tiles(spec, feats, stats)

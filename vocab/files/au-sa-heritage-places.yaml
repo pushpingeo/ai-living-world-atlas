@@ -1,0 +1,49 @@
+# Written 7 Dec 2026 (Rob's yes, via Tobler's docs/atlas-requests.md, 7 Dec ~13:05). South Australia's heritage places
+# (State, Local and Contributory): LocationSA's service refused GitHub's runners (30 Nov), and data.sa.gov.au lists only
+# downloads, so the atlas hosts a copy. The shapefile zip (updated 28 June 2026) is used, not the GeoJSON zip (2023).
+# Points and polygons in it cover the same 22,278 places; the polygons (parcels or building footprints) are hosted.
+# Licence read 7 Dec 2026: data.sa.gov.au's package "sa-heritage-places" says CC BY 4.0; the zip's License.txt (2015)
+# says CC BY 3.0 AU. Both allow commercial use with attribution. Left out: street number and name, unit, parcel and
+# valuation numbers, council and interim references (most places are private houses). Coordinates: GDA2020, treated
+# as WGS84 by PROJ ("GDA2020 to WGS 84 (2)", stated accuracy 3 m). Refreshed monthly.
+id: au-sa-heritage-places
+title: Heritage places, South Australia (State, Local and Contributory)
+publisher: Government of South Australia, Department for Housing and Urban Development
+publisher_type: regional-gov
+country: AU
+licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU)
+landing_page: https://data.sa.gov.au/data/dataset/sa-heritage-places
+source: SAHeritagePlaces_shp.zip!SAHeritagePlacesPoly_GDA2020.shp
+source_url: https://www.dptiapps.com.au/dataportal/SAHeritagePlaces_shp.zip
+attribution: SA Heritage Places, Government of South Australia (Department for Housing and Urban Development). CC BY 4.0.
+citation: SA Heritage Places, Department for Housing and Urban Development, Government of South Australia (data.sa.gov.au)
+release: monthly download (source file of 28 June 2026 at the first copy)
+columns: [heritagenr, details, heritage_1, heritage_3, shrstatusc, shrstatusd, as2482desc, suburb, lgadesc, devplandes, extentofli, significan, accuracyde, polygont_1]
+simplify_deg: 0.00001
+tile_deg: 0.1
+data_date: download
+endpoint_info:
+  name_field: details
+  code_field: heritagenr
+  class_field: heritage_1
+  date_field: shrstatusd
+  nation: Australia
+  completeness: complete
+  completeness_note: >-
+    every heritage place in South Australia's register: State Heritage Places (heritage_1 "State"), Local Heritage
+    Places ("Local") and Contributory items in historic area overlays ("Contributory", not listed one by one). A place
+    with two classes gives the second in heritage_3. Outlines are land parcels or building footprints (polygont_1);
+    accuracyde gives the location confidence. State Heritage Areas are a separate dataset, not in this one.
+  terms: >-
+    Street addresses, parcel and valuation numbers are left out of the atlas copy, because most places are private
+    houses; suburb and council are kept.
+concepts_hint:
+- heritage-site
+- au-pack
+abstract: >-
+  South Australia's heritage places: State Heritage Places entered in the South Australian Heritage Register, Local
+  Heritage Places listed in council planning rules, and Contributory items within historic areas. Each outline is the
+  land parcel or building footprint the listing applies to, with its heritage number, a short description, class,
+  register status and date, building type, suburb, council and, for some, the extent of listing and statement of
+  significance. Development affecting a State or Local Heritage Place needs heritage assessment. LocationSA's service
+  doesn't answer cloud machines, so the atlas hosts the state's download. GDA2020, treated as WGS84 (within 3 m).

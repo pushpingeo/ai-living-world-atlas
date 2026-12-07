@@ -39,12 +39,16 @@ jobs:
           # Spatial Hub API key (Rob's account), filled into a source_url that says ${SCOT_DATA_HUB}. Only for downloads;
           # never echo the filled-in URL (GitHub masks the key itself, but keep it out of files and logs regardless).
           SCOT_DATA_HUB: ${{ secrets.SCOT_DATA_HUB }}
+        # One spec failing (a publisher moved its file, a server down, a file that won't convert) skips that spec only:
+        # its old tiles and record stay, the others refresh, and the last step fails the run with the list (7 Dec).
         run: |
           set -euo pipefail
           mkdir -p /tmp/src
+          : > /tmp/failed.txt
+          ok=""
           for spec in $SPECS; do
             url=$(python3 -c "import yaml,sys; print(yaml.safe_load(open('$spec')).get('source_url') or '')")
-            [ -z "$url" ] && { echo "::error::$spec has no source_url"; exit 1; }
+            [ -z "$url" ] && { echo "::error::$spec has no source_url"; echo "$spec (no source_url)" >> /tmp/failed.txt; continue; }
             # ${NAME} in a source_url is filled from these secrets only; a missing one stops the run
             url=$(URL="$url" python3 -c 'import os, re, sys
           u = os.environ["URL"]
@@ -55,15 +59,25 @@ jobs:
           print(re.sub(r"\$\{(SCOT_DATA_HUB)\}", fill, u))')
             # saved under the file name the spec's source expects (the zip's name, before any "!member")
             name=$(python3 -c "import yaml; print(yaml.safe_load(open('$spec'))['source'].split('!')[0])")
-            curl -sSfL -m 600 -A "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)" -o "/tmp/src/$name" "$url"
+            if curl -sSfL -m 600 -A "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)" -o "/tmp/src/$name" "$url"; then
+              ok="$ok $spec"
+            else
+              echo "::error::$spec: download failed (curl exit $?); its old copy stays"
+              echo "$spec (download failed)" >> /tmp/failed.txt
+              rm -f "/tmp/src/$name"
+            fi
             ls -la /tmp/src
           done
+          SPECS=$ok
+          echo "SPECS=$ok" >> "$GITHUB_ENV"
+          [ -z "$ok" ] && { echo "nothing downloaded"; exit 0; }
           # field names in each GeoJSON source (names only, never values), so a new spec's kept columns can be chosen
           # before anything personal is published
           for f in /tmp/src/*.geojson; do [ -e "$f" ] && python3 -c "import json,sys; d=json.load(open(sys.argv[1])); fs=d.get('features') or [{}]; print('source fields', sys.argv[1].split('/')[-1], len(fs), sorted((fs[0].get('properties') or {}).keys()))" "$f" || true; done
-          python -m atlas.files --source-dir /tmp/src $SPECS | tee /tmp/files.log
+          python -m atlas.files --source-dir /tmp/src --failed-file /tmp/failed.txt $SPECS | tee /tmp/files.log
           # what the converted features look like (fields for the record's notes)
           for spec in $SPECS; do
+            grep -q "^$spec " /tmp/failed.txt && continue
             id=$(python3 -c "import yaml; print(yaml.safe_load(open('$spec'))['id'])")
             python3 - "$id" <<'PY'
           import gzip, json, sys, collections
@@ -112,3 +126,12 @@ jobs:
           run_and_wait spike.yml -f 'inputs[run_file]=runs/spike-files.env'
           run_and_wait pages.yml
           run_and_wait deploy-mcp.yml
+      - name: Fail if any spec was skipped
+        # Last, so everything that did refresh is published first; the failure is what emails Rob. The nightly watch
+        # rule (atlas/watch.py, 38 days) catches a copy that keeps failing even if this email is missed.
+        if: always()
+        run: |
+          if [ -s /tmp/failed.txt ]; then
+            echo "::error::skipped, old copies kept: $(tr '\n' ';' < /tmp/failed.txt)"
+            exit 1
+          fi

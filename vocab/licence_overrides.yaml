@@ -1678,6 +1678,38 @@ rules:
     attribution: "National Pollutant Inventory, Australian Government Department of Climate Change, Energy, the Environment and Water"
     terms: "The business name, ABN, street address and website are left out of the atlas copy (some facilities are family businesses or farms)."
     source: data.gov.au package npi, licence field, read 25 Nov 2026 (probe round 45)
+  # Four download-only sources hosted on 7 Dec 2026 (Rob's yes, Tobler's request of 7 Dec ~13:05). Each publisher
+  # states two things; the stricter reading is recorded and both are quoted. All four allow commercial use.
+  - host: pushpingeo.github.io
+    url: /data/f/nl-nnn-national/
+    licence: Creative Commons Attribution 4.0 (PDOK atom feed; the Nationaal Georegister record also states Public Domain Mark)
+    open: true
+    attribution: Natuurnetwerk Nederland, provincies (Interprovinciaal Overleg), via PDOK. CC BY 4.0.
+    source: service.pdok.nl/provincies/natuurnetwerk-nederland/atom (rights CC BY 4.0) and NGR record
+      c7d8d77b-8c47-4309-8c58-9b12b086407f (Public Domain Mark; naamsvermelding 4.0), read 7 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/nl-provincial-landscape-policy/
+    licence: Public Domain Mark 1.0 (PDOK atom feed and Nationaal Georegister record), which also names attribution (CC BY 4.0); recorded as CC BY 4.0
+    open: true
+    attribution: Provinciaal Landschapsbeleid (voorheen Nationale Landschappen), provincies (Interprovinciaal Overleg), via PDOK.
+    source: service.pdok.nl/provincies/provinciaal-landschapsbeleid/atom (rights Public Domain Mark 1.0) and NGR record
+      60a2a7c2-d5b3-4ad5-b562-c448695357fb (Public Domain Mark; naamsvermelding 4.0), read 7 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/nl-bro-soil-map/
+    licence: Creative Commons Attribution 4.0 (Nationaal Georegister dataset record; the PDOK atom feed says CC0)
+    open: true
+    attribution: Wageningen Environmental Research (2025). Bodemkaart van Nederland. https://www.pdok.nl/
+    terms: The publisher asks for this citation with the date consulted ("geraadpleegd op"); the record's data_date is that date.
+    source: NGR record ed960299-a147-4c1a-bc57-41ff83a2264f (CC BY 4.0, "Naamsvermelding verplicht") and
+      service.pdok.nl/tno/bro-bodemkaart/atom (rights CC0 1.0), read 7 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/au-sa-heritage-places/
+    licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU)
+    open: true
+    attribution: SA Heritage Places, Government of South Australia (Department for Housing and Urban Development). CC BY 4.0.
+    terms: Street addresses, parcel and valuation numbers are left out of the atlas copy (most places are private houses).
+    source: data.sa.gov.au package sa-heritage-places (license_id CC BY 4.0) and License.txt in SAHeritagePlaces_shp.zip
+      (CC BY 3.0 AU), read 7 Dec 2026
   # Screening zones (vocab/seeds/screening-zones.yaml), Tobler's requests of 26 Nov 2026.
   - host: www.hse.gov.uk
     layers: '^uk-hse-consultation-zones:'

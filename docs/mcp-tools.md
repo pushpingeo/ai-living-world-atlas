@@ -97,6 +97,26 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (7 Dec, **four download-only sources hosted**: Tobler's request of 7 Dec ~13:05, Rob's yes) Additive; nothing
+  existing changes. Hosted files like the Spatial Hub layers: `fetch_features` reads the tiles near the area, `where`
+  isn't supported (use `text`), and `source.converted` plus `details.data_date` give the day the copy was taken.
+  Refreshed monthly on the 3rd. **If a publisher's file moves or won't convert, that copy is skipped and kept as it
+  was** (its `data_date` stops moving), the others still refresh, and Rob gets an email; after 38 days the nightly
+  watch alerts too. Licences read from each publisher on 7 Dec: all four allow commercial use, but each states two
+  things, so the stricter reading is recorded and both are quoted in `licence`.
+
+  | Record (slug) | Features | Licence recorded | Name / code / class fields | Notes |
+  |---|---|---|---|---|
+  | `nl-nnn-national` | 46,967 parcels | CC BY 4.0 (feed); register says Public Domain Mark | — / `localId` / `text` | for `bio.national-sites`. A network, not named sites: no name or province field. `text` is the province's own label ("bestaande natuur", "Gelders natuurnetwerk"); half have none |
+  | `nl-bro-soil-map` | 48,025 areas | CC BY 4.0 with citation (register); feed says CC0 | `soil_name` / `soil_code` / `soil_class` | for `ground.peat`: `soil_class` "Veengronden" (peat) or "Moerige gronden" (thin peat). Main unit only; `other_soil_codes` lists a second. `legend_url` opens the unit. 1:50,000, mapped 1960s-1995 in part: peat may have shrunk since |
+  | `nl-provincial-landscape-policy` | 35 areas | Public Domain Mark with attribution named; recorded as CC BY 4.0 | `text` / `localId` / — | for `landscape.national-landscapes`. The former Nationale Landschappen, now provincial policy: rules are in each province's omgevingsverordening. Three areas unnamed |
+  | `au-sa-heritage-places` | 23,229 outlines (22,278 places) | CC BY 4.0 (data.sa.gov.au); file says CC BY 3.0 AU | `details` / `heritagenr` / `heritage_1` | State, Local and Contributory places (Contributory items sit in historic areas and aren't listed one by one). Outlines are parcels or building footprints. No street address (most are houses). State Heritage Areas aren't in it |
+
+  Record ids follow once the records are published (filled in below when live). Tiles are 0.25° (NL) and 0.1° (SA); the
+  40-tile cap is only reached past about 60 km. The limit that matters is features: central Adelaide has about 6,000
+  places in one 0.1° cell, NNN up to 3,500 parcels per cell, so a wide box comes back with `may_be_more` and the
+  features returned are not the nearest ones. Ask for a near-site box first, then widen. Coordinates: from RD New and ETRS89-LAEA with PROJ's 1 m
+  transformations, GDA2020 treated as WGS84 (within 3 m), all simplified to about 5 m (SA about 1 m).
 - (5 Dec, 19:49, **OSM copy, Australia: spec version 2 published**, release `2026-12-05`; Rob's go 5 Dec) Manifest
   `osm/au.json` now says `spec_version: 2`. 11 of 14 extracts are built on v2 (seven groups, `minor-roads` included).
   **ACT, New South Wales and Victoria are carried** from `2026-11-30` (spec v1: six groups, no `minor-roads`, no masts,

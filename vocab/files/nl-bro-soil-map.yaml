@@ -1,0 +1,55 @@
+# Written 7 Dec 2026 (Rob's yes, via Tobler's docs/atlas-requests.md, 7 Dec ~13:05). The national BRO soil map
+# 1:50,000 (Bodemkaart, SGM) by Wageningen Environmental Research: PDOK serves it only as a download (GeoPackage,
+# EPSG:28992, about 150 MB), so the atlas hosts a copy of its soil areas joined to their main soil unit. Licence read 7 Dec
+# 2026: the PDOK atom feed says CC0; the Nationaal Georegister dataset record (ed960299-…) says CC BY 4.0 with required
+# attribution "Wageningen Environmental Research (2025). Bodemkaart van Nederland." Both allow commercial use; the
+# stricter reading (CC BY 4.0, with that attribution) is recorded. Coordinates: RD New to WGS84 by PROJ's "Amersfoort
+# to WGS 84 (4)", stated accuracy 1 m (no RDNAPTRANS grid; far inside the map's 1:50,000 scale). Refreshed monthly
+# (BRO publishes a new version about once a year).
+id: nl-bro-soil-map
+title: Soil map of the Netherlands 1:50,000 (BRO Bodemkaart), national (Wageningen Environmental Research, via PDOK)
+publisher: Wageningen Environmental Research, for the Basisregistratie Ondergrond (BRO)
+publisher_type: research
+country: NL
+licence: Creative Commons Attribution 4.0 (Nationaal Georegister dataset record; the PDOK atom feed says CC0)
+landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/ed960299-a147-4c1a-bc57-41ff83a2264f
+source: BRO_DownloadBodemkaart.gpkg
+source_url: https://service.pdok.nl/tno/bro-bodemkaart/atom/downloads/BRO_DownloadBodemkaart.gpkg
+layer: soilarea
+# Each soil area's main soil unit (sequence 0; about 4% of areas also list a second or third unit, joined below),
+# then the unit's name, main class and legend link from soil_units.
+join:
+- {table: soilarea_soilunit, key: maparea_id, column: soilunit_code, into: soil_code, where: {soilunit_sequencenumber: 0}, first: true}
+- {table: soil_units, key: soil_code, other_key: code, column: soilclassification, into: soil_name, first: true}
+- {table: soil_units, key: soil_code, other_key: code, column: mainsoilclassification, into: soil_class, first: true}
+- {table: soil_units, key: soil_code, other_key: code, column: url, into: legend_url, first: true}
+- {table: soilarea_soilunit, key: maparea_id, column: soilunit_code, into: other_soil_codes, where: {soilunit_sequencenumber: 1}}
+columns: [maparea_id, soil_code, soil_name, soil_class, legend_url, other_soil_codes, soilslope, maparea_collection]
+attribution: Wageningen Environmental Research (2025). Bodemkaart van Nederland. https://www.pdok.nl/
+citation: Wageningen Environmental Research (2025). Bodemkaart van Nederland (BRO Bodemkaart, SGM), via PDOK
+release: monthly download (BRO version V2025-1 at the first copy)
+simplify_deg: 0.00005
+tile_deg: 0.25
+data_date: download
+endpoint_info:
+  name_field: soil_name
+  code_field: soil_code
+  class_field: soil_class
+  link_field: legend_url
+  nation: Netherlands
+  completeness: complete
+  completeness_note: >-
+    the whole country at 1:50,000, mapped between the 1960s and 1995 and partly updated since (maparea_collection says
+    how each area was mapped). Built-up areas, water and dug or raised ground are mostly not classified. Peat:
+    soil_class "Veengronden" (peat soils) and "Moerige gronden" (soils with a thin peat layer); peat has shrunk since
+    mapping, so a mapped peat area may now be thinner or gone. A 1:50,000 map: read it at the scale of a field, not a plot.
+concepts_hint:
+- soil
+- nl-pack
+abstract: >-
+  The national soil map of the Netherlands at 1:50,000 from the Basisregistratie Ondergrond, made by Wageningen
+  Environmental Research. Each area gives its main soil unit (soil_code, e.g. "Vc" or "pVb"), the unit's name and its
+  main class (soil_class: peat soils, sea clay, river clay, podzols and so on), with a link to the official legend;
+  other_soil_codes lists a second unit where an area has one. The national answer for peat soils and for ground
+  conditions at screening level. Published only as a download on PDOK; the atlas hosts a copy. Source coordinates RD
+  New (EPSG:28992), turned into WGS84 with PROJ's 1 m transformation and simplified to about 5 m.

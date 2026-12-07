@@ -1,0 +1,44 @@
+# Written 7 Dec 2026 (Rob's yes, via Tobler's docs/atlas-requests.md, 7 Dec ~13:05). The national Natuurnetwerk
+# Nederland as the twelve provinces publish it through the Interprovinciaal Overleg: PDOK serves it only as an INSPIRE
+# download (GML, EPSG:3035, about 190 MB), so the atlas hosts a copy. Licence read 7 Dec 2026: the PDOK atom feed says
+# CC BY 4.0; the dataset record in the Nationaal Georegister (c7d8d77b-…) says Public Domain Mark and also names
+# "naamsvermelding 4.0". Both allow commercial use; the stricter reading (CC BY 4.0, with attribution) is recorded.
+# Coordinates: ETRS89-LAEA to WGS84 by PROJ's "ETRS89 to WGS 84 (1)", stated accuracy 1 m. Refreshed monthly.
+id: nl-nnn-national
+title: Natuurnetwerk Nederland (NNN), national, from the provinces (Interprovinciaal Overleg, via PDOK)
+publisher: Interprovinciaal Overleg (IPO), for the twelve provinces
+publisher_type: regional-gov
+country: NL
+licence: Creative Commons Attribution 4.0 (PDOK atom feed; the Nationaal Georegister record also states Public Domain Mark)
+landing_page: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/c7d8d77b-8c47-4309-8c58-9b12b086407f
+source: inspire-pv-ps.nlps-nnn.gml
+source_url: https://service.pdok.nl/provincies/natuurnetwerk-nederland/atom/downloads/inspire-pv-ps.nlps-nnn.gml
+attribution: Natuurnetwerk Nederland, provincies (Interprovinciaal Overleg), via PDOK. CC BY 4.0.
+citation: Natuurnetwerk Nederland - Provincies (INSPIRE geharmoniseerd), Interprovinciaal Overleg, PDOK
+release: monthly download (PDOK feed updated 19 October 2026 at the first copy)
+columns: [localId, text, legalFoundationDate]
+simplify_deg: 0.00005
+tile_deg: 0.25
+data_date: download
+endpoint_info:
+  code_field: localId
+  class_field: text
+  date_field: legalFoundationDate
+  nation: Netherlands
+  completeness: complete
+  completeness_note: >-
+    all twelve provinces' parts of the NNN in one national layer, as harmonised for INSPIRE. The class (text) is each
+    province's own label, such as "bestaande natuur" or "Gelders natuurnetwerk"; about half the parcels have none.
+    There is no name or province field: it is a network of parcels, not named sites. The provinces' own layers can be
+    newer between PDOK updates.
+concepts_hint:
+- protected-area
+- habitat
+- nl-pack
+abstract: >-
+  The Natuurnetwerk Nederland (formerly the Ecologische Hoofdstructuur): the national network of existing and new nature
+  areas that each province designates and protects in its environmental regulation (omgevingsverordening). Development
+  in or next to it is tested against the province's rules for its "wezenlijke kenmerken en waarden". This is the
+  provinces' national compilation, published by the Interprovinciaal Overleg as an INSPIRE protected-sites download on
+  PDOK; the atlas hosts a copy because there is no national query service. A record for Dutch site screening. Source
+  coordinates ETRS89-LAEA (EPSG:3035), turned into WGS84 with PROJ's 1 m transformation and simplified to about 5 m.
