@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (5 Dec 2026)
+# AI Living World Atlas: handover (7 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -41,7 +41,8 @@ through a key-protected MCP server, and a product in its own right. It now has t
 2. **Curated records**: 277 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
    US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
-3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers) the atlas serves itself.
+3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
+   policy, SA heritage places) the atlas serves itself.
 
 ## Where things live
 
@@ -66,7 +67,13 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (5 Dec, 19:30)
+## Current state (7 Dec, 14:30)
+
+- **7 Dec: four download-only sources hosted and live** (Tobler's request, Rob's yes): NNN `fc9f45c1e7d37e4e`, BRO soil
+  map `1974a617115df3b0`, Provinciaal Landschapsbeleid `69aaa1a9a875ff64`, SA heritage places `d2a9190e12581225`.
+  Reply: `docs/hosted-copies-reply-2026-12-07.md`. Monthly; a file that fails now skips only itself (files.yml).
+- **The OSM one-a-day publishes slipped:** UK (due 6 Dec) hasn't run, so NL's Noord-Brabant, AU's three and the US six
+  states each move back. Rob's go of 5 Dec still stands. Start with UK.
 
 - **The live MCP is current again.** Rob replaced the Cloudflare token; deploy-mcp green at 15:13 (curated run 5 and the
   193 retirements live). mcp-check green 18:39. NOAA critical habitat answers from its new layer (38 features near
@@ -94,8 +101,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| 9 Dec | US OSM publish, six states (dry build 5 Dec clean); then add `"us"` to Tobler's `osmSnapshotMarkets` via the Tobler chat |
-| 6 Dec | UK OSM publish (spec v2), then 7 Dec NL again (Noord-Brabant), 8 Dec AU again (ACT, NSW, Victoria). One a day, Rob's go 5 Dec; reset the run file after each |
+| Next chat (overdue) | UK OSM publish (spec v2; was due 6 Dec), then NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
 | ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
@@ -103,7 +109,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
-| 3 Jan | Monthly files refresh: 22 files converted, counts near today's, no new personal fields in the "source fields" lines |
+| 3 Jan | Monthly files refresh: 26 files converted (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
 ## The queue
@@ -119,7 +125,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
    - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec. **Left:** UK, then NL again for Noord-Brabant, then AU again
      for ACT, NSW and Victoria, one a day (Rob's go 5 Dec); note each in mcp-tools.md.
-   - (ii) Four small files: NNN, BRO soil, provincial landscape policy, SA heritage (files route, monthly).
+   - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
    - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
      `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` members out of the zips by range (stored uncompressed; `atlas/peek.py` has
      the reader) to `atlas-data/coverage/2024/`; one values record, `sample.method: cog`. Ask the authors for the GSMA
@@ -141,7 +147,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    `info.cql`: box inside the CQL filter, for Victoria's GeoServer), then `au-flood.yaml` (NSW, QLD, VIC x2, TAS
    values, ACT), curated run, tag, publish, fetch_features in each capital. **Curated tier upkeep:** the three EEA
    records once the EEA answers; repoint CDDA to the current release (v23 Aug 2025, or July 2026 if out), probed first.
-   AU gaps left after flood: SA heritage (in 2(ii)), NT/ACT heritage, QLD/SA bushfire, national TECs.
+   AU gaps left after flood: NT/ACT heritage, QLD/SA bushfire, national TECs.
 5b. **US packs** (Rob's go 5 Dec 22:11): a federal pack, about 15 records: PAD-US, NWI wetlands, USFWS critical habitat
    (onshore), National Register of Historic Places, Census AIANNH tribal areas, NPS boundaries, USFS wildfire hazard
    potential, NLCD land cover, 3DEP elevation, power lines (HIFLD archive on Source Cooperative, CC BY 4.0, or OSM). Then
@@ -171,7 +177,9 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 Worker; why EMODnet gets 36 calls a screen. Also the two LLA `mcp-ask` lines (`claude/eskdalemuir-lla-handback-2026-12-02.md`).
 Take them into the queue when Rob passes them on.
 
-**Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends; the runners warn on every job).
+**Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends; the runners warn on every job). GEM
+bioenergy has 9 "NaT" dates; they go at its next manual refresh. deploy-mcp's `cancel-in-progress` can cancel a
+deploy that has already finished (7 Dec 13:51; decisions.md): check its steps before rerunning.
 
 ## Rob's calls (open)
 

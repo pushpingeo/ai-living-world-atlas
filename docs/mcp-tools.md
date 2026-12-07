@@ -107,12 +107,14 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
 
   | Record (slug) | Features | Licence recorded | Name / code / class fields | Notes |
   |---|---|---|---|---|
-  | `nl-nnn-national` | 46,967 parcels | CC BY 4.0 (feed); register says Public Domain Mark | — / `localId` / `text` | for `bio.national-sites`. A network, not named sites: no name or province field. `text` is the province's own label ("bestaande natuur", "Gelders natuurnetwerk"); half have none |
-  | `nl-bro-soil-map` | 48,025 areas | CC BY 4.0 with citation (register); feed says CC0 | `soil_name` / `soil_code` / `soil_class` | for `ground.peat`: `soil_class` "Veengronden" (peat) or "Moerige gronden" (thin peat). Main unit only; `other_soil_codes` lists a second. `legend_url` opens the unit. 1:50,000, mapped 1960s-1995 in part: peat may have shrunk since |
-  | `nl-provincial-landscape-policy` | 35 areas | Public Domain Mark with attribution named; recorded as CC BY 4.0 | `text` / `localId` / — | for `landscape.national-landscapes`. The former Nationale Landschappen, now provincial policy: rules are in each province's omgevingsverordening. Three areas unnamed |
-  | `au-sa-heritage-places` | 23,229 outlines (22,278 places) | CC BY 4.0 (data.sa.gov.au); file says CC BY 3.0 AU | `details` / `heritagenr` / `heritage_1` | State, Local and Contributory places (Contributory items sit in historic areas and aren't listed one by one). Outlines are parcels or building footprints. No street address (most are houses). State Heritage Areas aren't in it |
+  | `nl-nnn-national` `fc9f45c1e7d37e4e` | 46,967 parcels | CC BY 4.0 (feed); register says Public Domain Mark | — / `localId` / `text` | for `bio.national-sites`. A network, not named sites: no name or province field. `text` is the province's own label ("bestaande natuur", "Gelders natuurnetwerk"); half have none |
+  | `nl-bro-soil-map` `1974a617115df3b0` | 48,025 areas | CC BY 4.0 with citation (register); feed says CC0 | `soil_name` / `soil_code` / `soil_class` | for `ground.peat`: `soil_class` "Veengronden" (peat) or "Moerige gronden" (thin peat). Main unit only; `other_soil_codes` lists a second. `legend_url` opens the unit. 1:50,000, mapped 1960s-1995 in part: peat may have shrunk since |
+  | `nl-provincial-landscape-policy` `69aaa1a9a875ff64` | 35 areas | Public Domain Mark with attribution named; recorded as CC BY 4.0 | `text` / `localId` / — | for `landscape.national-landscapes`. The former Nationale Landschappen, now provincial policy: rules are in each province's omgevingsverordening. Three areas unnamed |
+  | `au-sa-heritage-places` `d2a9190e12581225` | 23,229 outlines (22,278 places) | CC BY 4.0 (data.sa.gov.au); file says CC BY 3.0 AU | `details` / `heritagenr` / `heritage_1` | State, Local and Contributory places (Contributory items sit in historic areas and aren't listed one by one). Outlines are parcels or building footprints. No street address (most are houses). State Heritage Areas aren't in it |
 
-  Record ids follow once the records are published (filled in below when live). Tiles are 0.25° (NL) and 0.1° (SA); the
+  **Ids (live 7 Dec 13:51):** NNN `fc9f45c1e7d37e4e`, BRO soil map `1974a617115df3b0`, landscape policy
+  `69aaa1a9a875ff64`, SA heritage places `d2a9190e12581225`. Reply with details: `docs/hosted-copies-reply-2026-12-07.md`.
+  Tiles are 0.25° (NL) and 0.1° (SA); the
   40-tile cap is only reached past about 60 km. The limit that matters is features: central Adelaide has about 6,000
   places in one 0.1° cell, NNN up to 3,500 parcels per cell, so a wide box comes back with `may_be_more` and the
   features returned are not the nearest ones. Ask for a near-site box first, then widen. Coordinates: from RD New and ETRS89-LAEA with PROJ's 1 m

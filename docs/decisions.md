@@ -1921,3 +1921,23 @@ Rob answered the open calls (18:29).
   GeoParquet 6.2 GB = **19.7 GB**, above the 13-15 GB estimate because spec v2's `minor-roads` adds 4.6 GB (buildings
   12.1 GB). Two releases kept: ~39 GB, about **$0.60 a month** on R2. Ready to publish in the one-a-day order (after
   AU's rerun, 8 Dec), Rob's go of 22:11 covering it.
+
+## 7 Dec 2026
+
+- **Four download-only sources hosted (Tobler's request of 7 Dec ~13:05, Rob's yes).** National NNN `fc9f45c1e7d37e4e`
+  (PDOK INSPIRE GML, 46,967 parcels), BRO soil map `1974a617115df3b0` (PDOK GeoPackage, 48,025 soil areas joined to
+  their main unit), Provinciaal Landschapsbeleid `69aaa1a9a875ff64` (35 areas), SA Heritage Places `d2a9190e12581225`
+  (polygons only: the points cover the same 22,278 places; shapefile zip of 28 Jun 2026, as the GeoJSON zip dates from
+  2023). Licences read from each publisher: all open for commercial use, but each states two things (feed versus
+  register), so the stricter is recorded and both quoted. NNN and landscape policy differ from the 30 Nov pack reply.
+  SA drops street address, parcel and valuation numbers (most places are houses). About 25 MB of tiles on Pages, so no
+  cost. Monthly refresh. Reply: `docs/hosted-copies-reply-2026-12-07.md`.
+- **files.py:** `layer` and GeoPackage joins (the existing Access join logic, now `apply_joins`). `--failed-file`: a
+  spec that fails to download or convert is skipped and keeps its old copy; files.yml publishes the rest and fails at
+  the end, so Rob gets an email. Before, one moved file stopped every hosted file's monthly refresh. Missing dates were
+  written as the text "NaT"; now they're left out (rerun for the three new specs with dates and Scotland's TPO layers;
+  GEM bioenergy at its next manual refresh). Tests: `tests/test_files.py` (first tests for files.py).
+- **Watch-out: deploy-mcp's `cancel-in-progress`.** At 13:51 a workflow_run deploy, chained from the 13:50 scheduled
+  sweep (cancelled, then pages and deploy skipped), cancelled the files run's own deploy just after every step had
+  passed. The Worker and D1 had loaded (the mcp-ask check at 13:52 answered), but the files run went red. If it
+  happens again, look at the deploy's steps before rerunning anything.
