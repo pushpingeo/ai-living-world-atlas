@@ -1,7 +1,6 @@
-# 7 Dec: the four hosted copies, live (Tobler's request of 7 Dec ~13:05)
-{"label": "fc9f45c1e7d37e4e NNN Veluwe near Otterlo", "tool": "fetch_features", "args": {"id": "fc9f45c1e7d37e4e", "lon": 5.77, "lat": 52.10, "radius_km": 2, "limit": 2}}
-{"label": "1974a617115df3b0 BRO Hoeksche Waard (expect sea clay Mn15A)", "tool": "fetch_features", "args": {"id": "1974a617115df3b0", "lon": 4.36, "lat": 51.76, "radius_km": 0.3, "limit": 2, "include_geometry": false}}
-{"label": "1974a617115df3b0 BRO peat near Nieuwkoop", "tool": "fetch_features", "args": {"id": "1974a617115df3b0", "lon": 4.78, "lat": 52.15, "radius_km": 2, "limit": 2, "text": "Veengronden", "include_geometry": false}}
-{"label": "69aaa1a9a875ff64 landscape policy Hoeksche Waard", "tool": "fetch_features", "args": {"id": "69aaa1a9a875ff64", "lon": 4.45, "lat": 51.77, "radius_km": 3, "limit": 3, "include_geometry": false}}
-{"label": "d2a9190e12581225 SA heritage Adelaide Town Hall", "tool": "fetch_features", "args": {"id": "d2a9190e12581225", "lon": 138.6007, "lat": -34.9235, "radius_km": 0.2, "limit": 3, "include_geometry": false}}
-{"label": "1974a617115df3b0 get_dataset", "tool": "get_dataset", "args": {"id": "1974a617115df3b0"}}
+# 7 Dec, after tagging: the new records found by concept, and missing dates left out (no "NaT")
+{"label": "find soil near Nieuwkoop", "tool": "find_datasets", "args": {"lon": 4.78, "lat": 52.15, "radius_km": 5, "concept": "soil", "limit": 5}}
+{"label": "find protected areas near Otterlo (text natuurnetwerk)", "tool": "find_datasets", "args": {"lon": 5.77, "lat": 52.10, "radius_km": 5, "text": "Natuurnetwerk", "limit": 5}}
+{"label": "find heritage near Adelaide", "tool": "find_datasets", "args": {"lon": 138.6, "lat": -34.92, "radius_km": 5, "concept": "heritage-site", "limit": 6}}
+{"label": "SA heritage dates (Local places have none)", "tool": "fetch_features", "args": {"id": "d2a9190e12581225", "lon": 138.6007, "lat": -34.9235, "radius_km": 0.2, "limit": 3, "include_geometry": false}}
+{"label": "landscape policy, no NaT", "tool": "fetch_features", "args": {"id": "69aaa1a9a875ff64", "lon": 4.45, "lat": 51.77, "radius_km": 3, "limit": 1, "include_geometry": false}}
