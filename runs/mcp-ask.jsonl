@@ -1,32 +1,7 @@
-# 5 Dec 22:00: field names of the NL curated records, for Tobler's NL check sources (Rob, 21:37).
-{"label": "9727d665d1fefb83 haring", "tool": "fetch_features", "args": {"id": "9727d665d1fefb83", "lon": 4.33, "lat": 51.75, "radius_km": 10, "limit": 2}}
-{"label": "2edf9cd303464f05 haring", "tool": "fetch_features", "args": {"id": "2edf9cd303464f05", "lon": 4.33, "lat": 51.75, "radius_km": 10, "limit": 2}}
-{"label": "4c505f40f1311973 zh", "tool": "fetch_features", "args": {"id": "4c505f40f1311973", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "100577f938cfc1b0 zh", "tool": "fetch_features", "args": {"id": "100577f938cfc1b0", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "9772d2ee6febccbe zh", "tool": "fetch_features", "args": {"id": "9772d2ee6febccbe", "lon": 4.6, "lat": 52.0, "radius_km": 10, "limit": 2}}
-{"label": "c9be2e5c9091c9cc rott", "tool": "fetch_features", "args": {"id": "c9be2e5c9091c9cc", "lon": 4.45, "lat": 51.92, "radius_km": 3, "limit": 2}}
-{"label": "edb54a87113dd2bb rott", "tool": "fetch_features", "args": {"id": "edb54a87113dd2bb", "lon": 4.45, "lat": 51.92, "radius_km": 3, "limit": 2}}
-{"label": "eaa82aacf611ec76 rott", "tool": "fetch_features", "args": {"id": "eaa82aacf611ec76", "lon": 4.45, "lat": 51.92, "radius_km": 5, "limit": 2}}
-{"label": "4563cecca85eb8ee zh", "tool": "fetch_features", "args": {"id": "4563cecca85eb8ee", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "e5d917180e6b0ea9 zh", "tool": "fetch_features", "args": {"id": "e5d917180e6b0ea9", "lon": 4.6, "lat": 52.0, "radius_km": 3, "limit": 2}}
-{"label": "651b240144413f48 zh", "tool": "fetch_features", "args": {"id": "651b240144413f48", "lon": 4.6, "lat": 52.0, "radius_km": 3, "limit": 2}}
-{"label": "3afdb03b529ce946 rott", "tool": "fetch_features", "args": {"id": "3afdb03b529ce946", "lon": 4.45, "lat": 51.92, "radius_km": 5, "limit": 2}}
-{"label": "c01b690926120ca5 utrecht", "tool": "fetch_features", "args": {"id": "c01b690926120ca5", "lon": 5.12, "lat": 52.09, "radius_km": 1, "limit": 2}}
-{"label": "38e3c6f56443a76f utrecht", "tool": "fetch_features", "args": {"id": "38e3c6f56443a76f", "lon": 5.12, "lat": 52.09, "radius_km": 3, "limit": 2}}
-{"label": "8c37bb367155f3c3 ams", "tool": "fetch_features", "args": {"id": "8c37bb367155f3c3", "lon": 4.9, "lat": 52.37, "radius_km": 3, "limit": 2}}
-{"label": "7f87520e311460a7 zh", "tool": "fetch_features", "args": {"id": "7f87520e311460a7", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "b2675ae9e3899f3a zh", "tool": "fetch_features", "args": {"id": "b2675ae9e3899f3a", "lon": 4.6, "lat": 52.0, "radius_km": 10, "limit": 2}}
-{"label": "26aeef445477115c zh", "tool": "fetch_features", "args": {"id": "26aeef445477115c", "lon": 4.6, "lat": 52.0, "radius_km": 2, "limit": 2}}
-{"label": "1ca59aff62d63b99 zh", "tool": "fetch_features", "args": {"id": "1ca59aff62d63b99", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "ff22b0891119a0ce utrecht", "tool": "fetch_features", "args": {"id": "ff22b0891119a0ce", "lon": 5.12, "lat": 52.09, "radius_km": 0.3, "limit": 2}}
-{"label": "b52247b4ddfd1745 zh", "tool": "fetch_features", "args": {"id": "b52247b4ddfd1745", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "bea8e6b649189434 zh", "tool": "fetch_features", "args": {"id": "bea8e6b649189434", "lon": 4.6, "lat": 52.0, "radius_km": 5, "limit": 2}}
-{"label": "cb6b5456f94fa3bb zh", "tool": "fetch_features", "args": {"id": "cb6b5456f94fa3bb", "lon": 4.6, "lat": 52.0, "radius_km": 1, "limit": 2}}
-{"label": "0943b3dd7ccc1f53 zh", "tool": "fetch_features", "args": {"id": "0943b3dd7ccc1f53", "lon": 4.6, "lat": 52.0, "radius_km": 2, "limit": 2}}
-{"label": "231d99a8a7586e28 rott", "tool": "fetch_features", "args": {"id": "231d99a8a7586e28", "lon": 4.45, "lat": 51.92, "radius_km": 5, "limit": 2}}
-{"label": "73963d5137969e18 rott", "tool": "fetch_features", "args": {"id": "73963d5137969e18", "lon": 4.45, "lat": 51.92, "radius_km": 10, "limit": 2}}
-{"label": "3405c2be84260997 nijkerk", "tool": "fetch_features", "args": {"id": "3405c2be84260997", "lon": 5.48, "lat": 52.22, "radius_km": 20, "limit": 2}}
-{"label": "b668c500d2cd403f nijkerk", "tool": "fetch_features", "args": {"id": "b668c500d2cd403f", "lon": 5.48, "lat": 52.22, "radius_km": 20, "limit": 2}}
-{"label": "5f87eb3c3010bb00 nijkerk", "tool": "fetch_features", "args": {"id": "5f87eb3c3010bb00", "lon": 5.48, "lat": 52.22, "radius_km": 30, "limit": 2}}
-{"label": "b822efc24a0a7512 zee", "tool": "fetch_features", "args": {"id": "b822efc24a0a7512", "lon": 3.8, "lat": 51.5, "radius_km": 15, "limit": 2}}
-{"label": "56b77c065cb619e9 nh", "tool": "fetch_features", "args": {"id": "56b77c065cb619e9", "lon": 4.8, "lat": 52.6, "radius_km": 10, "limit": 2}}
+# 7 Dec: the four hosted copies, live (Tobler's request of 7 Dec ~13:05)
+{"label": "fc9f45c1e7d37e4e NNN Veluwe near Otterlo", "tool": "fetch_features", "args": {"id": "fc9f45c1e7d37e4e", "lon": 5.77, "lat": 52.10, "radius_km": 2, "limit": 2}}
+{"label": "1974a617115df3b0 BRO Hoeksche Waard (expect sea clay Mn15A)", "tool": "fetch_features", "args": {"id": "1974a617115df3b0", "lon": 4.36, "lat": 51.76, "radius_km": 0.3, "limit": 2, "include_geometry": false}}
+{"label": "1974a617115df3b0 BRO peat near Nieuwkoop", "tool": "fetch_features", "args": {"id": "1974a617115df3b0", "lon": 4.78, "lat": 52.15, "radius_km": 2, "limit": 2, "text": "Veengronden", "include_geometry": false}}
+{"label": "69aaa1a9a875ff64 landscape policy Hoeksche Waard", "tool": "fetch_features", "args": {"id": "69aaa1a9a875ff64", "lon": 4.45, "lat": 51.77, "radius_km": 3, "limit": 3, "include_geometry": false}}
+{"label": "d2a9190e12581225 SA heritage Adelaide Town Hall", "tool": "fetch_features", "args": {"id": "d2a9190e12581225", "lon": 138.6007, "lat": -34.9235, "radius_km": 0.2, "limit": 3, "include_geometry": false}}
+{"label": "1974a617115df3b0 get_dataset", "tool": "get_dataset", "args": {"id": "1974a617115df3b0"}}
