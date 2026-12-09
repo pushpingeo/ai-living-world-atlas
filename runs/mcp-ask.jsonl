@@ -1,6 +1,4 @@
-# 9 Dec: the new Peatlands of Wales record, live (before tagging: found by text, not yet by concept)
-{"label": "peat depth at Cors Caron (Tregaron bog), 1 km", "tool": "fetch_features", "args": {"id": "02cc6d750c3c890b", "lon": -3.925, "lat": 52.255, "radius_km": 1, "limit": 5, "include_geometry": false}}
-{"label": "no peat mapped in central Cardiff, 2 km", "tool": "fetch_features", "args": {"id": "02cc6d750c3c890b", "lon": -3.18, "lat": 51.48, "radius_km": 2, "limit": 5, "include_geometry": false}}
-{"label": "peat record details", "tool": "get_dataset", "args": {"id": "02cc6d750c3c890b"}}
-{"label": "find peat near Tregaron by text", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 20, "text": "peat", "limit": 4}}
-{"label": "a WFS record with its own type_name still answers: Spatial Hub conservation areas are hosted, so NRW? use MMO or PDOK: NL Natura 2000 (PDOK WFS) near Nijkerk", "tool": "fetch_features", "args": {"id": "2edf9cd303464f05", "lon": 5.48, "lat": 52.22, "radius_km": 10, "limit": 2, "include_geometry": false}}
+# 9 Dec, after tagging: the Peatlands of Wales record found by concept
+{"label": "find soil near Tregaron (concept)", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 10, "concept": "soil", "limit": 8}}
+{"label": "find wetland near Tregaron (concept)", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 10, "concept": "wetland", "limit": 8}}
+{"label": "peat record details after tagging", "tool": "get_dataset", "args": {"id": "02cc6d750c3c890b"}}

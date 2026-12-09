@@ -31,11 +31,12 @@ note: `docs/mcp-tools.md`, 9 Dec.
   - `High`: 3.3% a year or more (1 in 30)
   - `Medium`: 1% to under 3.3% (1 in 100)
   - `Low`: 0.1% to under 1% (1 in 1000)
-- **Size, if hosted:** about 400,000 features (ids run past 395,000). Five squares sampled (Hull, North Pennines,
-  Northamptonshire, south London) hold 6,000 to 17,000 vertices each, which puts England at very roughly 15 to 35 GB
-  as FlatGeobuf. Five squares is a thin sample: treat it as an order of size. On R2 that is about 25p to 50p a month.
+- **Size, if hosted:** about 400,000 features (ids run past 395,000). Five squares sampled (two in Hull, the
+  North Pennines, the south Midlands, central London) hold roughly 6,000 to 17,000 vertices each, which puts England
+  at very roughly 15 to 35 GB as FlatGeobuf. Five squares is a thin sample: treat it as an order of size. On R2 that
+  is under 50p a month.
   The real cost is gathering it: about 133,000 requests to the EA's WMS, repeated whenever the EA revises it (it says
-  "as needed"; the record changed in July and November 2026).
+  "as needed"; the record's dates moved in July and November 2026).
 - **A route that needs no copy.** The EA's WMS answers `GetFeatureInfo` in JSON *with the shapes*. One request for a
   1 km square returns every band in it: 260 KB in about a second (Hull, 9 Dec). Asking for `risk_band` alone returns
   400 bytes. A 5 km box is 25 to 36 requests in parallel. It works only at 1:50,000 or closer, which a 1 km square is.
@@ -128,8 +129,8 @@ and show the permit number, which does the same job.
 - **Consented discharges, the full database: no.** The EA publishes it as a download (57 MB zip, quarterly, last
   5 Aug 2026) under its Conditional Licence, but this dataset's special conditions limit use to internal or personal
   purposes and say "you must not publish the Information in any way", because of personal data. The permit files we
-  host didn't carry that condition when their licences were read on 24 Nov. So it can't be hosted or served as it stands. The Rivers Trust layer
-  `2a988540453a6869` (sewage outfalls, February 2023) remains the only open copy. Asking the EA for permission is
+  host didn't carry that condition when their licences were read on 24 Nov. So it can't be hosted or served as it
+  stands. The Rivers Trust layer `2a988540453a6869` (sewage outfalls, February 2023) remains the only open copy. Asking the EA for permission is
   possible (the licence invites it); say if you want a draft.
 
 ## 7. The Great Britain OSM copy
@@ -148,7 +149,8 @@ UTC, one region (`great-britain`), nothing missing or carried, spec version 2.
 ## Checked, and not checked
 
 - **Checked live on the MCP, 9 Dec:** the four EMODnet records after the fix; `get_dataset` on the five records Tobler
-  named; abstractions near Cambridge; the peat record (below). The EA's WMS, DataMapWales and EMODnet were read
-  directly from the workspace. Tests: 117 pass.
+  named; abstractions near Cambridge; the peat record (53 patches within 1 km of Cors Caron in 0.5 s, none in
+  central Cardiff; found by concept after tagging). The EA's WMS, DataMapWales and EMODnet were read directly from
+  the workspace. Tests: 117 pass.
 - **Not checked:** any Tobler screen end to end. The surface water size is an estimate from five squares. The count of
   person-like site names is a pattern match, not a read of each name. Whether the abstraction layer is every licence.
