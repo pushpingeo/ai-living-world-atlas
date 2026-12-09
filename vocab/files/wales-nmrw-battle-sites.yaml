@@ -1,0 +1,40 @@
+# Written 9 Dec 2026 (Tobler's UK gaps message, item 4; Rob's yes 13:13). Wales has no register of historic battlefields.
+# The nearest open data is the Royal Commission's National Monuments Record of Wales on DataMapWales (OGL v3, attribution
+# stated on the layer's page, read 9 Dec 2026): 112,894 site records, of which 147 have BATTLE SITE in their site type.
+# This copy is those records, taken by a filter on the publisher's WFS. Context, not a designation: the record says so.
+# Refreshed monthly with the other hosted files (the publisher updates quarterly).
+id: wales-nmrw-battle-sites
+title: Battle sites in Wales (National Monuments Record of Wales, RCAHMW) - recorded sites, not a register
+publisher: Royal Commission on the Ancient and Historical Monuments of Wales (RCAHMW)
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0 (DataMapWales layer record "National Monuments Record of Wales - Heritage Assets (Terrestrial)")
+attribution: This site data is from the National Monuments Record of Wales (NMRW), produced by the Royal Commission on the Ancient and Historical Monuments of Wales (RCAHMW). © Crown Database Right - RCAHMW, licensed under the Open Government Licence 3.0.
+landing_page: https://datamap.gov.wales/layers/geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng
+source: nmrw-battle-sites.geojson
+source_url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=site_type%20ILIKE%20%27%25BATTLE%20SITE%25%27
+citation: National Monuments Record of Wales, RCAHMW (records with site type BATTLE SITE), via DataMapWales
+columns: [nprn, name, site_type, period, evidence, community, unitary_au, location, lastupdate, url]
+tile_deg: 10
+data_date: download
+endpoint_info:
+  name_field: name
+  code_field: nprn
+  class_field: period
+  link_field: url
+  nation: Wales
+  completeness: partial
+  completeness_note: >-
+    the battle sites the Royal Commission has recorded as points; not every battle in its Inventory of Historic
+    Battlefields in Wales (over 700 entries, at battlefields.wales), and a point marks where a battle is thought to
+    have been, not its extent
+  terms: >-
+    Wales has no register of historic battlefields, so nothing here is a designation. Use it as context; each
+    record links to its Coflein page.
+concepts_hint: [heritage-site, uk-screening-pack]
+abstract: >-
+  Places in Wales where the Royal Commission on the Ancient and Historical Monuments of Wales records a battle,
+  taken from the National Monuments Record of Wales: the records whose site type includes BATTLE SITE. One point per
+  record, with its name, period (mostly medieval and early medieval), the evidence for it and a link to its Coflein
+  page. Wales, unlike England and Scotland, has no register or inventory of battlefields with legal or policy
+  standing: these are recorded sites, many of uncertain location, and a point is not a boundary.

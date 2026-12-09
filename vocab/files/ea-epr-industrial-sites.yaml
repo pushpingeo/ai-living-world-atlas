@@ -26,6 +26,8 @@ exclude:
   Status: '^(?:Superseded|Consolidated|Regulatory Change|REFUSED)$'
 exclude_reason: administrative duplicates (superseded, consolidated or regulatory-change versions of a permit) and refused applications
 columns: [Permit_Number, EPR_Ref, Installation_Name, Status, primary_activity, activities, Issue_Date, Permit_Effective_From_Date, Local_Authority, Area]
+# 9 Dec 2026 (Rob): a site name that is only a person's name is left out too (looks_personal in atlas/files.py).
+withhold_personal_names: [Installation_Name]
 tile_deg: 1
 data_date: download
 endpoint_info:
@@ -39,7 +41,7 @@ endpoint_info:
   completeness_note: all of England; every installation permit in the EA's register, in force or ended (surrendered, revoked, expired), not only current ones
   terms: >-
     Operator names and street addresses are left out of this copy because some operators are private individuals; look a
-    permit up on the EA's public register by its number if the operator is needed. Re-read the licence by Nov 2027.
+    permit up on the EA's public register by its number if the operator is needed. A site name that is only a person's name is left out as well; the permit number still identifies the site. Re-read the licence by Nov 2027.
 concepts_hint: [pollution-source]
 abstract: >-
   Installations in England permitted by the Environment Agency under the Environmental Permitting Regulations (the

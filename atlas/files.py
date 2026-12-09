@@ -23,6 +23,9 @@ Spec keys: id, title, publisher, publisher_type, licence, citation, release, lan
                 into, where {col: value} (optional), first (one value) or else every distinct value joined with "; "}
   easting, northing, source_crs   projected coordinate columns (e.g. British National Grid, 27700), turned into WGS84
   columns       the fields to keep (personal fields are left out by not listing them)
+  withhold_personal_names  columns whose value is left out when it reads as a person's name and nothing else (a title,
+                initials and a surname, or a common given name and a surname, with no business or place word): the EA's
+                permit files name some sites after their operator (Rob, 9 Dec)
   explode       true splits multi-part features into one feature per part (a layer dissolved by an attribute)
   tile_deg      tile size in degrees (default 10; 1 for dense national point layers, so a fetch reads one small tile)
   data_date     "download" sets endpoint_info.data_date to the day the file was converted (monthly refreshes)
@@ -51,6 +54,56 @@ PAGES_BASE = "https://pushpingeo.github.io/ai-living-world-atlas/data/f/"
 LAT = re.compile(r"^(lat|latitude)$", re.I)
 LON = re.compile(r"^(lon|long|longitude|lng)$", re.I)
 TILE_DEG = 10  # grid cell size for tiles; a feature goes in the cell of its first coordinate
+
+
+# A site name that is only a person's name (looks_personal). Deliberately narrow: a name is withheld only when nothing
+# in it says business or place, so "J Smith & Sons Ltd" and "Smith's Yard" stay. It can't catch every person (an
+# uncommon first name passes) and will withhold the odd place ("George Green"); the permit number still identifies it.
+_TITLE = re.compile(r"\b(mr|mrs|ms|miss|messrs|dr)\b\.?", re.I)
+_COMPANY = re.compile(r"\b(ltd|limited|plc|llp|inc|co|company|group|services|holdings|t/a)\b", re.I)
+_PLACE = re.compile(
+    r"\b(sons?|bros|brothers|farms?|site|works|quarry|landfill|skips?|hire|salvage|recycl\w*|metals?|motors?|autos?|"
+    r"haulage|transport|waste|plant|yard|depot|station|scrap|spares|breakers?|dismantlers?|crushers?|aggregates|"
+    r"partners(hip)?|garage|estate|centre|center|park|road|lane|street|way|close|unit|house|mill|tip|pit|store|storage|"
+    r"treatment|facility|stw|wwtw|sewage|composting|contractors?|engineering|environmental|demolition|construction|"
+    r"builders?|uk|international|enterprises|trading|council|nhs|hospital|airport|dock|wharf|quay|industrial|business|"
+    r"trust|association|school|college|university|green|hill|wood|bridge|common|heath|moor|cross|field|fields|court|"
+    r"hall|lodge|grange|cottage|nursery|nurseries|stables|kennels|cemetery|church|club|hotel|inn|landfill|mobile|"
+    r"commercials|motorcycles|insulations?|chemicals|parts|servicing|reclaim|recovery|auto\w+|\w*skips|growers|piggery|"
+    r"power|packaging|colliery|poultry|tyres|pallets|timber|fuels|oils?|plastics|paper|foods|dairy|dairies|freight|"
+    r"logistics|coaches|cars|vans|trucks|tractors|marine|electrical|electronics|joinery|roofing|scaffolding|paving|"
+    r"surfacing|drainage|groundworks|landscapes|landscaping|fencing|turf|compost|biogas|energy|solutions|supplies|"
+    r"products|systems|fabrications|castings|forge|foundry|brickworks|sidings|civils|hygiene|tipping)\b", re.I)
+_INIT = r"(?:[A-Z](?:\. ?| )){1,3}"  # one to three initials, each followed by a dot or a space (so not "BT" or "EMR")
+_SUR = r"[A-Z][a-z'\-]+"
+_INITIALS = re.compile(rf"^{_INIT}(?:(?:&|and) {_INIT})?{_SUR}(?: (?:&|and) (?:{_INIT})?{_SUR})*$")
+_GIVEN = set("""alan albert alex alexander alfred alice alison amanda andrew andy angela ann anne anthony arthur barbara barry
+ben benjamin bernard bill bob brenda brian bruce carl carol caroline catherine charles chris christine christopher claire
+clive colin craig daniel darren dave david dean deborah dennis derek diane donald dorothy douglas duncan edward elaine
+elizabeth emma eric frank fraser fred frederick gary gavin geoff geoffrey george gerald gillian glen gordon graham grant
+greg harold harry helen henry howard hugh ian jack jacqueline james jane janet jason jean jeff jeffrey jennifer jeremy
+jill jim joan joanne joe john jonathan joseph judith julie karen keith kelly ken kenneth kevin laura lee leonard leslie
+linda lisa louise malcolm margaret maria marie mark martin mary matthew maurice michael michelle mike neil nicholas nick
+nigel norman pamela patricia patrick paul pauline peter philip phil rachel ralph ray raymond rebecca richard rob robert
+robin roger ron ronald roy russell ruth sally sam samuel sandra sarah scott sean sharon shaun sheila simon stanley stephen
+steve steven stuart susan terence terry thomas tim timothy tom tony tracey trevor valerie vincent walter wayne wendy
+william""".split())
+
+
+def looks_personal(v) -> bool:
+    if not isinstance(v, str):
+        return False
+    n = re.sub(r"\s+", " ", v).strip()
+    if not n or _COMPANY.search(n):
+        return False
+    if _TITLE.search(n):
+        return True
+    if _PLACE.search(n) or re.search(r"\d", n):
+        return False
+    if _INITIALS.match(n):
+        return True
+    w = n.replace("&", " ").split()
+    return 2 <= len(w) <= 3 and w[0].lower() in _GIVEN and all(re.fullmatch(r"[A-Z][a-z'\-]+|[A-Z]\.?", x) for x in w)
 
 
 def clean(v):
@@ -206,6 +259,10 @@ def rows_to_features(df: pd.DataFrame, spec: dict, stats: dict) -> list:
             geom = {"type": "Point", "coordinates": [px, py]}
         props = {k: clean(r.get(k)) for k in keep if k in df.columns}
         props = {k: v for k, v in props.items() if v not in (None, "")}
+        for col in spec.get("withhold_personal_names") or []:
+            if looks_personal(props.get(col)):
+                del props[col]
+                stats["names_withheld"] += 1
         props["geometry_source"] = "point" if geom["type"] == "Point" else "outline"
         out.append({"type": "Feature", "geometry": _round(geom), "properties": props})
     return out
@@ -320,6 +377,8 @@ def record(spec: dict, index: dict, feats: list) -> dict:
         left.append(f"{index['atlas_source']['no_location']:,} records without a location")
     if index["atlas_source"].get("excluded"):
         left.append(f"{index['atlas_source']['excluded']:,} records excluded ({spec.get('exclude_reason', 'see spec')})")
+    if index["atlas_source"].get("names_withheld"):
+        left.append(f"the site name on {index['atlas_source']['names_withheld']:,} records, because it reads as a person's name")
     info = dict(spec.get("endpoint_info") or {})
     if spec.get("data_date") == "download":
         info["data_date"] = index["atlas_source"]["converted"]

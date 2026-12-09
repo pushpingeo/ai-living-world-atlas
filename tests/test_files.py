@@ -99,3 +99,23 @@ def test_explode_gives_one_feature_per_part(tmp_path):
     assert sorted(f["properties"]["Peat_Thick"] for f in feats) == [40.0, 40.0, 250.0]
     whole, _, _ = files.convert({**spec, "explode": False}, tmp_path)
     assert len(whole) == 2
+
+
+@pytest.mark.parametrize("name,personal", [
+    ("A B Example", True), ("A. Example", True), ("A & B Example", True), ("Mr John Example & Mrs Jane Example", True),
+    ("John Example", True), ("Mary Anne Example", True),
+    ("A B Example Ltd", False), ("A B Example & Sons", False), ("John Example Skip Hire", False), ("Mr Skips Limited", False),
+    ("Manor Farm", False), ("Hinkley Point", False), ("BT Gillingham", False), ("Mobile Plant", False),
+    ("George Green", False), ("Unit 4 John Street", False), ("", False), (None, False),
+])
+def test_looks_personal(name, personal):
+    """9 Dec: only a bare person's name is withheld; anything that says business or place is kept. Invented names."""
+    assert files.looks_personal(name) is personal
+
+
+def test_withheld_names_are_left_out_and_counted():
+    df = pd.DataFrame({"lat": [52.0, 52.1], "lon": [-1.0, -1.1], "site": ["A B Example", "Example Quarry"], "ref": ["1", "2"]})
+    stats = __import__("collections").defaultdict(int)
+    feats = files.rows_to_features(df, {"withhold_personal_names": ["site"]}, stats)
+    assert "site" not in feats[0]["properties"] and feats[0]["properties"]["ref"] == "1"
+    assert feats[1]["properties"]["site"] == "Example Quarry" and stats["names_withheld"] == 1

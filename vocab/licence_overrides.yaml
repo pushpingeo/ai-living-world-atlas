@@ -1712,6 +1712,18 @@ rules:
     terms: Modelled on a 50 m grid; not a site survey. Thickness is in centimetres.
     source: datamap.gov.wales/layers/geonode:peatlands_of_wales_thickness and /maps/peatlands-of-wales-maps ("Licence - Open
       Government Licence for Public Sector Information (OGL)", published 4 April 2022), read 9 Dec 2026
+  # 9 Dec 2026: battle sites from the National Monuments Record of Wales (vocab/files/wales-nmrw-battle-sites.yaml).
+  - host: pushpingeo.github.io
+    url: /data/f/wales-nmrw-battle-sites/
+    licence: Open Government Licence v3.0 (DataMapWales layer record "National Monuments Record of Wales - Heritage Assets
+      (Terrestrial)")
+    open: true
+    attribution: This site data is from the National Monuments Record of Wales (NMRW), produced by the Royal Commission on
+      the Ancient and Historical Monuments of Wales (RCAHMW). © Crown Database Right - RCAHMW, licensed under the Open
+      Government Licence 3.0.
+    terms: Recorded sites, not a register - Wales has no battlefields designation. A point is not a boundary.
+    source: datamap.gov.wales/layers/geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng ("1.3 Use of Data", OGL 3.0 with the
+      attribution above), read 9 Dec 2026
   - host: pushpingeo.github.io
     url: /data/f/au-sa-heritage-places/
     licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU)
