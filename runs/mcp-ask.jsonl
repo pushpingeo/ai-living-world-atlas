@@ -1,12 +1,13 @@
-# 9 Dec afternoon: Rob's three yeses, live. Surface water through the EA's WMS; Welsh battle sites; EA copies rebuilt
-{"label": "surface water, Hull 0.5 km, shapes", "tool": "fetch_features", "args": {"id": "41de546bf15fc7fa", "lon": -0.336, "lat": 53.746, "radius_km": 0.5, "limit": 20}}
-{"label": "surface water, Hull 2.5 km, attributes", "tool": "fetch_features", "args": {"id": "41de546bf15fc7fa", "lon": -0.336, "lat": 53.746, "radius_km": 2.5, "limit": 500, "include_geometry": false}}
-{"label": "surface water, Kinder Scout 2 km, attributes", "tool": "fetch_features", "args": {"id": "41de546bf15fc7fa", "lon": -1.87, "lat": 53.385, "radius_km": 2, "limit": 100, "include_geometry": false}}
-{"label": "surface water, 15 km round Reading (cut to centre), attributes", "tool": "fetch_features", "args": {"id": "41de546bf15fc7fa", "lon": -0.97, "lat": 51.455, "radius_km": 15, "limit": 50, "include_geometry": false}}
-{"label": "surface water, Edinburgh (outside England), attributes", "tool": "fetch_features", "args": {"id": "41de546bf15fc7fa", "lon": -3.19, "lat": 55.95, "radius_km": 2, "limit": 20, "include_geometry": false}}
-{"label": "surface water record details", "tool": "get_dataset", "args": {"id": "41de546bf15fc7fa"}}
-{"label": "find flood-risk near Hull (concept)", "tool": "find_datasets", "args": {"lon": -0.336, "lat": 53.746, "radius_km": 5, "concept": "flood-risk", "limit": 8}}
-{"label": "battle sites near Carmarthen 10 km", "tool": "fetch_features", "args": {"id": "b3d0003fdf8875a2", "lon": -4.31, "lat": 51.855, "radius_km": 10, "limit": 5, "include_geometry": false}}
-{"label": "find heritage near Carmarthen (concept)", "tool": "find_datasets", "args": {"lon": -4.31, "lat": 51.855, "radius_km": 10, "concept": "heritage-site", "limit": 10}}
-{"label": "EA waste permits near Doncaster 5 km (copy of 9 Dec)", "tool": "fetch_features", "args": {"id": "81ad43b046380b3d", "lon": -1.13, "lat": 53.52, "radius_km": 5, "limit": 3, "include_geometry": false}}
-{"label": "EMODnet wind farm polygons still answer (type_name now in the seed)", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -2.0, "lat": 57.15, "radius_km": 25, "limit": 2, "include_geometry": false}}
+# 9 Dec evening: Green Belt (England, live from MHCLG), HE conservation areas (curated), the gap-filler, old surface water
+{"label": "green belt, Wimborne solar site 1 km", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -2.03, "lat": 50.82, "radius_km": 1, "limit": 10, "include_geometry": false}}
+{"label": "green belt, Wimborne with shapes", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -2.03, "lat": 50.82, "radius_km": 1, "limit": 10}}
+{"label": "green belt, central London (none)", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -0.12, "lat": 51.51, "radius_km": 1, "limit": 10, "include_geometry": false}}
+{"label": "green belt, Barnsley 5 km", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -1.48, "lat": 53.55, "radius_km": 5, "limit": 10, "include_geometry": false}}
+{"label": "green belt record details", "tool": "get_dataset", "args": {"id": "3564abcf6e20b945"}}
+{"label": "HE conservation areas, St Albans 1 km", "tool": "fetch_features", "args": {"id": "80e7b5e449003b93", "lon": -0.34, "lat": 51.753, "radius_km": 1, "limit": 10, "include_geometry": false}}
+{"label": "HE conservation areas, Leeds centre (placeholder)", "tool": "fetch_features", "args": {"id": "80e7b5e449003b93", "lon": -1.544, "lat": 53.798, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
+{"label": "HE record details", "tool": "get_dataset", "args": {"id": "80e7b5e449003b93"}}
+{"label": "gap-filler, Leeds centre", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -1.544, "lat": 53.798, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
+{"label": "gap-filler, Islington", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -0.1058, "lat": 51.5335, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
+{"label": "gap-filler, St Albans (none: HE has it)", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -0.34, "lat": 51.753, "radius_km": 1, "limit": 10, "include_geometry": false}}
+{"label": "gap-filler record details", "tool": "get_dataset", "args": {"id": "3eaf87babe29452a"}}
