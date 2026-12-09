@@ -1,6 +1,13 @@
-# 7 Dec, after tagging: the new records found by concept, and missing dates left out (no "NaT")
-{"label": "find soil near Nieuwkoop", "tool": "find_datasets", "args": {"lon": 4.78, "lat": 52.15, "radius_km": 5, "concept": "soil", "limit": 5}}
-{"label": "find protected areas near Otterlo (text natuurnetwerk)", "tool": "find_datasets", "args": {"lon": 5.77, "lat": 52.10, "radius_km": 5, "text": "Natuurnetwerk", "limit": 5}}
-{"label": "find heritage near Adelaide", "tool": "find_datasets", "args": {"lon": 138.6, "lat": -34.92, "radius_km": 5, "concept": "heritage-site", "limit": 6}}
-{"label": "SA heritage dates (Local places have none)", "tool": "fetch_features", "args": {"id": "d2a9190e12581225", "lon": 138.6007, "lat": -34.9235, "radius_km": 0.2, "limit": 3, "include_geometry": false}}
-{"label": "landscape policy, no NaT", "tool": "fetch_features", "args": {"id": "69aaa1a9a875ff64", "lon": 4.45, "lat": 51.77, "radius_km": 3, "limit": 1, "include_geometry": false}}
+# 9 Dec: Tobler's UK gaps message. EMODnet through the live Worker; the records Tobler named; Wales peat and battlefields
+{"label": "EMODnet wind farm polygons, Aberdeen Bay 25 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -2.0, "lat": 57.15, "radius_km": 25, "limit": 5, "include_geometry": false}}
+{"label": "EMODnet offshore installations, Angus coast 40 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -2.5, "lat": 56.55, "radius_km": 40, "limit": 5, "include_geometry": false}}
+{"label": "EMODnet wind farm polygons, Solway (Robin Rigg) 30 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
+{"label": "EMODnet offshore installations, Solway 30 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
+{"label": "RoFSW FeatureServer record", "tool": "get_dataset", "args": {"id": "50580970eebca32e"}}
+{"label": "FMfP surface water record 1", "tool": "get_dataset", "args": {"id": "3de9d23815c2c1fb"}}
+{"label": "FMfP surface water record 2", "tool": "get_dataset", "args": {"id": "5396debc02b14d05"}}
+{"label": "EA abstraction licences record", "tool": "get_dataset", "args": {"id": "02f871844d7c6748"}}
+{"label": "Rivers Trust consented discharges record", "tool": "get_dataset", "args": {"id": "2a988540453a6869"}}
+{"label": "abstractions near Cambridge 10 km", "tool": "fetch_features", "args": {"id": "02f871844d7c6748", "lon": 0.12, "lat": 52.2, "radius_km": 10, "limit": 5, "include_geometry": false}}
+{"label": "find battlefield near Welshpool", "tool": "find_datasets", "args": {"lon": -3.15, "lat": 52.66, "radius_km": 30, "text": "battlefield", "limit": 8}}
+{"label": "find peat near Tregaron", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 20, "text": "peat", "limit": 10}}
