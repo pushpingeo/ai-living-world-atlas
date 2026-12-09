@@ -1970,3 +1970,8 @@ Rob answered the open calls (18:29).
   manifest 7 kB (was 447 kB); outline one hole (Irish Sea), no slivers. Against the live outline it loses 1,536 km2,
   all open sea. The cost of one file: a refused download carries all of Great Britain from the last release, and no
   lookup has been timed against a 5 GB file. Publish waits on Rob.
+- **UK published as one Great Britain extract (Rob's go 08:16; osm run 14).** Release `2026-12-09`, live about 09:20,
+  2 of 2 built, none carried, data as of 8 Dec, spec v2. Live outline: one hole (Irish Sea). The Hampshire and
+  Wiltshire sliver now has 772 buildings wholly inside it (none in the county files), which settles that the gaps were
+  real. Range reads from the workspace, old county files then the new file: Doncaster 10 km buildings 20 s, 23 s;
+  Leeds 2 km buildings 21 s, 39 s; transport the same. Not timed in a browser. Run file reset with `[skip ci]`.

@@ -97,8 +97,8 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (9 Dec, **Great Britain becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32) **Noted
-  before it's made; nothing is live yet.** From the next UK release, `regions[]` in `uk.json` has two entries,
+- (9 Dec, **Great Britain becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32; **live 9 Dec ~09:20,
+  release `2026-12-09`**, Rob's go 08:16, also the UK's first release on spec version 2) `regions[]` in `uk.json` has two entries,
   `great-britain` and `ireland-and-northern-ireland`, in place of the 47 county ids, `scotland` and `wales`; files at
   `osm/<release>/great-britain/<group>.fgb`. The manifest's shape is unchanged. Why: Geofabrik's outlines leave slivers
   between neighbours, and a feature wholly inside one was in no file (`docs/osm-outline-reply-2026-12-09.md`): 412

@@ -67,21 +67,21 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (9 Dec, 08:15)
+## Current state (9 Dec, 09:40)
 
-- **9 Dec: the UK OSM copy is rebuilt as one Great Britain extract, dry; the publish waits on Rob's call 6.** Tobler
-  asked why the live `uk.json` outline has 212 holes. Geofabrik's outlines don't meet: 412 slivers between England's
-  counties (102 km²) and 8 more on the Scottish border, and a feature wholly inside one was in no file. The live
-  outline leaves them out, so nothing live is wrong, but in England a 10 km search reaches a strip about 45% of the
-  time and goes to Overpass. Now `osm/spec.json` builds `great-britain` whole (`whole` list), and `publish.py`'s
-  `outline_check` fails a run on any sliver or narrow hole. Dry build (osm run 13) green: 2 of 2, 13.4 GB a release,
-  outline one hole (Irish Sea). `runs/osm.env` is at `MARKET=uk`, `PUBLISH=no`. NL, AU and US have no slivers. Reply
+- **9 Dec: the UK OSM copy is live as one Great Britain extract** (release `2026-12-09`, spec v2, Rob's go 08:16). Tobler
+  asked why the `uk.json` outline had 212 holes. Geofabrik's outlines don't meet: 412 slivers between England's
+  counties (102 km²) and 8 more on the Scottish border, and a feature wholly inside one was in no file. The old
+  outline left them out, so in England a 10 km search reached a strip about 45% of the time and went to Overpass. Now `osm/spec.json` builds `great-britain` whole (`whole` list), and `publish.py`'s
+  `outline_check` fails a run on any sliver or narrow hole. Published by osm run 14: 2 of 2, 13.4 GB,
+  outline one hole (Irish Sea). `runs/osm.env` is back at `PUBLISH=no`. Open: lookup speed against the 5.3 GB
+  buildings file hasn't been timed in a browser (asked of the Tobler chat in the reply). NL, AU and US have no slivers. Reply
   for Tobler: `docs/osm-outline-reply-2026-12-09.md`; decisions.md 9 Dec. (Everything below is as of 7 Dec.)
 - **7 Dec: four download-only sources hosted and live** (Tobler's request, Rob's yes): NNN `fc9f45c1e7d37e4e`, BRO soil
   map `1974a617115df3b0`, Provinciaal Landschapsbeleid `69aaa1a9a875ff64`, SA heritage places `d2a9190e12581225`.
   Reply: `docs/hosted-copies-reply-2026-12-07.md`. Monthly; a file that fails now skips only itself (files.yml).
-- **The OSM one-a-day publishes slipped:** UK (due 6 Dec) hasn't run, so NL's Noord-Brabant, AU's three and the US six
-  states each move back. Rob's go of 5 Dec still stands. Start with UK.
+- **The OSM one-a-day publishes slipped:** UK went out 9 Dec; NL's Noord-Brabant, AU's three and the US six states
+  follow, one a day. Rob's go of 5 Dec still stands.
 
 - **The live MCP is current again.** Rob replaced the Cloudflare token; deploy-mcp green at 15:13 (curated run 5 and the
   193 retirements live). mcp-check green 18:39. NOAA critical habitat answers from its new layer (38 features near
@@ -97,7 +97,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   rest fixed in run 5 and now live).
 - **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
 - **OSM copy:** NL `2026-12-03` and AU `2026-12-05` on spec v2 (carried on v1: Noord-Brabant; ACT, NSW, Victoria). UK
-  `2026-11-29` on v1.
+  `2026-12-09` on v2 (9 Dec).
 - **US (Rob's go, 22:11):** OSM copy for six states (TX, CA, NY, WA, CO, ME), dry build clean (osm run 11: 7/7
   extracts, peak 2.35 GB, 19.7 GB a release); publish after AU's rerun; a US federal pack and six state packs queued (item 5b).
 - **AU and NL check sources** handed to the Tobler chat (`docs/au-nl-check-sources-2026-12-05.md`): Tobler had no AU
@@ -109,7 +109,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| After Rob's call 6 | UK OSM publish (spec v2; was due 6 Dec; held 9 Dec so it goes out once, as one Great Britain extract), then NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
+| Next chat | UK OSM published 9 Dec (one Great Britain extract, spec v2). Next: NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
 | ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
@@ -131,7 +131,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    writes the previous URL's body under a failed fetch. Then **a week or two unattended**, watching; that blocks new
    waves, not the items below.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
-   - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec. **Left:** UK, then NL again for Noord-Brabant, then AU again
+   - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec; UK 9 Dec. **Left:** NL again for Noord-Brabant, then AU again
      for ACT, NSW and Victoria, one a day (Rob's go 5 Dec); note each in mcp-tools.md.
    - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
    - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
@@ -200,10 +200,6 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    site boundaries in the open subset?
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
-6. **Publish the UK OSM copy as one Great Britain extract (9 Dec)?** Dry build clean (run 13). It is also the UK's
-   overdue spec v2 release. To do it: `PUBLISH=yes` in `runs/osm.env`, about an hour, then reset with `[skip ci]`.
-   About 13.4 GB on R2, roughly $0.20 a month while kept. After it: ask the Tobler chat to time lookups against the
-   5 GB buildings file, and check `uk.json` live (two regions, one hole).
 
 ## Ideas (not in the queue yet)
 
