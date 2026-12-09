@@ -1941,3 +1941,19 @@ Rob answered the open calls (18:29).
   sweep (cancelled, then pages and deploy skipped), cancelled the files run's own deploy just after every step had
   passed. The Worker and D1 had loaded (the mcp-ask check at 13:52 answered), but the files run went red. If it
   happens again, look at the deploy's steps before rerunning anything.
+
+## 9 Dec 2026
+
+- **The UK outline's strips are real gaps; the outline fix is on hold for Rob** (Tobler's request of 9 Dec; reply
+  `docs/osm-outline-reply-2026-12-09.md`). The live `uk.json` outline has 212 holes, 210 under 5 km wide. Tobler's
+  guess was shrink-before-join; `osm/publish.py` already joins first. The cause is upstream: Geofabrik's county
+  outlines leave 412 slivers between neighbours (102 km², median 32 m wide, widest 1.1 km), and each county file holds
+  only what its outline cut, so a feature wholly inside a sliver is in no file (120 largest slivers scanned in the
+  hosted files: 140 buildings cross into one, none lies inside). Crossing features are whole in both files (1,612 of
+  1,614 on six borders). NL, AU and the US plan have no slivers. Rob's instruction was to stop if border features are
+  dropped, so nothing was changed. Proposed: build England from Geofabrik's one England extract (a no-split list in
+  `osm/spec.json`), which drops the 47 county ids from the manifest; then a build check for slivers and narrow holes.
+  A manifest can be rebuilt without rebuilding data (publish.py needs only the plan and each extract's stats; or swap
+  the outline in the live manifest and put it with wrangler), at no cost, but there is no honest wider outline to
+  publish until the gaps are filled. Not checked against OpenStreetMap itself: Overpass and Geofabrik can't be reached
+  from the workspace.

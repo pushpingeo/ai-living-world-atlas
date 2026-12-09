@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (7 Dec 2026)
+# AI Living World Atlas: handover (9 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -67,8 +67,14 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (7 Dec, 14:30)
+## Current state (9 Dec, 07:00)
 
+- **9 Dec: the UK OSM copy has gaps along English county borders, and the UK publish waits on Rob's call 6.** Tobler
+  asked why the `uk.json` outline has 212 holes. Geofabrik's county outlines leave 412 slivers between neighbours
+  (102 km², median 32 m wide, widest 1.1 km) and features wholly inside one are in no file; the outline's strips cover
+  them, so nothing live is wrong, but in England a 10 km search reaches a strip about 45% of the time and goes to
+  Overpass. NL, AU and the US plan are clean. Nothing changed in the build. Reply and evidence:
+  `docs/osm-outline-reply-2026-12-09.md`; decisions.md 9 Dec. (Everything below is as of 7 Dec.)
 - **7 Dec: four download-only sources hosted and live** (Tobler's request, Rob's yes): NNN `fc9f45c1e7d37e4e`, BRO soil
   map `1974a617115df3b0`, Provinciaal Landschapsbeleid `69aaa1a9a875ff64`, SA heritage places `d2a9190e12581225`.
   Reply: `docs/hosted-copies-reply-2026-12-07.md`. Monthly; a file that fails now skips only itself (files.yml).
@@ -101,7 +107,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat (overdue) | UK OSM publish (spec v2; was due 6 Dec), then NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
+| After Rob's call 6 | UK OSM publish (spec v2; was due 6 Dec; held 9 Dec so it goes out once, with England's gaps filled), then NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
 | ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
 | ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
@@ -192,6 +198,11 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    site boundaries in the open subset?
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
+6. **England's county-border gaps in the OSM copy (9 Dec).** Build England from Geofabrik's one England extract
+   instead of 47 counties (a no-split list in `osm/spec.json`; a dry build first to see memory and time)? The manifest
+   loses the county ids and gains `england`: note in mcp-tools.md first. Then the UK spec v2 publish, which needs
+   Rob's yes as a `PUBLISH=yes` run, and a build check that fails on a sliver between extracts or an outline hole
+   under 5 km wide. The other way is to keep the counties and add a border file cut from the England extract.
 
 ## Ideas (not in the queue yet)
 
