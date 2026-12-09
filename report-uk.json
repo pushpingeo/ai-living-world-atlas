@@ -1,236 +1,82 @@
 {
  "market": "uk",
  "release": "2026-12-09",
- "built_at": "2026-12-09T06:57:11Z",
- "extracts": 4,
- "built": 4,
+ "built_at": "2026-12-09T08:02:51Z",
+ "extracts": 2,
+ "built": 2,
  "carried": [],
  "missing": [],
- "source_bytes": 2626970031,
- "filtered_bytes": 1617005652,
- "fgb_bytes": 9456473000,
- "parquet_bytes": 3966415664,
- "features": 29722150,
- "manifest_bytes": 21466,
+ "source_bytes": 2632916909,
+ "filtered_bytes": 1621497402,
+ "fgb_bytes": 9450604776,
+ "parquet_bytes": 3964279093,
+ "features": 29708985,
+ "manifest_bytes": 7114,
  "outline_check": {
-  "ok": false,
+  "ok": true,
   "narrower_than_km": 5,
-  "holes": 9,
+  "holes": 1,
   "slivers": {
-   "count": 8,
-   "area_km2": 2.66,
-   "widest_m": 457,
-   "largest": [
-    {
-     "width_m": 457,
-     "area_km2": 1.899,
-     "at": [
-      -3.1554,
-      54.9565
-     ]
-    },
-    {
-     "width_m": 145,
-     "area_km2": 0.358,
-     "at": [
-      -2.7796,
-      55.1494
-     ]
-    },
-    {
-     "width_m": 210,
-     "area_km2": 0.329,
-     "at": [
-      -3.3056,
-      54.9683
-     ]
-    },
-    {
-     "width_m": 62,
-     "area_km2": 0.042,
-     "at": [
-      -2.3133,
-      55.4117
-     ]
-    },
-    {
-     "width_m": 28,
-     "area_km2": 0.012,
-     "at": [
-      -2.2307,
-      55.4328
-     ]
-    },
-    {
-     "width_m": 34,
-     "area_km2": 0.008,
-     "at": [
-      -3.0347,
-      55.031
-     ]
-    },
-    {
-     "width_m": 32,
-     "area_km2": 0.007,
-     "at": [
-      -3.0751,
-      54.9719
-     ]
-    },
-    {
-     "width_m": 31,
-     "area_km2": 0.007,
-     "at": [
-      -2.3964,
-      55.3515
-     ]
-    }
-   ]
+   "count": 0,
+   "area_km2": 0,
+   "widest_m": 0,
+   "largest": []
   },
   "narrow_holes": {
-   "count": 8,
-   "area_km2": 40.45,
-   "widest_m": 1891,
-   "largest": [
-    {
-     "width_m": 1891,
-     "area_km2": 12.964,
-     "at": [
-      -3.163,
-      54.959
-     ]
-    },
-    {
-     "width_m": 1437,
-     "area_km2": 7.56,
-     "at": [
-      -2.7841,
-      55.1485
-     ]
-    },
-    {
-     "width_m": 1270,
-     "area_km2": 5.282,
-     "at": [
-      -3.306,
-      54.9677
-     ]
-    },
-    {
-     "width_m": 1056,
-     "area_km2": 3.666,
-     "at": [
-      -2.3146,
-      55.4113
-     ]
-    },
-    {
-     "width_m": 964,
-     "area_km2": 3.095,
-     "at": [
-      -2.2312,
-      55.433
-     ]
-    },
-    {
-     "width_m": 885,
-     "area_km2": 2.667,
-     "at": [
-      -3.0758,
-      54.9718
-     ]
-    },
-    {
-     "width_m": 875,
-     "area_km2": 2.628,
-     "at": [
-      -2.3959,
-      55.3514
-     ]
-    },
-    {
-     "width_m": 854,
-     "area_km2": 2.589,
-     "at": [
-      -3.035,
-      55.0308
-     ]
-    }
-   ]
+   "count": 0,
+   "area_km2": 0,
+   "widest_m": 0,
+   "largest": []
   }
  },
  "by_group": {
   "buildings": {
-   "features": 21258412,
-   "fgb_bytes": 6510010784,
-   "parquet_bytes": 2425023046
+   "features": 21252040,
+   "fgb_bytes": 6508072952,
+   "parquet_bytes": 2425735369
   },
   "community": {
-   "features": 56205,
-   "fgb_bytes": 28774784,
-   "parquet_bytes": 15655623
+   "features": 56196,
+   "fgb_bytes": 28767688,
+   "parquet_bytes": 15643498
   },
   "landuse": {
-   "features": 519053,
-   "fgb_bytes": 271065256,
-   "parquet_bytes": 162003253
+   "features": 518248,
+   "fgb_bytes": 270678488,
+   "parquet_bytes": 161726709
   },
   "minor-roads": {
-   "features": 6102540,
-   "fgb_bytes": 1805967976,
-   "parquet_bytes": 861472735
+   "features": 6099123,
+   "fgb_bytes": 1804664616,
+   "parquet_bytes": 860603401
   },
   "transport": {
-   "features": 562879,
-   "fgb_bytes": 193917576,
-   "parquet_bytes": 89014036
+   "features": 562431,
+   "fgb_bytes": 193682848,
+   "parquet_bytes": 88862661
   },
   "utilities": {
-   "features": 128065,
-   "fgb_bytes": 38577568,
-   "parquet_bytes": 15023583
+   "features": 128337,
+   "fgb_bytes": 38568480,
+   "parquet_bytes": 14997248
   },
   "water": {
-   "features": 1094996,
-   "fgb_bytes": 608159056,
-   "parquet_bytes": 398223388
+   "features": 1092610,
+   "fgb_bytes": 606169704,
+   "parquet_bytes": 396710207
   }
  },
  "regions": [
   {
-   "region": "england",
+   "region": "great-britain",
    "data_as_of": "2026-12-08T21:21:32Z",
-   "source_bytes": 1723425164,
-   "filtered_bytes": 1074204274,
-   "read_s": 944.7,
-   "total_s": 1036.8,
-   "max_rss_mb": 3320,
+   "source_bytes": 2212987775,
+   "filtered_bytes": 1354026845,
+   "read_s": 2281.6,
+   "total_s": 2413.3,
+   "max_rss_mb": 4302,
    "skipped": {
     "bad_geometry": 7
-   }
-  },
-  {
-   "region": "scotland",
-   "data_as_of": "2026-12-08T21:21:32Z",
-   "source_bytes": 331258594,
-   "filtered_bytes": 190791835,
-   "read_s": 196.6,
-   "total_s": 210.1,
-   "max_rss_mb": 1345,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "wales",
-   "data_as_of": "2026-12-08T21:21:32Z",
-   "source_bytes": 152357139,
-   "filtered_bytes": 84538986,
-   "read_s": 113.6,
-   "total_s": 121.0,
-   "max_rss_mb": 763,
-   "skipped": {
-    "bad_geometry": 0
    }
   },
   {
@@ -238,9 +84,9 @@
    "data_as_of": "2026-12-08T21:21:32Z",
    "source_bytes": 419929134,
    "filtered_bytes": 267470557,
-   "read_s": 519.5,
-   "total_s": 549.8,
-   "max_rss_mb": 1422,
+   "read_s": 360.0,
+   "total_s": 385.4,
+   "max_rss_mb": 1396,
    "skipped": {
     "bad_geometry": 3
    }
