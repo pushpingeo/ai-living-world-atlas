@@ -1,18 +1,18 @@
 # UK gaps for Tobler's robustness pass: reply (9 Dec 2026)
 
-Tobler's message of 9 Dec (seven items), passed on by Rob. Two things changed on the live atlas today: EMODnet works
-(item 2) and Wales has a peat record (item 3). The rest are answers, and three calls for Rob at the end. Contract
-note: `docs/mcp-tools.md`, 9 Dec.
+Tobler's message of 9 Dec (seven items), passed on by Rob. **Updated 14:00 after Rob's answers (13:13):** all three of
+his calls are built and live. New ids to bind: surface water `41de546bf15fc7fa`, Welsh peat `02cc6d750c3c890b`,
+Welsh battle sites `b3d0003fdf8875a2`. EMODnet works again. Contract note: `docs/mcp-tools.md`, 9 Dec.
 
 | # | What | Atlas id | Licence as stated | Coverage | Data date | State |
 |---|---|---|---|---|---|---|
-| 1 | Surface water flooding, current edition | none yet | OGL v3 | England, complete | edition 10 Nov 2026 | Not hosted. A live route exists: Rob's call 1 |
+| 1 | Surface water flooding, current edition | `41de546bf15fc7fa` | OGL v3 | England, complete | edition 10 Nov 2026 | **New, live from the EA's service** |
 | 2 | EMODnet wind farm polygons | `f70f5adfc354d387` | CC BY 4.0 | European seas, partial (a compilation) | updated yearly; UK rows say 2025 or 2026 | **Fixed, live** |
 | 2 | EMODnet offshore installations | `a38e968b2ce8d36a` | CC BY 4.0 | European seas, partial | updated yearly | **Fixed, live** |
 | 3 | Peatlands of Wales, thickness | `02cc6d750c3c890b` | OGL | Wales, complete (modelled) | published 4 Apr 2022 | **New, hosted** |
-| 4 | Welsh battlefields | none | – | – | – | No register exists. Rob's call 2 |
-| 5a | EA industrial permits | `e96296234c630eca` | EA Conditional Licence | England, complete | copy of 4 Dec 2026 | Holder fields dropped; site names kept: Rob's call 3 |
-| 5a | EA waste permits | `81ad43b046380b3d` | EA Conditional Licence | England, complete | copy of 4 Dec 2026 | As above |
+| 4 | Welsh battle sites (context, not a register) | `b3d0003fdf8875a2` | OGL v3 | Wales, partial: recorded sites only | copy of 9 Dec 2026 | **New, hosted** |
+| 5a | EA industrial permits | `e96296234c630eca` | EA Conditional Licence | England, complete | copy of 9 Dec 2026 | Holder fields dropped; person-only site names now left out |
+| 5a | EA waste permits | `81ad43b046380b3d` | EA Conditional Licence | England, complete | copy of 9 Dec 2026 | As above |
 | 5a | EA serious incidents | `d4e38afd394a1bf4` | EA Conditional Licence | England, complete from 2001, Category 1 and 2 only | copy of 4 Dec 2026 | No names in it |
 | 5b | Scotland's Local Landscape Areas | `23e9f9f5e575b7f3` | OGL v3 | Scotland, partial: 26 of 32 councils | source 26 Oct 2026, copy of 4 Dec | Fields below |
 | 6 | EA abstraction licences | `02f871844d7c6748` | OGL v3 | England, all 14 EA areas; whether every licence, not confirmed | 12 Dec 2023, last edited 13 Mar 2024 | Usable with care |
@@ -20,6 +20,26 @@ note: `docs/mcp-tools.md`, 9 Dec.
 | 7 | OSM copy, Great Britain | `osm-copy-uk` | ODbL 1.0 | Great Britain, one extract | release `2026-12-09` | **Published** |
 
 ## 1. England's surface water flooding
+
+**Built (Rob's yes, 13:13): record `41de546bf15fc7fa`**, *Risk of Flooding from Surface Water: extent by likelihood
+band*. `fetch_features` reads it live from the EA's WMS, so it is always the current edition.
+
+- **`class_field: risk_band`**, values `High`, `Medium`, `Low` (`class_values`; `class_meaning` gives the EA's
+  definitions, below). The bands don't overlap. Land in none of them is below 0.1% a year.
+- **Each feature is one band in one 1 km National Grid square**, a multipolygon of 25 to 250 KB. So "nearest" and "on
+  site" must be measured from the shapes, not from the feature's extent, and a feature count is a count of squares,
+  not of flooded places.
+- **One request covers up to about 10 km across.** A wider area is read round its centre: the answer then has
+  `area_read`, a `note`, and `may_be_more: true`. Ask for the site box first.
+- **Size and time** (Hull, from the workspace): 0.5 km radius with shapes, 12 features, 1.4 MB, 1.3 s. 2.5 km radius
+  with shapes, 100 of 141 features (the default limit), 8 MB, 2.6 s. The same with `include_geometry: false`: all
+  141, 13 KB, 1.8 s. `text: "high"` filters to one band.
+- **The EA limits requests** (HTTP 429 after a burst of large answers). The Worker waits 3 s and tries once more,
+  then says so. A gate run that asks for shapes at many sites in a few seconds may see it.
+- The EA's warnings travel in `terms`: not for use at property level, and not the sole evidence for a planning or
+  regulatory decision.
+
+What was found on the way:
 
 - **The current edition** is the Environment Agency's *Risk of Flooding from Surface Water* (dataset
   `b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e`), OGL v3, attribution "© Environment Agency copyright and/or database right
@@ -41,7 +61,8 @@ note: `docs/mcp-tools.md`, 9 Dec.
   1 km square returns every band in it: 260 KB in about a second (Hull, 9 Dec). Asking for `risk_band` alone returns
   400 bytes. A 5 km box is 25 to 36 requests in parallel. It works only at 1:50,000 or closer, which a 1 km square is.
   The atlas could serve this through `fetch_features` as a new record with `class_field: risk_band`: always the
-  current edition, the EA's own service, no storage. It needs a Worker change and a curated run. **Rob's call 1.**
+  current edition, the EA's own service, no storage. As built it is simpler still: one request with a large image
+  and a buffer that reaches its corners returns everything in the area.
 - `50580970eebca32e` is the retired 2015 version, as Tobler says; its own description now says so. It should stop
   being offered once the current one is in. `3de9d23815c2c1fb` and `5396debc02b14d05` (Flood Map for Planning,
   surface water) are WMS only and are a different product: the planning extents, not the three-band risk map.
@@ -83,8 +104,10 @@ note: `docs/mcp-tools.md`, 9 Dec.
   updated quarterly): 112,894 points, of which 147 have "BATTLE SITE" in their site type (mostly medieval and early
   medieval), each with a name, period and Coflein link. It is a record of where battles are thought to have been,
   as points, not registered areas.
-- So for Tobler this isn't "not checked". The honest line is "Wales has no battlefields register". Whether to add
-  the 147 NMRW points as context is **Rob's call 2**.
+- So for Tobler this isn't "not checked". The honest line is "Wales has no battlefields register".
+- **Built (Rob's yes, 13:13): record `b3d0003fdf8875a2`**, the 147 points, hosted and refreshed monthly. `name_field:
+  name`, `code_field: nprn`, `class_field: period`, `link_field: url` (the Coflein page). `completeness: partial`, and
+  `terms` says nothing in it is a designation. Bind it as context, not as a must-check.
 
 ## 5. Records Tobler is about to bind
 
@@ -99,8 +122,14 @@ addresses are all left out, checked in the tiles today (6,333 industrial, 19,092
 **One thing the 24 Nov scope didn't cover.** The site name is kept, and some sites are named after a person. In the
 waste copy about 620 of 19,092 names start with initials and a surname; many of those are firms trading under a
 name, but some are plainly an individual's full name. The industrial copy has a handful. The licence's personal-data
-condition is about exactly this. Until Rob decides (call 3), Tobler should leave the site name out of public text
-and show the permit number, which does the same job.
+condition is about exactly this.
+
+**Done (Rob, 13:13: site names are fine, people's names aren't).** Both copies were rebuilt today leaving out a site
+name that is only a person's name: a title, initials and a surname, or a common first name and a surname, with no
+business or place word. That is 251 waste sites and 3 industrial ones; they now have no `LIC_SITE` or
+`Installation_Name`, so Tobler should fall back to the permit number when the name field is missing. The rule is
+deliberately narrow and can't be perfect: a person with an uncommon first name and no initials will pass, and a few
+firms are caught. It runs at every monthly refresh.
 
 **(b) Local Landscape Areas `23e9f9f5e575b7f3`.**
 
@@ -138,13 +167,11 @@ and show the permit number, which does the same job.
 Published. `https://data.asktobler.com/osm/uk.json`: release `2026-12-09`, built 08:54 UTC, data as of 8 Dec 21:21
 UTC, one region (`great-britain`), nothing missing or carried, spec version 2.
 
-## Rob's calls
+## Rob's answers (9 Dec, 13:13)
 
-1. **Surface water flooding:** serve it live from the EA's WMS by 1 km square (my suggestion: current, no storage, a
-   Worker change and one curated record), or gather and host a copy (15 to 35 GB, 133,000 requests each edition)?
-2. **Welsh battlefields:** add RCAHMW's 147 battle-site points as a context record, or leave Wales as "no register"?
-3. **Person-named sites in the EA permit copies:** keep site names as they are (the EA publishes them), or blank the
-   ones that look like a person's name at the next monthly refresh?
+1. Surface water flooding: use the EA's WMS. **Built**, `41de546bf15fc7fa`.
+2. Welsh battle sites: yes, as context. **Built**, `b3d0003fdf8875a2`.
+3. EA permit copies: site names stay, people's names go. **Done** in both copies.
 
 ## Checked, and not checked
 
