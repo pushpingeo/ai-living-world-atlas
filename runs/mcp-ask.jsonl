@@ -1,13 +1,8 @@
-# 9 Dec: Tobler's UK gaps message. EMODnet through the live Worker; the records Tobler named; Wales peat and battlefields
+# 9 Dec, after the Worker fix (WFS type name from the url): the four EMODnet records at Scottish coastal places, and the usage card
 {"label": "EMODnet wind farm polygons, Aberdeen Bay 25 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -2.0, "lat": 57.15, "radius_km": 25, "limit": 5, "include_geometry": false}}
 {"label": "EMODnet offshore installations, Angus coast 40 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -2.5, "lat": 56.55, "radius_km": 40, "limit": 5, "include_geometry": false}}
 {"label": "EMODnet wind farm polygons, Solway (Robin Rigg) 30 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
 {"label": "EMODnet offshore installations, Solway 30 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
-{"label": "RoFSW FeatureServer record", "tool": "get_dataset", "args": {"id": "50580970eebca32e"}}
-{"label": "FMfP surface water record 1", "tool": "get_dataset", "args": {"id": "3de9d23815c2c1fb"}}
-{"label": "FMfP surface water record 2", "tool": "get_dataset", "args": {"id": "5396debc02b14d05"}}
-{"label": "EA abstraction licences record", "tool": "get_dataset", "args": {"id": "02f871844d7c6748"}}
-{"label": "Rivers Trust consented discharges record", "tool": "get_dataset", "args": {"id": "2a988540453a6869"}}
-{"label": "abstractions near Cambridge 10 km", "tool": "fetch_features", "args": {"id": "02f871844d7c6748", "lon": 0.12, "lat": 52.2, "radius_km": 10, "limit": 5, "include_geometry": false}}
-{"label": "find battlefield near Welshpool", "tool": "find_datasets", "args": {"lon": -3.15, "lat": 52.66, "radius_km": 30, "text": "battlefield", "limit": 8}}
-{"label": "find peat near Tregaron", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 20, "text": "peat", "limit": 10}}
+{"label": "EMODnet UK telecom cables, Moray Firth 40 km", "tool": "fetch_features", "args": {"id": "6f36ead7970b8386", "lon": -3.0, "lat": 57.8, "radius_km": 40, "limit": 3, "include_geometry": false}}
+{"label": "EMODnet WDPA marine, Firth of Forth 20 km", "tool": "fetch_features", "args": {"id": "154dfce48e32f9ee", "lon": -2.8, "lat": 56.1, "radius_km": 20, "limit": 3, "include_geometry": false}}
+{"label": "A WFS record with type_name still answers (Spatial Hub or PDOK): NL Natura 2000 near Nijkerk", "tool": "find_datasets", "args": {"lon": 5.48, "lat": 52.22, "radius_km": 5, "concept": "protected-area", "limit": 3}}
