@@ -62,13 +62,13 @@ def test_an_extract_in_the_whole_list_is_not_split_into_its_counties():
     assert ids(plan.leaves(INDEX, ["britain"], whole=["england"])[0]) == ["england", "scotland"]
 
 
-def test_england_is_whole_in_the_real_spec_and_a_plan_kept_before_that_is_refused():
+def test_great_britain_is_whole_in_the_real_spec_and_a_plan_kept_before_that_is_refused():
     spec = json.loads((Path(__file__).resolve().parents[1] / "osm/spec.json").read_text())
-    assert "england" in spec["markets"]["uk"]["whole"]
+    assert spec["markets"]["uk"]["whole"] == ["great-britain"] and "great-britain" in spec["markets"]["uk"]["roots"]
     assert "whole" not in kept_plan.market_def("nl")  # so the plans already kept for the other markets still match
     old = {"market": "uk", "kept_on": "2026-11-29", "regions": [{"id": "kent"}], "market_def": {"roots": spec["markets"]["uk"]["roots"], "skip": []}}
     try:
         kept_plan.reuse(old, "uk", 6)
-        assert False, "a county plan must not be reused once England is whole"
+        assert False, "a county plan must not be reused once Great Britain is whole"
     except ValueError as e:
         assert "have changed" in str(e)

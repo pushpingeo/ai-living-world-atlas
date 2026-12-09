@@ -97,14 +97,15 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (9 Dec, **England becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32) **Noted before
-  it's made; nothing is live yet.** From the next UK release, `regions[]` in `uk.json` has one entry `england` in
-  place of the 47 county ids (`bedfordshire` … `worcestershire`), with files at `osm/<release>/england/<group>.fgb`.
-  Scotland, Wales and Ireland are unchanged, and so is the manifest's shape. Why: Geofabrik's county outlines leave
-  slivers between neighbours, and a feature wholly inside one was in no county's file
-  (`docs/osm-outline-reply-2026-12-09.md`). `outline` then steps back only from the coast and the copy's outer edge.
-  Tobler picks files by `regions[].bbox`, so nothing should change on its side; England's files are much larger than a
-  county's, so tell the atlas chat if lookups slow down. Optional and new in the build's report on `results/osm`
+- (9 Dec, **Great Britain becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32) **Noted
+  before it's made; nothing is live yet.** From the next UK release, `regions[]` in `uk.json` has two entries,
+  `great-britain` and `ireland-and-northern-ireland`, in place of the 47 county ids, `scotland` and `wales`; files at
+  `osm/<release>/great-britain/<group>.fgb`. The manifest's shape is unchanged. Why: Geofabrik's outlines leave slivers
+  between neighbours, and a feature wholly inside one was in no file (`docs/osm-outline-reply-2026-12-09.md`): 412
+  between England's counties, and still 8 on the Scottish border with England built as one (dry build, 9 Dec).
+  `outline` then steps back only from the coast and the copy's outer edge. Tobler picks files by `regions[].bbox`, so
+  nothing should change on its side; the files are much larger than a county's (buildings about 5 GB), so tell the
+  atlas chat if lookups slow down. Optional and new in the build's report on `results/osm`
   (not in the manifest): `outline_check`.
 - (7 Dec, **four download-only sources hosted**: Tobler's request of 7 Dec ~13:05, Rob's yes) Additive; nothing
   existing changes. Hosted files like the Spatial Hub layers: `fetch_features` reads the tiles near the area, `where`

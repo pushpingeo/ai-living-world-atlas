@@ -275,15 +275,13 @@
     "uk": {
       "name": "United Kingdom, with Ireland",
       "roots": [
-        "england",
-        "scotland",
-        "wales",
+        "great-britain",
         "ireland-and-northern-ireland"
       ],
       "whole": [
-        "england"
+        "great-britain"
       ],
-      "why_whole": "9 Dec 2026: Geofabrik's county outlines leave slivers between neighbours (412, 102 km2), and a feature wholly inside one was in no county's file. England is built from its one extract, like Scotland and Wales.",
+      "why_whole": "9 Dec 2026: Geofabrik's outlines don't meet. England's counties left 412 slivers between neighbours (102 km2), and a feature wholly inside one was in no file. England as one extract (dry build, osm run 12) still left 8 slivers on the Scottish border (2.66 km2). Great Britain is built from its one extract, so the only join left is the Irish Sea.",
       "why": "Northern Ireland only comes in Geofabrik's Ireland and Northern Ireland extract, so the Republic of Ireland comes too."
     },
     "nl": {

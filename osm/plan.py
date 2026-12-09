@@ -3,7 +3,7 @@
 Reads Geofabrik's index (download.geofabrik.de/index-v1.json: every extract's id, parent, outline and download
 links) and expands a market's roots (osm/spec.json "markets", which the atlas owns) to the smallest extracts under them, so
 each build job handles a county or a state rather than a whole country. An id in the market's "whole" list is built
-as one extract and not split (England, 9 Dec 2026: its counties' outlines don't meet, and what lay between was lost).
+as one extract and not split (Great Britain, 9 Dec 2026: its parts' outlines don't meet, and what lay between was lost).
 
     python3 osm/plan.py --market uk --index index-v1.json --out regions.json --shards 6
     python3 osm/plan.py --sizes --index index-v1.json --out sizes.json   # HEAD every extract
