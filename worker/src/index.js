@@ -157,7 +157,10 @@ async function details(env, id) {
 const info = (e) => { try { return JSON.parse(e.info || "{}"); } catch { return {}; } };
 // A curated WFS record names its feature type in info.type_name (its layer_name is "<record id>:<n>"); crawled WFS
 // layers use layer_name.
-const wfsType = (e) => info(e).type_name || e.layer_name;
+// A WFS endpoint's feature type: info.type_name, else the name after "#" in its url, else layer_name. Curated records
+// written from a crawled copy (the four EMODnet ones, 29 Nov) have no type_name and a layer_name of "<record id>:0",
+// which the server refused ("Feature type :0 unknown") on every request until 9 Dec.
+const wfsType = (e) => info(e).type_name || (String(e.url || "").includes("#") ? decodeURIComponent(String(e.url).split("#").pop()) : "") || e.layer_name;
 const sep = (u) => (u.includes("?") ? "&" : "?");
 
 function usage(e) {
