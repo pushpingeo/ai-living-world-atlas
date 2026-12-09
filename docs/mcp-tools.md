@@ -97,6 +97,13 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (9 Dec, late, **Scotland's Green Belt: the 12 councils missing from the layer**; reply
+  `docs/green-belt-reply-2026-12-09.md`, "Scotland and Wales, checked".) Additive. `f7e8eea9a381b07e` gains
+  **`council_status`** in its endpoint details: for each of the 12 councils with nothing in the layer, one of `none
+  (plan searched)`, `none (council's statement)`, `none found (plan read in part)`, `not read, none known`, `has green
+  belt, not served (licence)`. Only South Ayrshire is the last: it has a green belt (Ayr, Prestwick, Troon) under a
+  non-commercial licence, so a site there is "green belt here, not checked", never "none". Councils in the layer
+  don't appear in `council_status`.
 - (9 Dec evening, **Green Belt, conservation areas and the retired surface water layers**: Tobler's request of 9 Dec
   ~14:10; reply `docs/green-belt-reply-2026-12-09.md`.) Additive, plus one removal from concept search. No field Tobler
   already reads changes.
@@ -338,7 +345,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
   | Record | Id | Features | Completeness | Name field |
   |---|---|---|---|---|
   | Conservation Areas, Scotland | `28bb28f4c35862b3` | 681 polygons | complete (32 councils + Cairngorms NP) | `site_name` |
-  | Green Belt, Scotland | `f7e8eea9a381b07e` | 113 polygons | partial (20 councils; the other 12 may have none, layer doesn't say) | `local_authority`; `policy`, `url` |
+  | Green Belt, Scotland | `f7e8eea9a381b07e` | 113 polygons | partial (20 councils; the other 12 in `council_status`, 9 Dec) | `local_authority`; `policy`, `url` |
   | Core Paths, Scotland | `115666c8313dcd13` | 36,478 lines | complete (32 councils + both national parks) | `path_name`; `path_code`, `grade` |
   | Local Nature Conservation Sites, Scotland | `baa42aa2b7384b06` | 3,261 polygons | partial (none from Fife, Highland, Na h-Eileanan an Iar, South Lanarkshire, Cairngorms NP) | `site_name`; `type` |
 

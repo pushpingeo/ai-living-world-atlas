@@ -73,7 +73,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   decisions.md 9 Dec). England's Green Belt read live from MHCLG's WFS (`3564abcf6e20b945`, curated run 7);
   HE's conservation areas curated (`80e7b5e449003b93`, 36 councils marked "no data"); Planning Data's areas hosted for
   20 of those 36 (`3eaf87babe29452a`, monthly); 13 layers of the old surface water map out of concept
-  search. Wales and NI: no Green Belt layer to bind (reply says why). Tobler's wide-concept examples go into queue
+  search. Wales and NI: no Green Belt layer to bind (reply says why). Late: Scotland's 12 missing councils checked, now
+  `council_status` on `f7e8eea9a381b07e`: 11 none, South Ayrshire has one but non-commercial only. Tobler's wide-concept examples go into queue
   item 3. Checked live on the MCP (15:20, 15:41). Ranking gaps seen: the current surface water map 26th for
   `flood-risk` near Hull; HE's conservation areas not in the top 20 for `heritage-site` in Leeds (queue item 3).
 
@@ -220,6 +221,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    Service (Scotland's premium fields; was call 3)? Drafts on request.
 4. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
    site boundaries in the open subset?
+6. **South Ayrshire's green belt**: ask the council to release it under OGL (it's non-commercial only, so the atlas
+   doesn't serve it)? Draft on request.
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
 

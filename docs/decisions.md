@@ -2045,3 +2045,8 @@ Rob answered the open calls (18:29).
     cancelled the one the files run had started (pages has `cancel-in-progress`), so the files run's publish step
     failed though nothing was lost: the later pages build and deploy-mcp carried both. Push them one after the other,
     or expect that red run.
+- **Scotland's green belt, the 12 missing councils** (Rob, 17:04: check them). Eleven have none (four by searching the
+  whole adopted plan, Moray by its own statement, three read in part, three islands not read). South Ayrshire has one
+  (STRAT2, Ayr/Prestwick/Troon) but licenses it non-commercial only, so it isn't served; Tobler says "green belt here,
+  not checked". Recorded as `council_status` on `f7e8eea9a381b07e` (files run). Open: ask South Ayrshire for OGL (Rob's
+  call 6).

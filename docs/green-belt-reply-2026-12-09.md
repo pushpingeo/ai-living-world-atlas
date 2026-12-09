@@ -121,6 +121,38 @@ their concepts (`vocab/concept_overrides.yaml`), so a `flood-risk` concept searc
 publish. A text search still finds them by title. Not touched: `1b5f4da0bacc4431` (Indicative Flood Risk Areas, a
 different product).
 
+## Scotland and Wales, checked (9 Dec, late; Rob asked at 17:04)
+
+**Scotland.** `f7e8eea9a381b07e` has green belt from 20 councils. The other 12 were checked against their adopted
+plans, and the result is now in the record as **`council_status`**, one line per council:
+
+| Council | Green belt? | How checked |
+|---|---|---|
+| Angus | none | LDP 2016, whole text searched: no mention (32 of "conservation area", so the text read) |
+| Dundee City | none | LDP 2019, whole text searched |
+| East Ayrshire | none | LDP2 (adopted 8 April 2024), whole text searched |
+| North Ayrshire | none | LDP2 (2019), whole text searched. A West Kilbride community plan asks for one; it isn't designated |
+| Moray | none | The council's own statement (it uses Countryside Around Towns around Elgin, Forres, Buckie, Keith, Lossiemouth) |
+| Highland | none found | Inner Moray Firth LDP2 (Inverness), read in part; uses green networks |
+| Dumfries and Galloway | none found | LDP2 (2019), read in part |
+| Scottish Borders | none found | LDP 2024, read in part; uses Countryside Around Towns |
+| Orkney, Shetland, Na h-Eileanan an Iar | not read, none known | No green belt in any list of Scotland's green belts found |
+| **South Ayrshire** | **yes** | LDP2 (2022), policy STRAT2: three areas around Ayr, Prestwick and Troon, about 3,840 ha |
+
+- **South Ayrshire is the gap that matters.** The council serves its green belt live
+  (`gisext.south-ayrshire.gov.uk/.../Inspire/OpenData/MapServer/10`), but both its ArcGIS item and its
+  SpatialData.gov.scot record license it for personal, non-commercial use only, with no passing it on. That's
+  presumably why it isn't in the Spatial Hub layer. So the atlas doesn't serve it, and for a site in South Ayrshire
+  Tobler should say "there is green belt in this council; not checked", never "none". Rob's call: ask the council to
+  release it under OGL (a short email; draft on request).
+- "Read in part" means the parts of the plan I could reach (the web reader covered about the first fifth to quarter of
+  each), plus the policy lists. No mention of green belt anywhere I read, and each uses another designation.
+- Not checked: Aberdeen City, East Renfrewshire, Renfrewshire and the other councils in the layer are taken as given.
+
+**Wales.** Nothing to add to section 1 above: Newport's green belt (LDP 2015) is the only one in force, and Newport
+publishes it only on its plan's PDF maps (none found as data). Tobler's line stays "no green belt designated" outside
+Newport, with the Future Wales caveat near Newport, Cardiff, Wrexham and Deeside.
+
 ## Checked, and not checked
 
 - **Checked from the workspace, 9 Dec afternoon:** MHCLG's WFS with the Worker's own two request forms (1.1.0 CRS84,

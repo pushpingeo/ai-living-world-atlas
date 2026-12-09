@@ -30,15 +30,34 @@ endpoint_info:
   link_field: url
   nation: Scotland
   completeness: partial
-  completeness_note: Green belt from 20 councils (113 areas, download of 30 Nov 2026). None from Angus, Dumfries and Galloway, Dundee City, East Ayrshire, Highland, Moray, Na h-Eileanan an Iar, North Ayrshire, Orkney Islands, Scottish Borders, Shetland Islands, South Ayrshire. Many of
-    these have no green belt in their plan, but the layer doesn't say which, so for those councils this is "not checked",
-    not "none". policy names the plan's policy; url links to it
+  completeness_note: 'Green belt from 20 councils (113 areas). For the other 12, checked against their adopted plans on 9 Dec
+    2026 (council_status has the same per council). No green belt, the whole plan searched: Angus (LDP 2016), Dundee City
+    (LDP 2019), East Ayrshire (LDP2 2024), North Ayrshire (LDP2 2019). No green belt, the council says so: Moray (it uses
+    Countryside Around Towns). No green belt found, plan read in part: Highland (Inner Moray Firth LDP2; green networks),
+    Dumfries and Galloway (LDP2 2019), Scottish Borders (LDP 2024; Countryside Around Towns). Not read, none known: Orkney
+    Islands, Shetland Islands, Na h-Eileanan an Iar. HAS green belt, not in this layer: South Ayrshire (LDP2 2022, policy
+    STRAT2: three areas around Ayr, Prestwick and Troon, about 3,840 ha); the council publishes it only under a
+    personal, non-commercial licence, so the atlas doesn''t serve it: say "green belt here, not checked" for South
+    Ayrshire. policy names the plan''s policy; url links to it'
+  council_status:
+    Angus: none (plan searched)
+    Dundee City: none (plan searched)
+    East Ayrshire: none (plan searched)
+    North Ayrshire: none (plan searched)
+    Moray: none (council's statement)
+    Highland: none found (plan read in part)
+    Dumfries and Galloway: none found (plan read in part)
+    Scottish Borders: none found (plan read in part)
+    Orkney Islands: not read, none known
+    Shetland Islands: not read, none known
+    Na h-Eileanan an Iar: not read, none known
+    South Ayrshire: has green belt, not served (licence)
 concepts_hint:
 - land-use-plan
 - uk-screening-pack
 abstract: >-
   Green belts that councils designate in their development plans around cities and towns, to direct development to the
   right places, protect the setting and identity of the settlement and keep access to open space. Only some councils
-  have one, so outside them the answer is "no green belt", not "not checked", once the council has sent its plan. The
+  have one; council_status says, for each council missing from the layer, whether its plan has one. The
   Spatial Hub gathers every council's green belt into one national layer. A record for UK site screening, hosted by
   the atlas because the Spatial Hub's own service needs a login.
