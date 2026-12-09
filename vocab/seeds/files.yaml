@@ -1628,3 +1628,46 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
+- kind: record
+  id: wales-peatlands-thickness
+  title: Peatlands of Wales, peat thickness (Welsh Government and Natural Resources Wales, 2022)
+  publisher: Welsh Government (Peatlands of Wales maps, with Natural Resources Wales)
+  publisher_type: public-body
+  country: GB
+  abstract: 'Where peat is mapped in Wales and how thick it is estimated to be. Each feature is a patch of 50 m grid cells
+    with one estimated peat thickness in centimetres (Peat_Thick, 0 to 980). The Peatlands of Wales maps define peat as more
+    than 40 cm of organic material in the top 80 cm of soil, and map the cells whose evidence score for peat is 2 or more
+    out of 10; thickness is modelled, and measured in about a tenth of cells. Made in 2022 for the Welsh Government''s soils
+    evidence programme; the method is in the Peatlands of Wales mapping methodology report. Hosted by the atlas, split into
+    single patches, because the publisher''s layer is one country-wide shape per depth value. Release: published 4 April 2022.
+    24,260 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Peatlands of Wales Thickness, Welsh
+    Government and Natural Resources Wales, 2022 (DataMapWales).'
+  licence: Open Government Licence (DataMapWales layer record "Peatlands of Wales Thickness" - "Licence - Open Government
+    Licence for Public Sector Information (OGL)")
+  landing_page: https://datamap.gov.wales/layers/geonode:peatlands_of_wales_thickness
+  bbox:
+  - -5.1881
+  - 51.4748
+  - -2.6953
+  - 53.4214
+  geometry_type: polygon
+  concepts_hint:
+  - soil
+  - wetland
+  - uk-water-peat-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/wales-peatlands-thickness/index.json
+    format: GeoJSON tiles
+    info:
+      value_field: Peat_Thick
+      value_unit: cm
+      nation: Wales
+      completeness: complete
+      completeness_note: all of Wales; modelled on a 50 m grid from several evidence sources (about a tenth of cells have
+        a measured thickness, which this layer doesn't mark), so a site survey can still find peat outside it or none inside
+        it
+      data_date: '2022-04-04'
+      data_date_source: the publication date on the DataMapWales layer record
+  - protocol: landing
+    url: https://datamap.gov.wales/layers/geonode:peatlands_of_wales_thickness
