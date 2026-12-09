@@ -1975,3 +1975,27 @@ Rob answered the open calls (18:29).
   Wiltshire sliver now has 772 buildings wholly inside it (none in the county files), which settles that the gaps were
   real. Range reads from the workspace, old county files then the new file: Doncaster 10 km buildings 20 s, 23 s;
   Leeds 2 km buildings 21 s, 39 s; transport the same. Not timed in a browser. Run file reset with `[skip ci]`.
+- **Tobler's UK gaps message (9 Dec, late morning); reply `docs/uk-gaps-reply-2026-12-09.md`.**
+  - **EMODnet "failing every run" was our fault.** The four EMODnet records made curated on 29 Nov
+    (`tobler-sources.yaml`) have no `info.type_name`, and as curated records their `layer_name` is "<record id>:0".
+    The Worker's `wfsType` used that, so EMODnet answered "Feature type :0 unknown" to every `fetch_features` for ten
+    days. Nothing caught it: the sweep matches a curated OGC layer by the `#name` in its url, so the records read as
+    alive, and `mcp-check` has no EMODnet line. Fixed in the Worker (`wfsType` now falls back to the name after `#`
+    before `layer_name`); deployed 11:36; all four checked live. **Still to do:** add `type_name` to those four seeds
+    at the next curated run, and put one curated WFS fetch in `mcp-check` (queue item 1).
+  - **Peatlands of Wales hosted** (`02cc6d750c3c890b`, `vocab/files/wales-peatlands-thickness.yaml`). Tobler asked for
+    it curated; the publisher's OGL layers are dissolved (one country-wide multipolygon per depth value, 8 MB for a
+    2 km box), and the undissolved layer DataMapWales also serves states no licence. So the OGL thickness layer is
+    hosted, split into its 24,260 patches by a new spec key, `explode`. 1.3 MB on Pages; no cost. Not in the monthly
+    refresh: the source is a 2022 publication. Made without asking Rob first: small, free, open and easy to undo.
+  - **England's surface water (RoFSW) is not hosted.** No national download exists. The EA's WMS
+    (`.../spatialdata/nafra2-risk-of-flooding-from-surface-water/wms`, layer `rofsw`) answers GetFeatureInfo as JSON
+    with geometry and `risk_band`: bbox of one 1 km square, 101 px, `i=50&j=50&buffer=50&feature_count=20` returns
+    that square's three multipolygons in about a second; `propertyName=risk_band` returns the bands alone. Only at
+    1:50,000 or closer (a wider box returns nothing, silently). Proposed to Rob as a live record instead of a 15 to
+    35 GB copy.
+  - **EA consented discharges can't be hosted:** this dataset's special conditions forbid publishing. Not the same
+    as the permit files' conditions.
+  - **Site names in the EA permit copies can be personal names** (waste sites especially). Put to Rob.
+  - **Wales has no battlefields register**; RCAHMW's NMRW layer has 147 battle-site points (OGL v3). Put to Rob.
+  - Seen in passing: a text search for "peat" near Tregaron lists England's peat layers first (ranking, queue item 3).
