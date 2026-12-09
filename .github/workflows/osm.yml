@@ -242,6 +242,8 @@ jobs:
           print(f"- features: {r['features']:,}; FlatGeobuf {r['fgb_bytes']/1e9:.2f} GB; GeoParquet {r['parquet_bytes']/1e9:.2f} GB; manifest {r['manifest_bytes']/1e3:.0f} kB")
           big = sorted(r["regions"], key=lambda x: -(x.get("max_rss_mb") or 0))[:5]
           print("- most memory: " + ", ".join(f"{x['region']} {x.get('max_rss_mb')} MB ({x['source_bytes']/1e6:.0f} MB extract, {x['total_s']:.0f} s)" for x in big))
+          c = r.get("outline_check")
+          if c: print(f"- outline: {c['holes']} hole(s); slivers between extracts: {c['slivers']['count']} ({c['slivers']['area_km2']} km2); holes nowhere wider than {c['narrower_than_km']} km: {c['narrow_holes']['count']}" + ("" if c["ok"] else " **(the run fails on these at its end)**"))
           PY
       - name: Publish the manifest last (so readers never see half a release)
         id: man
@@ -308,3 +310,17 @@ jobs:
           run_and_wait spike.yml -f 'inputs[run_file]=runs/spike-osm.env'
           run_and_wait pages.yml
           run_and_wait deploy-mcp.yml
+      - name: Outline check (last, so everything above is done; the outline leaves any gap out, so it is still honest)
+        # 9 Dec 2026: England's county outlines didn't meet, what lay between was in no file, and the outline had 210
+        # strips along county borders for a month. A sliver between extracts or a narrow hole now fails the run here.
+        if: always()
+        run: |
+          [ -s "/tmp/report-$M.json" ] || exit 0
+          python3 - <<'PY'
+          import json, os, sys
+          c = json.load(open(f"/tmp/report-{os.environ['M']}.json")).get("outline_check")
+          if not c or c["ok"]: sys.exit(0)
+          big = "; ".join(f"{x['area_km2']} km2, {x['width_m']} m wide at {x['at'][1]},{x['at'][0]}" for x in (c["slivers"]["largest"] or c["narrow_holes"]["largest"])[:5])
+          print(f"::error::{os.environ['M']}: {c['slivers']['count']} sliver(s) between extracts ({c['slivers']['area_km2']} km2 no file covers) and {c['narrow_holes']['count']} hole(s) in the outline nowhere wider than {c['narrower_than_km']} km. Largest: {big}. See outline_check in report-{os.environ['M']}.json on results/osm and docs/osm-outline-reply-2026-12-09.md.")
+          sys.exit(1)
+          PY

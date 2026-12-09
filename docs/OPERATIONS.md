@@ -158,8 +158,10 @@ with personal data. NPI updates yearly (by 31 March): refresh each April.
 
 **OSM copy** (`osm/`; design in the project doc `claude/osm-copy-design.md`). The atlas owns the bucket, build, refresh,
 licence and records; Tobler owns kinds and tags (`catalogue/osm-snapshot.json`) and its reader. `plan.py` picks the
-smallest Geofabrik extracts; `kept_plan.py` reuses the last good plan; `build.py` streams to FlatGeobuf and GeoParquet
-per group (peak ~1.3 GB for a 418 MB extract); `publish.py` writes manifest and report; `record.py` the record;
+smallest Geofabrik extracts, except an id in a market's `whole` list (England, 9 Dec: county outlines don't meet, so
+what lay between was in no file), which is built as one; `kept_plan.py` reuses the last good plan; `build.py` streams to FlatGeobuf and GeoParquet
+per group (peak ~1.3 GB for a 418 MB extract); `publish.py` writes manifest and report, and its `outline_check` (slivers between extracts, outline holes nowhere wider
+than 5 km) fails the run at its last step, after the manifest is out; `record.py` the record;
 `check_spec.py` stops the build if `osm/spec.json` differs from Tobler's file (to take a Tobler change: copy kinds, groups,
 keep_tags and version; keep `markets`). Kinds apply to every market. Publishing uploads to `osm/<release>/<extract>/`,
 then the manifest `osm/<market>.json`, commits `vocab/seeds/osm.yaml`, and reruns spike-osm, pages and deploy-mcp. A

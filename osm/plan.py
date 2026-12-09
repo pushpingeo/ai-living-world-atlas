@@ -2,7 +2,8 @@
 
 Reads Geofabrik's index (download.geofabrik.de/index-v1.json: every extract's id, parent, outline and download
 links) and expands a market's roots (osm/spec.json "markets", which the atlas owns) to the smallest extracts under them, so
-each build job handles a county or a state rather than a whole country.
+each build job handles a county or a state rather than a whole country. An id in the market's "whole" list is built
+as one extract and not split (England, 9 Dec 2026: its counties' outlines don't meet, and what lay between was lost).
 
     python3 osm/plan.py --market uk --index index-v1.json --out regions.json --shards 6
     python3 osm/plan.py --sizes --index index-v1.json --out sizes.json   # HEAD every extract
@@ -13,7 +14,7 @@ from build import load_spec
 UA = "AI Living World Atlas OSM copy builder (github.com/pushpingeo/ai-living-world-atlas)"
 
 
-def leaves(index, roots, skip=()):
+def leaves(index, roots, skip=(), whole=()):
     feats = {f["properties"]["id"]: f for f in index["features"]}
     kids = {}
     for f in index["features"]:
@@ -23,7 +24,7 @@ def leaves(index, roots, skip=()):
     def walk(i):
         if i in skip: return
         if i not in feats: raise SystemExit(f"Geofabrik has no extract called {i}")
-        if kids.get(i): [walk(k) for k in sorted(kids[i])]
+        if kids.get(i) and i not in whole: [walk(k) for k in sorted(kids[i])]
         else: out.append(feats[i])
     for r in roots: walk(r)
     return out, feats
@@ -48,7 +49,7 @@ def main(argv=None):
     if a.sizes:
         report = {}
         for m, md in spec["markets"].items():
-            ls, feats = leaves(index, md["roots"], md.get("skip", ()))
+            ls, feats = leaves(index, md["roots"], md.get("skip", ()), md.get("whole", ()))
             rows = []
             for f in ls:
                 p = f["properties"]
@@ -65,7 +66,8 @@ def main(argv=None):
         json.dump(report, open(a.out, "w"), indent=1)
         return 0
     if a.market not in spec["markets"]: ap.error(f"no market {a.market}; known: {', '.join(spec['markets'])}")
-    ls, _ = leaves(index, spec["markets"][a.market]["roots"], spec["markets"][a.market].get("skip", ()))
+    md = spec["markets"][a.market]
+    ls, _ = leaves(index, md["roots"], md.get("skip", ()), md.get("whole", ()))
     regions = [{"id": f["properties"]["id"], "name": f["properties"]["name"], "parent": f["properties"].get("parent"),
                 "pbf": f["properties"]["urls"]["pbf"], "shard": i % a.shards, "geometry": f["geometry"]} for i, f in enumerate(ls)]
     json.dump({"market": a.market, "regions": regions}, open(a.out, "w"))

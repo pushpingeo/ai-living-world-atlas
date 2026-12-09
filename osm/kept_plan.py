@@ -3,7 +3,7 @@
 Geofabrik refuses some of GitHub's runner addresses outright. The index (which extracts exist, their outlines and
 addresses) hardly changes, so the plan made from it can be reused. plan.py's regions.json is kept on results/osm as
 plan-<market>.json with the date and the market's roots and skip list from osm/spec.json. A later run that can't
-fetch the index plans from it, unless the market's roots or skip list have changed since.
+fetch the index plans from it, unless the market's roots, skip list or whole list have changed since.
 
     python3 osm/kept_plan.py --keep regions.json plan-uk.json --market uk       # after a plan from a fresh index
     python3 osm/kept_plan.py plan-uk.json regions.json --market uk --shards 6   # when the index can't be fetched
@@ -17,7 +17,10 @@ HERE = Path(__file__).resolve().parent
 def market_def(market, spec=None):
     spec = spec or json.load(open(HERE / "spec.json"))
     md = spec["markets"][market]
-    return {"roots": list(md["roots"]), "skip": list(md.get("skip", ()))}
+    d = {"roots": list(md["roots"]), "skip": list(md.get("skip", ()))}
+    # "whole" (extracts not split, 9 Dec) only when set, so the plans kept before it existed still match their markets
+    if md.get("whole"): d["whole"] = list(md["whole"])
+    return d
 
 
 def keep(plan, market, spec=None, today=None):
@@ -30,7 +33,7 @@ def reuse(kept, market, shards, spec=None):
     if kept.get("market") != market:
         raise ValueError(f"the kept plan is for {kept.get('market')}, not {market}")
     if kept.get("market_def") != market_def(market, spec):
-        raise ValueError(f"{market}'s roots or skip list in osm/spec.json have changed since the plan was kept on {kept.get('kept_on')}")
+        raise ValueError(f"{market}'s roots, skip list or whole list in osm/spec.json have changed since the plan was kept on {kept.get('kept_on')}")
     if not kept.get("regions"):
         raise ValueError("the kept plan has no extracts")
     regions = [{**r, "shard": i % shards} for i, r in enumerate(kept["regions"])]

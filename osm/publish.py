@@ -4,7 +4,8 @@ part of the contract in docs/mcp-tools.md ("Hosted OpenStreetMap copy"): change 
 
 The outline is the union of the extracts that built, simplified and then shrunk by the same tolerance (about 1 km; Geofabrik's
 outlines run well out to sea, so the coast is still covered), so it never
-claims ground the copy doesn't hold: a site near its edge goes to Overpass instead (honest about gaps).
+claims ground the copy doesn't hold: a site near its edge goes to Overpass instead (honest about gaps). Where two
+extracts' outlines don't meet, the gap is a hole in the outline; outline_check() counts those and the run fails on any.
 
     python3 osm/publish.py --regions regions.json --stats-dir stats --release 2026-11-25 --out manifest.json --report report.json \
         [--previous live-manifest.json]
@@ -25,6 +26,44 @@ from shapely.geometry import shape, mapping
 # at most, and must then last until the next run, another 92: the bucket's lifecycle rule (prefix osm/20) is 200 days.
 CARRY_DAYS = 100
 TOL = 0.01  # degrees, about 1 km: simplify, then shrink by as much (0.002 made a 580 kB UK manifest)
+NARROW_KM = 5  # a hole nowhere wider than this is a gap between extracts, not sea (see outline_check)
+
+
+def holes(geom):
+    polys = [geom] if geom.geom_type == "Polygon" else [g for g in getattr(geom, "geoms", []) if g.geom_type == "Polygon"]
+    return [shapely.Polygon(r) for p in polys for r in p.interiors]
+
+
+def narrow_holes(geom, max_km=NARROW_KM):
+    """The holes of geom that are nowhere wider than max_km, each as {width_m, area_km2, at: [lon, lat]}, largest
+    first. A hole counts as narrow when pulling its edge in by half of max_km leaves nothing, measured in an equal-area
+    projection centred on the hole (degrees aren't metres). width_m is twice area over perimeter, both geodesic:
+    right for a long strip, a little low for a round hole. The Irish Sea and the Severn are wider and pass."""
+    import numpy as np
+    from pyproj import Geod, Transformer
+    geod = Geod(ellps="WGS84")
+    out = []
+    for h in holes(geom):
+        c = h.representative_point()
+        t = Transformer.from_crs("EPSG:4326", f"+proj=laea +lat_0={c.y} +lon_0={c.x} +datum=WGS84 +units=m", always_xy=True)
+        local = shapely.transform(h, lambda xy: np.column_stack(t.transform(xy[:, 0], xy[:, 1])))
+        if not local.buffer(-max_km * 500).is_empty: continue
+        area, per = geod.geometry_area_perimeter(h)
+        out.append({"width_m": round(2 * abs(area) / per) if per else 0, "area_km2": round(abs(area) / 1e6, 3), "at": [round(c.x, 4), round(c.y, 4)]})
+    return sorted(out, key=lambda x: -x["area_km2"])
+
+
+def outline_check(joined, outline, max_km=NARROW_KM):
+    """What the build must not let through unnoticed (9 Dec 2026). Geofabrik's English county outlines left 412 slivers
+    between neighbours, median 32 m wide; each county's file held only what its outline cut, so a feature wholly inside
+    a sliver was in no file, and after the 1 km shrink the UK outline had 210 strips along county borders, sending
+    Tobler's searches there to Overpass for a month before anyone saw why.
+    slivers: narrow holes in the joined extracts, before any shrinking: ground no extract covers (a real gap in the data).
+    narrow_holes: the same in the finished outline. ok is False if there is either; osm.yml then fails the run at its end."""
+    sl, nh = narrow_holes(joined, max_km), narrow_holes(outline, max_km)
+    brief = lambda rows: {"count": len(rows), "area_km2": round(sum(r["area_km2"] for r in rows), 2),
+                          "widest_m": max((r["width_m"] for r in rows), default=0), "largest": rows[:10]}
+    return {"ok": not sl and not nh, "narrower_than_km": max_km, "holes": len(holes(outline)), "slivers": brief(sl), "narrow_holes": brief(nh)}
 
 
 def rounded(geom, nd=5):
@@ -83,10 +122,12 @@ def main(argv=None):
                                     # additive (25 Nov, atlas): the GeoParquet copy beside it, when one was built
                                     **({"parquet": f"{a.release}/{r['id']}/{k}.parquet"} if v.get("parquet_bytes") else {})}
                                 for k, v in s["groups"].items()}})
-    outline = None
+    outline, check = None, None
     if shapes:
-        u = shapely.union_all(shapes).simplify(TOL, preserve_topology=True).buffer(-TOL).buffer(0)
+        joined = shapely.union_all(shapes)
+        u = joined.simplify(TOL, preserve_topology=True).buffer(-TOL).buffer(0)
         outline = rounded(u)
+        check = outline_check(joined, shape(outline))  # the outline as published, after rounding
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dates = sorted(x["data_as_of"] for x in built if x["data_as_of"])
     manifest = {"about": "A copy of OpenStreetMap (ODbL 1.0, © OpenStreetMap contributors) for site checks, hosted by the AI Living World Atlas and rebuilt every three months from Geofabrik extracts by osm/ in github.com/pushpingeo/ai-living-world-atlas. Files are FlatGeobuf with a spatial index; GeoParquet copies sit beside them where built (files.<group>.parquet).",
@@ -99,7 +140,7 @@ def main(argv=None):
     tot = lambda key: sum(v.get(key, 0) for s in stats.values() for v in s["groups"].values())
     report = {"market": plan["market"], "release": a.release, "built_at": now, "extracts": len(plan["regions"]), "built": len(built) - len(carried), "carried": carried, "missing": missing,
               "source_bytes": sum(s["source_bytes"] for s in stats.values()), "filtered_bytes": sum(s["filtered_bytes"] for s in stats.values()), "fgb_bytes": tot("fgb_bytes"), "parquet_bytes": tot("parquet_bytes"),
-              "features": tot("features"), "manifest_bytes": os.path.getsize(a.out),
+              "features": tot("features"), "manifest_bytes": os.path.getsize(a.out), "outline_check": check,
               "by_group": {g: {"features": sum(s["groups"].get(g, {}).get("features", 0) for s in stats.values()),
                                "fgb_bytes": sum(s["groups"].get(g, {}).get("fgb_bytes", 0) for s in stats.values()),
                                "parquet_bytes": sum(s["groups"].get(g, {}).get("parquet_bytes", 0) for s in stats.values())}
@@ -107,6 +148,9 @@ def main(argv=None):
               "regions": [{k: s[k] for k in ("region", "data_as_of", "source_bytes", "filtered_bytes", "read_s", "total_s", "max_rss_mb", "skipped") if k in s} for s in stats.values()]}
     json.dump(report, open(a.report, "w"), indent=1)
     print(f"{plan['market']}: {len(built)}/{len(plan['regions'])} extracts ({len(carried)} carried from the live release), {report['fgb_bytes'] / 1e9:.2f} GB fgb, {report['parquet_bytes'] / 1e9:.2f} GB parquet, manifest {report['manifest_bytes'] / 1e3:.0f} kB")
+    if check and not check["ok"]:
+        print(f"outline: {check['slivers']['count']} sliver(s) between extracts ({check['slivers']['area_km2']} km2, widest {check['slivers']['widest_m']} m) and "
+              f"{check['narrow_holes']['count']} hole(s) in the outline nowhere wider than {NARROW_KM} km. The outline is still honest (it leaves them out); the report lists the largest.")
     return 0 if not missing else 2
 
 
