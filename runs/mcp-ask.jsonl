@@ -1,13 +1,5 @@
-# 9 Dec evening: Green Belt (England, live from MHCLG), HE conservation areas (curated), the gap-filler, old surface water
-{"label": "green belt, Wimborne solar site 1 km", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -2.03, "lat": 50.82, "radius_km": 1, "limit": 10, "include_geometry": false}}
-{"label": "green belt, Wimborne with shapes", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -2.03, "lat": 50.82, "radius_km": 1, "limit": 10}}
-{"label": "green belt, central London (none)", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -0.12, "lat": 51.51, "radius_km": 1, "limit": 10, "include_geometry": false}}
-{"label": "green belt, Barnsley 5 km", "tool": "fetch_features", "args": {"id": "3564abcf6e20b945", "lon": -1.48, "lat": 53.55, "radius_km": 5, "limit": 10, "include_geometry": false}}
-{"label": "green belt record details", "tool": "get_dataset", "args": {"id": "3564abcf6e20b945"}}
-{"label": "HE conservation areas, St Albans 1 km", "tool": "fetch_features", "args": {"id": "80e7b5e449003b93", "lon": -0.34, "lat": 51.753, "radius_km": 1, "limit": 10, "include_geometry": false}}
-{"label": "HE conservation areas, Leeds centre (placeholder)", "tool": "fetch_features", "args": {"id": "80e7b5e449003b93", "lon": -1.544, "lat": 53.798, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
-{"label": "HE record details", "tool": "get_dataset", "args": {"id": "80e7b5e449003b93"}}
-{"label": "gap-filler, Leeds centre", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -1.544, "lat": 53.798, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
-{"label": "gap-filler, Islington", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -0.1058, "lat": 51.5335, "radius_km": 0.5, "limit": 10, "include_geometry": false}}
-{"label": "gap-filler, St Albans (none: HE has it)", "tool": "fetch_features", "args": {"id": "3eaf87babe29452a", "lon": -0.34, "lat": 51.753, "radius_km": 1, "limit": 10, "include_geometry": false}}
-{"label": "gap-filler record details", "tool": "get_dataset", "args": {"id": "3eaf87babe29452a"}}
+# 9 Dec evening, round 2: concept search after the tag runs and the surface water override
+{"label": "flood-risk near Hull (concept), old map gone?", "tool": "find_datasets", "args": {"lon": -0.336, "lat": 53.746, "radius_km": 5, "concept": "flood-risk", "limit": 30}}
+{"label": "land-use-plan near Wimborne (concept)", "tool": "find_datasets", "args": {"lon": -2.03, "lat": 50.82, "radius_km": 2, "concept": "land-use-plan", "limit": 15}}
+{"label": "heritage-site near Leeds (concept)", "tool": "find_datasets", "args": {"lon": -1.544, "lat": 53.798, "radius_km": 1, "concept": "heritage-site", "limit": 20}}
+{"label": "text: risk of flooding from surface water", "tool": "find_datasets", "args": {"lon": -0.336, "lat": 53.746, "radius_km": 5, "text": "risk of flooding from surface water", "limit": 20}}
