@@ -2017,3 +2017,31 @@ Rob answered the open calls (18:29).
     place (8,181 waste site names are two or three capitalised words; most are places), hence the given-name list.
     3 industrial and 251 waste names on the 9 Dec copies. Known misses: uncommon first names; a person's name inside
     a trading name is kept on purpose.
+- **Tobler's message of 9 Dec (~14:10): Green Belt, conservation areas, wide concepts, old surface water.** Rob
+  (14:52): push access yes; host only if there's no other route. Reply `docs/green-belt-reply-2026-12-09.md`.
+  - **Green Belt, England: live, not hosted.** MHCLG serves its compilation from its own GeoServer WFS
+    (`dclg_inspire:England_Green_Belt_<year>_WGS84`, one layer a year from 1997; 2025-26 added 26 Oct 2026). Found
+    through the data.gov.uk record's resources. Curated as `uk-mhclg-green-belt-england` (curated run 7). Checked
+    against MHCLG's 2025-26 statistics: 177 councils and 1,632,727 ha against 177 and 1,632,730. Planning Data's
+    `green-belt` is the same data and would have meant hosting. The layer name carries the year, so the record is
+    repointed each autumn with its id pinned (Due list). New info key `authority_field` (the council) used here and
+    on both conservation area records.
+  - **Conservation areas, England: HE live, Planning Data only for HE's gaps.** HE's layer marks each council with no
+    data by one placeholder (NAME "No data available for publication by HE", 36 on 9 Dec): new info keys
+    `no_data_field`, `no_data_value`. Planning Data's file has areas inside 20 of the 36 (found by which of its
+    organisation ids fall inside the placeholders; neighbours crossing an edge left out). Hosted as
+    `eng-conservation-areas-gaps`, those 20 councils only, so nothing duplicates HE (Planning Data has HE's areas too,
+    and duplicates of its own). New files.py option `lookup` names the council from its id. The 16 left have no
+    national data. HE's record keeps its crawled id `80e7b5e449003b93` (pinned).
+  - **The old surface water map out of concept search.** Not one record but thirteen (EA and Defra group copies of the
+    uFMfSW-era extents, depths, directions and suitability; newest data edit April 2024). A `concept_overrides` rule
+    with `set: []`; text search still finds them. Chosen over a new "superseded" field because that belongs in the
+    ranking work (queue item 3), which also takes Tobler's three concept examples (designation against inventory,
+    superseded editions, the same data under two publishers).
+  - Wales: one Green Belt in an adopted plan (Newport), plus Future Wales "areas for consideration" with a
+    presumption against major development; no layer. Northern Ireland: PPS 21 (2010) replaced area-plan Green Belts
+    with one countryside policy. Both answered in the reply, not built.
+  - **Watch-out, seen 9 Dec:** a files run and a curated run pushed a minute apart. The curated chain's pages build
+    cancelled the one the files run had started (pages has `cancel-in-progress`), so the files run's publish step
+    failed though nothing was lost: the later pages build and deploy-mcp carried both. Push them one after the other,
+    or expect that red run.

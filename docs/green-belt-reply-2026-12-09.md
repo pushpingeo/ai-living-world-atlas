@@ -5,19 +5,19 @@ steer (14:52): host only where there's no other route. Contract note: `docs/mcp-
 
 | # | What | Atlas id | Licence as stated | Coverage | Data date | How |
 |---|---|---|---|---|---|---|
-| 1 | Green Belt, England | `uk-mhclg-green-belt-england` (id after curated run 7) | OGL v3 | England, complete (177 councils) | as at 31 Mar 2026 | **Live, MHCLG's own WFS** |
+| 1 | Green Belt, England | `3564abcf6e20b945` | OGL v3 | England, complete (177 councils) | as at 31 Mar 2026 | **Live, MHCLG's own WFS** |
 | 1 | Green Belt, Scotland | `f7e8eea9a381b07e` | OGL v3 | partial: 20 councils | monthly copy | Hosted (since 30 Nov) |
 | 1 | Green Belt, Wales | none | | | | No national layer; one small Green Belt (Newport) |
 | 1 | Green Belt, Northern Ireland | none | | | | No separate Green Belt policy since 2010 |
 | 2 | Conservation areas, England | `80e7b5e449003b93` | OGL v3 (HE Open Data Hub terms) | partial: no data from 36 councils, each marked | edited 9 Oct 2026 | **Live, now curated** |
-| 2 | Conservation areas, England: the gaps | `eng-conservation-areas-gaps` (id after the files run) | OGL v3 | 20 of those 36 councils | monthly copy | **Hosted**, from planning.data.gov.uk |
+| 2 | Conservation areas, England: the gaps | `3eaf87babe29452a` | OGL v3 | 20 of those 36 councils | monthly copy | **Hosted**, from planning.data.gov.uk |
 | 2 | Conservation areas, Wales | `6a17ac6df27d1044` | OGL | Wales | layer date 30 Sep 2025 | In the index, not yet curated |
 | 2 | Conservation areas, Scotland | `28bb28f4c35862b3` | OGL v3 | complete (32 councils + Cairngorms) | monthly copy | Hosted (since 30 Nov) |
 | 4 | Retired surface water map | `50580970eebca32e` and 12 more | | | | **Out of concept search** from the next publish |
 
 ## 1. Green Belt
 
-**England: bind `uk-mhclg-green-belt-england`.** Not planning.data.gov.uk's copy. Both come from the same MHCLG
+**England: bind `3564abcf6e20b945`** (`uk-mhclg-green-belt-england`). Not planning.data.gov.uk's copy. Both come from the same MHCLG
 compilation, but MHCLG also serves it from its own WFS (`maps.communities.gov.uk/geoserver/dclg_inspire`, one layer
 per year from 1997), so the atlas reads it live and hosts nothing. The record reads the 2025-26 layer, which went up on
 26 Oct 2026.
@@ -79,7 +79,7 @@ So "not applicable in Northern Ireland; countryside policy (PPS 21) applies outs
   - site in a council with data and in no area: **none in HE's layer**. HE's layer is indicative, so the council's own
     map still decides;
   - never show the placeholder as a conservation area.
-- **`eng-conservation-areas-gaps`, hosted:** Planning Data has the councils' own areas for **20 of the 36**: Ashford,
+- **`3eaf87babe29452a` (`eng-conservation-areas-gaps`), hosted:** Planning Data has the councils' own areas for **20 of the 36**: Ashford,
   Brent, Dover, Enfield, Greenwich, Hammersmith and Fulham, Harrow, Hart, Islington, Knowsley, Leeds, Leicester,
   Newcastle, Norwich, Oldham, Rochford, Rother, Sevenoaks, Stratford-on-Avon, Sutton. 624 areas, monthly. Only those
   councils, so nothing duplicates HE's layer. `name_field: name`, `code_field: reference`, `authority_field:

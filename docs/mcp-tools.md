@@ -100,7 +100,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
 - (9 Dec evening, **Green Belt, conservation areas and the retired surface water layers**: Tobler's request of 9 Dec
   ~14:10; reply `docs/green-belt-reply-2026-12-09.md`.) Additive, plus one removal from concept search. No field Tobler
   already reads changes.
-  - **New record `uk-mhclg-green-belt-england`** (id from curated run 7), England's Green Belt read live from MHCLG's
+  - **New record `3564abcf6e20b945`** (`uk-mhclg-green-belt-england`, curated run 7), England's Green Belt read live from MHCLG's
     own WFS, the 2025-26 layer (boundaries as at 31 March 2026). One feature per council per Green Belt:
     `name_field: GB_Name` (the Green Belt, e.g. "South West Hampshire"), `code_field: LAD_CD`, **new key
     `authority_field: LAD_NM`** (the council, e.g. "Dorset"), plus `Area_ha`. `completeness: complete` (177 councils).
@@ -111,7 +111,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     **New keys `no_data_field: NAME` and `no_data_value: "No data available for publication by HE"`**: 36 features are
     placeholders, one per council with no data. A site inside one is "not checked", not "none"; don't show the
     placeholder as a conservation area.
-  - **New hosted record `eng-conservation-areas-gaps`** (id from the files run), the councils' own conservation areas
+  - **New hosted record `3eaf87babe29452a`** (`eng-conservation-areas-gaps`), the councils' own conservation areas
     from planning.data.gov.uk for 20 of those 36 councils, and nothing else. `name_field: name`, `code_field:
     reference`, `authority_field: organisation`, `date_field: designation-date`, `link_field: documentation-url`,
     and `quality` (`authoritative`: from the council). Read it with `80e7b5e449003b93`, never alone. The other 16

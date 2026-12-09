@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (9 Dec 2026, afternoon)
+# AI Living World Atlas: handover (9 Dec 2026, evening)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -67,7 +67,14 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (9 Dec, 14:00)
+## Current state (9 Dec, evening)
+
+- **9 Dec, evening: Tobler's Green Belt and conservation areas message answered** (`docs/green-belt-reply-2026-12-09.md`;
+  decisions.md 9 Dec). England's Green Belt read live from MHCLG's WFS (`3564abcf6e20b945`, curated run 7);
+  HE's conservation areas curated (`80e7b5e449003b93`, 36 councils marked "no data"); Planning Data's areas hosted for
+  20 of those 36 (`3eaf87babe29452a`, monthly); 13 layers of the old surface water map out of concept
+  search. Wales and NI: no Green Belt layer to bind (reply says why). Tobler's wide-concept examples go into queue
+  item 3.
 
 - **9 Dec, midday: Tobler's UK gaps message answered** (`docs/uk-gaps-reply-2026-12-09.md`; decisions.md 9 Dec).
   Live: the four EMODnet records answer again (a Worker fault since 29 Nov: the WFS type name), and Wales has a peat
@@ -126,6 +133,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
+| Each monthly files run (3rd) | `eng-conservation-areas-gaps`: if HE's layer has filled a council's gap (its "No data available" placeholder gone), take that council out of the spec's `exclude` and `lookup` |
+| Late Oct 2027 | MHCLG's Green Belt layer for 2026-27: repoint `uk-mhclg-green-belt-england` (type name, data_date, figures), pin its id in `vocab/record_ids.yaml` first |
 | 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
@@ -151,7 +160,9 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    - (iv) Travel time (figshare 7638134): ports 1-5 and cities 11-12 to COGs (set nodata 65535), seven values records.
      Layer 10 has a nodata cell on land at Linlithgow: leave it out.
    - (v) OurAirports, scheduled only (4,337 rows). Then the World Port Index (3,809) once NGA's terms are read.
-3. **Ranking** (Rob's pick, 30 Nov). Built offline: `atlas/trust.py`, `vocab/best_in_class.yaml`, tests. Left: licence
+3. **Ranking** (Rob's pick, 30 Nov). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
+   a designation / inventory / scheme / grid tag for `protected-area` and `heritage-site`, superseded editions
+   (Built Up Areas, LSOAs under `settlement`), one dataset under two publishers (Chalk Rivers). Built offline: `atlas/trust.py`, `vocab/best_in_class.yaml`, tests. Left: licence
    classes (`docs/trusted-services-design.md` (d)); wire trust and licence class into combine.py and api_data (new D1
    columns: full reload); the Worker's ranking (curated first for their concepts, then best in class, then the trusted
    boost), `trusted_only`, `exclude_licence_class`; **lookup by service address** (Tobler, 26 Nov: `find_datasets({url})`
@@ -159,7 +170,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    full reload. GIBS descriptions via CMR first. Test cases: Natura 2000 NL 18th near Nijkerk, NFHL not in Houston's
    top 20, the OSM copy 9th for roads, MMO cases 5th-6th at the Tyne mouth. Then retire publisher issues #2-#13.
 4. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
-   Reserves (3), conservation areas England (HE) and Wales, national trails (Peatlands of Wales done 9 Dec). A 15th seed
+   Reserves (3), conservation areas Wales (England done 9 Dec), national trails (Peatlands of Wales done 9 Dec). A 15th seed
    file in `runs/spike-curated.env`, bump `RUN`, tag run.
 5. **Australian flood pack** (Rob's yes 5 Dec; `docs/au-flood-scope-2026-12-05.md`): Worker change first (WFS
    `info.cql`: box inside the CQL filter, for Victoria's GeoServer), then `au-flood.yaml` (NSW, QLD, VIC x2, TAS
