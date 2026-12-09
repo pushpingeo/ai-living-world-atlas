@@ -175,9 +175,15 @@ UTC, one region (`great-britain`), nothing missing or carried, spec version 2.
 
 ## Checked, and not checked
 
-- **Checked live on the MCP, 9 Dec:** the four EMODnet records after the fix; `get_dataset` on the five records Tobler
+- **Checked live on the MCP after Rob's answers (13:52):** surface water at Hull (0.5 km with shapes: 12 features in
+  2.1 s; 2.5 km attributes: 141 in 1.7 s), Kinder Scout, a 15 km area round Reading (cut to its centre, with
+  `area_read` and a note) and Edinburgh (none: outside England); battle sites near Carmarthen; the rebuilt EA waste
+  copy near Doncaster; EMODnet again. Larger answers with shapes (100 features, 8 MB) were run with the same code from
+  the workspace, not through the MCP. Tests: 136 pass.
+- **Checked live on the MCP, 9 Dec morning:** the four EMODnet records after the fix; `get_dataset` on the five records Tobler
   named; abstractions near Cambridge; the peat record (53 patches within 1 km of Cors Caron in 0.5 s, none in
   central Cardiff; found by concept after tagging). The EA's WMS, DataMapWales and EMODnet were read directly from
-  the workspace. Tests: 117 pass.
-- **Not checked:** any Tobler screen end to end. The surface water size is an estimate from five squares. The count of
+  the workspace.
+- **Not checked:** any Tobler screen end to end; how often the EA's request limit bites in a gate run; the name rule
+  beyond its tests and a read of samples. The surface water size is an estimate from five squares. The count of
   person-like site names is a pattern match, not a read of each name. Whether the abstraction layer is every licence.

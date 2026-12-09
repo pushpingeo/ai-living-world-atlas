@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (9 Dec 2026, midday)
+# AI Living World Atlas: handover (9 Dec 2026, afternoon)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -42,7 +42,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
    US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
 3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
-   policy, SA heritage places, Peatlands of Wales) the atlas serves itself.
+   policy, SA heritage places, Peatlands of Wales, Welsh battle sites) the atlas serves itself.
 
 ## Where things live
 
@@ -67,13 +67,16 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (9 Dec, 12:30)
+## Current state (9 Dec, 14:00)
 
 - **9 Dec, midday: Tobler's UK gaps message answered** (`docs/uk-gaps-reply-2026-12-09.md`; decisions.md 9 Dec).
   Live: the four EMODnet records answer again (a Worker fault since 29 Nov: the WFS type name), and Wales has a peat
-  record, `02cc6d750c3c890b` (hosted, `explode` in files.py). Not built, waiting on Rob's calls 6 to 8 below:
-  England's surface water flooding (a live route through the EA's WMS is proposed), Welsh battle sites, and personal
-  names in the EA permit copies' site names. EA consented discharges can't be hosted (licence).
+  record, `02cc6d750c3c890b` (hosted, `explode` in files.py). **Rob's three yeses (13:13) are built and live:**
+  England's surface water flood risk `41de546bf15fc7fa` (curated run 6; read live from the EA's WMS by GetFeatureInfo,
+  `featureInfoFeatures` in the Worker, `info.feature_info` on an `api` endpoint; the EA answers 429 after a burst of
+  large answers); Welsh battle sites `b3d0003fdf8875a2` (hosted, monthly); and the EA permit copies leave out
+  person-only site names (`withhold_personal_names`, `looks_personal` in files.py; 3 and 251 names). EA consented
+  discharges can't be hosted (licence). 278 curated, 275 passing (the three EEA). Tagging today: under a cent.
 
 - **9 Dec: the UK OSM copy is live as one Great Britain extract** (release `2026-12-09`, spec v2, Rob's go 08:16). Tobler
   asked why the `uk.json` outline had 212 holes. Geofabrik's outlines don't meet: 412 slivers between England's
@@ -123,7 +126,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
-| 3 Jan | Monthly files refresh: 26 files converted (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines |
+| 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
 ## The queue
@@ -132,7 +135,7 @@ In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's req
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
 1. **Checks that fail a run.** Left: one curated WFS `fetch_features` line in `mcp-check` (EMODnet failed for ten days
-   unseen, 9 Dec) and `type_name` on the four EMODnet seeds at the next curated run; record a snippet of the response body on a host-down in the sweep, so REPORT.md can
+   unseen, 9 Dec; `type_name` is now on its four seeds) and one for the surface water record; record a snippet of the response body on a host-down in the sweep, so REPORT.md can
    tell "refusing us" from "down for everyone" (the EEA's notice page); `osm.yml`'s two `|| true` (record.py line 261,
    saving the kept plan line 268) at the next osm change, and make the publish report say if either failed; probe.yml
    writes the previous URL's body under a failed fetch. Then **a week or two unattended**, watching; that blocks new
@@ -207,11 +210,6 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    site boundaries in the open subset?
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
-6. **England's surface water flooding** (Tobler, 9 Dec; `docs/uk-gaps-reply-2026-12-09.md`): serve it live from the
-   EA's WMS by 1 km square (suggested: a Worker change and one curated record, `class_field: risk_band`), or gather
-   and host a copy (15 to 35 GB)?
-7. **Welsh battlefields:** add RCAHMW's 147 battle-site points as a context record, or leave Wales as "no register"?
-8. **EA permit copies:** blank site names that look like a person's name at the next monthly refresh, or keep them?
 
 ## Ideas (not in the queue yet)
 

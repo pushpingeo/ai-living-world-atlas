@@ -105,8 +105,17 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     the type from the endpoint's address when `info.type_name` is missing. Same ids, fields and licences.
   - **New record `02cc6d750c3c890b`**, *Peatlands of Wales, peat thickness* (OGL, Wales, 2022), a hosted file read
     like the others. Depth is `Peat_Thick` in cm; `endpoint_info.value_field` and `value_unit` say so. No name field.
-  - **Nothing hosted for England's surface water flooding or consented discharges.** The first waits on Rob's call
-    (a live route through the EA's WMS is proposed); the second can't be published under its licence.
+  - **New record `41de546bf15fc7fa`** (afternoon, Rob's yes 13:13), England's current *Risk of Flooding from Surface
+    Water*, read live from the EA's WMS. `class_field: risk_band` (`High`, `Medium`, `Low`; `class_meaning` in
+    `endpoint_info`). Each feature is one band in one 1 km grid square. **New answer fields for this record only:**
+    when the area is wider than one request can cover (about 10 km), `area_read` (the box actually read) and `note`,
+    with `may_be_more: true`. Features carry an `id`. `where` isn't supported; `text` filters by band.
+  - **New record `b3d0003fdf8875a2`**, battle sites in Wales from the National Monuments Record (OGL v3, 147 points,
+    hosted, monthly). Context only: Wales has no battlefields register. `name_field: name`, `code_field: nprn`,
+    `class_field: period`, `link_field: url`.
+  - **The EA permit copies `e96296234c630eca` and `81ad43b046380b3d`** now leave out a site name that is only a
+    person's name (3 and 251 records): `Installation_Name` or `LIC_SITE` can be missing. Use the permit number then.
+  - **Nothing hosted for England's consented discharges:** they can't be published under their licence.
 - (9 Dec, **Great Britain becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32; **live 9 Dec ~09:20,
   release `2026-12-09`**, Rob's go 08:16, also the UK's first release on spec version 2) `regions[]` in `uk.json` has two entries,
   `great-britain` and `ireland-and-northern-ireland`, in place of the 47 county ids, `scotland` and `wales`; files at

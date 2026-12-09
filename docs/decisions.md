@@ -1999,3 +1999,21 @@ Rob answered the open calls (18:29).
   - **Site names in the EA permit copies can be personal names** (waste sites especially). Put to Rob.
   - **Wales has no battlefields register**; RCAHMW's NMRW layer has 147 battle-site points (OGL v3). Put to Rob.
   - Seen in passing: a text search for "peat" near Tregaron lists England's peat layers first (ranking, queue item 3).
+- **Rob's three answers (9 Dec, 13:13), built the same afternoon.**
+  - **Surface water: one request, not a grid.** First built as a grid of 0.012 degree cells (the layer answers only at
+    1:50,000 or closer, and at 101 px that is the widest box). Six cells at a time drew HTTP 429 from the EA after
+    about 40 MB in 20 s. The scale limit is per pixel, not per box: a larger image at 0.0001 degrees a pixel, the
+    centre pixel and a buffer of half the image returns everything in the area in one request (5 km box: 136
+    features, attributes in 2 s; 100 with shapes, 8 MB, 2.6 s; a 20 km box took 22 s, so the image is capped at 1,500
+    px and a wider area is read round its centre, `area_read`). One retry after 3 s on a 429. Record
+    `uk-ea-surface-water-flood-risk` = `41de546bf15fc7fa`, protocol `api` with `info.feature_info` (the `api`
+    protocol is checked by a plain GET of `check_url`, here a small GetFeatureInfo). Curated run 6: 278 present, 275
+    passing (the three EEA). The retired 2015 record `50580970eebca32e` is crawled and still listed.
+  - **Welsh battle sites hosted** (`wales-nmrw-battle-sites` = `b3d0003fdf8875a2`): the NMRW's 147 BATTLE SITE
+    records by a CQL filter in the spec's `source_url`. In the monthly refresh.
+  - **Person-only site names withheld in the EA permit copies** (Rob: site names are fine, people's names aren't).
+    `withhold_personal_names` in the spec; `looks_personal` withholds a title, initials and a surname, or a listed
+    given name and a surname, unless a company or place word is present. Shape alone can't tell a person from a
+    place (8,181 waste site names are two or three capitalised words; most are places), hence the given-name list.
+    3 industrial and 251 waste names on the 9 Dec copies. Known misses: uncommon first names; a person's name inside
+    a trading name is kept on purpose.
