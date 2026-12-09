@@ -97,6 +97,16 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (9 Dec, **UK gaps for Tobler's robustness pass**: Tobler's message of 9 Dec; reply `docs/uk-gaps-reply-2026-12-09.md`.)
+  No field Tobler reads has changed. Three things are new or different on the live MCP:
+  - **The four EMODnet records answer again**: wind farm polygons `f70f5adfc354d387`, offshore installations
+    `a38e968b2ce8d36a`, UK telecom cables `6f36ead7970b8386`, WDPA marine `154dfce48e32f9ee`. They had failed since
+    29 Nov because the Worker asked for a feature type that doesn't exist (the record's own layer label); it now takes
+    the type from the endpoint's address when `info.type_name` is missing. Same ids, fields and licences.
+  - **New record `02cc6d750c3c890b`**, *Peatlands of Wales, peat thickness* (OGL, Wales, 2022), a hosted file read
+    like the others. Depth is `Peat_Thick` in cm; `endpoint_info.value_field` and `value_unit` say so. No name field.
+  - **Nothing hosted for England's surface water flooding or consented discharges.** The first waits on Rob's call
+    (a live route through the EA's WMS is proposed); the second can't be published under its licence.
 - (9 Dec, **Great Britain becomes one extract in the UK copy**: Tobler's request of 9 Dec, Rob's yes 06:32; **live 9 Dec ~09:20,
   release `2026-12-09`**, Rob's go 08:16, also the UK's first release on spec version 2) `regions[]` in `uk.json` has two entries,
   `great-britain` and `ireland-and-northern-ireland`, in place of the 47 county ids, `scotland` and `wales`; files at

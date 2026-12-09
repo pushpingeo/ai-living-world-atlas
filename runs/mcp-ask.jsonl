@@ -1,8 +1,6 @@
-# 9 Dec, after the Worker fix (WFS type name from the url): the four EMODnet records at Scottish coastal places, and the usage card
-{"label": "EMODnet wind farm polygons, Aberdeen Bay 25 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -2.0, "lat": 57.15, "radius_km": 25, "limit": 5, "include_geometry": false}}
-{"label": "EMODnet offshore installations, Angus coast 40 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -2.5, "lat": 56.55, "radius_km": 40, "limit": 5, "include_geometry": false}}
-{"label": "EMODnet wind farm polygons, Solway (Robin Rigg) 30 km", "tool": "fetch_features", "args": {"id": "f70f5adfc354d387", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
-{"label": "EMODnet offshore installations, Solway 30 km", "tool": "fetch_features", "args": {"id": "a38e968b2ce8d36a", "lon": -3.7, "lat": 54.75, "radius_km": 30, "limit": 5, "include_geometry": false}}
-{"label": "EMODnet UK telecom cables, Moray Firth 40 km", "tool": "fetch_features", "args": {"id": "6f36ead7970b8386", "lon": -3.0, "lat": 57.8, "radius_km": 40, "limit": 3, "include_geometry": false}}
-{"label": "EMODnet WDPA marine, Firth of Forth 20 km", "tool": "fetch_features", "args": {"id": "154dfce48e32f9ee", "lon": -2.8, "lat": 56.1, "radius_km": 20, "limit": 3, "include_geometry": false}}
-{"label": "A WFS record with type_name still answers (Spatial Hub or PDOK): NL Natura 2000 near Nijkerk", "tool": "find_datasets", "args": {"lon": 5.48, "lat": 52.22, "radius_km": 5, "concept": "protected-area", "limit": 3}}
+# 9 Dec: the new Peatlands of Wales record, live (before tagging: found by text, not yet by concept)
+{"label": "peat depth at Cors Caron (Tregaron bog), 1 km", "tool": "fetch_features", "args": {"id": "02cc6d750c3c890b", "lon": -3.925, "lat": 52.255, "radius_km": 1, "limit": 5, "include_geometry": false}}
+{"label": "no peat mapped in central Cardiff, 2 km", "tool": "fetch_features", "args": {"id": "02cc6d750c3c890b", "lon": -3.18, "lat": 51.48, "radius_km": 2, "limit": 5, "include_geometry": false}}
+{"label": "peat record details", "tool": "get_dataset", "args": {"id": "02cc6d750c3c890b"}}
+{"label": "find peat near Tregaron by text", "tool": "find_datasets", "args": {"lon": -3.93, "lat": 52.22, "radius_km": 20, "text": "peat", "limit": 4}}
+{"label": "a WFS record with its own type_name still answers: Spatial Hub conservation areas are hosted, so NRW? use MMO or PDOK: NL Natura 2000 (PDOK WFS) near Nijkerk", "tool": "fetch_features", "args": {"id": "2edf9cd303464f05", "lon": 5.48, "lat": 52.22, "radius_km": 10, "limit": 2, "include_geometry": false}}
