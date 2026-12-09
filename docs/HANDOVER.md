@@ -221,10 +221,10 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    Service (Scotland's premium fields; was call 3)? Drafts on request.
 4. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
    site boundaries in the open subset?
-6. **South Ayrshire's green belt**: ask the council to release it under OGL (it's non-commercial only, so the atlas
-   doesn't serve it)? Draft on request.
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
+6. **South Ayrshire's green belt**: ask the council to release it under OGL (it's non-commercial only, so the atlas
+   doesn't serve it)? Draft on request.
 
 ## Ideas (not in the queue yet)
 
