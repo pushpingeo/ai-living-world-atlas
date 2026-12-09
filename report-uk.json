@@ -1,7 +1,7 @@
 {
  "market": "uk",
  "release": "2026-12-09",
- "built_at": "2026-12-09T08:02:51Z",
+ "built_at": "2026-12-09T08:54:34Z",
  "extracts": 2,
  "built": 2,
  "carried": [],
@@ -72,9 +72,9 @@
    "data_as_of": "2026-12-08T21:21:32Z",
    "source_bytes": 2212987775,
    "filtered_bytes": 1354026845,
-   "read_s": 2281.6,
-   "total_s": 2413.3,
-   "max_rss_mb": 4302,
+   "read_s": 1596.2,
+   "total_s": 1725.6,
+   "max_rss_mb": 4301,
    "skipped": {
     "bad_geometry": 7
    }
@@ -84,9 +84,9 @@
    "data_as_of": "2026-12-08T21:21:32Z",
    "source_bytes": 419929134,
    "filtered_bytes": 267470557,
-   "read_s": 360.0,
-   "total_s": 385.4,
-   "max_rss_mb": 1396,
+   "read_s": 457.1,
+   "total_s": 488.0,
+   "max_rss_mb": 1423,
    "skipped": {
     "bad_geometry": 3
    }
