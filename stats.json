@@ -1,0 +1,159 @@
+{
+ "minutes": 3.7,
+ "http": {
+  "requests": 707,
+  "errors": 28,
+  "robots_blocked": 17
+ },
+ "portals": {
+  "total": 0,
+  "ok": 0,
+  "records_with_service_links": 0
+ },
+ "arcgis_roots": {
+  "total": 0,
+  "reachable": 0
+ },
+ "services": {
+  "attempted": 0,
+  "ok": 0,
+  "skipped_time": 0,
+  "by_type": {},
+  "top_errors": []
+ },
+ "layers": {
+  "total": 533,
+  "by_service_type": {
+   "landing": 212,
+   "arcgis-featureserver": 143,
+   "arcgis-mapserver": 58,
+   "wfs": 52,
+   "api": 25,
+   "wms": 20,
+   "arcgis-imageserver": 9,
+   "ogc-api-features": 6,
+   "wcs": 4,
+   "cloud": 2,
+   "opendap": 1,
+   "download": 1
+  },
+  "with_bbox": 533,
+  "with_abstract_50": 533,
+  "with_licence_text": 532,
+  "with_open_licence": 406,
+  "with_keywords": 533,
+  "joined_to_catalogue": 0,
+  "codelike_titles": 0,
+  "junk_flagged": 0,
+  "declared_iso_theme": 58,
+  "declared_theme_how": {
+   "none": 475,
+   "keyword": 58
+  },
+  "publisher_type": {
+   "central-gov": 192,
+   "public-body": 175,
+   "regional-gov": 87,
+   "international": 39,
+   "business": 20,
+   "local-gov": 12,
+   "civil-society": 4,
+   "academic": 2,
+   "curated-collection": 2
+  },
+  "detail_source": {
+   "none": 486,
+   "pixel-size": 28,
+   "stated": 19
+  },
+  "extent_source": {
+   "curated": 533
+  },
+  "extent_flags": {},
+  "cors_ok": 0,
+  "detail_level": {
+   "unknown": 486,
+   "1:2M": 21,
+   "1:100k": 10,
+   "1:5k": 8,
+   "1:500k": 6,
+   "1:25k": 2
+  },
+  "coverage_level": {
+   "national": 232,
+   "regional": 116,
+   "global": 115,
+   "continental": 51,
+   "local": 19
+  },
+  "detail_level_passing": {
+   "unknown": 477,
+   "1:2M": 21,
+   "1:100k": 10,
+   "1:5k": 8,
+   "1:500k": 6,
+   "1:25k": 2
+  }
+ },
+ "checks": {
+  "by_status": {
+   "ok": 413,
+   "unchecked": 107,
+   "fail": 13
+  },
+  "live_rate_of_checked": 0.969,
+  "returns_data_or_empty_rate": 0.969
+ },
+ "quality": {
+  "pass": 524,
+  "pass_rate": 0.983,
+  "score_median": 95.0,
+  "score_bands": {
+   "[70, 80)": 28,
+   "[80, 101)": 505
+  }
+ },
+ "dedupe": {
+  "distinct_title_publisher": 280,
+  "distinct_among_passing": 277
+ },
+ "file_mb": 0.21,
+ "datasets": {
+  "total": 280,
+  "passing": 277,
+  "endpoints_per_dataset": {
+   "1": 58,
+   "2": 200,
+   "3": 16,
+   "4": 3,
+   "5": 3
+  },
+  "multi_protocol": 218,
+  "match_rules": {
+   "catalogue": 204,
+   "arcgis-ogc": 21,
+   "title-extent": 6
+  },
+  "role": {
+   "data": 249,
+   "elevation": 31
+  },
+  "role_passing": {
+   "data": 246,
+   "elevation": 31
+  },
+  "capabilities": {
+   "query": 237,
+   "download": 119,
+   "render": 49,
+   "sample": 40,
+   "feature-info": 16,
+   "tiles": 8,
+   "pixels": 4,
+   "cloud": 2,
+   "catalog": 1,
+   "raster-functions": 1
+  },
+  "detail_known_passing": 30
+ }
+}
