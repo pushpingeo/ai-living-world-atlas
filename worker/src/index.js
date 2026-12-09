@@ -9,7 +9,7 @@ const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const WFS_WAIT_MS = 15000;    // one wait per WFS endpoint
 const ARCGIS_WAIT_MS = 25000; // and per ArcGIS request (as before: Natural England's priority habitats can take 20 s)
 const MAX_PAGES = 25;         // pages read for layers with a small page size
-const FEATURE_PREF = ["arcgis-featureserver", "ogc-api-features", "wfs", "arcgis-mapserver", "geojson"];
+const FEATURE_PREF = ["arcgis-featureserver", "ogc-api-features", "wfs", "arcgis-mapserver", "geojson", "api"]; // api: only with info.feature_info
 
 /* ---------------- tool definitions ---------------- */
 const TOOLS = [
@@ -183,6 +183,7 @@ function usage(e) {
   if (e.protocol === "ogc-api-features")
     out.query_url = `${e.url.split("#")[0].replace(/\/$/, "")}/items?bbox={west},{south},{east},{north}&limit=100&f=json${inf.query ? `&${inf.query}` : ""}`;
   if (e.protocol === "wmts" && inf.tile_template) out.tile_template = inf.tile_template;
+  if (inf.feature_info) out.note = "No WFS: fetch_features reads this through the WMS's GetFeatureInfo, one request for the area, up to about 10 km across. The service answers only at 1:50,000 or closer.";
   // capability "sample": a value at a point. {lon},{lat} in WGS84; feature-info takes a small box round the point
   // ({west},{south},{east},{north}, e.g. +-0.001 degrees) and reads the centre pixel.
   const smp = caps.includes("sample") ? inf.sample || {} : null;
@@ -522,6 +523,12 @@ async function fetchFeatures(env, a) {
       // A download-only dataset the atlas hosts as one GeoJSON file (e.g. GEM's trackers): filter it here.
       try { return await fileFeatures(e, d, a, v, limit); } catch (err) { errors.push(`geojson: ${String(err.message || err)}`); continue; }
     }
+    if (e.protocol === "api") {
+      // a curated endpoint read through GetFeatureInfo (featureInfoFeatures); any other "api" endpoint isn't features
+      if (!info(e).feature_info) { errors.push("api: not a feature endpoint"); continue; }
+      try { return await featureInfoFeatures(e, d, a, v, limit); }
+      catch (err) { errors.push(`feature-info: ${err.name === "TimeoutError" ? `timed out after ${ARCGIS_WAIT_MS / 1000} s (a smaller area may answer)` : String(err.message || err)}`); continue; }
+    }
     let url, alts = [];
     const [x0, y0, x1, y1] = v.map((n) => n.toFixed(6));
     if (e.protocol === "wfs") {
@@ -625,6 +632,50 @@ async function fetchFeatures(env, a) {
     }
   }
   throw new Error("Couldn't fetch features: " + errors.join("; "));
+}
+
+// A map service whose GetFeatureInfo returns whole features as GeoJSON, read with one request (9 Dec 2026).
+// For the Environment Agency's Risk of Flooding from Surface Water: the current edition has no WFS and no national
+// file, but its WMS answers GetFeatureInfo with every feature within `buffer` pixels of pixel i,j. So the area is
+// asked for as one image, the centre pixel, and a buffer that reaches its corners. The layer answers only at
+// 1:50,000 or closer, which in degrees (CRS:84) is under 0.000124 a pixel: info.feature_info.deg_per_px (0.0001).
+// A 20 km box took 22 s, so the image is capped at max_px a side (1,500: about 10 km east-west in England); a wider
+// area is read round its centre and the answer says so. The publisher's features are one multipolygon per class
+// per 1 km square (25 to 250 KB each): 100 with shapes is about 8 MB.
+async function featureInfoFeatures(e, d, a, v, limit) {
+  const g = info(e).feature_info;
+  const per = Math.min(Number(g.deg_per_px) || 0.0001, 0.00012), maxPx = g.max_px || 1500;
+  const noGeom = a.include_geometry === false;
+  const cx = (v[0] + v[2]) / 2, cy = (v[1] + v[3]) / 2;
+  const hx = Math.min((v[2] - v[0]) / 2, (maxPx * per) / 2), hy = Math.min((v[3] - v[1]) / 2, (maxPx * per) / 2);
+  const cut = hx < (v[2] - v[0]) / 2 - 1e-9 || hy < (v[3] - v[1]) / 2 - 1e-9;
+  const box = [cx - hx, cy - hy, cx + hx, cy + hy];
+  const odd = (n) => Math.max(3, Math.round(n) | 1); // an odd size has a centre pixel
+  const w = odd((2 * hx) / per), h = odd((2 * hy) / per);
+  const base = e.url.split("#")[0], layer = encodeURIComponent(g.layer);
+  const url = `${base}${sep(base)}service=WMS&version=1.3.0&request=GetFeatureInfo&layers=${layer}&query_layers=${layer}&styles=&crs=CRS:84` +
+    `&bbox=${box.map((n) => n.toFixed(6)).join(",")}&width=${w}&height=${h}&i=${(w - 1) / 2}&j=${(h - 1) / 2}&buffer=${(Math.max(w, h) + 1) / 2}` +
+    `&feature_count=${limit + 1}&info_format=application/json` + (noGeom && g.properties ? `&propertyName=${encodeURIComponent(g.properties)}` : "");
+  const ask = () => fetch(url, { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" }, signal: AbortSignal.timeout(ARCGIS_WAIT_MS) });
+  let r = await ask();
+  // the EA's platform answers 429 after a burst of large answers (seen 9 Dec after ~40 MB in 20 s): one more try
+  if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 3000)); r = await ask(); }
+  if (!r.ok) throw new Error(r.status === 429 ? "HTTP 429 (the publisher is limiting requests; try again shortly)" : `HTTP ${r.status}`);
+  const text = await r.text();
+  let gj;
+  try { gj = JSON.parse(text); } catch { throw new Error(text.trimStart().startsWith("<") ? "the server answered in XML (an exception report)" : "not JSON"); }
+  if (!Array.isArray(gj.features)) throw new Error("no features array in the answer");
+  if (!noGeom && notDegrees(gj.features)) throw new Error("the server answered in a projected CRS, not lon/lat degrees");
+  const t = a.text ? String(a.text).toLowerCase() : "";
+  const kept = t ? gj.features.filter((f) => Object.values(f.properties || {}).some((x) => typeof x === "string" && x.toLowerCase().includes(t))) : gj.features;
+  return {
+    dataset: a.id, endpoint: { protocol: e.protocol, url: base }, area: v.map((n) => +n.toFixed(5)),
+    ...(cut ? { area_read: box.map((n) => +n.toFixed(5)), note: `The area is wider than this service can answer in one request: only its centre (area_read) was read. Ask for a smaller area.` } : {}),
+    returned: Math.min(kept.length, limit), may_be_more: cut || gj.features.length > limit,
+    licence: d.licence || "not stated",
+    type: "FeatureCollection",
+    features: kept.slice(0, limit).map((f) => ({ type: "Feature", id: f.id, geometry: noGeom ? null : f.geometry, properties: f.properties || {} })),
+  };
 }
 
 // True if any of the first features has a coordinate outside lon/lat degree range (a projected CRS such as RD or BNG).

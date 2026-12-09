@@ -484,6 +484,7 @@ sources:
     - query
     - download
     info:
+      type_name: emodnet:platforms
       version: 2.0.0
       paging: true
       output_formats:
@@ -591,6 +592,7 @@ sources:
     - query
     - download
     info:
+      type_name: emodnet:ukfibrecables
       version: 2.0.0
       paging: true
       output_formats:
@@ -723,6 +725,7 @@ sources:
     - query
     - download
     info:
+      type_name: emodnet:wdpaareas
       version: 2.0.0
       paging: true
       output_formats:
@@ -834,6 +837,7 @@ sources:
     - query
     - download
     info:
+      type_name: emodnet:windfarmspoly
       version: 2.0.0
       paging: true
       output_formats:

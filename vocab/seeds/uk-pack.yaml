@@ -1851,3 +1851,67 @@ sources:
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/SSSI_Impact_Risk_Zones_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
     url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::sssi-impact-risk-zones-england
+# 9 Dec 2026 (Tobler's UK gaps message; Rob's yes 13:13): the current Risk of Flooding from Surface Water. The EA
+# publishes it as a WMS and a download by area only: no WFS, no national file. Its WMS answers GetFeatureInfo as
+# GeoJSON with every feature within a pixel buffer, so the atlas Worker reads an area with one request
+# (info.feature_info; featureInfoFeatures in worker/src/index.js). Licence, attribution, bands and dates read from
+# the Defra Data Services Platform record b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e on 9 Dec 2026.
+- kind: record
+  id: uk-ea-surface-water-flood-risk
+  title: 'Risk of Flooding from Surface Water: extent by likelihood band, England (Environment Agency, current edition)'
+  publisher: Environment Agency
+  publisher_type: public-body
+  country: GB
+  abstract: 'Where surface water flooding may happen in England when rain does not drain away or soak in: the Environment
+    Agency''s Risk of Flooding from Surface Water map (national modelling at 2 m, with compatible local models from lead
+    local flood authorities). Each feature is the flooded extent for one likelihood band in one 1 km National Grid square,
+    with risk_band High (3.3% or more chance in any year, 1 in 30), Medium (1% to under 3.3%, 1 in 100) or Low (0.1% to
+    under 1%, 1 in 1000); the bands do not overlap, and land in none of them is below 0.1%. Indicative: the Environment
+    Agency says it is not suitable for telling whether an individual property will flood, and not on its own for a
+    planning or regulatory decision. Read live from the Environment Agency''s map service, so always the current edition
+    (10 November 2026 when this record was written; first published 28 January 2025). A curated record for UK screening
+    (Tobler request, 9 Dec 2026): replaces the retired 2015 version.'
+  licence: 'Open Government Licence v3.0. Attribution statement: © Environment Agency copyright and/or database right 2025.
+    All rights reserved.'
+  landing_page: https://environment.data.gov.uk/dataset/b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e
+  bbox:
+  - -6.236
+  - 49.943
+  - 2.072
+  - 55.816
+  geometry_type: polygon
+  concepts_hint:
+  - flood-risk
+  - uk-screening-pack
+  endpoints:
+  - protocol: api
+    url: https://environment.data.gov.uk/spatialdata/nafra2-risk-of-flooding-from-surface-water/wms
+    service_url: https://environment.data.gov.uk/spatialdata/nafra2-risk-of-flooding-from-surface-water/wms?service=WMS&request=GetCapabilities
+    check_url: https://environment.data.gov.uk/spatialdata/nafra2-risk-of-flooding-from-surface-water/wms?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=rofsw&query_layers=rofsw&styles=&crs=CRS:84&bbox=-0.340,53.744,-0.334,53.748&width=61&height=41&i=30&j=20&buffer=31&feature_count=3&info_format=application/json&propertyName=risk_band
+    format: GeoJSON
+    capabilities:
+    - query
+    info:
+      layer: rofsw
+      feature_info:
+        layer: rofsw
+        deg_per_px: 0.0001
+        max_px: 1500
+        properties: risk_band
+      class_field: risk_band
+      class_values:
+      - High
+      - Medium
+      - Low
+      class_meaning: 'High: 3.3% or more chance of flooding in any year (1 in 30). Medium: 1% to under 3.3% (1 in 100). Low:
+        0.1% to under 1% (1 in 1000). The Environment Agency''s bands; they do not overlap.'
+      nation: England
+      completeness: complete
+      completeness_note: all of England; the publisher's national dataset, read through its map service. One request
+        covers up to about 10 km across; a wider area is read round its centre and the answer says so
+      data_date: '2026-11-10'
+      data_date_source: the edition date in the service's style names (rofsw_10_11_2026) and the record's modified date
+      terms: Not for use at property level, and not the sole evidence for a planning or regulatory decision (the
+        Environment Agency's information warnings). Shapes are whole 1 km squares of the map, 25 to 250 KB each.
+  - protocol: landing
+    url: https://environment.data.gov.uk/dataset/b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e

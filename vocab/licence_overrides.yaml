@@ -815,6 +815,15 @@ rules:
     open: true
     source: 'Defra Data Services Platform WFS (licence as crawled, Nov 2026); EA''s own attribution line not read: the dataset
       page is a script-only app'
+  - host: environment.data.gov.uk
+    layers: '^uk-ea-surface-water-flood-risk:'
+    licence: 'Open Government Licence v3.0. Attribution statement: © Environment Agency copyright and/or database right 2025.
+      All rights reserved.'
+    open: true
+    attribution: © Environment Agency copyright and/or database right 2025. All rights reserved.
+    terms: Not for use at property level, and not the sole evidence for a planning or regulatory decision.
+    source: Defra Data Services Platform record b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e (licence "Open Government Licence",
+      url .../open-government-licence/version/3/, and its attribution statement), read 9 Dec 2026
   - host: map.sepa.org.uk
     layers: '^uk-sepa-flood-river-medium:'
     licence: 'Any use of these products must fully acknowledge the sources of the data. A full set of Data Attribution Statement
