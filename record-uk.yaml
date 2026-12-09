@@ -6,29 +6,31 @@ sources:
 - kind: record
   id: osm-copy-uk
   title: 'OpenStreetMap copy for site checks: United Kingdom, with Ireland (roads, rail, utilities, water, land use, community,
-    buildings)'
+    buildings, minor roads)'
   publisher: OpenStreetMap contributors
   publisher_type: civil-society
   country: GB
   abstract: 'A copy of the OpenStreetMap features that site screening asks about, for United Kingdom, with Ireland, hosted
-    by the atlas so checks don''t depend on the public Overpass servers. Six files per Geofabrik extract, one per group: transport:
-    main roads (motorway, trunk, primary), railways and aerodromes; utilities: power lines, substations, pipelines and wind
-    turbines; water: water bodies (lakes, reservoirs, basins) and watercourses (rivers, streams, canals, ditches, drains);
-    landuse: residential land; community: schools, colleges and nurseries, and hospitals, clinics and care homes; buildings:
-    every building. The tags are the same ones Tobler''s Overpass queries use, so a lookup in the copy gives the same answer
-    as a live query, as of the copy''s data date. Areas are whole polygons, including multipolygon relations. Each file is
-    FlatGeobuf with a packed Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range requests, and
-    GeoParquet 1.1 with a bbox column for DuckDB or QGIS. Start from the manifest (this endpoint): it lists every extract
-    with its bounding box, data date and file paths (relative to the manifest), and the outline the copy covers, drawn about
-    1 km inside the extracts so it never claims ground it doesn''t hold. Rebuilt every three months from Geofabrik. OpenStreetMap
-    is mapped by volunteers: coverage is good for roads, railways and power lines, and uneven for buildings and land use.
-    A feature missing here may exist on the ground.'
+    by the atlas so checks don''t depend on the public Overpass servers. Seven files per Geofabrik extract, one per group:
+    transport: main roads (motorway, trunk, primary), B roads (secondary), railways, aerodromes, ports and ferry terminals;
+    utilities: power lines, substations, pipelines, wind turbines and telecoms masts; water: water bodies (lakes, reservoirs,
+    basins) and watercourses (rivers, streams, canals, ditches, drains); landuse: residential land; community: schools, colleges
+    and nurseries, hospitals, clinics and care homes, police and fire stations; buildings: every building; minor-roads: minor
+    roads (tertiary, unclassified, residential, service roads and tracks), kept apart so main road lookups stay small. The
+    tags are the same ones Tobler''s Overpass queries use, so a lookup in the copy gives the same answer as a live query,
+    as of the copy''s data date. Areas are whole polygons, including multipolygon relations. Each file is FlatGeobuf with
+    a packed Hilbert R-tree, so a reader fetches only the parts near a site with HTTP range requests, and GeoParquet 1.1 with
+    a bbox column for DuckDB or QGIS. Start from the manifest (this endpoint): it lists every extract with its bounding box,
+    data date and file paths (relative to the manifest), and the outline the copy covers, drawn about 1 km inside the extracts
+    so it never claims ground it doesn''t hold. Rebuilt every three months from Geofabrik. OpenStreetMap is mapped by volunteers:
+    coverage is good for roads, railways and power lines, and uneven for buildings and land use. A feature missing here may
+    exist on the ground.'
   licence: Open Database License (ODbL) 1.0. © OpenStreetMap contributors (https://www.openstreetmap.org/copyright).
   landing_page: https://www.openstreetmap.org/copyright
   bbox:
   - -14.8228
   - 49.5882
-  - 1.974
+  - 2.2389
   - 61.1256
   concepts_hint:
   - road
@@ -56,11 +58,14 @@ sources:
         - b road
         - railway
         - aerodrome
+        - port
+        - ferry terminal
         utilities:
         - power line
         - substation
         - pipeline
         - wind turbine
+        - telecoms mast
         water:
         - water body
         - watercourse
@@ -69,24 +74,29 @@ sources:
         community:
         - school
         - health care
+        - police
+        - fire station
         buildings:
         - building
-      release: '2026-11-29'
-      data_date: '2026-11-27'
+        minor-roads:
+        - minor road
+      release: '2026-12-09'
+      data_date: '2026-12-08'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-11-27T21:21:21Z'
-        newest: '2026-11-27T21:21:21Z'
-      extracts: 50
+        oldest: '2026-12-08T21:21:32Z'
+        newest: '2026-12-08T21:21:32Z'
+      extracts: 4
       extracts_missing: []
       extracts_carried: []
       features:
-        buildings: 21315200
-        community: 51814
-        landuse: 523638
-        transport: 569538
-        utilities: 114124
-        water: 1108172
+        buildings: 21258412
+        community: 56205
+        landuse: 519053
+        minor-roads: 6102540
+        transport: 562879
+        utilities: 128065
+        water: 1094996
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
@@ -94,5 +104,141 @@ sources:
       terms: 'Open Database License 1.0: attribute OpenStreetMap contributors; a database made from it and shared must be
         shared under the ODbL too. Maps and other produced works need only the attribution.'
       refresh: quarterly
+      coverage_outline:
+        type: Polygon
+        coordinates:
+        - - - -5.934
+            - 51.687
+          - - -8.165
+            - 49.611
+          - - -10.758
+            - 50.442
+          - - -14.389
+            - 56.668
+          - - -14.129
+            - 56.855
+          - - -11.852
+            - 56.765
+          - - -14.823
+            - 57.5
+          - - -6.169
+            - 59.996
+          - - -1.636
+            - 61.126
+          - - -0.282
+            - 61.093
+          - - 0.206
+            - 60.771
+          - - 0.088
+            - 59.423
+          - - 0.15
+            - 59.099
+          - - -1.21
+            - 55.915
+          - - -1.278
+            - 55.897
+          - - 2.239
+            - 52.935
+          - - 1.881
+            - 51.203
+          - - 1.52
+            - 50.895
+          - - 0.898
+            - 50.563
+          - - -6.143
+            - 49.588
+          - - -7.081
+            - 49.735
+          - - -5.743
+            - 51.107
+          - - -6.168
+            - 51.053
+          - - -5.934
+            - 51.687
+        - - - -2.243
+            - 55.437
+          - - -2.219
+            - 55.429
+          - - -2.224
+            - 55.442
+          - - -2.243
+            - 55.437
+        - - - -2.328
+            - 55.416
+          - - -2.301
+            - 55.408
+          - - -2.305
+            - 55.421
+          - - -2.328
+            - 55.416
+        - - - -2.402
+            - 55.361
+          - - -2.39
+            - 55.342
+          - - -2.386
+            - 55.356
+          - - -2.402
+            - 55.361
+        - - - -2.809
+            - 55.149
+          - - -2.76
+            - 55.147
+          - - -2.76
+            - 55.161
+          - - -2.809
+            - 55.149
+        - - - -3.037
+            - 55.02
+          - - -3.033
+            - 55.041
+          - - -3.046
+            - 55.032
+          - - -3.037
+            - 55.02
+        - - - -3.087
+            - 54.973
+          - - -3.065
+            - 54.97
+          - - -3.073
+            - 54.982
+          - - -3.087
+            - 54.973
+        - - - -3.154
+            - 54.943
+          - - -3.128
+            - 54.972
+          - - -3.199
+            - 54.969
+          - - -3.196
+            - 54.955
+          - - -3.154
+            - 54.943
+        - - - -3.319
+            - 54.956
+          - - -3.292
+            - 54.975
+          - - -3.324
+            - 54.97
+          - - -3.319
+            - 54.956
+        - - - -4.539
+            - 53.756
+          - - -3.69
+            - 53.563
+          - - -4.104
+            - 54.522
+          - - -3.823
+            - 54.708
+          - - -4.53
+            - 54.55
+          - - -5.228
+            - 54.7
+          - - -5.07
+            - 54.465
+          - - -5.157
+            - 53.51
+          - - -4.539
+            - 53.756
+      coverage_outline_note: simplified (0.02 degrees) from the manifest's outline; test coverage against the manifest's
   - protocol: landing
     url: https://www.openstreetmap.org/copyright

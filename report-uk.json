@@ -1,648 +1,248 @@
 {
  "market": "uk",
- "release": "2026-11-29",
- "built_at": "2026-11-29T07:28:42Z",
- "extracts": 50,
- "built": 50,
+ "release": "2026-12-09",
+ "built_at": "2026-12-09T06:57:11Z",
+ "extracts": 4,
+ "built": 4,
  "carried": [],
  "missing": [],
- "source_bytes": 2623233996,
- "filtered_bytes": 1165361820,
- "fgb_bytes": 7682721264,
- "parquet_bytes": 3123654916,
- "features": 23682486,
- "manifest_bytes": 447076,
+ "source_bytes": 2626970031,
+ "filtered_bytes": 1617005652,
+ "fgb_bytes": 9456473000,
+ "parquet_bytes": 3966415664,
+ "features": 29722150,
+ "manifest_bytes": 21466,
+ "outline_check": {
+  "ok": false,
+  "narrower_than_km": 5,
+  "holes": 9,
+  "slivers": {
+   "count": 8,
+   "area_km2": 2.66,
+   "widest_m": 457,
+   "largest": [
+    {
+     "width_m": 457,
+     "area_km2": 1.899,
+     "at": [
+      -3.1554,
+      54.9565
+     ]
+    },
+    {
+     "width_m": 145,
+     "area_km2": 0.358,
+     "at": [
+      -2.7796,
+      55.1494
+     ]
+    },
+    {
+     "width_m": 210,
+     "area_km2": 0.329,
+     "at": [
+      -3.3056,
+      54.9683
+     ]
+    },
+    {
+     "width_m": 62,
+     "area_km2": 0.042,
+     "at": [
+      -2.3133,
+      55.4117
+     ]
+    },
+    {
+     "width_m": 28,
+     "area_km2": 0.012,
+     "at": [
+      -2.2307,
+      55.4328
+     ]
+    },
+    {
+     "width_m": 34,
+     "area_km2": 0.008,
+     "at": [
+      -3.0347,
+      55.031
+     ]
+    },
+    {
+     "width_m": 32,
+     "area_km2": 0.007,
+     "at": [
+      -3.0751,
+      54.9719
+     ]
+    },
+    {
+     "width_m": 31,
+     "area_km2": 0.007,
+     "at": [
+      -2.3964,
+      55.3515
+     ]
+    }
+   ]
+  },
+  "narrow_holes": {
+   "count": 8,
+   "area_km2": 40.45,
+   "widest_m": 1891,
+   "largest": [
+    {
+     "width_m": 1891,
+     "area_km2": 12.964,
+     "at": [
+      -3.163,
+      54.959
+     ]
+    },
+    {
+     "width_m": 1437,
+     "area_km2": 7.56,
+     "at": [
+      -2.7841,
+      55.1485
+     ]
+    },
+    {
+     "width_m": 1270,
+     "area_km2": 5.282,
+     "at": [
+      -3.306,
+      54.9677
+     ]
+    },
+    {
+     "width_m": 1056,
+     "area_km2": 3.666,
+     "at": [
+      -2.3146,
+      55.4113
+     ]
+    },
+    {
+     "width_m": 964,
+     "area_km2": 3.095,
+     "at": [
+      -2.2312,
+      55.433
+     ]
+    },
+    {
+     "width_m": 885,
+     "area_km2": 2.667,
+     "at": [
+      -3.0758,
+      54.9718
+     ]
+    },
+    {
+     "width_m": 875,
+     "area_km2": 2.628,
+     "at": [
+      -2.3959,
+      55.3514
+     ]
+    },
+    {
+     "width_m": 854,
+     "area_km2": 2.589,
+     "at": [
+      -3.035,
+      55.0308
+     ]
+    }
+   ]
+  }
+ },
  "by_group": {
   "buildings": {
-   "features": 21315200,
-   "fgb_bytes": 6527857616,
-   "parquet_bytes": 2431221346
+   "features": 21258412,
+   "fgb_bytes": 6510010784,
+   "parquet_bytes": 2425023046
   },
   "community": {
-   "features": 51814,
-   "fgb_bytes": 27096728,
-   "parquet_bytes": 15125853
+   "features": 56205,
+   "fgb_bytes": 28774784,
+   "parquet_bytes": 15655623
   },
   "landuse": {
-   "features": 523638,
-   "fgb_bytes": 274420984,
-   "parquet_bytes": 164311702
+   "features": 519053,
+   "fgb_bytes": 271065256,
+   "parquet_bytes": 162003253
+  },
+  "minor-roads": {
+   "features": 6102540,
+   "fgb_bytes": 1805967976,
+   "parquet_bytes": 861472735
   },
   "transport": {
-   "features": 569538,
-   "fgb_bytes": 196769176,
-   "parquet_bytes": 90593864
+   "features": 562879,
+   "fgb_bytes": 193917576,
+   "parquet_bytes": 89014036
   },
   "utilities": {
-   "features": 114124,
-   "fgb_bytes": 36438256,
-   "parquet_bytes": 15119933
+   "features": 128065,
+   "fgb_bytes": 38577568,
+   "parquet_bytes": 15023583
   },
   "water": {
-   "features": 1108172,
-   "fgb_bytes": 620138504,
-   "parquet_bytes": 407282218
+   "features": 1094996,
+   "fgb_bytes": 608159056,
+   "parquet_bytes": 398223388
   }
  },
  "regions": [
   {
-   "region": "bedfordshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 15247063,
-   "filtered_bytes": 6485999,
-   "read_s": 11.3,
-   "total_s": 12.0,
-   "max_rss_mb": 413,
+   "region": "england",
+   "data_as_of": "2026-12-08T21:21:32Z",
+   "source_bytes": 1723425164,
+   "filtered_bytes": 1074204274,
+   "read_s": 944.7,
+   "total_s": 1036.8,
+   "max_rss_mb": 3320,
+   "skipped": {
+    "bad_geometry": 7
+   }
+  },
+  {
+   "region": "scotland",
+   "data_as_of": "2026-12-08T21:21:32Z",
+   "source_bytes": 331258594,
+   "filtered_bytes": 190791835,
+   "read_s": 196.6,
+   "total_s": 210.1,
+   "max_rss_mb": 1345,
    "skipped": {
     "bad_geometry": 0
-   }
-  },
-  {
-   "region": "cornwall",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 35239154,
-   "filtered_bytes": 9908640,
-   "read_s": 15.2,
-   "total_s": 16.2,
-   "max_rss_mb": 459,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "east-sussex",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 22502581,
-   "filtered_bytes": 10455785,
-   "read_s": 17.5,
-   "total_s": 18.5,
-   "max_rss_mb": 484,
-   "skipped": {
-    "bad_geometry": 1
-   }
-  },
-  {
-   "region": "hampshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 62677649,
-   "filtered_bytes": 27366749,
-   "read_s": 47.2,
-   "total_s": 50.0,
-   "max_rss_mb": 622,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "leicestershire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 20755882,
-   "filtered_bytes": 8576642,
-   "read_s": 13.8,
-   "total_s": 14.6,
-   "max_rss_mb": 438,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "northumberland",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 26322623,
-   "filtered_bytes": 10500485,
-   "read_s": 15.8,
-   "total_s": 16.8,
-   "max_rss_mb": 443,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "south-yorkshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 31278018,
-   "filtered_bytes": 15743850,
-   "read_s": 26.8,
-   "total_s": 28.4,
-   "max_rss_mb": 501,
-   "skipped": {
-    "bad_geometry": 1
    }
   },
   {
    "region": "wales",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 151967698,
-   "filtered_bytes": 58422788,
-   "read_s": 88.3,
-   "total_s": 93.8,
-   "max_rss_mb": 662,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "west-midlands",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 60043848,
-   "filtered_bytes": 36992232,
-   "read_s": 68.4,
-   "total_s": 72.3,
-   "max_rss_mb": 620,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "berkshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 22702605,
-   "filtered_bytes": 11407216,
-   "read_s": 13.3,
-   "total_s": 14.3,
-   "max_rss_mb": 425,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "cumbria",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 45953198,
-   "filtered_bytes": 12485864,
-   "read_s": 10.1,
-   "total_s": 11.0,
-   "max_rss_mb": 485,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "east-yorkshire-with-hull",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 19478458,
-   "filtered_bytes": 10887677,
-   "read_s": 14.1,
-   "total_s": 15.0,
-   "max_rss_mb": 440,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "herefordshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 11295839,
-   "filtered_bytes": 3911545,
-   "read_s": 3.8,
-   "total_s": 4.1,
-   "max_rss_mb": 307,
+   "data_as_of": "2026-12-08T21:21:32Z",
+   "source_bytes": 152357139,
+   "filtered_bytes": 84538986,
+   "read_s": 113.6,
+   "total_s": 121.0,
+   "max_rss_mb": 763,
    "skipped": {
     "bad_geometry": 0
    }
   },
   {
    "region": "ireland-and-northern-ireland",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 419100427,
-   "filtered_bytes": 182626315,
-   "read_s": 230.5,
-   "total_s": 250.1,
-   "max_rss_mb": 1229,
+   "data_as_of": "2026-12-08T21:21:32Z",
+   "source_bytes": 419929134,
+   "filtered_bytes": 267470557,
+   "read_s": 519.5,
+   "total_s": 549.8,
+   "max_rss_mb": 1422,
    "skipped": {
-    "bad_geometry": 2
-   }
-  },
-  {
-   "region": "lincolnshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 43406940,
-   "filtered_bytes": 19750568,
-   "read_s": 22.3,
-   "total_s": 23.9,
-   "max_rss_mb": 561,
-   "skipped": {
-    "bad_geometry": 1
-   }
-  },
-  {
-   "region": "nottinghamshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 38863567,
-   "filtered_bytes": 20709648,
-   "read_s": 25.4,
-   "total_s": 27.2,
-   "max_rss_mb": 576,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "staffordshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 31148414,
-   "filtered_bytes": 13569538,
-   "read_s": 14.5,
-   "total_s": 15.5,
-   "max_rss_mb": 460,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "west-sussex",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 50201514,
-   "filtered_bytes": 23176682,
-   "read_s": 26.0,
-   "total_s": 27.9,
-   "max_rss_mb": 567,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "bristol",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 13407981,
-   "filtered_bytes": 8844462,
-   "read_s": 11.7,
-   "total_s": 12.5,
-   "max_rss_mb": 449,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "derbyshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 44287882,
-   "filtered_bytes": 19285005,
-   "read_s": 20.9,
-   "total_s": 22.4,
-   "max_rss_mb": 537,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "essex",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 50298317,
-   "filtered_bytes": 20797656,
-   "read_s": 21.0,
-   "total_s": 22.6,
-   "max_rss_mb": 563,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "hertfordshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 39620036,
-   "filtered_bytes": 20446445,
-   "read_s": 26.7,
-   "total_s": 28.7,
-   "max_rss_mb": 589,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "merseyside",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 25615011,
-   "filtered_bytes": 14250456,
-   "read_s": 20.2,
-   "total_s": 21.8,
-   "max_rss_mb": 529,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "oxfordshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 28303581,
-   "filtered_bytes": 12359423,
-   "read_s": 12.8,
-   "total_s": 13.8,
-   "max_rss_mb": 485,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "suffolk",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 33731095,
-   "filtered_bytes": 13980186,
-   "read_s": 15.6,
-   "total_s": 16.7,
-   "max_rss_mb": 478,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "west-yorkshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 54637314,
-   "filtered_bytes": 28507818,
-   "read_s": 36.9,
-   "total_s": 39.5,
-   "max_rss_mb": 590,
-   "skipped": {
-    "bad_geometry": 1
-   }
-  },
-  {
-   "region": "buckinghamshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 22860348,
-   "filtered_bytes": 8448046,
-   "read_s": 6.1,
-   "total_s": 6.7,
-   "max_rss_mb": 426,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "devon",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 58724252,
-   "filtered_bytes": 22510554,
-   "read_s": 17.3,
-   "total_s": 18.8,
-   "max_rss_mb": 577,
-   "skipped": {
-    "bad_geometry": 1
-   }
-  },
-  {
-   "region": "gloucestershire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 41882895,
-   "filtered_bytes": 19798258,
-   "read_s": 16.7,
-   "total_s": 18.1,
-   "max_rss_mb": 571,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "isle-of-wight",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 9109433,
-   "filtered_bytes": 4088996,
-   "read_s": 3.3,
-   "total_s": 3.6,
-   "max_rss_mb": 331,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "norfolk",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 47360526,
-   "filtered_bytes": 22499659,
-   "read_s": 16.8,
-   "total_s": 18.2,
-   "max_rss_mb": 585,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "rutland",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 1957024,
-   "filtered_bytes": 571317,
-   "read_s": 0.3,
-   "total_s": 0.4,
-   "max_rss_mb": 243,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "surrey",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 43503047,
-   "filtered_bytes": 18908869,
-   "read_s": 13.4,
-   "total_s": 14.6,
-   "max_rss_mb": 523,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "wiltshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 34783938,
-   "filtered_bytes": 15044012,
-   "read_s": 13.6,
-   "total_s": 14.7,
-   "max_rss_mb": 547,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "cambridgeshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 35163916,
-   "filtered_bytes": 16855016,
-   "read_s": 23.4,
-   "total_s": 25.2,
-   "max_rss_mb": 532,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "dorset",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 30368490,
-   "filtered_bytes": 13810693,
-   "read_s": 17.9,
-   "total_s": 19.3,
-   "max_rss_mb": 475,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "greater-london",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 130656663,
-   "filtered_bytes": 66289683,
-   "read_s": 90.1,
-   "total_s": 96.6,
-   "max_rss_mb": 746,
-   "skipped": {
-    "bad_geometry": 1
-   }
-  },
-  {
-   "region": "kent",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 54575205,
-   "filtered_bytes": 23728491,
-   "read_s": 31.8,
-   "total_s": 34.1,
-   "max_rss_mb": 572,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "north-yorkshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 62030989,
-   "filtered_bytes": 23459034,
-   "read_s": 26.8,
-   "total_s": 28.8,
-   "max_rss_mb": 587,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "shropshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 25358975,
-   "filtered_bytes": 9573220,
-   "read_s": 10.0,
-   "total_s": 10.7,
-   "max_rss_mb": 431,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "tyne-and-wear",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 19640412,
-   "filtered_bytes": 9990442,
-   "read_s": 18.7,
-   "total_s": 20.0,
-   "max_rss_mb": 463,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "worcestershire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 20457088,
-   "filtered_bytes": 9534939,
-   "read_s": 13.2,
-   "total_s": 14.2,
-   "max_rss_mb": 493,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "cheshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 38874967,
-   "filtered_bytes": 19290209,
-   "read_s": 17.0,
-   "total_s": 18.5,
-   "max_rss_mb": 561,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "durham",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 23912866,
-   "filtered_bytes": 9147324,
-   "read_s": 7.9,
-   "total_s": 8.5,
-   "max_rss_mb": 402,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "greater-manchester",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 52147061,
-   "filtered_bytes": 24180142,
-   "read_s": 22.7,
-   "total_s": 24.7,
-   "max_rss_mb": 580,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "lancashire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 42785156,
-   "filtered_bytes": 19528509,
-   "read_s": 15.9,
-   "total_s": 17.3,
-   "max_rss_mb": 588,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "northamptonshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 23323251,
-   "filtered_bytes": 9895402,
-   "read_s": 8.5,
-   "total_s": 9.2,
-   "max_rss_mb": 497,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "scotland",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 330796415,
-   "filtered_bytes": 143626702,
-   "read_s": 91.2,
-   "total_s": 100.2,
-   "max_rss_mb": 1167,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "somerset",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 50365055,
-   "filtered_bytes": 21429482,
-   "read_s": 15.6,
-   "total_s": 17.1,
-   "max_rss_mb": 578,
-   "skipped": {
-    "bad_geometry": 0
-   }
-  },
-  {
-   "region": "warwickshire",
-   "data_as_of": "2026-11-27T21:21:21Z",
-   "source_bytes": 24509329,
-   "filtered_bytes": 11703147,
-   "read_s": 9.0,
-   "total_s": 9.8,
-   "max_rss_mb": 470,
-   "skipped": {
-    "bad_geometry": 0
+    "bad_geometry": 3
    }
   }
  ]
