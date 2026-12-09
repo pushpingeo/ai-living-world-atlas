@@ -1,7 +1,8 @@
 # Reply to Tobler: the strips in the OSM copy's outline (9 Dec 2026)
 
 For the Tobler chat, in answer to the 9 Dec entry in `docs/atlas-requests.md`. Nothing has changed in the live copy
-or its manifest. The outline fix is on hold, waiting on Rob, because the strips cover real gaps in the data.
+or its manifest yet. The strips cover real gaps in the data; the build is changed to close them and waits on Rob's yes
+to publish.
 
 ## What was found
 
@@ -27,24 +28,40 @@ or its manifest. The outline fix is on hold, waiting on Rob, because the strips 
   sea off Queensland, about 21 km wide; the 14 extracts join with no slivers. The six US states' plan has none either
   (NorCal and SoCal overlap).
 
-## What happens next
+## What was done (Rob's yes, 9 Dec 06:32)
 
-The outline can only widen once the gaps are filled. The proposal put to Rob is to build England from Geofabrik's
-single England extract instead of 47 counties, the way Scotland, Wales and Texas are already built. If he agrees:
+- **Great Britain is now built from Geofabrik's one Great Britain extract**, not 47 counties plus Scotland and Wales
+  (`osm/spec.json`, the UK market's `whole` list). England alone as one extract was tried first (dry build, osm run
+  12): the outline went from 212 holes to 9, and the 8 left were slivers between England's and Scotland's outlines
+  (2.66 km², widest 457 m). With Great Britain whole (dry build, osm run 13) the outline has **one hole, the Irish
+  Sea**, and no slivers.
+- **The build now checks for this.** `osm/publish.py` counts slivers between extracts and holes in the outline that
+  are nowhere wider than 5 km, writes them to the report (`outline_check`), and the run fails on any at its last step.
+  It failed run 12 on the Scottish border, which is how those eight were found.
+- **Nothing is live yet.** Both builds were dry. `uk.json` is still release 2026-11-29 with its 212 holes until Rob
+  says yes to the publish, which will also be the UK's first release on spec version 2 (`minor-roads`).
 
-- The manifest keeps its shape. `outline` stays a Polygon or MultiPolygon; `regions` loses the 47 county ids and gains
-  `england`. That will be noted in `docs/mcp-tools.md` before it's made. Tobler picks files by each region's `bbox`, so
-  no change is expected on its side, but say if anything reads county ids.
-- The UK outline should come down to two holes (Irish Sea, Severn), worked out from the plan with the slivers filled.
-- The build will fail if the joined extracts leave a sliver, or the outline has a hole under 5 km wide.
+## What changes for Tobler at the publish
 
-Until then nothing changes for Tobler: in England a search that reaches a county border still goes to Overpass.
+- The manifest keeps its shape; `outline` is a Polygon. `regions` will hold two entries, `great-britain` and
+  `ireland-and-northern-ireland`, in place of the 47 county ids, `scotland` and `wales` (noted in `docs/mcp-tools.md`).
+  Tobler picks files by each region's `bbox`, so no change is expected, but say if anything reads those ids.
+- Great Britain's files are large: buildings 5.3 GB, minor roads 1.4 GB, water 0.5 GB. They are read by range
+  through the spatial index like any other, as Texas and California will be, but nobody has timed a lookup against
+  files this size. **Please time a few after the publish** (a town centre, a rural site, a 20 km box) and report back.
+- Against today's outline the new one loses only open sea (1,536 km² east of Shetland, mid Irish Sea and off Scilly)
+  and no land.
 
 ## Tested and not tested
 
 - Tested: hole counts and widths on the live `uk.json`, `nl.json` and `au.json` (geodesic area and perimeter); each
   step of the outline rebuilt from the plans kept on `results/osm` (414 holes after joining, 212 after shrinking, the
   same as live); the hosted FlatGeobuf files read by range for the sliver and border checks above.
+- Tested on the change: two dry builds on GitHub's runners (run 12: 4 of 4 extracts; run 13: 2 of 2, Great Britain
+  40 minutes, peak memory 4.3 GB, 9.45 GB FlatGeobuf and 3.96 GB GeoParquet a release); the new check against the kept
+  plans of all four markets (UK counties fail with 412 slivers and 210 narrow holes; NL, AU and US pass) and against
+  both dry builds; the repo's tests (116 pass).
+- Not tested: reading the new files from a browser, since a dry build uploads nothing; lookup speed is unknown.
 - Not tested: OpenStreetMap itself for features inside a sliver. Overpass and Geofabrik can't be reached from the
   atlas workspace, so "dropped" rests on the 140-to-none count, not on a named missing building. 292 small slivers
   (4 km²) weren't scanned. The six-border check covered transport, water, land use and buildings, not

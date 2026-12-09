@@ -1957,3 +1957,16 @@ Rob answered the open calls (18:29).
   the outline in the live manifest and put it with wrangler), at no cost, but there is no honest wider outline to
   publish until the gaps are filled. Not checked against OpenStreetMap itself: Overpass and Geofabrik can't be reached
   from the workspace.
+- **Great Britain is one extract (Rob's yes 06:32 was for England as one; extended after the dry build).** A market's
+  `whole` list in `osm/spec.json` names extracts `plan.py` doesn't split; a plan kept before it is refused for that
+  market. `publish.py` gained `outline_check`: slivers (holes in the joined extracts) and holes in the outline that
+  vanish when pulled in by 2.5 km, measured in a local equal-area projection, so a sea or an estuary that is wide
+  somewhere passes. In the report; `osm.yml` fails the run on any at its last step, after the manifest is out, since
+  the outline leaves a gap out and is still honest (the files.yml pattern: publish what's good, then go red).
+  **Run 12** (England whole, `PUBLISH=no`): 4 of 4, England 17 min and 3.3 GB peak; outline 212 holes to 9; the check
+  failed on 8 slivers between England's and Scotland's outlines (2.66 km2, widest 457 m, Solway to the Cheviots).
+  **Run 13** (Great Britain whole, `PUBLISH=no`): 2 of 2, green; Great Britain 2.2 GB extract, 40 min, 4.3 GB peak;
+  29.7 million features; FlatGeobuf 9.45 GB + GeoParquet 3.96 GB = 13.4 GB a release (buildings 5.27 GB in one file);
+  manifest 7 kB (was 447 kB); outline one hole (Irish Sea), no slivers. Against the live outline it loses 1,536 km2,
+  all open sea. The cost of one file: a refused download carries all of Great Britain from the last release, and no
+  lookup has been timed against a 5 GB file. Publish waits on Rob.
