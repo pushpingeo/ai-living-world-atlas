@@ -1915,3 +1915,109 @@ sources:
         Environment Agency's information warnings). Shapes are whole 1 km squares of the map, 25 to 250 KB each.
   - protocol: landing
     url: https://environment.data.gov.uk/dataset/b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e
+- kind: record
+  id: uk-mhclg-green-belt-england
+  title: Green Belt, England (MHCLG, from local planning authorities, year to 31 March 2026)
+  publisher: Ministry of Housing, Communities and Local Government
+  publisher_type: central-gov
+  country: GB
+  abstract: 'Land designated as Green Belt in England''s local plans, as each local planning authority sends it to MHCLG,
+    merged and checked by MHCLG against council boundaries (mean high water). One feature per council for each Green
+    Belt it holds part of: GB_Name is the Green Belt (one of sixteen, named after their urban core, e.g. London or South
+    West Hampshire), LAD_NM and LAD_CD the council, Area_ha that council''s share. 181 features from 177 councils,
+    1,632,727 ha; MHCLG''s statistics for the same year give 177 authorities and 1,632,730 ha. The boundaries as at 31
+    March 2026 (published 26 October 2026): a plan adopted since then may have moved them. Read live from MHCLG''s own
+    WFS, which keeps every year from 1997; this record reads 2025-26. A curated record for UK screening (Tobler request,
+    9 Dec 2026).'
+  licence: 'Open Government Licence v3.0 (data.gov.uk record "English local authority Green Belt dataset": "Source: Office
+    for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and database
+    right 2023")'
+  landing_page: https://www.data.gov.uk/dataset/ccb505e0-67a8-4ace-b294-19a3cbff4861/english-local-authority-green-belt-dataset10
+  bbox:
+  - -3.1997
+  - 50.68
+  - 0.8663
+  - 55.2744
+  geometry_type: polygon
+  concepts_hint:
+  - land-use-plan
+  - uk-screening-pack
+  endpoints:
+  - protocol: wfs
+    url: https://maps.communities.gov.uk/geoserver/dclg_inspire/ows#dclg_inspire:England_Green_Belt_2025_26_WGS84
+    service_url: https://maps.communities.gov.uk/geoserver/dclg_inspire/ows
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: dclg_inspire:England_Green_Belt_2025_26_WGS84
+      output_formats:
+      - application/json
+      name_field: GB_Name
+      code_field: LAD_CD
+      authority_field: LAD_NM
+      nation: England
+      completeness: complete
+      completeness_note: every local planning authority with Green Belt (177), as MHCLG compiles it for its annual
+        statistics; the total agrees with the statistics to within 3 ha. Boundaries as at 31 March 2026. Shapes are whole
+        council shares, up to a few MB each
+      data_date: '2026-03-31'
+      data_date_source: the year the layer is named for (2025_26) and MHCLG's statistical release of 22 Oct 2026 (figures
+        as at 31 March 2026); the layer went up on 26 Oct 2026
+      terms: Green Belt changes only through a local plan; check the council's adopted plan for a decision.
+  - protocol: landing
+    url: https://www.data.gov.uk/dataset/ccb505e0-67a8-4ace-b294-19a3cbff4861/english-local-authority-green-belt-dataset10
+- kind: record
+  id: uk-he-conservation-areas-england
+  title: Conservation Areas, England (Historic England, from local planning authorities)
+  publisher: Historic England
+  publisher_type: public-body
+  country: GB
+  abstract: 'Conservation areas in England, designated by local planning authorities and compiled by Historic England.
+    NAME, LPA (the council), DATE_OF_DE (designation date, as text), DATE_UPDAT, CAPTURE_SC (the scale it was drawn at).
+    Historic England calls it indicative, not definitive: the council''s own record is. Not every council has sent its
+    data: 36 councils are each covered by a single placeholder area named "No data available for publication by HE",
+    so a site in one of those has not been checked, not cleared. Historic England says every council has at least one
+    conservation area. For 20 of the 36, the councils'' own data is in the atlas''s gap-filler record from
+    planning.data.gov.uk (eng-conservation-areas-gaps). 8,749 features (36 of them placeholders); last edited 9 October
+    2026. Read live from Historic England''s own service. A curated record for UK screening (Tobler request, 9 Dec 2026).'
+  licence: Historic England Open Data Hub Terms and Conditions (https://historicengland.org.uk/terms/website-terms-conditions/open-data-hub/).
+    © Historic England and Local Planning Authorities 2026. Contains Ordnance Survey data © Crown copyright and database
+    right 2026. Released under OGL.
+  landing_page: https://www.arcgis.com/home/item.html?id=446bc9bf8b5b440386d0c504caa3dac5
+  bbox:
+  - -6.42
+  - 49.86
+  - 1.77
+  - 55.81
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - uk-heritage-designation
+  - uk-screening-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/Conservation_Areas/FeatureServer/0
+    service_url: https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/Conservation_Areas/FeatureServer
+    capabilities:
+    - query
+    info:
+      name_field: NAME
+      authority_field: LPA
+      date_field: DATE_OF_DE
+      no_data_value: No data available for publication by HE
+      no_data_field: NAME
+      nation: England
+      completeness: partial
+      completeness_note: 'no data from 36 councils, each marked by one placeholder area (NAME "No data available for publication
+        by HE"): Ashford, Brent, Cheshire East, Cheshire West and Chester, Chesterfield, City of Leicester, Craven, Dover,
+        Enfield, Greenwich, Hammersmith and Fulham, Harrow, Hart, Isle of Wight, Islington, Knowsley, Leeds, Malvern Hills,
+        Mid Devon, Newcastle upon Tyne, Norwich, Oldham, Rochford, Rother, Rugby, Rushmoor, Sevenoaks, Solihull, South Hams,
+        Stratford-on-Avon, Sutton, Tunbridge Wells, Wakefield, West Lancashire, Windsor and Maidenhead, Wokingham (9 Dec
+        2026). Elsewhere a site in no area is outside every conservation area Historic England holds'
+      data_date: '2026-10-09'
+      data_date_source: the layer's last data edit (editingInfo) and the ArcGIS Online item's modified date
+      terms: Indicative, not definitive (Historic England); the council's own record decides. Don't suggest Historic
+        England endorses the use.
+  - protocol: landing
+    url: https://www.arcgis.com/home/item.html?id=446bc9bf8b5b440386d0c504caa3dac5

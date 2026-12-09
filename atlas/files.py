@@ -13,6 +13,8 @@ Spec keys: id, title, publisher, publisher_type, licence, citation, release, lan
   wkt_column    outline/route column in WKT (used when valid lon/lat near the row's point)
   coords_column one "lat, lon" text column, when there are no separate latitude/longitude columns
   exclude       {column: regex}: rows to leave out (e.g. third-party rows under a non-commercial licence)
+  lookup        list of {from, into, values}: a new column `into` from `from` by a table of values (Planning Data gives
+                a council's id, not its name); a value not in the table leaves `into` empty
   simplify_deg  geometry simplification tolerance, default 0.0005 (~50 m)
   source_url    where the `files` workflow downloads the source from (publishers whose download is open, e.g. JNCC);
                 saved under the zip's name from `source`
@@ -205,6 +207,15 @@ def add_lonlat(df: pd.DataFrame, spec: dict, stats: dict) -> pd.DataFrame:
     return df
 
 
+def apply_lookups(df, spec: dict):
+    for lk in spec.get("lookup") or []:
+        if lk["from"] in df.columns:
+            table = {str(k): v for k, v in (lk.get("values") or {}).items()}
+            df = df.copy()
+            df[lk["into"]] = df[lk["from"]].astype(str).map(table)
+    return df
+
+
 def rows_to_features(df: pd.DataFrame, spec: dict, stats: dict) -> list:
     from shapely import wkt as _wkt
     from shapely.geometry import mapping
@@ -221,6 +232,8 @@ def rows_to_features(df: pd.DataFrame, spec: dict, stats: dict) -> list:
             m = df[col].astype(str).str.contains(rx, regex=True, na=False)
             stats["excluded"] += int(m.sum())
             df = df[~m]
+    df = apply_lookups(df, spec)
+    cols = list(df.columns)
     skip = {c for c in (lat, lon, wcol, cc) if c}
     keep = spec.get("columns") or [c for c in cols if c not in skip and not c.lower().startswith("unnamed")]
     out = []
@@ -284,6 +297,7 @@ def vector_to_features(f, spec: dict, stats: dict) -> list:
             m = g[col].astype(str).str.contains(rx, regex=True, na=False)
             stats["excluded"] += int(m.sum())
             g = g[~m]
+    g = apply_lookups(g, spec)
     keep = spec.get("columns") or [c for c in g.columns if c != "geometry"]
     if spec.get("explode"):
         # one feature per polygon: for a publisher's layer dissolved by an attribute (Peatlands of Wales thickness: one

@@ -97,6 +97,29 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (9 Dec evening, **Green Belt, conservation areas and the retired surface water layers**: Tobler's request of 9 Dec
+  ~14:10; reply `docs/green-belt-reply-2026-12-09.md`.) Additive, plus one removal from concept search. No field Tobler
+  already reads changes.
+  - **New record `uk-mhclg-green-belt-england`** (id from curated run 7), England's Green Belt read live from MHCLG's
+    own WFS, the 2025-26 layer (boundaries as at 31 March 2026). One feature per council per Green Belt:
+    `name_field: GB_Name` (the Green Belt, e.g. "South West Hampshire"), `code_field: LAD_CD`, **new key
+    `authority_field: LAD_NM`** (the council, e.g. "Dorset"), plus `Area_ha`. `completeness: complete` (177 councils).
+    Shapes are a council's whole share, up to a few MB; ask for the site box. MHCLG adds a layer each October: the
+    record is repointed then, with its id pinned.
+  - **`80e7b5e449003b93` becomes a curated record** (same id), Historic England's conservation areas, live.
+    `name_field: NAME`, `authority_field: LPA`, `date_field: DATE_OF_DE` (text, dd/mm/yyyy). `completeness: partial`.
+    **New keys `no_data_field: NAME` and `no_data_value: "No data available for publication by HE"`**: 36 features are
+    placeholders, one per council with no data. A site inside one is "not checked", not "none"; don't show the
+    placeholder as a conservation area.
+  - **New hosted record `eng-conservation-areas-gaps`** (id from the files run), the councils' own conservation areas
+    from planning.data.gov.uk for 20 of those 36 councils, and nothing else. `name_field: name`, `code_field:
+    reference`, `authority_field: organisation`, `date_field: designation-date`, `link_field: documentation-url`,
+    and `quality` (`authoritative`: from the council). Read it with `80e7b5e449003b93`, never alone. The other 16
+    councils are named in its `completeness_note`: "not checked" there.
+  - **Thirteen layers of the retired surface water map lose their concepts** (`50580970eebca32e` and twelve more of
+    the same 2013 edition: extents, depths, flow directions, suitability; list in `vocab/concept_overrides.yaml`). A
+    concept search (`flood-risk`) stops returning them from the next publish; a text search still finds them by title.
+    Use `41de546bf15fc7fa`.
 - (9 Dec, **UK gaps for Tobler's robustness pass**: Tobler's message of 9 Dec; reply `docs/uk-gaps-reply-2026-12-09.md`.)
   No field Tobler reads has changed. Three things are new or different on the live MCP:
   - **The four EMODnet records answer again**: wind farm polygons `f70f5adfc354d387`, offshore installations

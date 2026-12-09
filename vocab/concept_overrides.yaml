@@ -19,3 +19,13 @@ rules:
   - why: wrecks are heritage sites and charted hazards, not habitats
     match: {title: "\\bwrecks?\\b|ship ?wrecks?|shipwrecks", not_title: "bathymetry|wreck reefs?"}
     set: [heritage-site, shipping]
+  # Tobler, 9 Dec: after a screen, a flood-risk search still offered the retired Risk of Flooding from Surface Water
+  # (the uFMfSW-era product, 2013 modelling, last explained in 2019) beside Tobler's own line that England's current map
+  # wasn't in its data. The current edition is curated as 41de546bf15fc7fa (read live from the EA). These thirteen are
+  # the old edition's extent, depth, direction and suitability layers, on the EA's and the Defra group's ArcGIS Online
+  # organisations (each description says "previously known as the updated Flood Map for Surface Water" or points to the
+  # 2019 explainer). No concepts, so a concept search no longer returns them; a text search still finds them, under
+  # their own titles. Not 1b5f4da0bacc4431 (Indicative Flood Risk Areas, a different product).
+  - why: superseded by the current Risk of Flooding from Surface Water (41de546bf15fc7fa)
+    match: {ids: ["50580970eebca32e", "15fec79980175f18", "00c0e3f50c31afbd", "5b85daf735d87482", "a128931f2a1517af", "78de5a90d2bfb681", "69d38f3a669376d1", "f2c0aada9dc9da73", "6922868d28dee742", "ceaff98f480b6225", "c9bcd2dcca685f91", "3e04f6e735da9874", "8aca7cb5136b0897"]}
+    set: []

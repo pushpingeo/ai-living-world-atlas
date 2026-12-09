@@ -65,3 +65,7 @@ au-tas-heritage-register: 6683cee900a98c5d
 au-nsw-bushfire-prone-land: ea5f8d6f9aebcc29
 au-vic-bushfire-prone-areas: 57c249ab7014f1eb
 au-wa-bushfire-prone-areas: dff89fa939732600
+
+# Historic England's conservation areas, crawled since the first waves, curated on 9 Dec 2026 (vocab/seeds/uk-pack.yaml,
+# Tobler's request of 9 Dec): keep the id Tobler and the gate-gaps reply of 29 Nov already name.
+uk-he-conservation-areas-england: 80e7b5e449003b93

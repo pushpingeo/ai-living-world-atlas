@@ -1,0 +1,88 @@
+# Written 9 Dec 2026 for Tobler's request of 9 Dec (conservation areas; Rob: host only where there's no other route).
+# Historic England's live layer (uk-he-conservation-areas-england, vocab/seeds/uk-pack.yaml) has no data from 36
+# councils. planning.data.gov.uk's conservation-area dataset has the councils' own data for 20 of them, so the atlas
+# hosts those 20 councils' areas only: nothing that duplicates Historic England's layer. The list is by Planning Data
+# organisation id, found by which ids fall inside Historic England's 36 placeholders (9 Dec); neighbours' areas that
+# cross a placeholder edge (Chelmsford, Broadland, South Norfolk) are left out because Historic England has them.
+# When Historic England fills a gap, take that council out of `exclude` and `lookup` here (check at each monthly run).
+# Licence and attribution from https://www.planning.data.gov.uk/dataset/conservation-area (9 Dec 2026).
+id: eng-conservation-areas-gaps
+title: 'Conservation Areas, England: councils missing from Historic England''s layer (via planning.data.gov.uk)'
+publisher: Local planning authorities (via planning.data.gov.uk, MHCLG)
+publisher_type: central-gov
+country: GB
+licence: Licensed under the Open Government Licence v.3.0.
+landing_page: https://www.planning.data.gov.uk/dataset/conservation-area
+source: conservation-area.geojson
+source_url: https://files.planning.data.gov.uk/dataset/conservation-area.geojson
+citation: Conservation area, planning.data.gov.uk (MHCLG), from the local planning authorities
+release: monthly download (the collector runs daily; the conversion date is in "converted")
+simplify_deg: 5.0e-05
+exclude:
+  organisation-entity: ^(?!(?:269|268|30|111|237|321|174|42|150|126|319|169|181|228|249|161|189|195|193|288)$)
+  end-date: .+
+lookup:
+- from: organisation-entity
+  into: organisation
+  values:
+    '269': Rother District Council
+    '268': Rochford District Council
+    '30': Ashford Borough Council
+    '111': Dover District Council
+    '237': Norwich City Council
+    '321': Stratford-on-Avon District Council
+    '174': London Borough of Harrow
+    '42': London Borough of Brent
+    '150': Royal Borough of Greenwich
+    '126': London Borough of Enfield
+    '319': London Borough of Sutton
+    '169': London Borough of Hammersmith & Fulham
+    '181': London Borough of Islington
+    '228': Newcastle City Council
+    '249': Oldham Metropolitan Borough Council
+    '161': Hart District Council
+    '189': Knowsley Metropolitan Borough Council
+    '195': Leeds City Council
+    '193': Leicester City Council
+    '288': Sevenoaks District Council
+columns:
+- name
+- reference
+- organisation
+- organisation-entity
+- designation-date
+- start-date
+- entry-date
+- quality
+- documentation-url
+- entity
+data_date: download
+endpoint_info:
+  name_field: name
+  code_field: reference
+  authority_field: organisation
+  date_field: designation-date
+  link_field: documentation-url
+  nation: England
+  completeness: partial
+  completeness_note: 'only the 20 councils that Historic England has no data from but planning.data.gov.uk has: Ashford Borough
+    Council, Dover District Council, Hart District Council, Knowsley Metropolitan Borough Council, Leeds City Council, Leicester
+    City Council, London Borough of Brent, London Borough of Enfield, London Borough of Hammersmith & Fulham, London Borough
+    of Harrow, London Borough of Islington, London Borough of Sutton, Newcastle City Council, Norwich City Council, Oldham
+    Metropolitan Borough Council, Rochford District Council, Rother District Council, Royal Borough of Greenwich, Sevenoaks
+    District Council, Stratford-on-Avon District Council. Use with uk-he-conservation-areas-england, never alone. Stratford-on-Avon
+    has 76 areas listed but only 1 mapped, Greenwich 14 of 24 and Harrow 27 of 31: treat those three as not fully checked.
+    No national data at all for Cheshire East, Cheshire West and Chester, Chesterfield, Craven, Isle of Wight, Malvern Hills,
+    Mid Devon, Rugby, Rushmoor, Solihull, South Hams, Tunbridge Wells, Wakefield, West Lancashire, Windsor and Maidenhead,
+    Wokingham'
+  terms: Planning Data calls the dataset a work in progress; quality "authoritative" means from the council, "some" from another
+    source. The council's own record decides.
+concepts_hint:
+- heritage-site
+- uk-heritage-designation
+- uk-screening-pack
+abstract: 'Conservation areas for the councils whose data is missing from Historic England''s national layer, taken from planning.data.gov.uk,
+  which collects them from the councils themselves (and from Historic England and data.gov.uk). Each area has its name, the
+  council''s reference, the council (organisation), designation date where given, Planning Data''s quality flag and a link
+  to the council''s page. A gap-filler: read it together with Historic England''s layer (uk-he-conservation-areas-england);
+  together they cover every English council except sixteen.'

@@ -119,3 +119,23 @@ def test_withheld_names_are_left_out_and_counted():
     feats = files.rows_to_features(df, {"withhold_personal_names": ["site"]}, stats)
     assert "site" not in feats[0]["properties"] and feats[0]["properties"]["ref"] == "1"
     assert feats[1]["properties"]["site"] == "Example Quarry" and stats["names_withheld"] == 1
+
+
+def test_lookup_names_a_column_and_exclude_keeps_only_listed_ids(tmp_path):
+    """9 Dec, conservation areas gap-filler: keep only the councils Historic England has no data for, and name them
+    (Planning Data gives organisation-entity, an id)."""
+    g = gpd.GeoDataFrame({"name": ["A", "B", "C", "D"], "organisation-entity": ["195", "42", "278", "195"],
+                          "end-date": ["", "", "", "2020-01-01"]},
+                         geometry=[box(-1.5, 53.8, -1.49, 53.81), box(-0.3, 51.55, -0.29, 51.56),
+                                   box(-0.3, 51.75, -0.29, 51.76), box(-1.5, 53.7, -1.49, 53.71)], crs=4326)
+    g.to_file(tmp_path / "ca.geojson", driver="GeoJSON")
+    spec = {"id": "t-ca", "title": "t", "publisher": "p", "licence": "OGL", "abstract": "a", "source": "ca.geojson",
+            "exclude": {"organisation-entity": "^(?!(?:195|42)$)", "end-date": ".+"},
+            "lookup": [{"from": "organisation-entity", "into": "organisation",
+                        "values": {195: "Leeds City Council", "42": "London Borough of Brent"}}],
+            "simplify_deg": 0.00001}
+    feats, stats, _ = files.convert(spec, tmp_path)
+    assert sorted(f["properties"]["name"] for f in feats) == ["A", "B"]
+    assert stats["excluded"] == 2
+    assert {f["properties"]["name"]: f["properties"]["organisation"] for f in feats} == {
+        "A": "Leeds City Council", "B": "London Borough of Brent"}
