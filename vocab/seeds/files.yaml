@@ -255,6 +255,59 @@ sources:
   - protocol: landing
     url: https://www.data.gov.uk/dataset/c8625e18-c329-4032-b4c7-444b33af6780/environmental-pollution-incidents-category-1-and-2
 - kind: record
+  id: eng-conservation-areas-gaps
+  title: 'Conservation Areas, England: councils missing from Historic England''s layer (via planning.data.gov.uk)'
+  publisher: Local planning authorities (via planning.data.gov.uk, MHCLG)
+  publisher_type: central-gov
+  country: GB
+  abstract: 'Conservation areas for the councils whose data is missing from Historic England''s national layer, taken from
+    planning.data.gov.uk, which collects them from the councils themselves (and from Historic England and data.gov.uk). Each
+    area has its name, the council''s reference, the council (organisation), designation date where given, Planning Data''s
+    quality flag and a link to the council''s page. A gap-filler: read it together with Historic England''s layer (uk-he-conservation-areas-england);
+    together they cover every English council except sixteen. Release: monthly download (the collector runs daily; the conversion
+    date is in "converted"). 624 features; left out: 9,179 records excluded (see spec). Hosted by the atlas as a copy of the
+    publisher''s download; cite as: Conservation area, planning.data.gov.uk (MHCLG), from the local planning authorities.'
+  licence: Licensed under the Open Government Licence v.3.0.
+  landing_page: https://www.planning.data.gov.uk/dataset/conservation-area
+  bbox:
+  - -2.9076
+  - 50.8366
+  - 1.4055
+  - 55.0084
+  geometry_type: polygon
+  concepts_hint:
+  - heritage-site
+  - uk-heritage-designation
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/eng-conservation-areas-gaps/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: name
+      code_field: reference
+      authority_field: organisation
+      date_field: designation-date
+      link_field: documentation-url
+      nation: England
+      completeness: partial
+      completeness_note: 'only the 20 councils that Historic England has no data from but planning.data.gov.uk has: Ashford
+        Borough Council, Dover District Council, Hart District Council, Knowsley Metropolitan Borough Council, Leeds City
+        Council, Leicester City Council, London Borough of Brent, London Borough of Enfield, London Borough of Hammersmith
+        & Fulham, London Borough of Harrow, London Borough of Islington, London Borough of Sutton, Newcastle City Council,
+        Norwich City Council, Oldham Metropolitan Borough Council, Rochford District Council, Rother District Council, Royal
+        Borough of Greenwich, Sevenoaks District Council, Stratford-on-Avon District Council. Use with uk-he-conservation-areas-england,
+        never alone. Stratford-on-Avon has 76 areas listed but only 1 mapped, Greenwich 14 of 24 and Harrow 27 of 31: treat
+        those three as not fully checked. No national data at all for Cheshire East, Cheshire West and Chester, Chesterfield,
+        Craven, Isle of Wight, Malvern Hills, Mid Devon, Rugby, Rushmoor, Solihull, South Hams, Tunbridge Wells, Wakefield,
+        West Lancashire, Windsor and Maidenhead, Wokingham'
+      terms: Planning Data calls the dataset a work in progress; quality "authoritative" means from the council, "some" from
+        another source. The council's own record decides.
+      data_date: '2026-12-09'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.planning.data.gov.uk/dataset/conservation-area
+- kind: record
   id: gem-bioenergy
   title: Bioenergy power plants (Global Bioenergy Power Tracker)
   publisher: Global Energy Monitor
