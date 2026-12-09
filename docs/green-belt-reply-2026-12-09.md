@@ -128,6 +128,20 @@ different product).
   against MHCLG's statistics. HE's layer: fields, the 36 placeholders, edit date. Planning Data at test points in
   Islington, Greenwich, Leeds, Newcastle and Norwich. The gap-filler built locally (624 features, 0.2 MB). Tests: 137
   pass.
-- **Checked live on the MCP after the runs:** see the end of this file.
+- **Checked live on the MCP, 9 Dec 15:20 and 15:41** (after curated run 7, the files run and the curated tag run):
+  - Green Belt `3564abcf6e20b945`: at the Wimborne site, 1 feature (Dorset, South West Hampshire) in 1.7 s, and with
+    its shape in 1.5 s; central London, none, 0.2 s; Barnsley 5 km, Barnsley and Wakefield, 1.2 s. `get_dataset`
+    shows `authority_field`, `completeness: complete`, `data_date: 2026-03-31`.
+  - HE `80e7b5e449003b93`: St Albans, the St Albans conservation area; Leeds centre, the "No data available"
+    placeholder, as it should. `get_dataset` shows `no_data_field` and `no_data_value`.
+  - Gap-filler `3eaf87babe29452a`: Leeds centre 3 areas, Islington 7, each with its council in `organisation`; St
+    Albans none (HE has it), as it should.
+  - Concept search: `flood-risk` near Hull returns none of the 13 old layers (164 matches). A text search for "risk of
+    flooding from surface water" puts `41de546bf15fc7fa` first and still lists four old layers further down, by
+    design. `land-use-plan` near Wimborne puts the Green Belt record 2nd.
+  - **Not good yet, ranking:** `flood-risk` near Hull ranks the current surface water map 26th of 164, and
+    `heritage-site` in central Leeds doesn't show HE's conservation areas in the top 20 of 58. Tobler's checks bind
+    ids, so they aren't affected; concept search is, and that's queue item 3. The gap-filler's own tags go live with
+    the deploy after its tag run (started 15:34).
 - **Not checked:** any Tobler screen end to end. Newport's Green Belt as data. Northern Ireland's conservation areas.
   Whether the 16 councils with no national data publish their own layers.

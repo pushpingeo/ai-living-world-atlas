@@ -74,7 +74,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   HE's conservation areas curated (`80e7b5e449003b93`, 36 councils marked "no data"); Planning Data's areas hosted for
   20 of those 36 (`3eaf87babe29452a`, monthly); 13 layers of the old surface water map out of concept
   search. Wales and NI: no Green Belt layer to bind (reply says why). Tobler's wide-concept examples go into queue
-  item 3.
+  item 3. Checked live on the MCP (15:20, 15:41). Ranking gaps seen: the current surface water map 26th for
+  `flood-risk` near Hull; HE's conservation areas not in the top 20 for `heritage-site` in Leeds (queue item 3).
 
 - **9 Dec, midday: Tobler's UK gaps message answered** (`docs/uk-gaps-reply-2026-12-09.md`; decisions.md 9 Dec).
   Live: the four EMODnet records answer again (a Worker fault since 29 Nov: the WFS type name), and Wales has a peat
