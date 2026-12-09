@@ -23,6 +23,7 @@ Spec keys: id, title, publisher, publisher_type, licence, citation, release, lan
                 into, where {col: value} (optional), first (one value) or else every distinct value joined with "; "}
   easting, northing, source_crs   projected coordinate columns (e.g. British National Grid, 27700), turned into WGS84
   columns       the fields to keep (personal fields are left out by not listing them)
+  explode       true splits multi-part features into one feature per part (a layer dissolved by an attribute)
   tile_deg      tile size in degrees (default 10; 1 for dense national point layers, so a fetch reads one small tile)
   data_date     "download" sets endpoint_info.data_date to the day the file was converted (monthly refreshes)
   country, endpoint_info, attribution   passed to the record: home country, details for get_dataset (e.g. name_field),
@@ -227,6 +228,11 @@ def vector_to_features(f, spec: dict, stats: dict) -> list:
             stats["excluded"] += int(m.sum())
             g = g[~m]
     keep = spec.get("columns") or [c for c in g.columns if c != "geometry"]
+    if spec.get("explode"):
+        # one feature per polygon: for a publisher's layer dissolved by an attribute (Peatlands of Wales thickness: one
+        # multipolygon per depth value, each spread across the country), so a fetch near a site gets the patches near it
+        stats["source_features"] = len(g)
+        g = g.explode(index_parts=False, ignore_index=True)
     out = []
     for geom, (_, r) in zip(g.geometry, g.iterrows()):
         if geom is None or geom.is_empty:

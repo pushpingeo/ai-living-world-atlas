@@ -1702,6 +1702,16 @@ rules:
     terms: The publisher asks for this citation with the date consulted ("geraadpleegd op"); the record's data_date is that date.
     source: NGR record ed960299-a147-4c1a-bc57-41ff83a2264f (CC BY 4.0, "Naamsvermelding verplicht") and
       service.pdok.nl/tno/bro-bodemkaart/atom (rights CC0 1.0), read 7 Dec 2026
+  # 9 Dec 2026: Peatlands of Wales thickness, hosted split into single patches (vocab/files/wales-peatlands-thickness.yaml).
+  - host: pushpingeo.github.io
+    url: /data/f/wales-peatlands-thickness/
+    licence: Open Government Licence (DataMapWales layer record "Peatlands of Wales Thickness")
+    open: true
+    attribution: Contains Welsh Government and Natural Resources Wales information licensed under the Open Government
+      Licence. Peatlands of Wales maps, 2022.
+    terms: Modelled on a 50 m grid; not a site survey. Thickness is in centimetres.
+    source: datamap.gov.wales/layers/geonode:peatlands_of_wales_thickness and /maps/peatlands-of-wales-maps ("Licence - Open
+      Government Licence for Public Sector Information (OGL)", published 4 April 2022), read 9 Dec 2026
   - host: pushpingeo.github.io
     url: /data/f/au-sa-heritage-places/
     licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU)

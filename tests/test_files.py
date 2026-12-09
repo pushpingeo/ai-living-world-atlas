@@ -82,3 +82,20 @@ def test_without_failed_file_a_failure_still_stops(tmp_path, monkeypatch):
 def test_missing_dates_are_left_out_not_written_as_nat():
     s = pd.Series(pd.to_datetime(["2020-01-01", None]))
     assert [files.clean(v) for v in s] == ["2020-01-01", None]
+
+
+def test_explode_gives_one_feature_per_part(tmp_path):
+    """9 Dec, Peatlands of Wales thickness: one multipolygon per depth value, its parts spread across the country."""
+    from shapely.geometry import MultiPolygon
+    g = gpd.GeoDataFrame({"Peat_Thick": [40.0, 250.0]},
+                         geometry=[MultiPolygon([box(-4, 52, -3.999, 52.001), box(-3, 53, -2.999, 53.001)]),
+                                   MultiPolygon([box(-3.5, 52.5, -3.499, 52.501)])], crs=4326)
+    pyogrio.write_dataframe(g, tmp_path / "p.gpkg", layer="p")
+    spec = {"id": "t-peat", "title": "t", "publisher": "p", "licence": "OGL", "abstract": "a", "source": "p.gpkg",
+            "explode": True, "simplify_deg": 0.00001}
+    feats, stats, _ = files.convert(spec, tmp_path)
+    assert len(feats) == 3 and stats["source_features"] == 2
+    assert {f["geometry"]["type"] for f in feats} == {"Polygon"}
+    assert sorted(f["properties"]["Peat_Thick"] for f in feats) == [40.0, 40.0, 250.0]
+    whole, _, _ = files.convert({**spec, "explode": False}, tmp_path)
+    assert len(whole) == 2

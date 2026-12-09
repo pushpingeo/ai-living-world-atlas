@@ -1,0 +1,41 @@
+# Written 9 Dec 2026 (Tobler's UK gaps message, item 3; in the queue since 29 Nov as "Peatlands of Wales, to curate").
+# Welsh Government and NRW publish the Peatlands of Wales maps on DataMapWales under OGL ("Licence: Open Government
+# Licence for Public Sector Information (OGL)" on the layer's page and the map's, read 9 Dec 2026). The published
+# thickness layer is dissolved by depth: 1,940 multipolygons, one per depth value, each spread across Wales, so a WFS
+# request for a 2 km box returns 8 MB. This copy splits them into their 24,260 patches (`explode`). DataMapWales also
+# serves an undissolved layer (peatlands_of_wales_peat_thickness_zx1) with a measured-thickness field, but its page
+# states no licence, so it isn't used. The cells are 50 m squares: simplify at about 1 m keeps them as published.
+id: wales-peatlands-thickness
+title: Peatlands of Wales, peat thickness (Welsh Government and Natural Resources Wales, 2022)
+publisher: Welsh Government (Peatlands of Wales maps, with Natural Resources Wales)
+publisher_type: public-body
+country: GB
+licence: Open Government Licence (DataMapWales layer record "Peatlands of Wales Thickness" - "Licence - Open Government Licence for Public Sector Information (OGL)")
+attribution: Contains Welsh Government and Natural Resources Wales information licensed under the Open Government Licence. Peatlands of Wales maps, 2022.
+landing_page: https://datamap.gov.wales/layers/geonode:peatlands_of_wales_thickness
+source: peatlands-of-wales-thickness.geojson
+source_url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=geonode:peatlands_of_wales_thickness&outputFormat=application/json&srsName=EPSG:4326
+citation: Peatlands of Wales Thickness, Welsh Government and Natural Resources Wales, 2022 (DataMapWales)
+release: published 4 April 2022
+explode: true
+simplify_deg: 0.00001
+tile_deg: 0.5
+columns: [Peat_Thick]
+endpoint_info:
+  value_field: Peat_Thick
+  value_unit: cm
+  nation: Wales
+  completeness: complete
+  completeness_note: >-
+    all of Wales; modelled on a 50 m grid from several evidence sources (about a tenth of cells have a measured
+    thickness, which this layer doesn't mark), so a site survey can still find peat outside it or none inside it
+  data_date: "2022-04-04"
+  data_date_source: the publication date on the DataMapWales layer record
+concepts_hint: [soil, wetland, uk-water-peat-pack]
+abstract: >-
+  Where peat is mapped in Wales and how thick it is estimated to be. Each feature is a patch of 50 m grid cells with
+  one estimated peat thickness in centimetres (Peat_Thick, 0 to 980). The Peatlands of Wales maps define peat as more
+  than 40 cm of organic material in the top 80 cm of soil, and map the cells whose evidence score for peat is 2 or
+  more out of 10; thickness is modelled, and measured in about a tenth of cells. Made in 2022 for the Welsh
+  Government's soils evidence programme; the method is in the Peatlands of Wales mapping methodology report. Hosted
+  by the atlas, split into single patches, because the publisher's layer is one country-wide shape per depth value.
