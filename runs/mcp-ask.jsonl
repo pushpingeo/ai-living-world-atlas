@@ -1,9 +1,9 @@
-# 12 Dec: native: true live checks (Tobler's request). Geometry dropped by the workflow; the header fields are what matter.
-{"label":"MCZ native (BNG)","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"radius_km":60,"limit":20,"native":true}}
-{"label":"PDOK Natura 2000 native (RD, OGC API)","tool":"fetch_features","args":{"id":"9727d665d1fefb83","lon":4.33,"lat":51.75,"radius_km":5,"limit":5,"native":true}}
-{"label":"ZH NNN native (RD, WFS)","tool":"fetch_features","args":{"id":"4c505f40f1311973","lon":4.4,"lat":51.8,"radius_km":3,"limit":5,"native":true}}
-{"label":"CAPAD native (GDA94)","tool":"fetch_features","args":{"id":"2eebaf74780b369a","lon":149.1,"lat":-35.3,"radius_km":5,"limit":5,"native":true}}
-{"label":"Vic bushfire native (GDA2020)","tool":"fetch_features","args":{"id":"57c249ab7014f1eb","lon":145.3,"lat":-37.8,"radius_km":3,"limit":5,"native":true}}
-{"label":"Surface water native (falls back)","tool":"fetch_features","args":{"id":"41de546bf15fc7fa","lon":-0.33,"lat":53.74,"radius_km":0.5,"limit":3,"native":true}}
-{"label":"Welsh peat native (hosted)","tool":"fetch_features","args":{"id":"02cc6d750c3c890b","lon":-3.7,"lat":52.5,"radius_km":5,"limit":2,"native":true}}
+# 12 Dec evening: native extras live (accept_crs, native_tolerance, both ArcGIS spatial references). Header fields are what matter.
+{"label":"MCZ native, accept 27700, 5 m","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"radius_km":60,"limit":20,"native":true,"accept_crs":[27700,28992,4283,7844],"native_tolerance":5}}
+{"label":"MCZ native, accept 28992 only (falls back)","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"radius_km":60,"limit":5,"native":true,"accept_crs":[28992]}}
+{"label":"Vic bushfire: source 7844 beside layer 7899","tool":"fetch_features","args":{"id":"57c249ab7014f1eb","lon":145.3,"lat":-37.8,"radius_km":3,"limit":3,"native":true,"accept_crs":[7844]}}
+{"label":"NSW bush fire 3857 not accepted","tool":"fetch_features","args":{"id":"ea5f8d6f9aebcc29","lon":151.2,"lat":-33.7,"radius_km":3,"limit":3,"native":true,"accept_crs":[27700,28992,4283,7844]}}
+{"label":"PDOK N2000 with tolerance (note)","tool":"fetch_features","args":{"id":"9727d665d1fefb83","lon":4.33,"lat":51.75,"radius_km":5,"limit":3,"native":true,"accept_crs":[28992],"native_tolerance":10}}
+{"label":"ZH NNN WFS, 28992 not accepted","tool":"fetch_features","args":{"id":"4c505f40f1311973","lon":4.4,"lat":51.8,"radius_km":3,"limit":3,"native":true,"accept_crs":[27700]}}
+{"label":"Bad accept_crs","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"native":true,"accept_crs":["BNG"]}}
 {"label":"MCZ without native (unchanged)","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"radius_km":60,"limit":20}}
