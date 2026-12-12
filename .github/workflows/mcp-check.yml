@@ -21,6 +21,7 @@ jobs:
       - run: pip install -q pyproj rasterio lerc
       - name: Call the tools
         run: |
+          set -o pipefail  # the script's exit code (checks that fail the run) must survive the pipe to tee
           python3 - <<'PY' | tee /tmp/check.txt
           import json, os, time, urllib.request
           EP = "https://atlas-mcp.robdunfey.workers.dev/mcp"
@@ -47,6 +48,13 @@ jobs:
               if res.get("isError"):
                   return None, f"HTTP {code}, tool error: {json.dumps(res.get('content'))[:300]}", ms
               return res.get("structuredContent"), f"HTTP {code}", ms
+          # Checks that fail the run (12 Dec 2026): most lines below only print. A line that must hold goes through
+          # need(), which records a failure; the script exits 1 at the end, after every line has run and printed.
+          FAILS = []
+          def need(label, ok, detail=""):
+              print(f"{'ok  ' if ok else 'FAIL'} need [{label}]{(': ' + str(detail)) if detail else ''}")
+              if not ok:
+                  FAILS.append(label)
           cases = [
               ("Edinburgh, any", {"lon": -3.19, "lat": 55.95, "radius_km": 5, "limit": 100}),
               ("Edinburgh, road, query", {"lon": -3.19, "lat": 55.95, "radius_km": 5, "concept": "road", "capability": "query", "geometry": "line", "limit": 100}),
@@ -225,6 +233,21 @@ jobs:
                           smp = (ep.get("details") or {}).get("sample") or {}
                           print(f"  {x['id']} {x['title'][:48]!r} ({x.get('country') or '-'}): {smp.get('method')} -> {rv(ep, lon, lat)}; open {g.get('open_licence')}")
                           break
+          # Curated WFS records answer fetch_features (EMODnet's four failed for ten days unseen, 29 Nov to 9 Dec: the Worker
+          # asked for a feature type that didn't exist). One box in each record's own waters, and a licence on the answer.
+          for did, label, box in [("f70f5adfc354d387", "EMODnet wind farm polygons, North Sea", [1.0, 53.0, 4.0, 55.5]),
+                                  ("a38e968b2ce8d36a", "EMODnet offshore installations, North Sea", [1.0, 55.0, 3.5, 58.0]),
+                                  ("6f36ead7970b8386", "EMODnet UK telecom cables, English Channel", [-3.0, 49.5, 2.0, 51.5]),
+                                  ("154dfce48e32f9ee", "EMODnet WDPA marine, English Channel", [-6.0, 49.5, 2.0, 51.5])]:
+              time.sleep(1.2)
+              r, status, s = call("fetch_features", {"id": did, "bbox": box, "limit": 20, "include_geometry": False})
+              n = r.get("returned") if r else None
+              need(f"curated WFS {label}", bool(r) and bool(n) and bool(r.get("licence")), f"{status}, {s:.1f}s, returned {n}, licence {str((r or {}).get('licence'))[:40]!r}")
+          # England's surface water flood risk (curated run 6, read live from the EA's WMS by GetFeatureInfo): a small box in Hull
+          time.sleep(1.2)
+          r, status, s = call("fetch_features", {"id": "41de546bf15fc7fa", "bbox": [-0.36, 53.74, -0.32, 53.76], "limit": 20, "include_geometry": False})
+          bands = sorted({(f.get("properties") or {}).get("risk_band") for f in (r or {}).get("features", [])} - {None})
+          need("surface water flood risk, Hull", bool(r) and bool(r.get("returned")) and bool(bands), f"{status}, {s:.1f}s, returned {r.get('returned') if r else None}, bands {bands}")
           if first_query:
               did, args = first_query
               r, status, s = call("get_dataset", {"id": did})
@@ -232,6 +255,9 @@ jobs:
               fa = {"id": did, "limit": 50, **{k: v for k, v in args.items() if k in ("lon", "lat", "radius_km", "bbox")}}
               r, status, s = call("fetch_features", fa)
               print(f"fetch_features: {status}, {s:.1f}s, returned {r.get('returned') if r else '-'}")
+          if FAILS:
+              print(f"FAILED {len(FAILS)} check(s) that must hold: {FAILS}")
+              raise SystemExit(1)
           PY
       - name: Publish result (never the key)
         if: always()
