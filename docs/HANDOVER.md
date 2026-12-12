@@ -157,12 +157,14 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
-1. **Checks that fail a run.** Left: one curated WFS `fetch_features` line in `mcp-check` (EMODnet failed for ten days
-   unseen, 9 Dec; `type_name` is now on its four seeds) and one for the surface water record; record a snippet of the response body on a host-down in the sweep, so REPORT.md can
-   tell "refusing us" from "down for everyone" (the EEA's notice page); `osm.yml`'s two `|| true` (record.py line 261,
-   saving the kept plan line 268) at the next osm change, and make the publish report say if either failed; probe.yml
-   writes the previous URL's body under a failed fetch. Then **a week or two unattended**, watching; that blocks new
-   waves, not the items below.
+1. **Checks that fail a run.** `mcp-check` now fails (exit 1, after every line has printed) if any `need()` line fails:
+   the four curated EMODnet WFS records and the surface water record (12 Dec; the first run caught my own wrong box for
+   UK telecom cables, which is the UK OGA layer, so North Sea only). Left: record a snippet of the response body on a
+   host-down in the sweep, so REPORT.md can tell "refusing us" from "down for everyone" (the EEA's notice page);
+   `osm.yml`'s two `|| true` (record.py line 261, saving the kept plan line 268) at the next osm change, and make the
+   publish report say if either failed; probe.yml writes the previous URL's body under a failed fetch. The EA answers
+   429 after bursts: if the surface water line flakes, add one retry. mcp-check now takes about 25 minutes (it was 4-9).
+   Then **a week or two unattended**, watching; that blocks new waves, not the items below.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
    - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec; UK 9 Dec. **Left:** NL again for Noord-Brabant, then AU again
      for ACT, NSW and Victoria, one a day (Rob's go 5 Dec); note each in mcp-tools.md.
