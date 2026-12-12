@@ -14,6 +14,7 @@ import pandas as pd
 
 US_FEDERAL = ("US federal government work: public domain in the US "
               "(inferred, 17 U.S.C. §105; not stated by the publisher)")
+UNKNOWN = "unknown"  # `licence` is the publisher's statement or this; the atlas's own readings go in `licence_note`
 NON_FEDERAL = re.compile(
     r"universit|college|institut(?:e|o)\b|\binc\b|\bllc\b|\bltd\b|corporation|\bcorp\b|associates|consult|"
     r"\bstate of\b|state university|county|\bcity of\b|commonwealth|\btribe|nation\b|foundation|conservancy|"
@@ -50,7 +51,11 @@ def infer(ds: pd.DataFrame) -> pd.DataFrame:
     m = fed & ~other
     credit = lic[m].str.strip().str.slice(0, 300)
     ds = ds.copy()
-    ds.loc[m, "licence"] = US_FEDERAL + credit.map(lambda c: f". Credits: {c}" if c else "")
+    if "licence_note" not in ds.columns:
+        ds["licence_note"] = ""
+    # The publisher stated a credit, not a licence: `licence` stays "unknown" and the inference goes in the note.
+    ds.loc[m, "licence_note"] = US_FEDERAL + credit.map(lambda c: f". Credits: {c}" if c else "")
+    ds.loc[m, "licence"] = UNKNOWN
     ds.loc[m, "open_licence"] = True
     print(f"licences: {int(m.sum()):,} US federal datasets marked open (inferred); "
           f"{int((fed & other).sum()):,} skipped because the credit names a non-federal party", flush=True)
@@ -62,7 +67,8 @@ OVERRIDES = Path(__file__).resolve().parent.parent / "vocab" / "licence_override
 
 def overrides(ds: pd.DataFrame) -> pd.DataFrame:
     """Licences, attribution lines and terms recorded by hand (vocab/licence_overrides.yaml). Adds `attribution` and
-    `terms` columns (blank where nothing is recorded)."""
+    `terms` columns (blank where nothing is recorded). A rule's `licence` is the licence as the publisher states it (or
+    "unknown"); where, when and by whom it was read, conflicts and caveats go in `licence_note` (12 Dec 2026)."""
     import json
     from urllib.parse import urlsplit
 
@@ -74,10 +80,11 @@ def overrides(ds: pd.DataFrame) -> pd.DataFrame:
         r["_url"] = re.compile(r["url"]) if r.get("url") else None
     hosts = {r["host"] for r in rules}
     ds = ds.copy()
-    for col in ("attribution", "terms"):
+    for col in ("attribution", "terms", "licence_note"):
         if col not in ds.columns:
             ds[col] = ""
     lic, opn, att, trm = list(ds["licence"]), list(ds["open_licence"]), list(ds["attribution"]), list(ds["terms"])
+    note = list(ds["licence_note"])
     n = 0
     for i, eps_json in enumerate(ds["endpoints"]):
         if not eps_json or not any(h in eps_json for h in hosts):
@@ -91,9 +98,10 @@ def overrides(ds: pd.DataFrame) -> pd.DataFrame:
                 continue
             if r.get("licence") and not (r.get("only_if_not_open") and bool(opn[i])):
                 lic[i], opn[i] = r["licence"], bool(r.get("open", opn[i]))
+                note[i] = r.get("licence_note", "") or ""  # a new licence replaces the old note too
             att[i] = r.get("attribution", att[i]) or ""
             trm[i] = r.get("terms", trm[i]) or ""
             n += 1
             break
     print(f"licences: {n:,} datasets given a recorded licence, attribution or terms (vocab/licence_overrides.yaml)", flush=True)
-    return ds.assign(licence=lic, open_licence=opn, attribution=att, terms=trm)
+    return ds.assign(licence=lic, open_licence=opn, attribution=att, terms=trm, licence_note=[n if isinstance(n, str) else "" for n in note])

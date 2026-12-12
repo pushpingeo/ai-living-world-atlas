@@ -100,6 +100,7 @@ def main():
             "abstract": _txt(r.get("abstract"))[:2000], "licence": _txt(r.get("licence"))[:400],
             **({"attribution": r["attribution"]} if r.get("attribution") else {}),
             **({"terms": r["terms"]} if r.get("terms") else {}),
+            **({"licence_note": r["licence_note"]} if isinstance(r.get("licence_note"), str) and r["licence_note"] else {}),
             "open_licence": bool(r.get("open_licence")), "landing_page": _txt(r.get("landing_page")),
             "keywords": lst(r.get("keywords"))[:20], "coverage": r.get("coverage_level") or "",
             "detail_m": r.get("detail_m"), "detail_source": r.get("detail_source") or "",

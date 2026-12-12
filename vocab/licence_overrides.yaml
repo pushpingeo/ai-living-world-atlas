@@ -11,7 +11,8 @@ rules:
   - host: ows.emodnet-bathymetry.eu
     layers: '^emodnet:mean$'
     only_if_not_open: true
-    licence: "CC BY 4.0 (EMODnet terms of use; the DTM's catalogue record also states CC BY 4.0). Not for navigation."
+    licence: CC BY 4.0
+    licence_note: EMODnet terms of use; the DTM's catalogue record also states CC BY 4.0. Not for navigation.
     open: true
     attribution: >-
       This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed
@@ -21,7 +22,8 @@ rules:
     source: https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products (attribution line); DTM 2024 citation from its catalogue record
   - host: ows.emodnet-bathymetry.eu
     only_if_not_open: true
-    licence: "CC BY 4.0 (EMODnet terms of use). Not for navigation."
+    licence: CC BY 4.0
+    licence_note: EMODnet terms of use. Not for navigation.
     open: true
     attribution: >-
       This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed
@@ -32,7 +34,8 @@ rules:
   - host: ows.emodnet-humanactivities.eu
     layers: '^(emodnet(:|__))?vesseldensity_\w+$'
     only_if_not_open: true
-    licence: "CC BY 4.0 (EMODnet terms of use)"
+    licence: CC BY 4.0
+    licence_note: EMODnet terms of use.
     open: true
     attribution: >-
       This data product was created by EMODnet (https://emodnet.ec.europa.eu/en/), and is owned by the EU and licensed
@@ -79,7 +82,8 @@ rules:
   # Data Catalog (dataset 0037580) and on each Esri item.
   - host: tiledimageservices.arcgis.com
     url: 'Global_Ship_Density_'
-    licence: "CC BY 4.0 (World Bank Data Catalog, dataset 0037580; the Esri-hosted copy states the same)"
+    licence: CC BY 4.0
+    licence_note: World Bank Data Catalog, dataset 0037580; the Esri-hosted copy states the same.
     open: true
     attribution: >-
       Composed by the atlas from the World Bank's dataset page (no attribution line is given there): Global Shipping
@@ -262,28 +266,32 @@ rules:
       statement, read 22 Nov 2026)'
   - host: gis.daera-ni.gov.uk
     layers: '^uk-daera-sac:'
-    licence: 'UK Open Government Licence (OGL) v3.0 (as stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'
+    licence: UK Open Government Licence (OGL) v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+    licence_note: As stated on Open Data NI for NIEA's dataset.
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. © NIEA, 2024.
     source: https://www.opendatani.gov.uk/dataset/special-areas-of-conservation (Open Data NI package licence, read 22 Nov 2026;
       OGL's own attribution wording, since none is given, plus the service's copyright line)
   - host: gis.daera-ni.gov.uk
     layers: '^uk-daera-spa:'
-    licence: 'UK Open Government Licence (OGL) v3.0 (as stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'
+    licence: UK Open Government Licence (OGL) v3.0 (as
+    licence_note: 'Stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.'
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. © NIEA, 2024.
     source: https://www.opendatani.gov.uk/dataset/special-protection-areas (Open Data NI package licence, read 22 Nov 2026;
       OGL's own attribution wording, since none is given, plus the service's copyright line)
   - host: gis.daera-ni.gov.uk
     layers: '^uk-daera-assi:'
-    licence: 'UK Open Government Licence (OGL) v3.0 (as stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'
+    licence: UK Open Government Licence (OGL) v3.0 (as
+    licence_note: 'Stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.'
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. © NIEA, 2024.
     source: https://www.opendatani.gov.uk/dataset/areas-of-special-scientific-interest (Open Data NI package licence, read 22
       Nov 2026; OGL's own attribution wording, since none is given, plus the service's copyright line)
   - host: gis.daera-ni.gov.uk
     layers: '^uk-daera-ramsar:'
-    licence: 'UK Open Government Licence (OGL) v3.0 (as stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'
+    licence: UK Open Government Licence (OGL) v3.0 (as
+    licence_note: 'Stated on Open Data NI for NIEA''s dataset): https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.'
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. © NIEA, 2024.
     source: https://www.opendatani.gov.uk/dataset/ramsar-sites (Open Data NI package licence, read 22 Nov 2026; OGL's own attribution wording, since none is given, plus the service's copyright line)
@@ -297,8 +305,8 @@ rules:
     source: ArcGIS Online item for All_MPAs_NI_Marine_Plan_Extent (licence and credits fields, read 22 Nov 2026)
   - host: pushpingeo.github.io
     url: /data/f/jncc-offshore-mpas/
-    licence: 'Open Government Licence v3.0: re-use is subject to the terms of the OGL including attribution of the relevant
-      copyright holders'
+    licence: Open Government Licence v3.0
+    licence_note: re-use is subject to the terms of the OGL including attribution of the relevant copyright holders
     open: true
     attribution: Contains Joint Nature Conservation Committee data © copyright and database right [2024]. Contains Natural England
       data © copyright and database right [2020]. Contains NatureScot data © copyright and database right [2020]. Contains Natural
@@ -315,7 +323,8 @@ rules:
   # names the Improvement Service, which assembles the layer, and the councils, which designate the areas.
   - host: pushpingeo.github.io
     url: /data/f/scot-local-landscape-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Landscape Areas - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Local Landscape Areas - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Landscape Areas,
       Scotland's local authorities, via the Spatial Hub (Improvement Service).
@@ -326,7 +335,8 @@ rules:
   # Conservation Areas - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-conservation-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Conservation Areas - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Conservation Areas - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Conservation Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -334,7 +344,8 @@ rules:
   # Green Belt - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-green-belt/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Green Belt - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Green Belt - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Green Belts, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -342,7 +353,8 @@ rules:
   # Core Paths - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-core-paths/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Core Paths - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Core Paths - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Core Paths, Scotland's access authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -350,7 +362,8 @@ rules:
   # Local Nature Conservation Sites - Scotland, hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-local-nature-conservation-sites/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Local Nature Conservation Sites - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Local Nature Conservation Sites - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Local Nature Conservation Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -358,7 +371,8 @@ rules:
   # Air Quality Management Areas, Scotland (councils' AQMAs, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-air-quality-management-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Air Quality Management Areas - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Air Quality Management Areas - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Air Quality Management Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -366,7 +380,8 @@ rules:
   # Contaminated Land, Scotland (councils' determined contaminated land, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-contaminated-land/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Contaminated Land - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Contaminated Land - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Contaminated Land, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -374,7 +389,8 @@ rules:
   # Smoke Control Areas, Scotland (councils' smoke control areas, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-smoke-control-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Smoke Control Areas - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Smoke Control Areas - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Smoke Control Areas, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -382,7 +398,8 @@ rules:
   # Tree Preservation Orders, Scotland: points (individual protected trees, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-tree-preservation-orders-points/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Tree Preservation Orders - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Tree Preservation Orders, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -390,7 +407,8 @@ rules:
   # Tree Preservation Orders, Scotland: areas (protected groups, areas and woodlands, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-tree-preservation-orders-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Tree Preservation Orders - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Tree Preservation Orders - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Tree Preservation Orders, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -398,7 +416,8 @@ rules:
   # Article 4 Directions, Scotland (areas where permitted development is removed, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-article-4-directions/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Article 4 Directions - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Article 4 Directions - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Article 4 Directions, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -406,7 +425,8 @@ rules:
   # Planning applications, Scotland (points), hosted from the Spatial Hub (3 Dec 2026, weekly). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-planning-applications-points/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Planning Applications - Official - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own development management data, copied weekly from the Spatial Hub; the case and its current status are on the council's planning portal.
@@ -414,7 +434,8 @@ rules:
   # Planning applications, Scotland (areas), hosted from the Spatial Hub (3 Dec 2026, weekly). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-planning-applications-polygons/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Planning Applications - Official - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Planning Applications - Official - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Planning applications, Scotland's planning authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own development management data, copied weekly from the Spatial Hub; the case and its current status are on the council's planning portal.
@@ -422,7 +443,8 @@ rules:
   # Vacant and Derelict Land, Scotland (the Scottish Vacant and Derelict Land Survey, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-vacant-and-derelict-land/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Vacant and Derelict Land - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Vacant and Derelict Land - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Vacant and Derelict Land, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -430,7 +452,8 @@ rules:
   # Housing Land Supply, Scotland (councils' housing land audit sites, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-housing-land-supply/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Housing Land Supply - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Housing Land Supply - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Housing Land Supply, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -438,7 +461,8 @@ rules:
   # Employment Land Supply, Scotland (councils' employment land audit sites, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-employment-land-supply/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Employment Land Supply - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Employment Land Supply - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Employment Land Supply, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -446,7 +470,8 @@ rules:
   # Town Centres, Scotland (councils' town and retail centres, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-town-centres/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Town Centres - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Town Centres - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Town Centres, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -454,7 +479,8 @@ rules:
   # Country Parks, Scotland (councils' country parks, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-country-parks/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Country Parks - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Country Parks - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Country Parks, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -462,7 +488,8 @@ rules:
   # Renewable Energy Sites, Scotland: points (councils' renewable energy planning applications, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-renewable-energy-sites-points/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Renewable Energy Sites - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Renewable Energy Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -470,7 +497,8 @@ rules:
   # Renewable Energy Sites, Scotland: areas (councils' renewable energy planning applications, via the Spatial Hub), hosted from the Spatial Hub (30 Nov 2026). OGL v3 on the dataset record.
   - host: pushpingeo.github.io
     url: /data/f/scot-renewable-energy-sites-areas/
-    licence: Open Government Licence v3.0 (Spatial Hub dataset record "Renewable Energy Sites - Scotland")
+    licence: Open Government Licence v3.0
+    licence_note: Spatial Hub dataset record "Renewable Energy Sites - Scotland"
     open: true
     attribution: Contains public sector information licensed under the Open Government Licence v3.0. Renewable Energy Sites, Scotland's local authorities, via the Spatial Hub (Improvement Service).
     terms: Councils' own data, assembled monthly from the Spatial Hub; for the legal position, check with the council.
@@ -609,9 +637,8 @@ rules:
       and credits fields and description, read 9 Dec 2026'
   - host: maps.communities.gov.uk
     layers: '^uk-mhclg-green-belt-england:'
-    licence: 'Open Government Licence v3.0 (data.gov.uk record "English local authority Green Belt dataset": "Source: Office
-      for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and
-      database right 2023")'
+    licence: Open Government Licence v3.0
+    licence_note: 'data.gov.uk record "English local authority Green Belt dataset": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and database right 2023"'
     open: true
     attribution: 'Source: Office for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data ©
       Crown copyright and database right 2023 (as stated on the data.gov.uk record)'
@@ -814,16 +841,16 @@ rules:
   # service's own OGL text says, until BGS confirms which applies.
   - host: map.bgs.ac.uk
     layers: '^uk-bgs-artificial-ground-50k:'
-    licence: 'Not open: personal, non-commercial use (data.gov.uk''s statement, the strictest of three: the WMS says OGL and
-      the vector data is under BGS''s own licence). Applied by Rob''s decision of 29 Nov 2026 until BGS confirms.'
+    licence: Personal, non-commercial use (data.gov.uk record)
+    licence_note: 'BGS''s statements conflict: the WMS says Open Government Licence, data.gov.uk''s record says personal, non-commercial use, and the vector data is under BGS''s own licence. The strictest is applied (atlas owner''s decision, 29 Nov 2026) until BGS confirms.'
     open: false
     attribution: Contains British Geological Survey materials © UKRI 2026.
     terms: Personal, non-commercial use only until BGS confirms the licence. Point checks only.
     source: crawled WMS licence text (spike-gb); data.gov.uk record; decisions.md 24 and 29 Nov 2026
   - host: druid.hutton.ac.uk
     layers: '^uk-hutton-lca-250k:'
-    licence: The James Hutton Institute Open Data Licence (a bespoke licence built on OGL v2.0). It grants "a worldwide,
-      royalty-free, non-exclusive licence to use the Data for any purpose, including both commercial and non-commercial uses".
+    licence: The James Hutton Institute Open Data Licence
+    licence_note: A bespoke licence built on OGL v2.0. It grants "a worldwide, royalty-free, non-exclusive licence to use the Data for any purpose, including both commercial and non-commercial uses".
     open: true
     attribution: 'Land Capability for Agriculture (1:250,000) copyright and database right The James Hutton Institute. Used
       with the permission of The James Hutton Institute. All rights reserved.'
@@ -840,8 +867,8 @@ rules:
       page is a script-only app'
   - host: environment.data.gov.uk
     layers: '^uk-ea-surface-water-flood-risk:'
-    licence: 'Open Government Licence v3.0. Attribution statement: © Environment Agency copyright and/or database right 2025.
-      All rights reserved.'
+    licence: Open Government Licence v3.0
+    licence_note: 'Attribution statement: © Environment Agency copyright and/or database right 2025. All rights reserved.'
     open: true
     attribution: © Environment Agency copyright and/or database right 2025. All rights reserved.
     terms: Not for use at property level, and not the sole evidence for a planning or regulatory decision.
@@ -941,13 +968,8 @@ rules:
   # NRW's refusal of full re-use, no licence stated, radon terms unsettled, OS INSPIRE).
   - host: services-eu1.arcgis.com
     layers: '^uk-ea-historic-landfill:'
-    licence: 'Environment Agency Conditional Licence (https://www.gov.uk/government/publications/environment-agency-conditional-licence).
-      Use constraint, verbatim: "1. Notwithstanding the fact that the standard wording of the Environment Agency Conditional
-      Licence indicates that it is perpetual, this Licence has a limited duration of one year at the end of which it will terminate
-      automatically without notice. 2.1. The Information contains some data that we believe is within the definition of “personal
-      data” under the Data Protection Act 1998 [...] This personal data comprises information relating to individuals, or to
-      sites operated by an individual or partnership of individuals. 2.2 [...] you have responsibility to check that you are
-      compliant with the Act in respect of this personal data."'
+    licence: Environment Agency Conditional Licence (https://www.gov.uk/government/publications/environment-agency-conditional-licence)
+    licence_note: 'Use constraint, verbatim: "1. Notwithstanding the fact that the standard wording of the Environment Agency Conditional Licence indicates that it is perpetual, this Licence has a limited duration of one year at the end of which it will terminate automatically without notice. 2.1. The Information contains some data that we believe is within the definition of “personal data” under the Data Protection Act 1998 [...] This personal data comprises information relating to individuals, or to sites operated by an individual or partnership of individuals. 2.2 [...] you have responsibility to check that you are compliant with the Act in respect of this personal data."'
     open: false
     attribution: © Environment Agency copyright and/or database right 2024. All rights reserved. Contains information © Local
       Authorities
@@ -959,13 +981,8 @@ rules:
       the Conditional Licence''s own text on gov.uk (probe round 32)'
   - host: services-eu1.arcgis.com
     layers: '^uk-ea-authorised-landfill:'
-    licence: 'Environment Agency Conditional Licence (https://www.gov.uk/government/publications/environment-agency-conditional-licence).
-      Use constraint, verbatim: "1. Notwithstanding the fact that the standard wording of the Environment Agency Conditional
-      Licence indicates that it is perpetual, this Licence has a limited duration of one year at the end of which it will terminate
-      automatically without notice. 2.1. The Information contains some data that we believe is within the definition of “personal
-      data” under the Data Protection Act 1998 [...] This personal data comprises information relating to individuals, or to
-      sites operated by an individual or partnership of individuals. 2.2 [...] you have responsibility to check that you are
-      compliant with the Act in respect of this personal data."'
+    licence: Environment Agency Conditional Licence (https://www.gov.uk/government/publications/environment-agency-conditional-licence)
+    licence_note: 'Use constraint, verbatim: "1. Notwithstanding the fact that the standard wording of the Environment Agency Conditional Licence indicates that it is perpetual, this Licence has a limited duration of one year at the end of which it will terminate automatically without notice. 2.1. The Information contains some data that we believe is within the definition of “personal data” under the Data Protection Act 1998 [...] This personal data comprises information relating to individuals, or to sites operated by an individual or partnership of individuals. 2.2 [...] you have responsibility to check that you are compliant with the Act in respect of this personal data."'
     open: false
     attribution: © Environment Agency copyright and/or database right 2015. All rights reserved.
     terms: 'The Conditional Licence allows commercial use, but it lasts one year (renew by re-reading the terms) and the data
@@ -975,10 +992,8 @@ rules:
     source: 'ArcGIS Online item 79ecf9387ec44ac39da68b716fc8a3ff (Defra open data publisher): licence field, read 24 Nov 2026'
   - host: services.arcgis.com
     layers: '^uk-nrw-historic-landfill:'
-    licence: 'Not open for re-use. Data.gov.uk record (NRW): "© CNC/NRW. NRW does NOT grant permission to third parties to re-use
-      or disseminate the full dataset. A redacted version of the data may be re-used under provision and in line with the terms
-      of a NRW licence." NRW''s ArcGIS Online item says "Open data under OGL" for its historic landfill copy; the two disagree,
-      so treat it as not open until NRW confirms.'
+    licence: '"© CNC/NRW. NRW does NOT grant permission to third parties to re-use or disseminate the full dataset. A redacted version of the data may be re-used under provision and in line with the terms of a NRW licence." (data.gov.uk record)'
+    licence_note: NRW's ArcGIS Online item says "Open data under OGL" for its historic landfill copy; the two disagree, so treated as not open until NRW confirms.
     open: false
     attribution: Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
     terms: 'Licence holder names and addresses are personal data: leave them out.'
@@ -986,9 +1001,8 @@ rules:
       ArcGIS Online item cfad11b9daed43db8de9843529c4df47, read 24 Nov 2026 (probe round 32)
   - host: services.arcgis.com
     layers: '^uk-nrw-authorised-landfill:'
-    licence: 'Not open for re-use. Data.gov.uk record (NRW): "© CNC/NRW. NRW does NOT grant permission to third parties to re-use
-      or disseminate the full dataset. A redacted version of the data may be re-used under provision and in line with the terms
-      of a NRW licence."'
+    licence: '"© CNC/NRW. NRW does NOT grant permission to third parties to re-use or disseminate the full dataset. A redacted version of the data may be re-used under provision and in line with the terms of a NRW licence." (data.gov.uk record, NRW)'
+    licence_note: Treated as not open for re-use.
     open: false
     attribution: Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
     source: data.gov.uk record 'Authorised Landfill Sites Points' (NRW), access constraints, read 24 Nov 2026 (probe round 32);
@@ -1002,14 +1016,15 @@ rules:
       round 32); attribution line is the authority's usual one, not read from this record
   - host: services-eu1.arcgis.com
     layers: '^uk-mra-development-low-risk-area:'
-    licence: Licence not specified (data.gov.uk record 'Coal Development Low Risk Area', Mining Remediation Authority). The
-      high risk area beside it is OGL.
+    licence: unknown
+    licence_note: data.gov.uk record 'Coal Development Low Risk Area' (Mining Remediation Authority) gives no licence. The high risk area beside it is OGL.
     open: false
     source: 'data.gov.uk record ''Coal Development Low Risk Area'': ''License not specified'', read 24 Nov 2026 (probe round
       33)'
   - host: environment.data.gov.uk
     layers: '^uk-ea-closed-mining-waste:'
-    licence: 'Licence not stated: data.gov.uk says "Use of this data is subject to the licence identified" without naming one.'
+    licence: unknown
+    licence_note: data.gov.uk says "Use of this data is subject to the licence identified" without naming one.
     open: false
     source: data.gov.uk record 'Inventory of Closed Mining Waste Facilities' (Environment Agency), read 24 Nov 2026 (probe round
       33)
@@ -1037,44 +1052,47 @@ rules:
       33)
   - host: services1.arcgis.com
     layers: '^uk-ukhsa-radon-potential:'
-    licence: Open Government Licence v3.0. UKHSA's 2015 ArcGIS copy of this map states OGL v3; the current item states no
-      licence. Accepted as OGL by the atlas owner (Rob Dunfey), 24 Nov 2026.
+    licence: Open Government Licence v3.0
+    licence_note: Stated by UKHSA's 2015 ArcGIS copy of this map; the current item states no licence. Accepted as OGL by the atlas owner, 24 Nov 2026.
     open: true
     attribution: © UK Health Security Agency, © British Geological Survey
     source: ArcGIS Online items 39549b376eda4b6195d8c08d16351f20 (UKHSA, no licence) and 855186f0d0a9403ab49557d90bd057af (OGL,
       2015); data.gov.uk BGS radon records (probe round 32), read 24 Nov 2026
   - host: maps.derby.gov.uk
     layers: '^uk-derby-potentially-contaminated-sites:'
-    licence: Licence not stated by the publisher.
+    licence: unknown
+    licence_note: The publisher states no licence.
     open: false
     source: crawled metadata and live layer, 24 Nov 2026 (probe round 32)
   - host: gis.lambeth.gov.uk
     layers: '^uk-lambeth-contaminated-land-possible:'
-    licence: Licence not stated by the publisher.
+    licence: unknown
+    licence_note: The publisher states no licence.
     open: false
     source: service metadata, 24 Nov 2026 (probe round 32)
   - host: gis.lambeth.gov.uk
     layers: '^uk-lambeth-historic-landfill:'
-    licence: Licence not stated by the publisher.
+    licence: unknown
+    licence_note: The publisher states no licence.
     open: false
     source: service metadata, 24 Nov 2026 (probe round 32)
   - host: utility.arcgis.com
     layers: '^uk-sheffield-contaminated-land-register:'
-    licence: Ordnance Survey INSPIRE end user licence (https://www.ordnancesurvey.co.uk/documents/licensing/inspire-end-user-licence.pdf),
-      as the council's INSPIRE service states; it restricts commercial use.
+    licence: Ordnance Survey INSPIRE end user licence (https://www.ordnancesurvey.co.uk/documents/licensing/inspire-end-user-licence.pdf)
+    licence_note: As the council's INSPIRE service states; it restricts commercial use.
     open: false
     source: crawled licence of the council's INSPIRE service, Nov 2026
   - host: clacks.cloud.cadcorp.com
     layers: '^uk-clacks-potentially-contaminated-land:'
-    licence: Licence not stated by the publisher.
+    licence: unknown
+    licence_note: The publisher states no licence.
     open: false
     source: crawled metadata, Nov 2026
   # UK contamination screening, step 2 (vocab/seeds/uk-pollution.yaml), 24 Nov 2026: read from each publisher's own record.
   - host: services-eu1.arcgis.com
     layers: '^uk-sepa-authorisations:'
-    licence: 'Open Government Licence v3.0: "Available free of charge under the terms of the current Open Government Licence
-      (OGL) version 3.0. Acknowledgement of the copyright and source of the data is required by including the following attribution
-      statement: © Scottish Environment Protection Agency."'
+    licence: Open Government Licence v3.0
+    licence_note: '"Available free of charge under the terms of the current Open Government Licence (OGL) version 3.0. Acknowledgement of the copyright and source of the data is required by including the following attribution statement: © Scottish Environment Protection Agency."'
     open: true
     attribution: © Scottish Environment Protection Agency.
     terms: 'Authorisation holders include private individuals (most CAR registrations): treat authorisation_holder as personal
@@ -1082,9 +1100,8 @@ rules:
     source: 'ArcGIS Online item 3b62789bac6e4282824f1cc2a7c05edf (SEPAContent): licence and credits fields, read 24 Nov 2026'
   - host: services.arcgis.com
     layers: '^uk-nrw-epr-installations:'
-    licence: 'Not open for re-use. Data.gov.uk record (NRW): "Access to this data may be restricted under relevant legislation.
-      NRW may NOT publish or disseminate the data freely." and "© CNC/NRW. Data may be re-used under provision and in line with
-      the terms of a NRW licence." The ArcGIS Online item states no licence.'
+    licence: '"Access to this data may be restricted under relevant legislation. NRW may NOT publish or disseminate the data freely." and "© CNC/NRW. Data may be re-used under provision and in line with the terms of a NRW licence." (data.gov.uk record)'
+    licence_note: The ArcGIS Online item states no licence. Treated as not open for re-use.
     open: false
     attribution: Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
     terms: 'Operators include individuals (Operator_party_type ''Individual''): their names are personal data, so leave the
@@ -1093,9 +1110,8 @@ rules:
       Nov 2026 (probe round 36); ArcGIS Online item 751380ec74c1440b9f93fe05a94cc7bc states none
   - host: services.arcgis.com
     layers: '^uk-nrw-epr-waste-sites:'
-    licence: 'Not open for re-use. Data.gov.uk record (NRW): "Access to this data may be restricted under relevant legislation.
-      NRW may NOT publish or disseminate the data freely." and "© CNC/NRW. Data may be re-used under provision and in line with
-      the terms of a NRW licence." The ArcGIS Online item states no licence.'
+    licence: '"Access to this data may be restricted under relevant legislation. NRW may NOT publish or disseminate the data freely." and "© CNC/NRW. Data may be re-used under provision and in line with the terms of a NRW licence." (data.gov.uk record, NRW)'
+    licence_note: The ArcGIS Online item states no licence. Treated as not open for re-use.
     open: false
     attribution: Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
     terms: 'Operators include individuals (Operator_party_type ''Individual''): their names are personal data, so leave the
@@ -1104,22 +1120,23 @@ rules:
       (probe round 36); ArcGIS Online item ee779c88755a4245a5600de869e99e0e states none
   - host: services-eu1.arcgis.com
     layers: '^uk-daera-pollution-incidents-1km:'
-    licence: 'Open Government Licence v3.0: "This public sector information is licensed under the terms of the Open Government
-      Licence v3.0" (DAERA''s ArcGIS Online item).'
+    licence: Open Government Licence v3.0
+    licence_note: '"This public sector information is licensed under the terms of the Open Government Licence v3.0" (DAERA''s ArcGIS Online item).'
     open: true
     attribution: Contains DAERA NIEA data licensed under the Open Government Licence v3.0.
     source: ArcGIS Online item 1d6a7d9fac7149829532a05941866c88 (DAERA_OpenContent), licence field; OpenDataNI on data.gov.uk
       lists it as OGL; read 24 Nov 2026
   - host: gis.daera-ni.gov.uk
     layers: '^uk-daera-trade-discharge-consents:'
-    licence: Licence not stated by the publisher.
+    licence: unknown
+    licence_note: The publisher states no licence.
     open: false
     source: DAERA's ArcGIS Server (gis.daera-ni.gov.uk, Hosted folder), service metadata, 24 Nov 2026 (probe rounds 36-37);
       no data.gov.uk or ArcGIS Online record found
   - host: services-eu1.arcgis.com
     layers: '^uk-daera-historical-land-use:'
-    licence: 'Open Government Licence v3.0: "Contains Ordnance Survey of Northern Ireland information licensed under the Open
-      Government Licence v3.0" (DAERA''s ArcGIS Online item).'
+    licence: Open Government Licence v3.0
+    licence_note: '"Contains Ordnance Survey of Northern Ireland information licensed under the Open Government Licence v3.0" (DAERA''s ArcGIS Online item).'
     open: true
     attribution: DAERA NIEA, contains OSNI information licensed under OGL v3.0
     source: ArcGIS Online item b5f5710384f94bb299239df4a1b032a3 (DAERA_OpenContent), licence and credits fields, read 24 Nov
@@ -1127,16 +1144,15 @@ rules:
   # US contamination screening (vocab/seeds/us-contamination.yaml), 24 Nov 2026: read from each EPA item.
   - host: services.arcgis.com
     layers: '^us-epa-npl-site-boundaries:'
-    licence: 'Public domain (US federal work). The item says: "This content item is licensed under the US EPA Data Licensing
-      Agreement for public use." Terms: EPA "does not vouch for the accuracy, completeness, or currency of data"; not for establishing
-      liability.'
+    licence: '"This content item is licensed under the US EPA Data Licensing Agreement for public use." Terms: EPA "does not vouch for the accuracy, completeness, or currency of data"; not for establishing liability.'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Land and Emergency Management
     source: ArcGIS Online item d6e1591d9a424f1fa6d95a02095a06d7 (EPA_GEO), licence field, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-npl-sites:'
-    licence: 'Public domain (US federal work). The item says: "Security Classification: Public - Data asset is or could be made
-      publicly available to all without restriction. Access Constraints: None".'
+    licence: '"Security Classification: Public - Data asset is or could be made publicly available to all without restriction. Access Constraints: None".'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. Environmental Protection Agency
     source: ArcGIS Online item c2b7cdff579c41bbba4898400aa38815 (EPA), licence field, read 24 Nov 2026
@@ -1156,8 +1172,8 @@ rules:
     source: ArcGIS Online item becec3456e414008ab77b26b640331a8 (EPA_GEO), licence field, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-rcra-corrective-action-boundaries:'
-    licence: 'Public domain (US federal work). The item says: "These data are public and there are no restrictions for its use."
-      EPA "cannot and does not vouch for the accuracy, completeness, or currency of data supplied".'
+    licence: '"These data are public and there are no restrictions for its use." EPA "cannot and does not vouch for the accuracy, completeness, or currency of data supplied".'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: EPA Office of Land and Emergency Management (OLEM) and contributing EPA regions.
     terms: 'FACILITY_CONTACT_NAME, CONTACT_EMAIL_ADDRESS and the phone fields name people: leave them out.'
@@ -1200,9 +1216,8 @@ rules:
   # The EA downloads the atlas hosts (vocab/files/ea-*.yaml), 24 Nov 2026: not open, accepted by Rob for screening.
   - host: pushpingeo.github.io
     url: /data/f/ea-epr-industrial-sites/
-    licence: 'Environment Agency Conditional Licence: copy, publish, distribute, adapt and use commercially, with attribution.
-      Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and
-      sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
+    licence: Environment Agency Conditional Licence
+    licence_note: 'Copy, publish, distribute, adapt and use commercially, with attribution. Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
     open: false
     attribution: Contains Environment Agency information © Environment Agency and/or database right.
     terms: 'Accepted for screening use by the atlas owner (Rob Dunfey), 24 Nov 2026. Operator names and street addresses are
@@ -1212,9 +1227,8 @@ rules:
       read 24 Nov 2026
   - host: pushpingeo.github.io
     url: /data/f/ea-epr-waste-sites/
-    licence: 'Environment Agency Conditional Licence: copy, publish, distribute, adapt and use commercially, with attribution.
-      Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and
-      sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
+    licence: Environment Agency Conditional Licence
+    licence_note: 'Copy, publish, distribute, adapt and use commercially, with attribution. Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
     open: false
     attribution: Contains Environment Agency information © Environment Agency and/or database right.
     terms: 'Accepted for screening use by the atlas owner (Rob Dunfey), 24 Nov 2026. Licence holder names, contact details and
@@ -1224,9 +1238,8 @@ rules:
       read 24 Nov 2026
   - host: pushpingeo.github.io
     url: /data/f/ea-pollution-incidents/
-    licence: 'Environment Agency Conditional Licence: copy, publish, distribute, adapt and use commercially, with attribution.
-      Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and
-      sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
+    licence: Environment Agency Conditional Licence
+    licence_note: 'Copy, publish, distribute, adapt and use commercially, with attribution. Special conditions: the licence lasts one year and ends without notice; the data includes personal data (individuals and sites operated by individuals), for which whoever passes it on is responsible under data protection law.'
     open: false
     attribution: Contains Environment Agency information © Environment Agency and/or database right.
     terms: Accepted for screening use by the atlas owner (Rob Dunfey), 24 Nov 2026. An incident at or near a site does not mean
@@ -1236,57 +1249,64 @@ rules:
   # Storm overflows and the England Peat Map (vocab/seeds/uk-water-peat.yaml), 24 Nov 2026: read from each ArcGIS Online item.
   - host: services3.arcgis.com
     layers: '^uk-anglian-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Anglian Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Anglian Water's ArcGIS Online item.
     open: true
     attribution: Anglian Water
     source: ArcGIS Online item 333c5c0600f94757b134b276ac4ad8b0, licence and credits fields, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^uk-wessex-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Wessex Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Wessex Water's ArcGIS Online item.
     open: true
     attribution: Wessex Water
     source: ArcGIS Online item 632885799ff946cd86200f07b7f175fb, licence and credits fields, read 24 Nov 2026
   - host: services1.arcgis.com
     layers: '^uk-severn-trent-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Severn Trent Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Severn Trent Water's ArcGIS Online item.
     open: true
     attribution: Severn Trent Water
     source: ArcGIS Online item 9c5edb37e19044738373137ac76feea2, licence and credits fields, read 24 Nov 2026
   - host: services-eu1.arcgis.com
     layers: '^uk-yorkshire-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Yorkshire Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Yorkshire Water's ArcGIS Online item.
     open: true
     attribution: Yorkshire Water
     source: ArcGIS Online item 7f575862a2254a4aaba62573e1012731, licence and credits fields, read 24 Nov 2026
   - host: services-eu1.arcgis.com
     layers: '^uk-south-west-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on South West Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on South West Water's ArcGIS Online item.
     open: true
     attribution: South West Water
     source: ArcGIS Online item cabfce76b72a4a278a33d737c0708d42, licence and credits fields, read 24 Nov 2026
   - host: services5.arcgis.com
     layers: '^uk-united-utilities-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on United Utilities's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on United Utilities's ArcGIS Online item.
     open: true
     attribution: United Utilities
     source: ArcGIS Online item 8225548a267f4a408c36a91b6e0f5a1c, licence and credits fields, read 24 Nov 2026
   - host: services-eu1.arcgis.com
     layers: '^uk-northumbrian-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Northumbrian Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Northumbrian Water's ArcGIS Online item.
     open: true
     attribution: Northumbrian Water
     source: ArcGIS Online item 2d91e4a41b884c9a9dd58dec4ee49b75, licence and credits fields, read 24 Nov 2026
   - host: services2.arcgis.com
     layers: '^uk-thames-water-storm-overflows-live:'
-    licence: Creative Commons Attribution 4.0 (CC BY 4.0), stated on Thames Water's ArcGIS Online item.
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    licence_note: Stated on Thames Water's ArcGIS Online item.
     open: true
     attribution: Thames Water
     source: ArcGIS Online item 216f455c4435450693cf1d0d0ecf6023, licence and credits fields, read 24 Nov 2026
   - host: services3.arcgis.com
     layers: '^uk-ea-storm-overflow-annual-returns-2025:'
-    licence: 'Open Government Licence v3.0: "Available under the Open Government Licence. Attribution statement: Produced by
-      The Rivers Trust. © Environment Agency copyright and/or database right 2025. All rights reserved. © Dŵr Cymru/Welsh Water.
-      © Hafren Dyfrydwy."'
+    licence: Open Government Licence v3.0
+    licence_note: '"Available under the Open Government Licence. Attribution statement: Produced by The Rivers Trust. © Environment Agency copyright and/or database right 2025. All rights reserved. © Dŵr Cymru/Welsh Water. © Hafren Dyfrydwy."'
     open: true
     attribution: Produced by The Rivers Trust. © Environment Agency copyright and/or database right 2025. All rights reserved.
       © Dŵr Cymru/Welsh Water. © Hafren Dyfrydwy.
@@ -1294,29 +1314,30 @@ rules:
       2026
   - host: services3.arcgis.com
     layers: '^uk-scottish-water-storm-overflows-live:'
-    licence: 'Not open: "© Copyright 2025 Scottish Water. All rights reserved." (the item''s credits); no licence stated.'
+    licence: '"© Copyright 2025 Scottish Water. All rights reserved."'
+    licence_note: Not open. From the item's credits; no licence stated.
     open: false
     attribution: © Copyright 2025 Scottish Water. All rights reserved.
     source: ArcGIS Online item 79ae4b6138ee4f28b27f9dabfa339161 (The Rivers Trust), credits field, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^uk-ne-peaty-soil-extent:'
-    licence: 'Open Government Licence v3.0: "There are no public access constraints to this data. Use of this data is subject
-      to the Open Government Licence" (Natural England''s ArcGIS Online item).'
+    licence: Open Government Licence v3.0
+    licence_note: '"There are no public access constraints to this data. Use of this data is subject to the Open Government Licence" (Natural England''s ArcGIS Online item).'
     open: true
     attribution: © Natural England 2025. Contains OS data © Crown copyright and database rights 2025. OS AC0000851168.
     source: ArcGIS Online item bdfa9ac8cb4f4f10b29f2617470b68b1 (Opendata_NE), licence and credits fields, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^uk-ne-peat-depth-observations:'
-    licence: 'Open Government Licence v3.0: "There are no public access constraints to this data. Use of this data is subject
-      to the Open Government Licence" (Natural England''s ArcGIS Online item).'
+    licence: Open Government Licence v3.0
+    licence_note: '"There are no public access constraints to this data. Use of this data is subject to the Open Government Licence" (Natural England''s ArcGIS Online item).'
     open: true
     attribution: © Natural England 2025. Contains OS data © Crown copyright and database rights 2025. OS AC0000851168.
     terms: 'The surveyor field names individual surveyors: leave it out.'
     source: ArcGIS Online item 1fee9e141f3b4fed9aa0990b97fa1065 (Opendata_NE), licence and credits fields, read 24 Nov 2026
   - host: services.arcgis.com
     layers: '^uk-ne-peatland-restoration-register:'
-    licence: 'Open Government Licence v3.0: "There are no public access constraints to this data. Use of this data is subject
-      to the Open Government Licence" (Natural England''s ArcGIS Online item).'
+    licence: Open Government Licence v3.0
+    licence_note: '"There are no public access constraints to this data. Use of this data is subject to the Open Government Licence" (Natural England''s ArcGIS Online item).'
     open: true
     attribution: © Natural England 2026. Contains peat restoration data from a variety of national sources © Environment Agency
       copyright and/or database rights 2025. All rights reserved. © Rural Payments Agency.
@@ -1326,8 +1347,8 @@ rules:
   # 25 Nov 2026. The copy is a derived database of OpenStreetMap, so it is shared under the ODbL itself.
   - host: data.asktobler.com
     layers: '^osm-copy-'
-    licence: OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the
-      OpenStreetMap Foundation (OSMF). This copy is a derived database and is shared under the ODbL 1.0 too.
+    licence: OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF).
+    licence_note: This copy is a derived database and is shared under the ODbL 1.0 too.
     open: true
     attribution: © OpenStreetMap contributors
     terms: Credit "© OpenStreetMap contributors" wherever the data is used or shown. A database made from this copy and
@@ -1337,9 +1358,8 @@ rules:
   # US contamination screening additions (25 Nov 2026): leaking tanks, FUDS, nonattainment areas.
   - host: services.arcgis.com
     layers: '^us-epa-ust-releases:'
-    licence: 'Not stated. The item has no licence text; credits: "EPA''s Office of Underground Storage Tanks, EPA''s Office of
-      Research and Development, The Association of State and Territorial Solid Waste Management Officials". EPA compiled it
-      from state UST programmes'' public records, so the US federal-work inference isn''t applied.'
+    licence: unknown
+    licence_note: 'The item has no licence text; credits: "EPA''s Office of Underground Storage Tanks, EPA''s Office of Research and Development, The Association of State and Territorial Solid Waste Management Officials". EPA compiled it from state UST programmes'' public records, so the US federal-work inference isn''t applied.'
     open: false
     attribution: EPA Office of Underground Storage Tanks, EPA Office of Research and Development, ASTSWMO
     terms: 'Name and Address can be a private home (heating-oil tanks): show counts, status and substance, not the address.
@@ -1347,74 +1367,74 @@ rules:
     source: ArcGIS Online item 62eb19dca5134cf0acf78ee29a4173a9 (EPA), licence and credits fields, read 25 Nov 2026
   - host: services7.arcgis.com
     layers: '^us-usace-fuds-properties:'
-    licence: 'Public domain (US federal work). The item says: "There are no usage constraints"; USACE''s disclaimer: "in no way
-      to be considered comprehensive or to be used in any legal or official capacity".'
+    licence: '"There are no usage constraints"; USACE''s disclaimer: "in no way to be considered comprehensive or to be used in any legal or official capacity".'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: US Army Corps of Engineers
     terms: 'CURRENTOWNER can name private landowners: leave it out.'
     source: ArcGIS Online item 3f8354667d5b4b1b8ad7a6e00c3cf3b1 (usace_crrel_als), licence and credits fields, read 25 Nov 2026
   - host: services7.arcgis.com
     layers: '^us-usace-fuds-property-boundaries:'
-    licence: 'Public domain (US federal work). The item says: "There are no usage constraints"; USACE''s disclaimer: "in no way
-      to be considered comprehensive or to be used in any legal or official capacity".'
+    licence: '"There are no usage constraints"; USACE''s disclaimer: "in no way to be considered comprehensive or to be used in any legal or official capacity".'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: US Army Corps of Engineers
     terms: 'CURRENTOWNER can name private landowners: leave it out.'
     source: ArcGIS Online item 3f8354667d5b4b1b8ad7a6e00c3cf3b1 (usace_crrel_als), licence and credits fields, read 25 Nov 2026
   - host: services7.arcgis.com
     layers: '^us-usace-fuds-munitions-response-sites:'
-    licence: 'Public domain (US federal work). The item says: "There are no usage constraints"; USACE''s disclaimer: "in no way
-      to be considered comprehensive or to be used in any legal or official capacity".'
+    licence: '"There are no usage constraints"; USACE''s disclaimer: "in no way to be considered comprehensive or to be used in any legal or official capacity".'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: US Army Corps of Engineers
     terms: 'CURRENTOWNER can name private landowners: leave it out.'
     source: ArcGIS Online item 3f8354667d5b4b1b8ad7a6e00c3cf3b1 (usace_crrel_als), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-ozone-2015:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-ozone-2008:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-pm25-annual-2012:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-pm25-24hr-2006:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-pm10-1987:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-so2-2010:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
   - host: services.arcgis.com
     layers: '^us-epa-nonattainment-lead-2008:'
-    licence: 'Public domain (US federal work). The item says: "Access constraints: None. Use constraints: None."
-      "Acknowledgement of the EPA would be appreciated."'
+    licence: '"Access constraints: None. Use constraints: None." "Acknowledgement of the EPA would be appreciated."'
+    licence_note: Read as public domain (US federal work).
     open: true
     attribution: U.S. EPA Office of Air and Radiation, Office of State Air Partnership
     source: ArcGIS Online item 2a487fb6c56e492e8e2e66608d9b93d6 (OAR_OSAP_EPA), licence and credits fields, read 25 Nov 2026
@@ -1422,90 +1442,90 @@ rules:
   # the services' GetCapabilities (probe rounds 67-69).
   - host: connect.aerius.nl
     layers: '^nl-aerius-total-deposition:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl (AERIUS totale stikstofdepositie, RIVM); WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl (AERIUS totale stikstofdepositie, RIVM); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: RIVM / AERIUS
     terms: Background deposition for screening only; a project assessment needs an AERIUS Calculator run.
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ows.emodnet-humanactivities.eu
     layers: '^eu-emodnet-natura2000:'
-    licence: Creative Commons CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/); "This data was downloaded from the
-      EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl." No limitations on public access.
+    licence: Creative Commons CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: '"This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl." No limitations on public access.'
     open: true
     attribution: EMODnet Human Activities (Cogea), from the European Environment Agency
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-natuurnetwerk:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-meadow-bird-areas:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-goose-rest-areas:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-ror3-flood-depth-t10:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-ror3-flood-depth-t100:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-ror3-flood-depth-t1000:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-ror3-flood-depth-t10000:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     terms: 'A Floods Directive hazard map: shows depth if this scenario happens, not a prediction for a site.'
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-primary-flood-defences-norms:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: ldo-geoserver.lizard.net
     layers: '^nl-regional-flood-defences:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (Overstromingsrisicokaarten);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (Overstromingsrisicokaarten); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat (LIWO)
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: api.pdok.nl
     layers: '^nl-waterboards-flood-defences:'
-    licence: 'Conflicting statements: the PDOK OGC API collections page says CC0 1.0; data.overheid.nl and the PDOK WMS/WFS
-      say CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Treat as CC BY-SA 4.0 until resolved.'
+    licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+    licence_note: 'Conflicting statements: the PDOK OGC API collections page says CC0 1.0; data.overheid.nl and the PDOK WMS/WFS say CC BY-SA 4.0. Treated as CC BY-SA 4.0 until resolved.'
     open: true
     attribution: Het Waterschapshuis / Dutch water boards
     terms: 'Share-alike: a database built from this data and redistributed must carry the same licence. The OGC API page says
@@ -1513,179 +1533,196 @@ rules:
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: api.pdok.nl
     layers: '^nl-waterboards-protection-zones:'
-    licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), as stated on the PDOK OGC API and data.overheid.nl
+    licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+    licence_note: Stated on the PDOK OGC API and data.overheid.nl.
     open: true
     attribution: Het Waterschapshuis / Dutch water boards
     terms: 'Share-alike: a database built from this data and redistributed must carry the same licence.'
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geo.rijkswaterstaat.nl
     layers: '^nl-rws-primary-defence-protection-zone:'
-    licence: 'CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated on data.overheid.nl (RWS legger - waterstaatswerken);
-      WFS GetCapabilities: Fees NONE, AccessConstraints NONE'
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: 'Stated on data.overheid.nl (RWS legger - waterstaatswerken); WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Rijkswaterstaat
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: services.rce.geovoorziening.nl
     layers: '^nl-rce-rijksmonumenten:'
-    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
-      het Cultureel Erfgoed dataset
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on data.overheid.nl for the Rijksdienst voor het Cultureel Erfgoed dataset.
     open: true
     attribution: Rijksdienst voor het Cultureel Erfgoed
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: services.rce.geovoorziening.nl
     layers: '^nl-rce-protected-townscapes:'
-    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
-      het Cultureel Erfgoed dataset
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on data.overheid.nl for the Rijksdienst voor het Cultureel Erfgoed dataset.
     open: true
     attribution: Rijksdienst voor het Cultureel Erfgoed
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: services.rce.geovoorziening.nl
     layers: '^nl-rce-world-heritage:'
-    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on data.overheid.nl for the Rijksdienst voor
-      het Cultureel Erfgoed dataset
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on data.overheid.nl for the Rijksdienst voor het Cultureel Erfgoed dataset.
     open: true
     attribution: Rijksdienst voor het Cultureel Erfgoed
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-archaeology-high-value:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-quiet-areas:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-soil-map:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-peat-meadows:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: api.pdok.nl
     layers: '^nl-bag-addressable-objects:'
-    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated on the PDOK OGC API.
     open: true
     attribution: Kadaster
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: data.rivm.nl
     layers: '^nl-rivm-overhead-power-lines:'
-    licence: Public domain (Publiek domein), as stated on data.overheid.nl (Bovengrondse hoogspanningslijnen met rekenafstanden,
-      RIVM)
+    licence: Public domain (Publiek domein)
+    licence_note: Stated on data.overheid.nl (Bovengrondse hoogspanningslijnen met rekenafstanden, RIVM).
     open: true
     attribution: RIVM
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: geodata.zuid-holland.nl
     layers: '^nl-zh-gasunie-pipelines:'
-    licence: 'Public domain (Publiek domein), as stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities:
-      Fees NONE, AccessConstraints NONE'
+    licence: Public domain (Publiek domein)
+    licence_note: 'Stated on data.overheid.nl for the Provincie Zuid-Holland dataset; WFS GetCapabilities: Fees NONE, AccessConstraints NONE.'
     open: true
     attribution: Provincie Zuid-Holland
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   - host: api.pdok.nl
     layers: '^nl-brp-crop-parcels:'
-    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), as stated on the PDOK OGC API
+    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated on the PDOK OGC API.
     open: true
     attribution: RVO
     source: read 30 Nov 2026 (probe rounds 67-69; data.overheid.nl and PDOK pages)
   # Netherlands and Australia pollution screening (vocab/seeds/nl-pollution.yaml, au-pollution.yaml), 25 Nov 2026.
   - host: api.pdok.nl
     layers: '^nl-wkpb-wbb-serious-contamination:'
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated on the PDOK OGC API and its Nationaal Georegister record"
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on the PDOK OGC API and its Nationaal Georegister record.
     open: true
     attribution: "Kadaster"
     terms: "A decision names the authority, not the owner. It records that serious contamination was found, not its state today (the site may since have been cleaned up)."
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: data.rivm.nl
     layers: '^nl-rivm-industrial-releases:'
-    licence: "Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/), as stated in the Nationaal Georegister record"
+    licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "RIVM"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: data.rivm.nl
     layers: '^nl-rivm-groundwater-protection-areas:'
-    licence: "Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/), as stated in the Nationaal Georegister record"
+    licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "RIVM"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: data.rivm.nl
     layers: '^nl-rivm-drinking-water-abstraction-areas:'
-    licence: "Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/), as stated in the Nationaal Georegister record"
+    licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "RIVM"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: data.rivm.nl
     layers: '^nl-rivm-bore-free-zones:'
-    licence: "Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/), as stated in the Nationaal Georegister record"
+    licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "RIVM"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: opengeodata.zeeland.nl
     layers: '^nl-zeeland-former-landfills:'
-    licence: "CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/), as stated in the Nationaal Georegister record"
+    licence: CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "Provincie Zeeland"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: geoservices.noord-holland.nl
     layers: '^nl-noord-holland-former-landfills:'
-    licence: "Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/), as stated in the Nationaal Georegister record"
+    licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated in the Nationaal Georegister record.
     open: true
     attribution: "Provincie Noord-Holland"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: opendata.maps.vic.gov.au
     layers: '^au-vic-epa-priority-sites:'
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated on DataVic; publisher Environment Protection Authority Victoria"
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on DataVic; publisher Environment Protection Authority Victoria.
     open: true
     attribution: "© State of Victoria (Environment Protection Authority Victoria)"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: opendata.maps.vic.gov.au
     layers: '^au-vic-epa-priority-sites-areas:'
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated on DataVic; publisher Environment Protection Authority Victoria"
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on DataVic; publisher Environment Protection Authority Victoria.
     open: true
     attribution: "© State of Victoria (Environment Protection Authority Victoria)"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: mapprod2.environment.nsw.gov.au
     layers: '^au-nsw-epa-contaminated-notified:'
-    licence: "Creative Commons Attribution (CC BY), stated on Data.NSW for \"NSW Contaminated Sites notified to the EPA\"; publisher NSW EPA"
+    licence: Creative Commons Attribution (CC BY)
+    licence_note: Stated on Data.NSW for "NSW Contaminated Sites notified to the EPA"; publisher NSW EPA.
     open: true
     attribution: "© State of New South Wales (NSW Environment Protection Authority)"
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: mapprod1.environment.nsw.gov.au
     layers: '^au-nsw-epa-clm-record-of-notices:'
-    licence: "Creative Commons Attribution (CC BY), stated on Data.NSW for \"Contaminated Land - Record of Notices\"; publisher NSW EPA"
+    licence: Creative Commons Attribution (CC BY)
+    licence_note: Stated on Data.NSW for "Contaminated Land - Record of Notices"; publisher NSW EPA.
     open: true
     attribution: "© State of New South Wales (NSW Environment Protection Authority)"
     terms: "Owner and Occupier can name private individuals: leave them out."
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: mapprod.environment.nsw.gov.au
     layers: '^au-nsw-epa-licensed-premises:'
-    licence: "Creative Commons Attribution 4.0, stated on Data.NSW (SEED) for the Public Register for the Protection of the Environment Operations Act, the register of environment protection licences this layer maps"
+    licence: Creative Commons Attribution 4.0
+    licence_note: Stated on Data.NSW (SEED) for the Public Register for the Protection of the Environment Operations Act, the register of environment protection licences this layer maps.
     open: true
     attribution: "© State Government of NSW and Environment Protection Authority (EPA) 2025"
     terms: "AcountablePartyName can name a private individual (sole traders, farms): leave it out. The EPA lets people on its public registers ask for their personal details to be suppressed."
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50); licence matched to the POEO public register's Data.NSW record 29 Nov 2026 (search excerpts)
   - host: spatial-gis.information.qld.gov.au
     layers: '^au-qld-environmental-authorities:'
-    licence: "CC BY 4.0, stated on the Queensland Government data portal: \"© State of Queensland (Department of Environment, Tourism, Science and Innovation), 2026\""
+    licence: CC BY 4.0
+    licence_note: 'Stated on the Queensland Government data portal: "© State of Queensland (Department of Environment, Tourism, Science and Innovation), 2026".'
     open: true
     attribution: "© State of Queensland (Department of Environment, Tourism, Science and Innovation)"
     terms: "primary_holder can name a private individual: leave it out."
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: services.thelist.tas.gov.au
     layers: '^au-tas-epa-regulated-sites:'
-    licence: "Not specified (data.gov.au lists it as \"notspecified\"), so the LIST's Conditions of Use apply: Crown copyright; a Data Licence Agreement (Land Tasmania, Geodata Services) is needed to on-sell the data or prepare a product for commercial gain"
+    licence: unknown
+    licence_note: 'Not specified (data.gov.au lists it as "notspecified"), so the LIST''s Conditions of Use apply: Crown copyright; a Data Licence Agreement (Land Tasmania, Geodata Services) is needed to on-sell the data or prepare a product for commercial gain'
     open: false
     attribution: "Environment Protection Authority Tasmania; the LIST, © State of Tasmania"
     terms: "CLIENT_NAME can name a private individual: leave it out. Not for commercial use without a Data Licence Agreement."
@@ -1705,7 +1742,8 @@ rules:
     source: read 25 Nov 2026 from the publisher's catalogue record (probe rounds 45-50)
   - host: pushpingeo.github.io
     url: /data/f/au-npi-facilities/
-    licence: "Creative Commons Attribution 4.0 International (http://creativecommons.org/licenses/by/4.0), as stated on data.gov.au for the National Pollutant Inventory"
+    licence: Creative Commons Attribution 4.0 International (http://creativecommons.org/licenses/by/4.0)
+    licence_note: Stated on data.gov.au for the National Pollutant Inventory.
     open: true
     attribution: "National Pollutant Inventory, Australian Government Department of Climate Change, Energy, the Environment and Water"
     terms: "The business name, ABN, street address and website are left out of the atlas copy (some facilities are family businesses or farms)."
@@ -1714,21 +1752,24 @@ rules:
   # states two things; the stricter reading is recorded and both are quoted. All four allow commercial use.
   - host: pushpingeo.github.io
     url: /data/f/nl-nnn-national/
-    licence: Creative Commons Attribution 4.0 (PDOK atom feed; the Nationaal Georegister record also states Public Domain Mark)
+    licence: Creative Commons Attribution 4.0
+    licence_note: PDOK atom feed; the Nationaal Georegister record also states Public Domain Mark.
     open: true
     attribution: Natuurnetwerk Nederland, provincies (Interprovinciaal Overleg), via PDOK. CC BY 4.0.
     source: service.pdok.nl/provincies/natuurnetwerk-nederland/atom (rights CC BY 4.0) and NGR record
       c7d8d77b-8c47-4309-8c58-9b12b086407f (Public Domain Mark; naamsvermelding 4.0), read 7 Dec 2026
   - host: pushpingeo.github.io
     url: /data/f/nl-provincial-landscape-policy/
-    licence: Public Domain Mark 1.0 (PDOK atom feed and Nationaal Georegister record), which also names attribution (CC BY 4.0); recorded as CC BY 4.0
+    licence: Public Domain Mark 1.0, which also names attribution
+    licence_note: PDOK atom feed and Nationaal Georegister record; the attribution it names is CC BY 4.0, which is how the atlas recorded it.
     open: true
     attribution: Provinciaal Landschapsbeleid (voorheen Nationale Landschappen), provincies (Interprovinciaal Overleg), via PDOK.
     source: service.pdok.nl/provincies/provinciaal-landschapsbeleid/atom (rights Public Domain Mark 1.0) and NGR record
       60a2a7c2-d5b3-4ad5-b562-c448695357fb (Public Domain Mark; naamsvermelding 4.0), read 7 Dec 2026
   - host: pushpingeo.github.io
     url: /data/f/nl-bro-soil-map/
-    licence: Creative Commons Attribution 4.0 (Nationaal Georegister dataset record; the PDOK atom feed says CC0)
+    licence: Creative Commons Attribution 4.0
+    licence_note: Nationaal Georegister dataset record; the PDOK atom feed says CC0.
     open: true
     attribution: Wageningen Environmental Research (2025). Bodemkaart van Nederland. https://www.pdok.nl/
     terms: The publisher asks for this citation with the date consulted ("geraadpleegd op"); the record's data_date is that date.
@@ -1747,8 +1788,8 @@ rules:
   # 9 Dec 2026: battle sites from the National Monuments Record of Wales (vocab/files/wales-nmrw-battle-sites.yaml).
   - host: pushpingeo.github.io
     url: /data/f/wales-nmrw-battle-sites/
-    licence: Open Government Licence v3.0 (DataMapWales layer record "National Monuments Record of Wales - Heritage Assets
-      (Terrestrial)")
+    licence: Open Government Licence v3.0
+    licence_note: DataMapWales layer record "National Monuments Record of Wales - Heritage Assets (Terrestrial)"
     open: true
     attribution: This site data is from the National Monuments Record of Wales (NMRW), produced by the Royal Commission on
       the Ancient and Historical Monuments of Wales (RCAHMW). © Crown Database Right - RCAHMW, licensed under the Open
@@ -1758,7 +1799,8 @@ rules:
       attribution above), read 9 Dec 2026
   - host: pushpingeo.github.io
     url: /data/f/au-sa-heritage-places/
-    licence: Creative Commons Attribution 4.0 (data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU)
+    licence: Creative Commons Attribution 4.0
+    licence_note: data.sa.gov.au "SA Heritage Places"; the download's License.txt says CC BY 3.0 AU.
     open: true
     attribution: SA Heritage Places, Government of South Australia (Department for Housing and Urban Development). CC BY 4.0.
     terms: Street addresses, parcel and valuation numbers are left out of the atlas copy (most places are private houses).
@@ -1767,19 +1809,22 @@ rules:
   # Screening zones (vocab/seeds/screening-zones.yaml), Tobler's requests of 26 Nov 2026.
   - host: www.hse.gov.uk
     layers: '^uk-hse-consultation-zones:'
-    licence: "Not available for re-use: HSE makes the zones available to planning authorities through its Planning Advice Web App, not as a published dataset."
+    licence: unknown
+    licence_note: 'Not available for re-use: HSE makes the zones available to planning authorities through its Planning Advice Web App, not as a published dataset.'
     open: false
     terms: "A record of a dataset that isn't published. A check should report it as not available, never as none."
     source: HSE Planning Advice Web App page (answers GitHub, probe round 54) and the HSE Land Use Planning Data record on data.gov.uk, 26 Nov 2026
   - host: api.pdok.nl
     layers: '^nl-rvo-natura2000:'
-    licence: "Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/), stated on the PDOK OGC API"
+    licence: Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)
+    licence_note: Stated on the PDOK OGC API.
     open: true
     attribution: "RVO"
     source: PDOK OGC API collections document (license link), probe round 54, 26 Nov 2026
   - host: hazards.fema.gov
     layers: '^us-fema-nfhl-flood-hazard-zones:'
-    licence: "US federal government work: public domain in the US (inferred, 17 U.S.C. §105; not stated by the publisher)"
+    licence: unknown
+    licence_note: 'US federal government work: public domain in the US (inferred, 17 U.S.C. §105; not stated by the publisher)'
     open: true
     attribution: "FEMA National Flood Hazard Layer"
     source: the service states no licence (copyrightText empty, probe round 54); inferred under docs/us-licences.md
@@ -1791,13 +1836,15 @@ rules:
     source: EPA's public domain statement as used for the 24 Nov EPA records; the layer credits "Data.gov" (probe round 54)
   - host: gisweb.tceq.texas.gov
     layers: '^us-tx-tceq-capture-zone-'
-    licence: "Licence not stated by the publisher. TCEQ's map services carry a disclaimer that they are for informational purposes and may not be suitable for legal, engineering or surveying purposes."
+    licence: unknown
+    licence_note: TCEQ's map services carry a disclaimer that they are for informational purposes and may not be suitable for legal, engineering or surveying purposes.
     open: false
     attribution: "Texas Commission on Environmental Quality"
     source: ArcGIS Online item 820b568473c94f6db2beb1741516be60 (licence field empty, credits "TCEQ, USGS, TWDB, RRC") and item 09074e983533475e986b8f551a442e54 (disclaimer), read 26 Nov 2026
   - host: water.waterboards.ca.gov
     layers: '^us-ca-dwsap-protection-areas:'
-    licence: "Not available for re-use as data: the protection zones are part of each water system's source assessment, held by the State Water Board's Division of Drinking Water, not a published dataset."
+    licence: unknown
+    licence_note: 'Not available for re-use as data: the protection zones are part of each water system''s source assessment, held by the State Water Board''s Division of Drinking Water, not a published dataset.'
     open: false
     terms: "A record of a dataset that isn't published. A check should report it as not available, never as none."
     source: State Water Board public GIS server folders read in probe round 58, 26 Nov 2026 (no DWSAP zone layer); DWSAP programme page
@@ -1807,7 +1854,8 @@ rules:
   # acknowledgement of the MMO.
   - host: services.arcgis.com
     layers: '^mmo-marine-licence-'
-    licence: "Open Government Licence v3.0. Acknowledgement of the Marine Management Organisation as source required."
+    licence: Open Government Licence v3.0
+    licence_note: Acknowledgement of the Marine Management Organisation as source required.
     open: true
     attribution: "Contains public sector information licensed under the Open Government Licence v3.0. Source: Marine Management Organisation."
     terms: >-
@@ -1819,11 +1867,8 @@ rules:
   # Land (CC0) records already read as open and need no rule. Rules matching by `url` reach the crawled copies too.
   - host: services2.arcgis.com
     layers: '^tce-(gas-storage-pipeline|wind-cable|wind-site)-agreements-ewni:'
-    licence: >-
-      The Crown Estate Open Data Licence (GIS) v1.1. Not an open licence: free of charge and revocable; you may use,
-      combine, publish and distribute the data in the ordinary course of your business, but not resell it, make a
-      commercial gain directly from providing it, or use it in a site that offers the same or similar services as The
-      Crown Estate's portal.
+    licence: The Crown Estate Open Data Licence (GIS) v1.1
+    licence_note: 'Not an open licence: free of charge and revocable; you may use, combine, publish and distribute the data in the ordinary course of your business, but not resell it, make a commercial gain directly from providing it, or use it in a site that offers the same or similar services as The Crown Estate''s portal.'
     open: false
     attribution: Contains data provided by The Crown Estate that is protected by copyright and database rights.
     terms: >-
@@ -1833,10 +1878,8 @@ rules:
     source: The Crown Estate Open Data Licence (GIS) v1.1, sections 4.3-4.4 and 6.1, as given in the layer's ArcGIS Online item (licenseInfo), read 29 Nov 2026
   - host: services2.arcgis.com
     layers: '^tce-offshore-wind-round5-pdas:'
-    licence: >-
-      The Crown Estate Public Data Licence (GIS) v1.1. View only: "strictly limited to viewing and accessing the Public
-      Data. You must not copy, use, Manipulate or reproduce the Public Data", where manipulate includes combining it with
-      other data.
+    licence: The Crown Estate Public Data Licence (GIS) v1.1
+    licence_note: 'View only: "strictly limited to viewing and accessing the Public Data. You must not copy, use, Manipulate or reproduce the Public Data", where manipulate includes combining it with other data.'
     open: false
     attribution: Contains data provided by The Crown Estate that is protected by copyright and database rights.
     terms: >-
@@ -1846,32 +1889,31 @@ rules:
     source: The Crown Estate Public Data Licence (GIS) v1.1, sections 4.2-4.4, from ArcGIS Online item f14c2aa7ccdd40e9a7b3e443023a2197; Round 5 rows read from the Wind Site Agreements layer, 29 Nov 2026
   - host: bio.discomap.eea.europa.eu
     url: 'ProtectedSites/Natura2000Sites'
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated in the EEA catalogue records for the Natura 2000 spatial data. Copyright holder: Directorate-General for Environment (DG ENV)."
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: 'Stated in the EEA catalogue records for the Natura 2000 spatial data. Copyright holder: Directorate-General for Environment (DG ENV).'
     open: true
     attribution: "Natura 2000 data: European Commission (DG ENV), integrated by the European Environment Agency."
     source: EEA geospatial data catalogue, Natura 2000 records (e.g. 901a34b4-85bc-41a9-b29f-24fecf5e897d, use constraints), read 29 Nov 2026; the service's own text says only "(c) EEA"
   - host: bio.discomap.eea.europa.eu
     url: 'ProtectedSites/CDDAv\d+'
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated in the EEA catalogue records for the public CDDA releases. Copyright holder: European Environment Agency."
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: 'Stated in the EEA catalogue records for the public CDDA releases. Copyright holder: European Environment Agency.'
     open: true
     attribution: "Nationally designated areas (CDDA): European Environment Agency."
     terms: "The public CDDA release leaves out some national sites that countries haven't cleared for publication; the EEA's internal release is restricted."
     source: EEA geospatial data catalogue, CDDA public releases (e.g. 28a5cf37-95d5-4758-9204-9eada51ebb8a, 03a69768-78ef-4d6b-afac-a5e323365101), read 29 Nov 2026
   - host: ows.emodnet-humanactivities.eu
     url: 'wdpaareas'
-    licence: >-
-      Not open for commercial use. EMODnet labels the layer CC BY 4.0, but it is built entirely from the World Database
-      on Protected Areas (WDPA), and EMODnet can't relicense it: the WDPA's terms forbid commercial use and redistribution
-      without UNEP-WCMC's written permission, and cover work derived from it.
+    licence: 'WDPA terms of use: commercial use and redistribution need UNEP-WCMC''s written permission'
+    licence_note: 'Not open for commercial use. EMODnet labels the layer CC BY 4.0, but it is built entirely from the World Database on Protected Areas (WDPA), and EMODnet can''t relicense it: the WDPA''s terms forbid commercial use and redistribution without UNEP-WCMC''s written permission, and cover work derived from it.'
     open: false
     attribution: "UNEP-WCMC and IUCN, Protected Planet: The World Database on Protected Areas (WDPA), Cambridge, UK: UNEP-WCMC and IUCN. Via EMODnet Human Activities (Cogea)."
     terms: Point checks for a non-commercial screen only, until UNEP-WCMC's permission is in place. Use national designations (CDDA, Natura 2000, the UK packs) where they exist.
     source: the record's abstract (built from the WDPA, March 2026); Protected Planet terms and conditions (No Commercial Use; No Sub-licensing or Redistribution), read 29 Nov 2026
   - host: data-gis.unep-wcmc.org
     layers: '^(unep-wcmc-coral-reefs-2003|unep-wcmc-marpol-special-areas|iucn-imma-marine-mammal-areas):'
-    licence: >-
-      UNEP-WCMC General Data License (excluding WDPA). Not open: commercial use of the data or of work derived from it
-      needs the prior written permission of UNEP-WCMC's Director, and the data may not be redistributed or sub-licensed.
+    licence: UNEP-WCMC General Data License (excluding WDPA)
+    licence_note: 'Not open: commercial use of the data or of work derived from it needs the prior written permission of UNEP-WCMC''s Director, and the data may not be redistributed or sub-licensed.'
     open: false
     attribution: Cite the dataset as given in its licence field, with the year of release and a link to the UNEP-WCMC website.
     terms: >-
@@ -1881,14 +1923,16 @@ rules:
     source: https://www.unep-wcmc.org/policies/general-data-license-excluding-wdpa (sections 2-5), read 29 Nov 2026
   - host: services.arcgis.com
     url: 'jIL9msH9OI208GCb/arcgis/rest/services/Active_Faults/'
-    licence: "CC BY-SA 4.0 (GEM's licence for the Global Active Faults Database; this copy, hosted on Esri's ArcGIS Online, states CC BY 4.0)"
+    licence: CC BY-SA 4.0
+    licence_note: GEM's licence for the Global Active Faults Database; this copy, hosted on Esri's ArcGIS Online, states CC BY 4.0.
     open: true
     attribution: "Styron, R. and Pagani, M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160-180. doi:10.1177/8755293020944182"
     terms: "Share-alike: data derived from the faults, if distributed, goes out under CC BY-SA 4.0 too. A screening result that only reports a distance isn't a copy of the data."
     source: GEM's product page (licence CC BY-SA 4.0) and the database's data paper, read 29 Nov 2026
   - host: coast.noaa.gov
     url: 'CriticalHabitatAreasNMFS'
-    licence: "US federal government work: public domain in the US (inferred, 17 U.S.C. §105; the service states no licence)"
+    licence: unknown
+    licence_note: 'US federal government work: public domain in the US (inferred, 17 U.S.C. §105). The service states no licence.'
     open: true
     attribution: "NOAA National Marine Fisheries Service; compiled by NOAA Office for Coastal Management (MarineCadastre)"
     terms: The data's use constraint is "For coastal and ocean planning". Legal boundaries are those published in the Federal Register.
@@ -1897,30 +1941,32 @@ rules:
   # Australia data pack (vocab/seeds/au-pack.yaml), 30 Nov 2026. Read from each publisher's catalogue or service (probe rounds 70-72).
   - host: gis.environment.gov.au
     layers: '^au-capad-terrestrial:'
-    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    licence: CC BY 4.0
+    licence_note: Stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0).
     open: true
     attribution: © Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water)
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-capad-marine:'
-    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model and users are required to acknowledge
-      the Australian Government, Department of Climate Change, Energy, the Environment and Water as the source" (catalogue
-      record)'
+    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model and users are required to acknowledge the Australian Government, Department of Climate Change, Energy, the Environment and Water as the source"'
+    licence_note: 'Source: catalogue record.'
     open: true
     attribution: © Commonwealth of Australia (Department of Climate Change, Energy, the Environment and Water)
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-indigenous-protected-areas:'
-    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0)
+    licence: CC BY 3.0
+    licence_note: Stated on the catalogue record (creativecommons.org/licenses/by/3.0).
     open: true
     attribution: © Department of Climate Change, Energy, the Environment and Water and National Indigenous Australians Agency
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-ramsar-wetlands:'
-    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    licence: CC BY 4.0
+    licence_note: Stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0).
     open: true
     attribution: Australian Government Department of Climate Change, Energy, the Environment and Water, with the state and
       territory wetland agencies
@@ -1928,22 +1974,24 @@ rules:
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-world-heritage-areas:'
-    licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
+    licence: CC BY 4.0
+    licence_note: Stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0).
     open: true
     attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-national-heritage-list:'
-    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0)
+    licence: CC BY 3.0
+    licence_note: Stated on the catalogue record (creativecommons.org/licenses/by/3.0).
     open: true
     attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-commonwealth-heritage-list:'
-    licence: CC BY 3.0, stated on the catalogue record (creativecommons.org/licenses/by/3.0); the service's own text says
-      "All rights reserved"
+    licence: CC BY 3.0
+    licence_note: Stated on the catalogue record (creativecommons.org/licenses/by/3.0). The service's own copyright text says "All rights reserved". Recorded as CC BY 3.0 and treated as open since 30 Nov 2026; the atlas owner to confirm (12 Dec 2026).
     open: true
     attribution: © Commonwealth of Australia, Heritage Branch, Department of Climate Change, Energy, the Environment and
       Water
@@ -1951,14 +1999,16 @@ rules:
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-marine-parks:'
-    licence: CC BY 4.0, stated on the department's catalogue record
+    licence: CC BY 4.0
+    licence_note: Stated on the department's catalogue record.
     open: true
     attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-epbc-referrals:'
-    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model" (catalogue record)'
+    licence: 'CC BY: "This dataset is available under the CC-BY data licencing model"'
+    licence_note: 'Source: catalogue record.'
     open: true
     attribution: Referrals Spatial Database © Australian Government Department of Climate Change, Energy, the Environment
       and Water
@@ -1966,8 +2016,8 @@ rules:
       read 30 Nov 2026 (probe rounds 70-72)
   - host: gis.environment.gov.au
     layers: '^au-snes-species:'
-    licence: 'CC BY 3.0 AU, stated on data.gov.au for the SNES Database (DCCEEW); the public grids are CC BY 4.0. The service
-      states none: matched by title'
+    licence: CC BY 3.0 AU
+    licence_note: 'Stated on data.gov.au for the SNES Database (DCCEEW); the public grids are CC BY 4.0. The service states none: matched by title.'
     open: true
     attribution: © Commonwealth of Australia, Department of Climate Change, Energy, the Environment and Water
     source: the publisher's catalogue record (Digital Atlas of Australia / data.gov.au) and the service's copyright text,
@@ -2034,55 +2084,58 @@ rules:
     source: NNTT Geospatial Data Model v2.4 (Feb 2025) and the Tribunal's ArcGIS Online items, read 30 Nov 2026
   - host: services-ap1.arcgis.com
     layers: '^au-gbrmp-zoning:'
-    licence: 'CC BY 4.0: "This material is licensed under a Creative Commons - Attribution 4.0 International" (GBRMPA''s
-      ArcGIS Online item)'
+    licence: 'CC BY 4.0: "This material is licensed under a Creative Commons - Attribution 4.0 International"'
+    licence_note: 'Source: GBRMPA''s ArcGIS Online item.'
     open: true
     attribution: © Great Barrier Reef Marine Park Authority
     source: GBRMPA's ArcGIS Online item, read 30 Nov 2026
   - host: mapprod3.environment.nsw.gov.au
     layers: '^au-nsw-state-heritage-register:'
-    licence: Creative Commons Attribution, stated on Data.NSW (State Heritage Register - Curtilages)
+    licence: Creative Commons Attribution
+    licence_note: Stated on Data.NSW (State Heritage Register - Curtilages).
     open: true
     attribution: © State of New South Wales through Heritage NSW
     source: Data.NSW record, read 30 Nov 2026 (probe round 71)
   - host: plan-gis.mapshare.vic.gov.au
     layers: '^au-vic-heritage-register:'
-    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    licence: Creative Commons Attribution 4.0 International
+    licence_note: Stated on DataVic.
     open: true
     attribution: © State of Victoria
     source: DataVic record, read 30 Nov 2026 (probe round 71)
   - host: plan-gis.mapshare.vic.gov.au
     layers: '^au-vic-heritage-inventory:'
-    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    licence: Creative Commons Attribution 4.0 International
+    licence_note: Stated on DataVic.
     open: true
     attribution: © State of Victoria
     source: DataVic record, read 30 Nov 2026 (probe round 71)
   - host: corp-gis.mapshare.vic.gov.au
     layers: '^au-vic-aboriginal-heritage-sensitivity:'
-    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    licence: Creative Commons Attribution 4.0 International
+    licence_note: Stated on DataVic.
     open: true
     attribution: © State of Victoria
     source: DataVic record (Areas of Cultural Heritage Sensitivity), read 30 Nov 2026 (probe round 72)
   - host: corp-gis.mapshare.vic.gov.au
     layers: '^au-vic-registered-aboriginal-parties:'
-    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    licence: Creative Commons Attribution 4.0 International
+    licence_note: Stated on DataVic.
     open: true
     attribution: © State of Victoria
     terms: 'contact, telephone and email can name a person: leave them out; use the organisation''s name.'
     source: DataVic record, read 30 Nov 2026 (probe round 71)
   - host: spatial-gis.information.qld.gov.au
     layers: '^au-qld-heritage-register:'
-    licence: Creative Commons Attribution 4.0, stated on the Queensland Government data portal (The Queensland heritage
-      register)
+    licence: Creative Commons Attribution 4.0
+    licence_note: Stated on the Queensland Government data portal (The Queensland heritage register).
     open: true
     attribution: © State of Queensland (Department of Environment, Tourism, Science and Innovation)
     source: Queensland data portal record, read 30 Nov 2026 (probe round 71)
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-state-heritage-register:'
-    licence: 'CC BY 3.0 AU as stated on the service (© Government of Western Australia 2014, State Heritage Office). DataWA
-      lists the download under DPLH custom terms (internal use). Treated as open for Tobler on Rob Dunfey''s decision, 5 Dec
-      2026, reading the service licence and WA''s stated purpose (PlanWA: heritage information for any parcel, to inform
-      decisions)'
+    licence: CC BY 3.0 AU
+    licence_note: 'As stated on the service (© Government of Western Australia 2014, State Heritage Office). DataWA lists the download under DPLH custom terms (internal use). Treated as open for Tobler on the atlas owner''s decision, 5 Dec 2026, reading the service licence and WA''s stated purpose (PlanWA: heritage information for any parcel, to inform decisions).'
     open: true
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
     terms: Attribute DPLH. Open on Rob's decision (5 Dec 2026); DataWA's download terms differ (internal use). Revisit if
@@ -2090,9 +2143,8 @@ rules:
     source: service copyright text (30 Nov 2026, probe round 72); DataWA custom_license_text and Rob's decision, 5 Dec 2026
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-aboriginal-heritage-register:'
-    licence: 'DataWA lists DPLH custom terms (non-commercial; external use once notified to and approved by DPLH). No open
-      licence is stated; ACHIS carries a copyright notice and disclaimer. Treated as open for Tobler on Rob Dunfey''s
-      decision, 5 Dec 2026, as public heritage information used to inform land decisions'
+    licence: 'DPLH custom terms: non-commercial; external use once notified to and approved by DPLH (as listed on DataWA)'
+    licence_note: No open licence is stated; ACHIS carries a copyright notice and disclaimer. Treated as open for Tobler on the atlas owner's decision, 5 Dec 2026, as public heritage information used to inform land decisions.
     open: true
     attribution: © Government of Western Australia, Department of Planning, Lands and Heritage
     terms: Open on Rob's decision (5 Dec 2026), not on a stated licence; revisit if DPLH says otherwise. Respect the
@@ -2102,25 +2154,29 @@ rules:
     source: DataWA record and custom_license_text, ACHIS copyright notice; Rob's decision, 5 Dec 2026
   - host: services.thelist.tas.gov.au
     layers: '^au-tas-heritage-register:'
-    licence: CC BY 3.0 AU, linked from the service's own copyright text (creativecommons.org/licenses/by/3.0/au/)
+    licence: CC BY 3.0 AU
+    licence_note: Linked from the service's own copyright text (creativecommons.org/licenses/by/3.0/au/).
     open: true
     attribution: Heritage Tasmania - the LIST © State of Tasmania
     source: service copyright text, read 30 Nov 2026 (probe round 70)
   - host: portal.data.nsw.gov.au
     layers: '^au-nsw-bushfire-prone-land:'
-    licence: Creative Commons Attribution, stated on Data.NSW (NSW Bush Fire Prone Land)
+    licence: Creative Commons Attribution
+    licence_note: Stated on Data.NSW (NSW Bush Fire Prone Land).
     open: true
     attribution: © State of New South Wales (NSW Rural Fire Service)
     source: Data.NSW record, read 30 Nov 2026 (probe round 71)
   - host: core-gis.mapshare.vic.gov.au
     layers: '^au-vic-bushfire-prone-areas:'
-    licence: Creative Commons Attribution 4.0 International, stated on DataVic
+    licence: Creative Commons Attribution 4.0 International
+    licence_note: Stated on DataVic.
     open: true
     attribution: © State of Victoria
     source: DataVic record, read 30 Nov 2026 (probe round 71)
   - host: public-services.slip.wa.gov.au
     layers: '^au-wa-bushfire-prone-areas:'
-    licence: Creative Commons Attribution 4.0, stated on DataWA (Bushfire Prone Areas (OBRM-026))
+    licence: Creative Commons Attribution 4.0
+    licence_note: Stated on DataWA (Bushfire Prone Areas (OBRM-026)).
     open: true
     attribution: © Government of Western Australia, Department of Fire and Emergency Services
     source: DataWA record, read 30 Nov 2026 (probe round 71)

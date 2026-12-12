@@ -483,6 +483,7 @@ async function getDataset(env, a) {
   return {
     id: row.id, title: row.title, publisher: row.publisher, publisher_type: row.ptype, role: row.role,
     description: d.abstract || "", licence: d.licence || row.licence || "not stated", open_licence: !!row.open_licence,
+    ...(d.licence_note ? { licence_note: d.licence_note } : {}),
     ...(d.attribution ? { attribution: d.attribution } : {}), ...(d.terms ? { terms: d.terms } : {}),
     catalogue_page: d.landing_page || null, keywords: d.keywords || [],
     themes: unwrap(row.themes), themes_source: row.themes_src || null, concepts: unwrap(row.concepts),
@@ -624,7 +625,7 @@ async function fetchFeatures(env, a) {
         dataset: a.id, endpoint: { protocol: e.protocol, url: e.url.split("#")[0] }, area: v.map((n) => +n.toFixed(5)),
         returned: feats.length, may_be_more: feats.length >= limit || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
-        licence: d.licence || "not stated",
+        licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
         type: "FeatureCollection", features: feats,
       };
     } catch (err) {
@@ -672,7 +673,7 @@ async function featureInfoFeatures(e, d, a, v, limit) {
     dataset: a.id, endpoint: { protocol: e.protocol, url: base }, area: v.map((n) => +n.toFixed(5)),
     ...(cut ? { area_read: box.map((n) => +n.toFixed(5)), note: `The area is wider than this service can answer in one request: only its centre (area_read) was read. Ask for a smaller area.` } : {}),
     returned: Math.min(kept.length, limit), may_be_more: cut || gj.features.length > limit,
-    licence: d.licence || "not stated",
+    licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
     type: "FeatureCollection",
     features: kept.slice(0, limit).map((f) => ({ type: "Feature", id: f.id, geometry: noGeom ? null : f.geometry, properties: f.properties || {} })),
   };
@@ -743,7 +744,7 @@ async function fileFeatures(e, d, a, v, limit) {
     dataset: a.id, endpoint: { protocol: "geojson", url: e.url }, area: v.map((n) => +n.toFixed(5)),
     returned: feats.length, matched: hits.length, ...(partial ? { matched_is_partial: true } : {}),
     may_be_more: partial || hits.length > feats.length,
-    licence: d.licence || "not stated", ...(source ? { source } : {}),
+    licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}), ...(source ? { source } : {}),
     ...(a.where ? { note: "where isn't supported for hosted files; use text" } : {}),
     type: "FeatureCollection", features: feats,
   };

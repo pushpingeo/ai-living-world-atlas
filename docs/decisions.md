@@ -2050,3 +2050,11 @@ Rob answered the open calls (18:29).
   (STRAT2, Ayr/Prestwick/Troon) but licenses it non-commercial only, so it isn't served; Tobler says "green belt here,
   not checked". Recorded as `council_status` on `f7e8eea9a381b07e` (files run). Open: ask South Ayrshire for OGL (Rob's
   call 6).
+
+## 2026-12-12: `licence` is the publisher's statement; the curation goes in `licence_note`
+
+Tobler's report appendix was printing curated licence text with who read it and when, and its classifier read the notes as part of the licence. `licence` is now the licence as the publisher states it, or `"unknown"`; `licence_note` holds where it was read, conflicts, caveats and the atlas's own inferences. 164 rules in `vocab/licence_overrides.yaml` were split (names and "atlas owner's decision" wording stay in notes only). `get_dataset` and `fetch_features` return both; `find_datasets` returns `licence` only.
+- **US federal inference** (17 U.S.C. §105): `licence` is `"unknown"`, the inference is in the note, `open_licence` stays true. This changes crawled US federal rows as well as curated ones.
+- **Conflicts**: where the stricter statement is applied, `licence` carries the stricter one, so a classifier reading `licence` alone doesn't call the record open.
+- **Commonwealth Heritage List**: `licence` CC BY 3.0 (catalogue record), note says the service's copyright text reads "All rights reserved". Open status unchanged; the atlas owner to confirm.
+- **NOAA critical habitat**: the item states no licence (its licence text only says the data aren't the legal definitions), so `licence` is `"unknown"`.

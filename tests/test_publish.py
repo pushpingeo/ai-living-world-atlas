@@ -31,7 +31,7 @@ def _list(v):
 
 def summary(out: Path) -> dict:
     ds = pd.read_parquet(out / "datasets.parquet", columns=[
-        "dataset_id", "title", "abstract", "publisher_type", "licence", "open_licence", "attribution", "terms",
+        "dataset_id", "title", "abstract", "publisher_type", "licence", "licence_note", "open_licence", "attribution", "terms",
         "protocols", "capabilities", "n_endpoints", "endpoints"])
     tg = pd.read_parquet(out / "tags.parquet").set_index("dataset_id")
     res = {}
@@ -45,7 +45,7 @@ def summary(out: Path) -> dict:
                 "sample": info.get("sample")}.items() if v is not None})
         res[r["dataset_id"]] = {
             "title": r["title"], "abstract_starts": str(r["abstract"] or "")[:80], "publisher_type": r["publisher_type"],
-            "licence": r["licence"], "open_licence": bool(r["open_licence"]),
+            "licence": r["licence"], "licence_note": r["licence_note"] or "", "open_licence": bool(r["open_licence"]),
             "attribution": r["attribution"] or "", "terms": r["terms"] or "",
             "protocols": _list(r["protocols"]), "capabilities": _list(r["capabilities"]), "n_endpoints": int(r["n_endpoints"]),
             "endpoints": eps,
@@ -131,10 +131,31 @@ def test_nc_and_nd_licences_are_not_open(published):
 
 def test_us_federal_inference_says_it_is_inferred_and_skips_other_parties(published):
     for d in WHY["US federal, inferred open"]:
-        assert published[d]["open_licence"] and "inferred" in published[d]["licence"]
+        # the publisher stated a credit, not a licence: `licence` is "unknown" and the inference is the note (12 Dec 2026)
+        assert published[d]["open_licence"] and published[d]["licence"] == "unknown"
+        assert "inferred" in published[d]["licence_note"]
     for d in WHY["US federal, not inferred (credit names someone else)"]:
-        assert "inferred" not in published[d]["licence"]
+        assert "inferred" not in published[d]["licence"] + published[d]["licence_note"]
+
+
+def test_licence_holds_only_the_publishers_statement(published):
+    """`licence` never carries curation: no person, no atlas decision, no reading date (12 Dec 2026)."""
+    import re
+    bad = re.compile(r"\bRob\b|atlas owner|Treated as|Accepted as|\bread \d|inferred", re.I)
+    for d, v in published.items():
+        assert not bad.search(v["licence"]), (d, v["licence"])
 
 
 def test_hand_set_concepts_are_marked_as_hand_set(published):
     assert all(published[d]["concepts"] for d in WHY["hand-set concepts"])
+
+
+def test_override_licences_hold_only_the_publishers_statement():
+    """The same rule on the hand-recorded file itself, which the small fixture doesn't cover (12 Dec 2026)."""
+    import re
+    import yaml
+    bad = re.compile(r"\bRob\b|atlas owner|Treated as|Accepted as|\bread \d|inferred", re.I)
+    rules = yaml.safe_load((HERE.parent / "vocab/licence_overrides.yaml").read_text())["rules"]
+    for r in rules:
+        assert not bad.search(str(r.get("licence") or "")), r["licence"]
+        assert not re.search(r"\bRob\b", str(r.get("licence_note") or "")), r["licence_note"]

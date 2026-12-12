@@ -97,6 +97,26 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (12 Dec, **licence and licence_note split**: Tobler's request of 12 Dec; noted here first, then made the same day.)
+  Additive for readers of `get_dataset` and `fetch_features`; the text of `licence` changes for curated records.
+  - **`licence`** becomes the licence as the publisher states it, or `"unknown"` where the publisher states none. It no
+    longer carries who read it, when, where it was found, caveats or the atlas's own inferences.
+  - **New `licence_note`**: the curation note (where the licence was read, conflicts between statements, caveats, the
+    atlas's inference). Left out when there is none. May name a person or a decision date, so Tobler keeps it out of
+    outputs and prints it, without names, only in the sources appendix.
+  - **Where it is returned:** `get_dataset` and all three paths of `fetch_features` (ArcGIS/OGC, GetFeatureInfo,
+    hosted files) return both `licence` and `licence_note`. `find_datasets` returns `licence` only (now the clean text);
+    `licence_note` is not added there, to keep search rows slim. `open_licence` is unchanged and is still the atlas's
+    judgement: it can be true while `licence` is `"unknown"` (US federal works under 17 U.S.C. §105).
+  - **Two records decided:** Commonwealth Heritage List (`au-commonwealth-heritage-list`): `licence` "CC BY 3.0" (the
+    catalogue record), note records that the service's own copyright text says "All rights reserved"; unchanged open
+    status, Rob to confirm. NOAA NMFS critical habitat (`06ab03dddac3cdd2`): the publisher states no licence (the item's
+    licence text only says the data aren't the official legal definitions), so `licence` is `"unknown"` and the note
+    carries the §105 inference; `open_licence` stays true.
+  - Done in the repo 12 Dec: 164 hand-recorded licence rules split, the Worker returns both fields. The Worker deploys
+    with the push; the data side is live at the next publish and D1 reload (until then `licence_note` is absent and
+    `licence` is still the old text). Where two statements conflict and the stricter is applied, `licence` carries the
+    stricter one (BGS artificial ground, NRW landfill and permits, WDPA layers, waterboard flood defences).
 - (9 Dec, late, **Scotland's Green Belt: the 12 councils missing from the layer**; reply
   `docs/green-belt-reply-2026-12-09.md`, "Scotland and Wales, checked".) Additive. `f7e8eea9a381b07e` gains
   **`council_status`** in its endpoint details: for each of the 12 councils with nothing in the layer, one of `none
