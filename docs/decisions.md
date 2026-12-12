@@ -2158,3 +2158,6 @@ Tobler's report appendix was printing curated licence text with who read it and 
   1,967 at 50 m. ArcGIS rounds coordinates within the tolerance (whole metres at 5 m; 0.00001° at 0.0001°), noted in
   the contract.
 
+- **Live:** deploy-mcp 48995881088 green (smoke test included); mcp-ask 48996451413 on the deployed MCP: the same
+  calls answer as in the local run (0.1-5.9 s), the 5 m tolerance reported on the MCZs, and the MCZs without
+  `native` unchanged.
