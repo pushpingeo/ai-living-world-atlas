@@ -237,7 +237,7 @@ jobs:
           # asked for a feature type that didn't exist). One box in each record's own waters, and a licence on the answer.
           for did, label, box in [("f70f5adfc354d387", "EMODnet wind farm polygons, North Sea", [1.0, 53.0, 4.0, 55.5]),
                                   ("a38e968b2ce8d36a", "EMODnet offshore installations, North Sea", [1.0, 55.0, 3.5, 58.0]),
-                                  ("6f36ead7970b8386", "EMODnet UK telecom cables, English Channel", [-3.0, 49.5, 2.0, 51.5]),
+                                  ("6f36ead7970b8386", "EMODnet UK telecom cables, west of Shetland (the layer is UK OGA, offshore oil and gas)", [-4.6, 59.5, 1.5, 61.5]),
                                   ("154dfce48e32f9ee", "EMODnet WDPA marine, English Channel", [-6.0, 49.5, 2.0, 51.5])]:
               time.sleep(1.2)
               r, status, s = call("fetch_features", {"id": did, "bbox": box, "limit": 20, "include_geometry": False})
