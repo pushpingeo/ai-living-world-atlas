@@ -1,3 +1,4 @@
-# 9 Dec late: Scotland's green belt council_status live
-{"label": "scot green belt details", "tool": "get_dataset", "args": {"id": "f7e8eea9a381b07e"}}
-{"label": "scot green belt, Edinburgh west 3 km", "tool": "fetch_features", "args": {"id": "f7e8eea9a381b07e", "lon": -3.33, "lat": 55.93, "radius_km": 3, "limit": 5, "include_geometry": false}}
+{"tool":"get_dataset","args":{"id":"6f36ead7970b8386"}}
+{"tool":"fetch_features","args":{"id":"6f36ead7970b8386","bbox":[-3.0,49.5,2.0,51.5],"limit":5,"include_geometry":false}}
+{"tool":"fetch_features","args":{"id":"6f36ead7970b8386","bbox":[-10,49,5,61],"limit":5,"include_geometry":false}}
+{"tool":"fetch_features","args":{"id":"6f36ead7970b8386","bbox":[0.5,50.8,1.8,51.4],"limit":5,"include_geometry":false}}
