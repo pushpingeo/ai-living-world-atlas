@@ -258,19 +258,30 @@ jobs:
         if: always()
         run: |
           [ -s "/tmp/report-$M.json" ] || exit 0
+          # 12 Dec 2026: these two used to end in "|| true". A failure now still lets the report go out, is written into
+          # the report, RUNS.txt and the summary, and fails the run in the last step.
+          fails=""
           # the record as it would be written (a dry run shows it too)
           python3 osm/record.py --market "$M" --manifest /tmp/manifest.json --report "/tmp/report-$M.json" \
-            --url "${PUBLIC_BASE}$M.json" --seeds "/tmp/record-$M.yaml" || true
+            --url "${PUBLIC_BASE}$M.json" --seeds "/tmp/record-$M.yaml" || fails="$fails record.py"
           git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
           if git fetch -q --depth 1 origin results/osm 2>/dev/null; then git worktree add -q /tmp/rb FETCH_HEAD
           else git worktree add -q --detach /tmp/rb && git -C /tmp/rb checkout -q --orphan results/osm && git -C /tmp/rb rm -rfq . ; fi
           cp "/tmp/report-$M.json" /tmp/rb/ && cp /tmp/manifest.json "/tmp/rb/manifest-$M.json"
-          # keep the plan for a later run whose runner Geofabrik refuses (only a plan made from a fresh index)
-          python3 -c "import json,sys;sys.exit(0 if 'planned_from' not in json.load(open('art/plan/regions.json')) else 1)" \
-            && python3 osm/kept_plan.py --keep art/plan/regions.json "/tmp/rb/plan-$M.json" --market "$M" || true
-          [ -s "/tmp/record-$M.yaml" ] && cp "/tmp/record-$M.yaml" /tmp/rb/ || true
+          # keep the plan for a later run whose runner Geofabrik refuses (only a plan made from a fresh index;
+          # a plan made from the kept one isn't saved again, and that isn't a failure)
+          if python3 -c "import json,sys;sys.exit(0 if 'planned_from' not in json.load(open('art/plan/regions.json')) else 1)"; then
+            python3 osm/kept_plan.py --keep art/plan/regions.json "/tmp/rb/plan-$M.json" --market "$M" || fails="$fails kept-plan"
+          fi
+          if [ -s "/tmp/record-$M.yaml" ]; then cp "/tmp/record-$M.yaml" /tmp/rb/; fi
+          if [ -n "$fails" ]; then
+            F="$fails" python3 -c "import json,os;p='/tmp/rb/report-'+os.environ['M']+'.json';r=json.load(open(p));r['report_step_failed']=os.environ['F'].split();json.dump(r,open(p,'w'),indent=1)"
+            echo "- **failed while reporting:$fails** (see this step's log; the run fails at its end)" >> $GITHUB_STEP_SUMMARY
+            echo "::error::failed while reporting:$fails"
+            echo "$fails" > /tmp/report-step-failed
+          fi
           cd /tmp/rb
-          echo "$M release $R, run ${GITHUB_RUN_ID}, publish=$PUBLISH, $(date -u +%FT%TZ)" >> RUNS.txt
+          echo "$M release $R, run ${GITHUB_RUN_ID}, publish=$PUBLISH${fails:+, failed:$fails}, $(date -u +%FT%TZ)" >> RUNS.txt
           git add -A && git commit -qm "osm: $M release $R (run ${GITHUB_RUN_ID}, publish=$PUBLISH)" && git push -q origin HEAD:refs/heads/results/osm
       - name: Atlas record (vocab/seeds/osm.yaml)
         id: rec
@@ -324,3 +335,9 @@ jobs:
           print(f"::error::{os.environ['M']}: {c['slivers']['count']} sliver(s) between extracts ({c['slivers']['area_km2']} km2 no file covers) and {c['narrow_holes']['count']} hole(s) in the outline nowhere wider than {c['narrower_than_km']} km. Largest: {big}. See outline_check in report-{os.environ['M']}.json on results/osm and docs/osm-outline-reply-2026-12-09.md.")
           sys.exit(1)
           PY
+      - name: Fail if the report step had a failure (record.py or saving the kept plan)
+        if: always()
+        run: |
+          [ -s /tmp/report-step-failed ] || exit 0
+          echo "::error::failed while reporting:$(cat /tmp/report-step-failed). The report on results/osm says so (report_step_failed)."
+          exit 1
