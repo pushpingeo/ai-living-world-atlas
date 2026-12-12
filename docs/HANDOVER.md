@@ -139,8 +139,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 |---|---|
 | Next chat | UK OSM published 9 Dec (one Great Britain extract, spec v2). Next: NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
 | Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
-| ~8 Dec | TCEQ: if `gisweb.tceq.texas.gov` still doesn't answer, look for a new home (TCEQ's SWAP viewer item on ArcGIS Online, `159a573b…`, shows where its layers point) |
-| ~11 Dec | Derby (`5ef41092de2010de`): if the layer isn't back in the WFS, drop the record (note in mcp-tools.md first) |
+| 12 Dec | TCEQ: `gisweb.tceq.texas.gov` still timing out (since 2 Dec, six capture-zone records). The old viewer item `159a573b…` no longer exists. TCEQ's open data hub is `gis-tceq.opendata.arcgis.com`; no replacement layer found yet. Look there or email SWPDATA@tceq.texas.gov |
+| 12 Dec | Derby (`5ef41092de2010de`): **back**, the WFS answers again (checked 12 Dec); keep the record. Cook County's host isn't in the down list; not checked further |
+| 12 Dec | New today in the liveness report: resolving rate 95.4% (floor 97%; EEA discomap hosts and others down, 807 retired); curated: DAERA NI hosted layers timing out (since 12 Dec), BGS Detailed Geology HTTP 500 (12 Dec), UNH GEBCO timing out (11 Dec), LandMark `landmarkmap.org/data` 404 since 19 Nov (never auto-retired: repoint or drop). Recheck the first three tomorrow |
+| 12 Dec | EEA Natura 2000 end 2024: product page and catalogue found; every EEA host (sdi, discomap) returns 503. 2024 files at `sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00` (2022's GPKG was 1.2 GB). Licence for 2024 unconfirmed (2019 says CC BY 4.0). No third-party mirror found. Stopgap: the EMODnet copy (edition unchecked) |
 | ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
