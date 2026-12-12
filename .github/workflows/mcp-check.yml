@@ -177,7 +177,8 @@ jobs:
               r2, status, s = call("fetch_features", {"id": hit["id"], "bbox": bbox, "limit": 5, **({"text": text} if text else {})})
               print(f"GEM [{title}]: {status}, {s:.1f}s, returned {r2.get('returned') if r2 else '-'}, matched {r2.get('matched') if r2 else '-'}, licence {str((r2 or {}).get('licence'))[:20]!r}")
           # Values at a point (Tobler request, 19 Nov): find sampled endpoints, then read a number through each one
-          import math, re as _re
+          import math, re as _re, urllib.parse
+          TIMED_OUT = set()
           def fill(u, lon, lat):
               d = 0.001
               return (u.replace("{lon}", str(lon)).replace("{lat}", str(lat)).replace("{west}", str(lon - d)).replace("{south}", str(lat - d))
@@ -189,10 +190,17 @@ jobs:
                   return "lerc tile (decode not run here): " + str(use.get("tile_url"))[-40:]
               if not use.get("sample_url"):
                   return f"no sample_url ({smp.get('method')})"
+              # 12 Dec 2026: UNH's GEBCO host timed out on all ~16 reads at 60 s each, which took this check from 4-9 minutes
+              # to 20. A host that times out once is skipped for the rest of the run, and the line says so.
+              host = urllib.parse.urlsplit(use["sample_url"]).netloc
+              if host in TIMED_OUT:
+                  return f"skipped: {host} timed out earlier in this run"
               try:
-                  with urllib.request.urlopen(urllib.request.Request(fill(use["sample_url"], lon, lat), headers={"User-Agent": "atlas-mcp-check"}), timeout=60) as rr:
+                  with urllib.request.urlopen(urllib.request.Request(fill(use["sample_url"], lon, lat), headers={"User-Agent": "atlas-mcp-check"}), timeout=30) as rr:
                       txt = rr.read().decode("utf-8", "replace")
               except Exception as e:
+                  if "timed out" in str(e) or isinstance(e, TimeoutError):
+                      TIMED_OUT.add(host)
                   return f"{type(e).__name__}: {e}"[:80]
               if smp.get("method") == "identify":
                   return json.loads(txt).get("value")

@@ -168,3 +168,41 @@ def test_a_bare_curated_ogc_service_with_no_layer_name_is_ok_when_it_lists_any_l
     L = SimpleNamespace(uid="c", layer_url=f"{base}#dtm", title="t", abstract="a")
     assert sweep.apply(pop, st, {(base, "wcs"): ("ok", "", [L], None, None)}, TODAY)[0].loc[0, "status"] == "ok"
     assert sweep.apply(pop, st, {(base, "wcs"): ("ok", "", [], None, None)}, TODAY)[0].loc[0, "status"] == "missing"
+
+
+# 12 Dec 2026: what a failing host said, so the report tells a maintenance page from a host that is gone
+def test_body_snippet_reads_a_maintenance_page():
+    page = (b'<!doctype html><title>Site Maintenance</title><style>body { padding: 150px; }</style>'
+            b'<img src="data:image/png;base64,AAAA"><h1>We&rsquo;ll be back soon!</h1>'
+            b'<p>Sorry for the inconvenience but we&rsquo;re performing some maintenance at the moment.</p>')
+    s = sweep.body_snippet(500, page)
+    assert s.startswith('HTTP 500: "Site Maintenance - We’ll be back soon!')
+    assert "padding" not in s and "base64" not in s
+
+
+def test_body_snippet_without_an_answer_or_a_body():
+    assert sweep.body_snippet(0, b"", "TimeoutError: ") == "no answer (TimeoutError)"
+    assert sweep.body_snippet(503, b"") == "HTTP 503, empty body"
+    assert sweep.body_snippet(404, b"x " * 500, width=20).endswith('..."')
+
+
+def test_look_targets_takes_one_failing_service_per_down_host_after_the_curated_ones():
+    res = {("https://a.org/s1", "wms"): ("fail",), ("https://a.org/s2", "wms"): ("fail",),
+           ("https://b.org/s", "wms"): ("ok",), ("https://c.org/s", "wms"): ("fail",)}
+    hosts, urls = sweep.look_targets(res, {"a.org", "b.org"}, ["https://cur.org/x"])
+    assert urls == ["https://cur.org/x", "https://a.org/s1"] and hosts == {"a.org": "https://a.org/s1"}
+    hosts, urls = sweep.look_targets(res, {"a.org"}, ["https://cur.org/x"], cap=1)
+    assert urls == ["https://cur.org/x"] and hosts == {}
+
+
+def test_the_report_shows_what_a_curated_service_and_a_down_host_said():
+    pop, st = world(2, curated={0}, fails=0, first_fail=None)
+    st["status"] = "ok"
+    res = {(pop.loc[0, "service_url"], "arcgis-mapserver"): ("fail", "HTTP 500", [], None, None),
+           (pop.loc[1, "service_url"], "arcgis-mapserver"): ("ok", "", [], None, None)}
+    out, outcomes, _, down, r = sweep.apply(pop, st, res, TODAY)
+    url = pop.loc[0, "service_url"]
+    md, _ = sweep.report(out, outcomes, res, {"down.org"}, 0, "", TODAY, 60, {}, len(res), r,
+                         {url: 'HTTP 500: "Site Maintenance"', "down.org": "no answer (TimeoutError)"})
+    assert '(said today: HTTP 500: "Site Maintenance")' in md
+    assert "  - down.org said: no answer (TimeoutError)" in md

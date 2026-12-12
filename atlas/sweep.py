@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import html
 import json
 import os
 import random
@@ -472,8 +473,52 @@ def _day(v) -> str:
     return v if isinstance(v, str) else ""
 
 
+# 12 Dec 2026: what a failing host said, so REPORT.md can tell "refusing us" or "down for maintenance" from "down for
+# everyone". One small fetch per host that was down and per curated service not answering, after the checks.
+LOOK_MAX = 40
+_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+_STRIP = re.compile(r"<(script|style)\b.*?</\1>|<[^>]+>", re.I | re.S)
+
+
+def body_snippet(status: int, body: bytes, error: str = "", width: int = 160) -> str:
+    """One line: the status and the start of the page (title first, HTML stripped), or why nothing came back."""
+    if status == 0:
+        return f"no answer ({(error or 'network error').split(':')[0]})"
+    text = body[:50_000].decode("utf-8", "replace")
+    m = _TITLE.search(text)
+    title = " ".join(html.unescape(m.group(1)).split()) if m else ""
+    rest = " ".join(html.unescape(_STRIP.sub(" ", text)).split())
+    if title and rest.startswith(title):
+        rest = rest[len(title):].strip()
+    said = " - ".join(x for x in (title, rest) if x)
+    if len(said) > width:
+        said = said[:width].rsplit(" ", 1)[0] + "..."
+    return f"HTTP {status}" + (f': "{said}"' if said else ", empty body")
+
+
+async def look_at(urls: list[str]) -> dict[str, str]:
+    """Fetch each URL once (no retries, 20 s, first 50 KB) and return {url: body_snippet}."""
+    async with Client(total=8, per_host=1, timeout=20) as c:
+        rs = await asyncio.gather(*[c.get(u, retries=0, max_bytes=50_000) for u in urls])
+    return {u: body_snippet(r.status, r.body, r.error) for u, r in zip(urls, rs)}
+
+
+def look_targets(results: dict, down: set, cur_urls: list[str], cap: int = LOOK_MAX) -> tuple[dict, list[str]]:
+    """Which URLs to look at: one failing service per down host, then each curated service not answering.
+    Returns ({host: url}, [urls in order])."""
+    by_host = {}
+    for (svc, _), v in sorted(results.items()):
+        h = host_key(svc)
+        if h in down and v[0] == "fail" and h not in by_host:
+            by_host[h] = svc
+    urls = list(dict.fromkeys([*cur_urls, *[by_host[h] for h in sorted(by_host)]]))[:cap]
+    return {h: u for h, u in by_host.items() if u in urls}, urls
+
+
 def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today, secs, stats, n_due,
-           retiring: dict | None = None) -> tuple[str, dict]:
+           retiring: dict | None = None, looks: dict | None = None) -> tuple[str, dict]:
+    """looks: {service url or host: what it said today} (look_at); shown under curated and down-host lines."""
+    looks = looks or {}
     retiring = retiring or {"due": 0, "cap": None, "held": False, "curated": []}
     oc = Counter(s for _, s in outcomes)
     checked = st[st["last_checked"].notna() & (st["last_checked"] != "")]
@@ -509,6 +554,7 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         *([f"- **Curated endpoints not answering: {len(cur)}.** Tobler names these directly, so each needs a look today "
            f"(a moved layer means repointing the record and pinning its id in vocab/record_ids.yaml):"]
           + [f"  - {r.dataset_id} {r.status} ({r.detail}; since {_day(r.first_fail) or _day(r.last_checked)}): {r.service_url}"
+             + (f" (said today: {looks[r.service_url]})" if r.service_url in looks else "")
              for r in cur.sort_values(["status", "dataset_id"]).head(40).itertuples()]
           + ([f"  - and {len(cur) - 40} more"] if len(cur) > 40 else []) + [""]
           if len(cur) else ["- Curated endpoints: all answering", ""]),
@@ -528,6 +574,7 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
           if retiring["curated"] else []),
         f"- Failing but not yet retired: {len(fails):,}",
         f"- Hosts down today (80%+ of 20+ services failed): {', '.join(sorted(down)) or 'none'}",
+        *([f"  - {d} said: {looks[d]}" for d in sorted(down) if d in looks]),
         f"- Publisher text changes today: {retag_n:,} datasets. {retag_note}",
         "", "## Hosts with most failing endpoints", "",
         *[f"- {k}: {v:,}" for k, v in top.items()],
@@ -581,8 +628,18 @@ def main():
         else:
             note = f"{len(rt):,} is over the re-tag cap of {a.retag_cap:,}: not re-tagged, needs a look."
     st[STATE_COLS].to_parquet(out / "state.parquet", compression="zstd")
+    looks = {}
+    try:  # a look that goes wrong must never cost the night's state or report
+        cur_urls = sorted(set(st.loc[(st["match_key"] != st["uid"]) & st["status"].isin(FAILING), "service_url"]))
+        hosts, urls = look_targets(results, down, cur_urls)
+        if urls:
+            said = asyncio.run(look_at(urls))
+            looks = {**said, **{h: said[u] for h, u in hosts.items()}}
+            print(f"looked at {len(urls)} failing services: what each said is in REPORT.md", flush=True)
+    except Exception as e:
+        print(f"looking at failing hosts went wrong ({type(e).__name__}: {e}); report without it", flush=True)
     md, h = report(st, outcomes, results, down, len(rt) if rt is not None else 0, note, today,
-                   time.monotonic() - t0, stats, len(services), retiring)
+                   time.monotonic() - t0, stats, len(services), retiring, looks)
     (out / "REPORT.md").write_text(md)
     if retiring["held"]:  # the workflow publishes the state first, then fails on this file
         (out / "RETIRE_HELD").write_text(f"{retiring['due']} due to retire, cap {retiring['cap']}\n")

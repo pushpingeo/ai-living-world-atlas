@@ -19,6 +19,7 @@ jobs:
             # a line may start with "RANGE " to ask for the first 16 KB only (cloud-optimised files)
             rng=""; full=""; case "$url" in "RANGE "*) url="${url#RANGE }"; rng="-r 0-16383";; "FULL "*) url="${url#FULL }"; full=1;; esac
             # Origin: a browser page elsewhere; the CORS headers in the answer say whether a page could use it
+            rm -f /tmp/body /tmp/hdr   # 12 Dec 2026: a failed fetch used to leave the previous URL's body here
             code=$(curl -sSL -m 60 $rng -H "Origin: https://asktobler.com" -D /tmp/hdr -A "ai-living-world-atlas probe (+https://github.com/pushpingeo/ai-living-world-atlas)" \
               -o /tmp/body -w '%{http_code} %{time_total}s %{size_download}B %{url_effective}' "$url" || echo "ERR")
             { echo "URL: $url"; echo "RESULT: $code"; echo "HEADERS: $(grep -iE '^(access-control-allow-origin|content-type|content-range|accept-ranges|content-length|last-modified|location):' /tmp/hdr | tr -d '\r' | tr '\n' ';')"; } > /tmp/out/$i.txt
