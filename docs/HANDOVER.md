@@ -163,7 +163,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    host-down in the sweep, so REPORT.md can tell "refusing us" from "down for everyone" (the EEA's notice page);
    `osm.yml`'s two `|| true` (record.py line 261, saving the kept plan line 268) at the next osm change, and make the
    publish report say if either failed; probe.yml writes the previous URL's body under a failed fetch. The EA answers
-   429 after bursts: if the surface water line flakes, add one retry. mcp-check now takes about 25 minutes (it was 4-9).
+   429 after bursts: if the surface water line flakes, add one retry. mcp-check now takes about 20 minutes (it was 4-9 on 5 Dec; not yet looked into why).
    Then **a week or two unattended**, watching; that blocks new waves, not the items below.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
    - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec; UK 9 Dec. **Left:** NL again for Noord-Brabant, then AU again
