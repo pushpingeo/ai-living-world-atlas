@@ -162,7 +162,7 @@ jobs:
             local id=$1 url=$2 code
             # Geofabrik: retry with pauses (it slows or refuses heavy users), and say what it answered if it fails.
             # --speed-limit/--speed-time: a download that stalls (under 10 kB/s for 2 minutes) is a failed try, not a hang
-            # (12 Dec 2026: shard 5 sat in this step for hours; nothing else here has a time limit but the job's 300 minutes)
+            # (12 Dec 2026: nothing else bounded a stalled transfer but the job's 300 minutes)
             # curl's exit code counts too: a transfer cut off after a 200 header still says 200 (and left a partial file)
             code=$(curl -sL -A "$UA" --retry 4 --retry-delay 30 --retry-all-errors --connect-timeout 60 --speed-limit 10000 --speed-time 120 \
               -o in.osm.pbf -w '%{http_code}' "$url") \
