@@ -79,28 +79,25 @@ sources:
         - building
         minor-roads:
         - minor road
-      release: '2026-12-03'
-      data_date: '2026-11-26'
+      release: '2026-12-12'
+      data_date: '2026-12-01'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-11-26T21:21:01Z'
-        newest: '2026-12-01T20:58:13Z'
+        oldest: '2026-12-01T20:58:13Z'
+        newest: '2026-12-11T21:21:20Z'
       extracts: 12
       extracts_missing: []
       extracts_carried:
-      - drenthe
-      - flevoland
-      - friesland
-      - gelderland
-      - groningen
       - limburg
-      - noord-brabant
-      - noord-holland
-      - overijssel
-      - utrecht
-      - zeeland
       - zuid-holland
-      features: {}
+      features:
+        buildings: 8862596
+        community: 10685
+        landuse: 27138
+        minor-roads: 1085407
+        transport: 132942
+        utilities: 21044
+        water: 453748
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.

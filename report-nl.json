@@ -1,30 +1,194 @@
 {
  "market": "nl",
- "release": "2026-12-03",
- "built_at": "2026-12-03T09:53:58Z",
+ "release": "2026-12-12",
+ "built_at": "2026-12-12T09:21:19Z",
  "extracts": 12,
- "built": 0,
+ "built": 10,
  "carried": [
-  "drenthe",
-  "flevoland",
-  "friesland",
-  "gelderland",
-  "groningen",
   "limburg",
-  "noord-brabant",
-  "noord-holland",
-  "overijssel",
-  "utrecht",
-  "zeeland",
   "zuid-holland"
  ],
  "missing": [],
- "source_bytes": 0,
- "filtered_bytes": 0,
- "fgb_bytes": 0,
- "parquet_bytes": 0,
- "features": 0,
- "manifest_bytes": 40629,
- "by_group": {},
- "regions": []
+ "source_bytes": 1102251323,
+ "filtered_bytes": 644986839,
+ "fgb_bytes": 3519191920,
+ "parquet_bytes": 1431164005,
+ "features": 10593560,
+ "manifest_bytes": 40664,
+ "outline_check": {
+  "ok": true,
+  "narrower_than_km": 5,
+  "holes": 0,
+  "slivers": {
+   "count": 0,
+   "area_km2": 0,
+   "widest_m": 0,
+   "largest": []
+  },
+  "narrow_holes": {
+   "count": 0,
+   "area_km2": 0,
+   "widest_m": 0,
+   "largest": []
+  }
+ },
+ "by_group": {
+  "buildings": {
+   "features": 8862596,
+   "fgb_bytes": 2879724152,
+   "parquet_bytes": 1101595559
+  },
+  "community": {
+   "features": 10685,
+   "fgb_bytes": 4286968,
+   "parquet_bytes": 2176132
+  },
+  "landuse": {
+   "features": 27138,
+   "fgb_bytes": 18527824,
+   "parquet_bytes": 12238852
+  },
+  "minor-roads": {
+   "features": 1085407,
+   "fgb_bytes": 302775840,
+   "parquet_bytes": 126883832
+  },
+  "transport": {
+   "features": 132942,
+   "fgb_bytes": 41423168,
+   "parquet_bytes": 15840293
+  },
+  "utilities": {
+   "features": 21044,
+   "fgb_bytes": 5631912,
+   "parquet_bytes": 2035688
+  },
+  "water": {
+   "features": 453748,
+   "fgb_bytes": 266822056,
+   "parquet_bytes": 170393649
+  }
+ },
+ "regions": [
+  {
+   "region": "drenthe",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 64136906,
+   "filtered_bytes": 33855296,
+   "read_s": 36.7,
+   "total_s": 38.9,
+   "max_rss_mb": 601,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "noord-brabant",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 208025018,
+   "filtered_bytes": 131947967,
+   "read_s": 154.6,
+   "total_s": 164.2,
+   "max_rss_mb": 933,
+   "skipped": {
+    "bad_geometry": 2
+   }
+  },
+  {
+   "region": "flevoland",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 36788151,
+   "filtered_bytes": 19605294,
+   "read_s": 28.9,
+   "total_s": 30.7,
+   "max_rss_mb": 574,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "noord-holland",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 191010545,
+   "filtered_bytes": 112415756,
+   "read_s": 152.2,
+   "total_s": 161.4,
+   "max_rss_mb": 860,
+   "skipped": {
+    "bad_geometry": 3
+   }
+  },
+  {
+   "region": "friesland",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 89666691,
+   "filtered_bytes": 51586572,
+   "read_s": 34.1,
+   "total_s": 36.8,
+   "max_rss_mb": 742,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "overijssel",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 114853829,
+   "filtered_bytes": 64354161,
+   "read_s": 49.0,
+   "total_s": 52.6,
+   "max_rss_mb": 720,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "gelderland",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 196227330,
+   "filtered_bytes": 110346677,
+   "read_s": 143.3,
+   "total_s": 151.9,
+   "max_rss_mb": 892,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "utrecht",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 100190874,
+   "filtered_bytes": 60578775,
+   "read_s": 75.1,
+   "total_s": 79.5,
+   "max_rss_mb": 655,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "groningen",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 56862242,
+   "filtered_bytes": 32798242,
+   "read_s": 36.3,
+   "total_s": 38.6,
+   "max_rss_mb": 626,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "zeeland",
+   "data_as_of": "2026-12-11T21:21:20Z",
+   "source_bytes": 44489737,
+   "filtered_bytes": 27498099,
+   "read_s": 32.2,
+   "total_s": 34.2,
+   "max_rss_mb": 642,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  }
+ ]
 }
