@@ -74,8 +74,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   `axis_order`; `native: false` plus a reason where it can't (GetFeatureInfo). ArcGIS read as Esri JSON with
   `outSR` = `sourceSpatialReference`. files.py now records each hosted copy's conversion (live from the 3 Jan run).
   Test layers for Tobler: MCZs `2470b667af95db9c` (27700), PDOK Natura 2000 `9727d665d1fefb83` and ZH NNN
-  `4c505f40f1311973` (28992), CAPAD `2eebaf74780b369a` (4283), Vic bushfire `57c249ab7014f1eb` (7844). Live once
-  deploy-mcp finishes; checked from the deployed MCP: see decisions.md.
+  `4c505f40f1311973` (28992), CAPAD `2eebaf74780b369a` (4283), Vic bushfire `57c249ab7014f1eb` (7844). Live and
+  checked on the deployed MCP (mcp-ask). Not live-tested: a north-east geographic answer, an Esri-only wkid.
 - **12 Dec, morning: queue item 1 finished; NL OSM on spec v2.** (decisions.md 12 Dec.) osm.yml: record.py and saving
   the kept plan now fail the run (`report_step_failed` in the report), and a stalled Geofabrik download is a failed try
   (curl had no time limit; a cut-off transfer used to pass as a 200). The sweep fetches once from each down host and

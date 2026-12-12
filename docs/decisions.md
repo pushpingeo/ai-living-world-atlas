@@ -2126,4 +2126,6 @@ Tobler's report appendix was printing curated licence text with who read it and 
   attributes only; surface water falls back; a hosted copy says "not recorded". The same seven read without `native`
   as before. **Not tested live:** a geographic WFS or OGC API answering north-east (unit-tested only: no curated layer
   reaches one first), an Esri-only wkid (`units` path), a WKT-only layer.
+- **Live:** deploy-mcp 48975924781 green (smoke test included); mcp-ask on the deployed MCP (12 Dec afternoon): the
+  same seven calls answer as in the local run, 0.5-3.9 s, and the MCZs without `native` unchanged.
 - Seen in passing: CAPAD's Cooleman Ridge outline self-intersects in the publisher's data; native passes it through.
