@@ -2129,3 +2129,32 @@ Tobler's report appendix was printing curated licence text with who read it and 
 - **Live:** deploy-mcp 48975924781 green (smoke test included); mcp-ask on the deployed MCP (12 Dec afternoon): the
   same seven calls answer as in the local run, 0.5-3.9 s, and the MCZs without `native` unchanged.
 - Seen in passing: CAPAD's Cooleman Ridge outline self-intersects in the publisher's data; native passes it through.
+
+## 12 Dec 2026, evening: native mode's extras (Tobler's phase B design, change 9)
+
+- **Why:** Tobler's phase B review asked for three more things from native mode: `sourceSpatialReference` beside a
+  map service's `spatialReference`, a way to say which CRSs it can read so one call returns native or WGS 84 with the
+  reason, and server-side simplification with the tolerance in native units (unsimplified wide fetches would time
+  out on phones). Each hosted copy's lineage, the fourth, was already done in the afternoon (`conversion`).
+- **Built** (contract note first, mcp-tools.md 12 Dec evening), all additive, native mode only:
+  - `accept_crs`: a list of EPSG codes. An endpoint stored in anything else (or in a CRS with no EPSG code) fails
+    natively with "stored in EPSG:n, not in accept_crs", so the existing fallback gives WGS 84 with that as
+    `native_reason`. Checked before the read on ArcGIS and OGC API (the stored CRS is known from the description), and
+    after it on WFS (only the answer says). An entry that isn't an EPSG code is an input error, never dropped: a typo
+    would otherwise turn native reads into WGS 84 quietly. Hosted copies ignore it (they hold only WGS 84).
+    Alternative considered: return native anyway and let Tobler fall back with a second call. Rejected: that's the
+    round trip the request asked to save.
+  - `native_tolerance`: ArcGIS `maxAllowableOffset`, which ArcGIS reads in `outSR`'s units, so the stored CRS's own.
+    The answer says `simplified: {tolerance, units, by}`. WFS and OGC API answer unsimplified with a `simplify_note`.
+    The atlas doesn't simplify itself: Douglas-Peucker in the Worker would be one more geometry step outside Tobler's
+    pipeline, and Tobler's design generalises far features itself after measuring.
+  - `source_spatial_reference` and `layer_spatial_reference` on ArcGIS answers, as the service states them.
+- **Tested:** 5 new tests (accept_crs parsing and refusal, the reason's words, the schema, the tolerance reaching
+  ArcGIS only); full suite 174 passed. Live, from a local run of the Worker under Node against the real services:
+  MCZs with `accept_crs` [27700] native, [28992] falls back with the reason; NSW bush fire (3857) falls back;
+  ZH NNN WFS both ways; Victoria bushfire source 7844 beside layer 7899; CAPAD 4283; PDOK with a tolerance gives the
+  note; Welsh peat (hosted) native whatever `accept_crs` says; bad inputs refused; MCZs without `native` unchanged
+  (the new inputs ignored). Tolerance: MCZs within 60 km of the Solent, 136,391 vertices unsimplified, 6,780 at 5 m,
+  1,967 at 50 m. ArcGIS rounds coordinates within the tolerance (whole metres at 5 m; 0.00001° at 0.0001°), noted in
+  the contract.
+

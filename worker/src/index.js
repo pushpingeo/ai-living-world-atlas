@@ -65,6 +65,8 @@ const TOOLS = [
         limit: { type: "integer", minimum: 1, maximum: 500, description: "Default 100" },
         include_geometry: { type: "boolean", description: "Default true; false returns attributes only" },
         native: { type: "boolean", description: "Geometry in the layer's stored CRS, untransformed and not simplified (native_crs says which; coordinates east, north). Where that can't be had: native false, native_reason, and WGS84 as usual. The area is still given in WGS84." },
+        accept_crs: { type: "array", items: { type: ["integer", "string"] }, description: "Native mode only: the CRSs you can read, as EPSG codes (27700 or \"EPSG:27700\"). A layer stored in any other CRS comes back in WGS84 with native false and the reason. Hosted copies (WGS84 only) ignore it." },
+        native_tolerance: { type: "number", exclusiveMinimum: 0, description: "Native mode only: simplify on the publisher's server with this tolerance, in the stored CRS's units (ArcGIS only; other services answer unsimplified and say so). Default: no simplification." },
       },
       required: ["id"],
     },
@@ -309,6 +311,24 @@ function epsgOf(code) {
   if (!Number.isInteger(n)) return null;
   if (WEB_MERCATOR_IDS.has(n)) return "EPSG:3857";
   return n >= 1024 && n <= 32767 ? `EPSG:${n}` : null;
+}
+
+// accept_crs (Tobler's phase B, change 9): the CRSs the caller can read, as a Set of "EPSG:<code>", or null when not
+// given. Numbers, "27700" and "EPSG:27700" (or any form crsCode reads) are accepted; anything else is an input error,
+// never dropped quietly (a list shortened by a typo would turn native reads into WGS 84 without anyone noticing).
+function acceptSet(list) {
+  if (list == null) return null;
+  if (!Array.isArray(list)) throw new Error("accept_crs must be a list of EPSG codes");
+  return new Set(list.map((x) => {
+    const c = typeof x === "number" ? epsgOf(x) : crsCode(x);
+    if (!c) throw new Error(`accept_crs: ${JSON.stringify(x)} isn't an EPSG code`);
+    return c;
+  }));
+}
+// Why an endpoint stored in `code` (an "EPSG:<n>" or null) isn't read natively under accept_crs, or null when it is.
+function notAccepted(code, accept, esriId) {
+  if (!accept || (code && accept.has(code))) return null;
+  return code ? `stored in ${code}, not in accept_crs` : `stored in a CRS with no EPSG code (${esriId ? `Esri ${esriId}` : "WKT only"}), so not in accept_crs`;
 }
 
 // A CRS name as WFS or OGC API writes it ("urn:ogc:def:crs:EPSG::28992", ".../def/crs/EPSG/0/28992", "EPSG:28992",
@@ -605,9 +625,15 @@ async function fetchFeatures(env, a) {
     .sort((x, y) => FEATURE_PREF.indexOf(x.protocol) - FEATURE_PREF.indexOf(y.protocol));
   if (!eps.length) throw new Error("This dataset has no endpoint that can return features. Use get_dataset for image or tile endpoints.");
   if (a.native !== true) return readEndpoints(d, a, v, limit, eps, false);
+  // native-only inputs, checked before any read (12 Dec evening)
+  const accept = acceptSet(a.accept_crs);
+  const tol = a.native_tolerance;
+  if (tol != null && !(typeof tol === "number" && tol > 0 && isFinite(tol)))
+    throw new Error("native_tolerance must be a positive number, in the stored CRS's units");
   // native: every endpoint is tried in its stored CRS first; only if none can be read that way is WGS 84 returned,
   // and then the answer says so (native: false, native_reason). Never a silent fallback (Tobler, 12 Dec).
-  try { return await readEndpoints(d, a, v, limit, eps, true); }
+  // nat is truthy in native mode and carries the native-only inputs.
+  try { return await readEndpoints(d, a, v, limit, eps, { accept, tol: tol ?? null }); }
   catch (err) {
     const why = String(err.message || err).replace(/^Couldn't fetch features: /, "");
     const { type, features, ...head } = await readEndpoints(d, a, v, limit, eps, false);
@@ -680,6 +706,8 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
           if (!meta.storageCrs) throw new Error("the collection states no storageCrs, so its stored CRS isn't known");
           const code = crsCode(meta.storageCrs);
           if (!code) throw new Error(`its storageCrs (${meta.storageCrs}) isn't an EPSG code`);
+          const no = notAccepted(code, nat.accept);
+          if (no) throw new Error(no);
           if (!/CRS84/i.test(meta.storageCrs)) url += `&crs=${encodeURIComponent(meta.storageCrs)}`;
           crs = { native_crs: code, crs_basis: "stored", want: meta.storageCrs,
             ...(meta.storageCrsCoordinateEpoch != null ? { coordinate_epoch: meta.storageCrsCoordinateEpoch } : {}) };
@@ -701,8 +729,13 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
           const sr = meta.sourceSpatialReference || meta.extent?.spatialReference || meta.spatialReference;
           if (!sr || (!sr.wkid && !sr.latestWkid && !sr.wkt)) throw new Error("the layer doesn't state a spatial reference");
           const out = sr.wkid || sr.latestWkid ? String(sr.wkid || sr.latestWkid) : encodeURIComponent(JSON.stringify({ wkt: sr.wkt }));
-          url = `${common}&outSR=${out}&f=json`;
-          crs = { sr, crs_basis: meta.sourceSpatialReference ? "stored" : "service-default" };
+          const no = notAccepted(epsgOf(sr.latestWkid) || epsgOf(sr.wkid), nat.accept, sr.latestWkid || sr.wkid);
+          if (no) throw new Error(no);
+          // native_tolerance: ArcGIS reads maxAllowableOffset in outSR's units, i.e. the stored CRS's own
+          url = `${common}&outSR=${out}&f=json` + (nat.tol ? `&maxAllowableOffset=${nat.tol}` : "");
+          const srOf = (s) => (s ? { wkid: s.wkid ?? null, latestWkid: s.latestWkid ?? null, ...(s.wkt ? { wkt: s.wkt } : {}) } : null);
+          crs = { sr, crs_basis: meta.sourceSpatialReference ? "stored" : "service-default",
+            source_spatial_reference: srOf(meta.sourceSpatialReference), layer_spatial_reference: srOf(meta.spatialReference || meta.extent?.spatialReference) };
         } else {
           const tol = ((v[2] - v[0]) / 1000).toPrecision(2);
           url = `${common}&outSR=4326&f=geojson&maxAllowableOffset=${tol}&geometryPrecision=6`;
@@ -779,7 +812,9 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
           gj.features = gj.features.map((f) => ({ type: "Feature", geometry: esriToGeoJSON(f.geometry), properties: f.attributes || {} }));
           const code = epsgOf(got.latestWkid) || epsgOf(got.wkid);
           nativeOut = { native_crs: code, esri_wkid: got.wkid ?? null, esri_latest_wkid: got.latestWkid ?? null,
-            ...(got.wkt ? { wkt: got.wkt } : {}), crs_basis: crs.crs_basis };
+            ...(got.wkt ? { wkt: got.wkt } : {}), crs_basis: crs.crs_basis,
+            source_spatial_reference: crs.source_spatial_reference, layer_spatial_reference: crs.layer_spatial_reference,
+            simplified: nat.tol ? { tolerance: nat.tol, units: "stored CRS", by: "publisher's server (ArcGIS maxAllowableOffset)" } : false };
           if (!code) {
             // no EPSG equivalent: give the service's own unit word where its CRS is the one returned
             const svc = await describe(`${e.service_url || e.url.replace(/\/\d+$/, "")}?f=json`).catch(() => null);
@@ -796,6 +831,13 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
           if (named && !code) throw new Error(`it answered in ${named}, which isn't an EPSG code`);
           if (!code) throw new Error("the WFS didn't say which CRS it answered in");
           nativeOut = { native_crs: code, crs_basis: "service-default" };
+        }
+        if (!isArc) {
+          // WFS's stored CRS is only known from its answer, so accept_crs is checked here for it (and again, harmlessly, for OGC API)
+          const no = notAccepted(nativeOut.native_crs, nat.accept);
+          if (no) throw new Error(no);
+          nativeOut.simplified = false;
+          if (nat.tol) nativeOut.simplify_note = `native_tolerance not applied: ${e.protocol === "wfs" ? "WFS" : "OGC API Features"} can't simplify on the server, and the atlas doesn't simplify geometry itself`;
         }
         if (!isArc && looksNorthEast(gj.features, v)) { gj.features = gj.features.map((f) => ({ ...f, geometry: swapAxes(f.geometry) })); nativeOut.axis_swapped = true; }
       }
@@ -815,7 +857,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         returned: feats.length, may_be_more: feats.length >= limit || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
         licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
-        ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north", simplified: false } : {}),
+        ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north" } : {}),
         type: "FeatureCollection", features: feats,
       };
     } catch (err) {

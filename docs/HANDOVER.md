@@ -69,6 +69,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 ## Current state (12 Dec)
 
+- **12 Dec, evening: native mode's extras for Tobler's phase B** (design change 9; mcp-tools.md and decisions.md
+  12 Dec evening). `accept_crs` (stored CRS not on the list: WGS 84 with the reason, in the same call),
+  `native_tolerance` (ArcGIS `maxAllowableOffset` in the stored CRS's units; WFS and OGC API say they can't), and
+  `source_spatial_reference` beside `layer_spatial_reference` on ArcGIS answers. Hosted copies ignore `accept_crs`.
 - **12 Dec, afternoon: `fetch_features` `native: true` built** (Tobler's request ~08:00, item 2; mcp-tools.md and
   decisions.md 12 Dec afternoon). Geometry in the layer's stored CRS, unsimplified, with `native_crs`, `crs_basis`,
   `axis_order`; `native: false` plus a reason where it can't (GetFeatureInfo). ArcGIS read as Esri JSON with

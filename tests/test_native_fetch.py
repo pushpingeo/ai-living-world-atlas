@@ -105,7 +105,7 @@ def test_the_worker_offers_native_and_never_simplifies_it():
     src = Path(__file__).resolve().parent.parent.joinpath("worker/src/index.js").read_text()
     assert 'native: { type: "boolean"' in src
     # the native ArcGIS request: the shared part plus outSR and Esri JSON, nothing that thins or rounds geometry
-    assert "url = `${common}&outSR=${out}&f=json`;" in src
+    assert "url = `${common}&outSR=${out}&f=json` + (nat.tol ? `&maxAllowableOffset=${nat.tol}` : \"\");" in src
     common = next(line for line in src.splitlines() if "const common = `" in line)
     assert not any(k in common for k in ("maxAllowableOffset", "geometryPrecision", "quantizationParameters", "outSR"))
 
@@ -116,3 +116,28 @@ def test_a_hole_whose_first_vertex_touches_the_outer_stays_a_hole():
     hole = hole if area(hole) > 0 else hole[::-1]
     [g] = run(("esriToGeoJSON", [{"rings": [CW, hole]}]))
     assert g["type"] == "Polygon" and len(g["coordinates"]) == 2
+
+
+def test_accept_crs_reads_codes_in_any_form_and_refuses_what_it_cant_read():
+    ok, none, bad, notlist = run(("acceptSet", [[27700, "28992", "EPSG:7844", "urn:ogc:def:crs:EPSG::4283", 102100]]),
+                                 ("acceptSet", [None]), ("acceptSet", [[27700, "BNG"]]), ("acceptSet", ["27700"]))
+    assert ok == ["EPSG:27700", "EPSG:28992", "EPSG:3857", "EPSG:4283", "EPSG:7844"]
+    assert none is None
+    assert "BNG" in bad["error"] and "list" in notlist["error"]
+
+
+def test_not_accepted_names_the_stored_crs():
+    inside, outside, esri, wkt, no_list = run(
+        ("notAccepted", ["EPSG:27700", ["EPSG:27700"]]), ("notAccepted", ["EPSG:3857", ["EPSG:27700"]]),
+        ("notAccepted", [None, ["EPSG:27700"], 102003]), ("notAccepted", [None, ["EPSG:27700"]]),
+        ("notAccepted", ["EPSG:3857", None]))
+    assert inside is None and no_list is None
+    assert outside == "stored in EPSG:3857, not in accept_crs"
+    assert "Esri 102003" in esri and "WKT only" in wkt
+
+
+def test_the_worker_offers_accept_crs_and_native_tolerance():
+    src = Path(__file__).resolve().parent.parent.joinpath("worker/src/index.js").read_text()
+    assert "accept_crs: { type: \"array\"" in src and "native_tolerance: { type: \"number\"" in src
+    # the tolerance only reaches ArcGIS, in outSR's units; nothing else in the atlas simplifies native geometry
+    assert src.count("maxAllowableOffset=${nat.tol}") == 1

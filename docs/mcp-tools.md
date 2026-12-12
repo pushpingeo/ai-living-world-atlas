@@ -24,6 +24,9 @@ keeps everything listed here working, and changes or removes any of it only afte
 - `native: true` (12 Dec): geometry in the layer's stored CRS, untransformed and unsimplified, with `native`,
   `native_crs`, `axis_order`, `crs_basis` (and `esri_wkid`/`esri_latest_wkid` on ArcGIS, `conversion` on hosted
   copies). `native: false` plus `native_reason` where it can't. Details under "Requests and changes", 12 Dec afternoon.
+  With it, optionally: `accept_crs` (the EPSG codes you can read; others come back WGS 84 with the reason) and
+  `native_tolerance` (simplify on an ArcGIS server, in the stored CRS's units). ArcGIS answers also carry
+  `source_spatial_reference` and `layer_spatial_reference`. Details under 12 Dec evening.
 
 **`get_dataset`** (Tobler's data pack, 29 Nov)
 - Inputs: `id`.
@@ -100,6 +103,33 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (12 Dec, evening, **`fetch_features` native: `accept_crs`, `native_tolerance`, both ArcGIS spatial references**:
+  Tobler's phase B design, change 9. Noted here first, then made the same day.) Additive: with none of them, native mode
+  answers exactly as in the afternoon entry below.
+  - **`accept_crs`** (input, native mode only): a list of the CRSs Tobler can read, as EPSG codes (`27700`, `"27700"`
+    or `"EPSG:27700"`). An endpoint whose stored CRS isn't on the list, or has no EPSG code (`native_crs: null`), isn't
+    read natively; if no endpoint can be, the answer is the usual WGS 84 fallback: `native: false` and a
+    `native_reason` that names the stored CRS (e.g. "stored in EPSG:3857, not in accept_crs"). One call, native or
+    WGS 84, with the reason. **Hosted copies** (`geojson`) ignore it: they hold only WGS 84, so they always answer
+    `native: true`, `EPSG:4326`, with their `conversion`.
+  - **`native_tolerance`** (input, native mode only): simplify on the publisher's server, with this tolerance in the
+    stored CRS's own units (metres for BNG, RD and MGA; degrees for GDA94/GDA2020 geographic; feet where the CRS is in
+    feet). ArcGIS only, as `maxAllowableOffset`, which ArcGIS reads in the units of `outSR`. The answer then has
+    `simplified: { tolerance, units: "stored CRS", by: "publisher's server (ArcGIS maxAllowableOffset)" }` in place of
+    `simplified: false`. WFS and OGC API Features can't simplify on the server: they answer unsimplified, with
+    `simplified: false` and `simplify_note`. The atlas doesn't simplify geometry itself. Without it, nothing is simplified.
+    ArcGIS also rounds the coordinates it returns, within the tolerance (seen 12 Dec: whole metres at 5 and 50 m on
+    the MCZs; 0.00001° at 0.0001° on Victoria's bushfire areas). Vertex counts seen: MCZs within 60 km of the Solent,
+    136,391 unsimplified, 6,780 at 5 m, 1,967 at 50 m.
+  - **ArcGIS, both spatial references, as the service states them:** `source_spatial_reference` (the layer's
+    `sourceSpatialReference`, the CRS its data is stored in; `null` where the service doesn't state it) and
+    `layer_spatial_reference` (the layer's own `spatialReference`, which on a map service is the map's CRS). Each is
+    `{ wkid, latestWkid }` (and `wkt` where given). The geometry is in the first where it's stated, else the second,
+    as `crs_basis` says; where the two differ on a map service, the map's CRS is a reprojection by the server.
+  - **Units:** unchanged. `units` comes back only where `native_crs` is null; with an EPSG code, read the units from
+    the EPSG registry.
+  - **What wasn't changed:** the search box (WGS 84); paging, `limit`, `may_be_more`; the WGS 84 path without
+    `native`.
 - (12 Dec, afternoon, **`fetch_features` with `native: true`**: Tobler's request of 12 Dec ~08:00, item 2. Noted here
   first, then made the same day.) Additive: without `native`, nothing changes.
   - **Today's WGS 84 request, for the record:** ArcGIS layers are read with `outSR=4326&f=geojson`, no
