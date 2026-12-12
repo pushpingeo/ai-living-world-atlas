@@ -21,6 +21,9 @@ keeps everything listed here working, and changes or removes any of it only afte
   ArcGIS, filtered after fetching on others).
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
 - WFS requests must keep giving the bbox in CRS84 (fixed 17 Nov; without it, layers in a national grid came back empty).
+- `native: true` (12 Dec): geometry in the layer's stored CRS, untransformed and unsimplified, with `native`,
+  `native_crs`, `axis_order`, `crs_basis` (and `esri_wkid`/`esri_latest_wkid` on ArcGIS, `conversion` on hosted
+  copies). `native: false` plus `native_reason` where it can't. Details under "Requests and changes", 12 Dec afternoon.
 
 **`get_dataset`** (Tobler's data pack, 29 Nov)
 - Inputs: `id`.
@@ -96,6 +99,61 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (12 Dec, afternoon, **`fetch_features` with `native: true`**: Tobler's request of 12 Dec ~08:00, item 2. Noted here
+  first, then made the same day.) Additive: without `native`, nothing changes.
+  - **Today's WGS 84 request, for the record:** ArcGIS layers are read with `outSR=4326&f=geojson`, no
+    `datumTransformation`, `maxAllowableOffset` = area width / 1000 (degrees) and `geometryPrecision=6`. The publisher's
+    server picks the datum transformation itself, or applies none where its grid stops, so copies read this way carry
+    whatever error Tobler's survey found (77–94 m on some MCZ and Scottish MPA features), and are simplified.
+  - **Input:** `native: true` (default false).
+  - **Geometry:** in the CRS the layer is stored in, untransformed and **not simplified** (no `maxAllowableOffset`, no
+    `geometryPrecision`, no quantization). Coordinates are always **east, north** (x = easting or longitude): where a
+    service answers north-east (OGC API Features and WFS in a geographic CRS such as EPSG:4258 or 4283 follow the EPSG
+    axis order), the atlas swaps them back and says `axis_swapped: true`. Swapping is not a transformation.
+  - **Output fields added in native mode:**
+    - `native`: true when the geometry is in the stored CRS as above; false otherwise (see below).
+    - `native_crs`: `"EPSG:<code>"`, or `null` where the service's CRS has no EPSG equivalent (Esri-only ids such as
+      102003 or 54009, or WKT only). Same rule as `get_dataset`'s `details.native_crs` (EPSG codes 1024–32767; Esri's
+      102100/102113 given as EPSG:3857).
+    - `axis_order`: always `"east-north"`.
+    - ArcGIS only: `esri_wkid` and `esri_latest_wkid` exactly as the service states them; `wkt` where the service gives
+      one; `units` (the service's own word, e.g. `"esriFeet"`) only when `native_crs` is null and the service states
+      them. With an EPSG code, take units from the EPSG registry: the atlas doesn't keep a copy.
+    - `crs_basis`: how the atlas knows it's the stored CRS. `"stored"`: the service says so (ArcGIS
+      `sourceSpatialReference`, OGC API `storageCrs`) or it's the atlas's own copy. `"service-default"`: the service's
+      default CRS (ArcGIS layers without `sourceSpatialReference`, which hosted feature layers store in; WFS default CRS).
+      On an ArcGIS **map** service without `sourceSpatialReference` the default may be the map's CRS rather than the
+      data's: treat `"service-default"` on `arcgis-mapserver` with care.
+    - `simplified`: false for services. Hosted copies: see below.
+  - **Where native can't be had:** `native: false` with `native_reason`, and the geometry is WGS 84 exactly as without
+    `native` (`native_crs` then `"EPSG:4326"` with `crs_basis: "transformed by the publisher"`). Never silent. Cases:
+    GetFeatureInfo endpoints (England's surface water: the box would have to be given in the layer's CRS); an OGC API
+    collection that states no `storageCrs`; a WFS that doesn't say which CRS it answered in; an ArcGIS answer whose
+    `spatialReference` isn't the one asked for. A dataset with several endpoints tries each natively first.
+  - **Hosted copies** (`geojson`): `native: true`, `native_crs: "EPSG:4326"`, `crs_basis: "stored"`, because that is what
+    the copy holds, but the copy was itself converted. `conversion` says how: `{from, operation, accuracy_m,
+    best_available}` (pyproj's choice on GitHub's runners; e.g. BNG sources go through "OSGB36 to WGS 84 (6)", a
+    Helmert, about 2 m, because the runners have no OSTN15 grid), or `"not recorded"` for copies converted before
+    the next files run (3 Jan; or a manual run). `simplified_at_conversion_deg` gives the copy's simplification
+    (default 0.0005°) for outlines.
+  - **The search box** is still WGS 84 (Tobler grows it ~200 m and filters by true distance afterwards). ArcGIS takes
+    it as `inSR=4326` and transforms it with its own method; WFS 1.1.0 takes it with a CRS84 suffix; OGC API as
+    `bbox` (CRS84 by default). No service so far needs the box in its own CRS.
+  - Everything else as now: paging, `limit`, `may_be_more`, `text`, `where`, `licence` and `licence_note`.
+  - **Test layers (checked live 12 Dec, from a local run of the Worker):**
+    - BNG: Natural England's Marine Conservation Zones `2470b667af95db9c` (FeatureServer, EPSG:27700,
+      `service-default`, 3 a page: 68 MCZs over 23 pages; every outline's area matches the service's `Shape__Area`).
+    - RD: PDOK Natura 2000 `9727d665d1fefb83` (OGC API, `storageCrs` EPSG:28992, `stored`) and Zuid-Holland's
+      Natuurnetwerk `4c505f40f1311973` (WFS, default EPSG:28992, `service-default`).
+    - GDA94: CAPAD terrestrial `2eebaf74780b369a` (EPSG:4283, `stored`; Canberra). One CAPAD outline, Cooleman Ridge,
+      self-intersects in the publisher's own data: native mode passes geometry through as published, so make it
+      valid before overlaying.
+    - GDA2020: Victoria's bushfire prone areas `57c249ab7014f1eb` (stored EPSG:7844 while the map service is in
+      7899: the case where `sourceSpatialReference` matters).
+    - Others seen: NSW bush fire prone land `ea5f8d6f9aebcc29` answers EPSG:3857 (`esri_wkid` 102100); England's
+      surface water `41de546bf15fc7fa` gives `native: false` (GetFeatureInfo); Welsh peat `02cc6d750c3c890b` (hosted)
+      gives `conversion: "not recorded"` until the next files run.
 
 - (12 Dec, 09:21, **NL OSM copy: Noord-Brabant on spec version 2**, release `2026-12-12`; Rob's go 5 Dec, confirmed 12 Dec)
   `osm/nl.json` points to release `2026-12-12`. All 12 provinces now have the seven v2 groups, `minor-roads` included:

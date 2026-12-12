@@ -139,3 +139,19 @@ def test_lookup_names_a_column_and_exclude_keeps_only_listed_ids(tmp_path):
     assert stats["excluded"] == 2
     assert {f["properties"]["name"]: f["properties"]["organisation"] for f in feats} == {
         "A": "Leeds City Council", "B": "London Borough of Brent"}
+
+
+def test_a_copy_records_how_it_was_brought_to_wgs84(tmp_path):
+    """12 Dec, Tobler's native request: fetch_features returns the copy's conversion, so each copy records it."""
+    g = gpd.GeoDataFrame({"name": ["a"]}, geometry=[box(400000, 300000, 400100, 300100)], crs=27700)
+    pyogrio.write_dataframe(g, tmp_path / "bng.gpkg", layer="x")
+    spec = {"id": "t-bng", "title": "t", "publisher": "p", "licence": "OGL", "abstract": "a", "source": "bng.gpkg"}
+    _, stats, _ = files.convert(spec, tmp_path)
+    c = stats["conversion"]
+    assert c["from"] == "EPSG:27700" and "OSGB36 to WGS 84" in c["operation"]
+    assert isinstance(c["best_available"], bool) and (c["accuracy_m"] is None or c["accuracy_m"] > 0)
+    assert stats["simplify_deg"] == 0.0005 and stats["coordinate_decimals"] == 5
+    g.to_crs(4326).pipe(pyogrio.write_dataframe, tmp_path / "wgs.gpkg", layer="x")
+    _, stats, _ = files.convert({**spec, "source": "wgs.gpkg"}, tmp_path)
+    assert stats["conversion"] == "none (the source was in WGS 84)"
+    json.dumps(dict(stats))  # goes into index.json as it is

@@ -125,6 +125,31 @@ def clean(v):
     return v
 
 
+def conversion_record(src) -> dict:
+    """How a copy was brought to WGS 84 (12 Dec, Tobler's native-coordinates request): the source CRS and the operation
+    pyproj chose here, with its accuracy and whether a better one was missing its grid (GitHub's runners have no
+    OSTN15 grid, so British National Grid goes through the Helmert "OSGB36 to WGS 84 (6)", about 2 m). Read from the
+    same choice geopandas' to_crs and Transformer.from_crs make: the first available operation."""
+    from pyproj import CRS
+    from pyproj.transformer import TransformerGroup
+
+    crs = CRS.from_user_input(src)
+    code = crs.to_epsg()
+    out = {"from": f"EPSG:{code}" if code else crs.to_string()}
+    try:
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # "best transformation is not available": recorded below instead
+            g = TransformerGroup(crs, 4326, always_xy=True)
+        t = g.transformers[0]
+        out["operation"] = t.description.replace(" (with axis order normalized for visualization)", "")
+        out["accuracy_m"] = t.accuracy if t.accuracy is not None and t.accuracy >= 0 else None
+        out["best_available"] = bool(g.best_available)
+    except Exception as e:  # never stop a conversion for want of a description
+        out["operation"] = f"not recorded ({e.__class__.__name__})"
+    return out
+
+
 def _round(g):
     def r(c):
         return [round(c[0], 5), round(c[1], 5)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
@@ -202,6 +227,7 @@ def add_lonlat(df: pd.DataFrame, spec: dict, stats: dict) -> pd.DataFrame:
     stats["no_location"] += int(bad.sum())
     df = df[~bad].copy()
     t = Transformer.from_crs(int(spec.get("source_crs", 27700)), 4326, always_xy=True)
+    stats["conversion"] = conversion_record(int(spec.get("source_crs", 27700)))
     lon, lat = t.transform(e[~bad].to_numpy(dtype=float), n[~bad].to_numpy(dtype=float))
     df["lon"], df["lat"] = lon, lat
     return df
@@ -227,6 +253,11 @@ def rows_to_features(df: pd.DataFrame, spec: dict, stats: dict) -> list:
     cc = spec.get("coords_column")
     wcol = spec.get("wkt_column") or ""
     tol = float(spec.get("simplify_deg", 0.0005))
+    if not spec.get("easting"):
+        stats["conversion"] = "none (the source gave lon/lat; its datum isn't stated)"
+    if wcol:
+        stats["simplify_deg"] = tol
+    stats["coordinate_decimals"] = 5
     for col, rx in (spec.get("exclude") or {}).items():
         if col in df.columns:
             m = df[col].astype(str).str.contains(rx, regex=True, na=False)
@@ -290,8 +321,13 @@ def vector_to_features(f, spec: dict, stats: dict) -> list:
         import pyogrio
         g = apply_joins(g, spec["join"], lambda name: pyogrio.read_dataframe(f, layer=name, read_geometry=False))
     if g.crs and g.crs.to_epsg() != 4326:
+        stats["conversion"] = conversion_record(g.crs)
         g = g.to_crs(4326)
+    else:
+        stats["conversion"] = "none (the source was in WGS 84)" if g.crs else "none (the source stated no CRS; read as WGS 84)"
     tol = float(spec.get("simplify_deg", 0.0005))
+    stats["simplify_deg"] = tol
+    stats["coordinate_decimals"] = 5
     for col, rx in (spec.get("exclude") or {}).items():
         if col in g.columns:
             m = g[col].astype(str).str.contains(rx, regex=True, na=False)

@@ -2097,3 +2097,33 @@ Tobler's report appendix was printing curated licence text with who read it and 
   built on spec v2 including Noord-Brabant; Limburg and Zuid-Holland carried from `2026-12-03` (v2) after Geofabrik
   refused shard 5's runner. All 12 now on v2. spike-osm, pages, deploy-mcp green; the two new steps green. Run file
   back to `PUBLISH=no` with `[skip ci]` (no build started). Note in mcp-tools.md.
+
+## 12 Dec 2026, afternoon: `fetch_features` native coordinates (Tobler's request, ~08:00, item 2)
+
+- **Why:** Rob decided Tobler, not the publisher's server, chooses every datum transformation. Tobler's survey found
+  ArcGIS servers letting some BNG features through `outSR=4326` unshifted (77–94 m) where their OSTN15 grid stops.
+  The atlas's own request was `outSR=4326&f=geojson`, no `datumTransformation`, `maxAllowableOffset` = width/1000,
+  `geometryPrecision=6`: Tobler's copies carry whatever the server did, and are simplified.
+- **Built:** `native: true` on `fetch_features` (contract note first, mcp-tools.md 12 Dec afternoon).
+  - ArcGIS: Esri JSON (`f=json`), because it states the `spatialReference` it answered in; `outSR` = the layer's
+    `sourceSpatialReference`, else its extent's. Victoria's bushfire layer is why: stored 7844, map 7899. No
+    simplification, precision or quantization. The answer's spatialReference must match the one asked for, or the
+    endpoint fails natively. Rings are rebuilt into polygons in the Worker (holes by containment; RFC 7946 winding).
+  - OGC API: `crs=` the collection's `storageCrs`, checked against `Content-Crs`; no `storageCrs` means no native.
+  - WFS: no `srsName` (the server's default CRS), read from the GeoJSON `crs` member, else the recorded
+    `native_crs`; else no native. Geographic answers in north-east order are swapped back to east-north and say so.
+  - GetFeatureInfo: never native (the box would have to be in the layer's CRS).
+  - Hosted copies: their WGS 84 as held, with `conversion` from the index. **files.py now records** each copy's
+    conversion (source CRS, pyproj's operation, accuracy, whether a better one lacked its grid), `simplify_deg` and
+    `coordinate_decimals`; live from the next files run (3 Jan). On GitHub's runners BNG goes through "OSGB36 to
+    WGS 84 (6)" (Helmert, ~2 m): no OSTN15 grid there. Not the 77–94 m problem, but not OSTN15 either.
+  - Where nothing reads natively: WGS 84 as before, `native: false` and `native_reason`. Never silent.
+- **Tested:** 27 new tests (helpers run from the Worker source by `tests/native_driver.mjs`; files.py conversion
+  record); full suite 171 passed. Live, from a local run of the Worker under Node against the real services: MCZs
+  (27700, 23 pages, 68 outlines, areas match `Shape__Area` to 1e-9, all valid after one fix: a Purbeck Coast hole whose
+  first vertex touches the outer had become a second polygon); PDOK Natura 2000 (28992 via storageCrs); Zuid-Holland
+  NNN WFS (28992); CAPAD (4283); Victoria bushfire (7844); NSW bush fire (3857/102100); text search, empty answers,
+  attributes only; surface water falls back; a hosted copy says "not recorded". The same seven read without `native`
+  as before. **Not tested live:** a geographic WFS or OGC API answering north-east (unit-tested only: no curated layer
+  reaches one first), an Esri-only wkid (`units` path), a WKT-only layer.
+- Seen in passing: CAPAD's Cooleman Ridge outline self-intersects in the publisher's data; native passes it through.
