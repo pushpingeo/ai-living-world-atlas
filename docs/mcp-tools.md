@@ -97,6 +97,13 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (12 Dec, 09:21, **NL OSM copy: Noord-Brabant on spec version 2**, release `2026-12-12`; Rob's go 5 Dec, confirmed 12 Dec)
+  `osm/nl.json` points to release `2026-12-12`. All 12 provinces now have the seven v2 groups, `minor-roads` included:
+  ten built today (Noord-Brabant among them, no longer carried from v1), **Limburg and Zuid-Holland carried** from
+  `2026-12-03`, which was already v2 (Geofabrik refused one runner). No change to the manifest's shape. Checked from
+  here: manifest 200; `2026-12-12/noord-brabant/buildings.fgb`, `2026-12-03/limburg/transport.fgb` and
+  `2026-12-03/zuid-holland/minor-roads.fgb` answer a range request (206) with `access-control-allow-origin:
+  https://asktobler.com`.
 - (12 Dec, **licence and licence_note split**: Tobler's request of 12 Dec; noted here first, then made the same day.)
   Additive for readers of `get_dataset` and `fetch_features`; the text of `licence` changes for curated records.
   - **`licence`** becomes the licence as the publisher states it, or `"unknown"` where the publisher states none. It no

@@ -6,14 +6,32 @@ from __future__ import annotations
 
 import json
 import math
+import urllib.parse
 import urllib.request
 
 UA = {"User-Agent": "ai-living-world-atlas probe (+https://github.com/pushpingeo/ai-living-world-atlas)"}
 
 
-def _get(url: str, timeout: int = 60) -> bytes:
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read()
+# Hosts that timed out once in this run are skipped after that (12 Dec 2026: UNH's GEBCO host was down and each of ~30
+# reads waited the full timeout, so mcp-check took 20 minutes, not 4-9). mcp-check's own reader shares this set.
+TIMED_OUT: set[str] = set()
+
+
+class SkippedHost(Exception):
+    pass
+
+
+def _get(url: str, timeout: int = 30) -> bytes:
+    host = urllib.parse.urlsplit(url).netloc
+    if host in TIMED_OUT:
+        raise SkippedHost(f"{host} timed out earlier in this run")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+            return r.read()
+    except Exception as e:
+        if isinstance(e, TimeoutError) or "timed out" in str(e):
+            TIMED_OUT.add(host)
+        raise
 
 
 def to_crs(crs: str, lon: float, lat: float) -> tuple[float, float]:

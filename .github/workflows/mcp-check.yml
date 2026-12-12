@@ -178,7 +178,7 @@ jobs:
               print(f"GEM [{title}]: {status}, {s:.1f}s, returned {r2.get('returned') if r2 else '-'}, matched {r2.get('matched') if r2 else '-'}, licence {str((r2 or {}).get('licence'))[:20]!r}")
           # Values at a point (Tobler request, 19 Nov): find sampled endpoints, then read a number through each one
           import math, re as _re, urllib.parse
-          TIMED_OUT = set()
+          from atlas.sample_check import TIMED_OUT  # one set for both readers: a host that timed out is skipped everywhere
           def fill(u, lon, lat):
               d = 0.001
               return (u.replace("{lon}", str(lon)).replace("{lat}", str(lat)).replace("{west}", str(lon - d)).replace("{south}", str(lat - d))

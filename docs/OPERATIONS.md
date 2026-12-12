@@ -31,8 +31,6 @@ back on `results/*` branches.
 - **Push-triggered workflows can start late** (2 Dec evening: mcp-ask and probe started 17 minutes after the push).
   To get a result sooner, dispatch by hand: `gh api -X POST repos/pushpingeo/ai-living-world-atlas/actions/workflows/<file>/dispatches -f ref=main`.
   Then both runs happen; harmless for mcp-ask, probe and voice.
-- **probe writes the previous URL's body under a failed fetch** (round 76: NGA and TCEQ lines show the EEA page).
-  Read the RESULT line, not the body, when it says 000. Fix in probe.yml when next touched.
 - `mcp-ask` calls sometimes die in the TLS handshake after 120 s (2 of 4 on 2 Dec evening); rerun those lines.
 - The workspace reached GitHub, registries and `*.arcgis.com` only until 4 Dec; on 5 Dec it also reached coast.noaa.gov,
   maps.derby.gov.uk and tceq.texas.gov directly. Try `curl` first; what fails goes through `probe`. Hosts that refuse GitHub's runners too are listed in decisions.md (23 Nov).
@@ -76,6 +74,9 @@ back on `results/*` branches.
   in an existing group breaks the kinds already there: size a kind by features in a 40 km box, not by file size (2 Dec).
 - **`[skip ci]` counts only on the newest commit of a push.** Push the `runs/osm.env` reset to PUBLISH=no on its own,
   or a dry build starts (3 Dec).
+- **A refused extract takes about 50 minutes to give up on** (the 15- and 30-minute back-off), so a build job running
+  an hour is normal when Geofabrik refuses its runner. Downloads stalled under 10 kB/s for 2 minutes now count as a
+  failed try (12 Dec). `report_step_failed` in a report means record.py or saving the kept plan failed: the run is red.
 - **Geofabrik refuses some runner addresses.** A refused plan job plans from the kept plan on results/osm; a refused whole
   job: rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`, or `POST .../actions/jobs/<job id>/rerun` for a job that
   "succeeded" with extracts left out), don't wait. Refusal is all-or-nothing per runner: the in-job 15/30-minute waits
@@ -105,7 +106,9 @@ are never retired**; REPORT.md's top lists curated endpoints not answering, so r
 from its service is "missing" at once; OGC layers match by `#name`; a curated OGC endpoint given as the bare service matches by `info.type_name` or the layer in its `sample_url`. To repoint a moved curated layer: change its URLs in
 the seed, pin its old id in `vocab/record_ids.yaml`, bump `runs/spike-curated.env`. Text edits are re-tagged in the same run
 (over 50k in a night is treated as a bug). combine.py applies the state at publish: retired out, failing marked.
-`manual_check` endpoints (FEMA, TCEQ) are left out.
+`manual_check` endpoints (FEMA, TCEQ) are left out. After the checks, one small fetch per down host and per curated service not answering (`look_at`,
+up to 40) records what each said: REPORT.md shows it as "said today: HTTP 500: "Site Maintenance..."", so a maintenance
+page, a dead server and a host that doesn't answer read differently (12 Dec).
 
 **Checks on the results** (`atlas/watch.py`, `tests/test_watch.py`; 29 Nov). Runs in the sweep after `osm/health.py
 --json`, before results/liveness is published. Writes "## Checks" at the top of REPORT.md and, if a rule fails,

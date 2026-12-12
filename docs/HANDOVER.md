@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (9 Dec 2026, evening)
+# AI Living World Atlas: handover (12 Dec 2026, morning)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -69,13 +69,21 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 ## Current state (12 Dec)
 
+- **12 Dec, morning: queue item 1 finished; NL OSM on spec v2.** (decisions.md 12 Dec.) osm.yml: record.py and saving
+  the kept plan now fail the run (`report_step_failed` in the report), and a stalled Geofabrik download is a failed try
+  (curl had no time limit; a cut-off transfer used to pass as a 200). The sweep fetches once from each down host and
+  each curated service not answering, and REPORT.md says what it answered ("said today: HTTP 500: Site Maintenance...").
+  probe.yml no longer shows a stale body. mcp-check's 20 minutes were UNH's GEBCO timing out at 60 s a read: now 30 s
+  and the host skipped after one timeout, in both readers. Surface water retry not added (hasn't flaked). **NL published**, release `2026-12-12`:
+  all 12 provinces on v2 (Limburg, Zuid-Holland carried from the 3 Dec v2 build). Due checks done: DAERA back; BGS on a
+  maintenance page; UNH still down; Cook County's ArcGIS server gone (not curated, retiring by itself).
 - **12 Dec: `licence` / `licence_note` split pushed** (Tobler's request; mcp-tools.md 12 Dec, decisions.md 12 Dec). `licence` is the
   publisher's statement or `"unknown"`; the curation is in `licence_note` (returned by `get_dataset` and `fetch_features`, not
   `find_datasets`). 164 override rules split; US federal inference now `licence: unknown` plus a note. Worker deployed;
   the data side is live at the next publish and D1 reload. **Parked (Rob, 12 Dec):** a `use_tier` field (`stated-open`,
   `inferred-open`, `restricted`, `unknown`) so Tobler can offer strict and broad modes; derived automatically, hand-set
   only for decided exceptions; build it only when Tobler wants the modes. Open: the Commonwealth Heritage List's CC BY 3.0
-  against the service's "All rights reserved" is Rob's call to confirm.
+  against the service's "All rights reserved" is Rob's call 9.
 
 ## Earlier state (9 Dec, evening)
 
@@ -104,28 +112,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   `outline_check` fails a run on any sliver or narrow hole. Published by osm run 14: 2 of 2, 13.4 GB,
   outline one hole (Irish Sea). `runs/osm.env` is back at `PUBLISH=no`. Open: lookup speed against the 5.3 GB
   buildings file hasn't been timed in a browser (asked of the Tobler chat in the reply). NL, AU and US have no slivers. Reply
-  for Tobler: `docs/osm-outline-reply-2026-12-09.md`; decisions.md 9 Dec. (Everything below is as of 7 Dec.)
-- **7 Dec: four download-only sources hosted and live** (Tobler's request, Rob's yes): NNN `fc9f45c1e7d37e4e`, BRO soil
-  map `1974a617115df3b0`, Provinciaal Landschapsbeleid `69aaa1a9a875ff64`, SA heritage places `d2a9190e12581225`.
-  Reply: `docs/hosted-copies-reply-2026-12-07.md`. Monthly; a file that fails now skips only itself (files.yml).
-- **The OSM one-a-day publishes slipped:** UK went out 9 Dec; NL's Noord-Brabant, AU's three and the US six states
-  follow, one a day. Rob's go of 5 Dec still stands.
+  for Tobler: `docs/osm-outline-reply-2026-12-09.md`; decisions.md 9 Dec. (Below: as of 5-7 Dec; the 7 Dec NL/SA hosted files and 5 Dec WA heritage call are in decisions.md.)
 
-- **The live MCP is current again.** Rob replaced the Cloudflare token; deploy-mcp green at 15:13 (curated run 5 and the
-  193 retirements live). mcp-check green 18:39. NOAA critical habitat answers from its new layer (38 features near
-  Seattle).
-- **OSM spec v2 publishes:** Rob's go (5 Dec) for AU, UK and NL Noord-Brabant, one a day. **AU published** 19:49,
-  release `2026-12-05`: 11 of 14 on v2; ACT, NSW and Victoria carried from 30 Nov (v1) after Geofabrik refused the runner.
-  Run file back to `PUBLISH=no`.
-- **WA heritage registers open on Rob's decision** (5 Dec 20:27): State Register on its service's CC BY 3.0 AU;
-  Aboriginal register with no open licence stated (DataWA: non-commercial). Both records say it was Rob's call.
 - **Published: ~265k datasets.** 277 curated, 274 passing (the three EEA). Tagging spend to date **$30.35**.
-- **Liveness (5 Dec):** 578k endpoints; resolving 98.0%; 533 retired so far. Dead man's switch pinging (ok).
-- **Curated not answering: 16 endpoints on 10 records** (TCEQ host down for everyone; Derby's layer gone 4 Dec; the
-  rest fixed in run 5 and now live).
-- **EEA still down** (probe round 79: sdi.eea.europa.eu 503, outage notice). Download sizes unknown.
-- **OSM copy:** NL `2026-12-03` and AU `2026-12-05` on spec v2 (carried on v1: Noord-Brabant; ACT, NSW, Victoria). UK
-  `2026-12-09` on v2 (9 Dec).
+- **OSM copy:** NL `2026-12-12` and UK `2026-12-09` all on spec v2; AU `2026-12-05` on v2 except ACT, NSW and Victoria
+  (carried on v1). **Liveness (12 Dec):** resolving 95.4% (EEA discomap hosts and others down; 807 retired that night,
+  4,045 in all); curated not answering 18.
 - **US (Rob's go, 22:11):** OSM copy for six states (TX, CA, NY, WA, CO, ME), dry build clean (osm run 11: 7/7
   extracts, peak 2.35 GB, 19.7 GB a release); publish after AU's rerun; a US federal pack and six state packs queued (item 5b).
 - **AU and NL check sources** handed to the Tobler chat (`docs/au-nl-check-sources-2026-12-05.md`): Tobler had no AU
@@ -137,14 +129,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat | UK OSM published 9 Dec (one Great Britain extract, spec v2). Next: NL again (Noord-Brabant), then AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec; reset the run file after each |
-| Daily | REPORT.md top on results/liveness: curated not answering (16 on 5 Dec). Anything new needs a look the same day |
-| 12 Dec | TCEQ: `gisweb.tceq.texas.gov` still timing out (since 2 Dec, six capture-zone records). The old viewer item `159a573b…` no longer exists. TCEQ's open data hub is `gis-tceq.opendata.arcgis.com`; no replacement layer found yet. Look there or email SWPDATA@tceq.texas.gov |
-| 12 Dec | Derby (`5ef41092de2010de`): **back**, the WFS answers again (checked 12 Dec); keep the record. Cook County's host isn't in the down list; not checked further |
-| 12 Dec | New today in the liveness report: resolving rate 95.4% (floor 97%; EEA discomap hosts and others down, 807 retired); curated: DAERA NI hosted layers timing out (since 12 Dec), BGS Detailed Geology HTTP 500 (12 Dec), UNH GEBCO timing out (11 Dec), LandMark `landmarkmap.org/data` 404 since 19 Nov (never auto-retired: repoint or drop). Recheck the first three tomorrow |
-| 12 Dec | EEA Natura 2000 end 2024: product page and catalogue found; every EEA host (sdi, discomap) returns 503. 2024 files at `sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00` (2022's GPKG was 1.2 GB). Licence for 2024 unconfirmed (2019 says CC BY 4.0). No third-party mirror found. Stopgap: the EMODnet copy (edition unchecked) |
-| ~10 Dec | gis12.cookcountyil.gov (130 endpoints) retires if it stays down |
-| 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 3-5 Dec ran far lower. Look at the first big night |
+| Next chat | OSM publishes: NL done 12 Dec. Next AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec (confirm each); reset the run file after each with `[skip ci]` |
+| Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
+| 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
+| Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |
+| Next look | EEA Natura 2000 end 2024 (Rob's call 1): product page and catalogue found; every EEA host (sdi, discomap) returns 503. 2024 files at `sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00` (2022's GPKG was 1.2 GB). Licence for 2024 unconfirmed (2019 says CC BY 4.0). No third-party mirror found. Stopgap: the EMODnet copy (edition unchecked) |
+| 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 12 Dec retired 807 (EEA discomap hosts among them). Look at the first night over 1,000 |
 | Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
 | Each monthly files run (3rd) | `eng-conservation-areas-gaps`: if HE's layer has filled a council's gap (its "No data available" placeholder gone), take that council out of the spec's `exclude` and `lookup` |
@@ -157,17 +147,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
-1. **Checks that fail a run.** `mcp-check` now fails (exit 1, after every line has printed) if any `need()` line fails:
-   the four curated EMODnet WFS records and the surface water record (12 Dec; the first run caught my own wrong box for
-   UK telecom cables, which is the UK OGA layer, so North Sea only). Left: record a snippet of the response body on a
-   host-down in the sweep, so REPORT.md can tell "refusing us" from "down for everyone" (the EEA's notice page);
-   `osm.yml`'s two `|| true` (record.py line 261, saving the kept plan line 268) at the next osm change, and make the
-   publish report say if either failed; probe.yml writes the previous URL's body under a failed fetch. The EA answers
-   429 after bursts: if the surface water line flakes, add one retry. mcp-check now takes about 20 minutes (it was 4-9 on 5 Dec; not yet looked into why).
-   Then **a week or two unattended**, watching; that blocks new waves, not the items below.
+1. **Checks that fail a run: done 12 Dec** (decisions.md 12 Dec). Now **a week or two unattended, from 12 Dec**,
+   watching the daily report; that blocks new waves, not the items below. If the surface water line in mcp-check
+   flakes on the EA's 429s, add one retry.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
-   - (i) OSM kinds spec v2: NL published 3 Dec; AU 5 Dec; UK 9 Dec. **Left:** NL again for Noord-Brabant, then AU again
-     for ACT, NSW and Victoria, one a day (Rob's go 5 Dec); note each in mcp-tools.md.
+   - (i) OSM kinds spec v2: AU 5 Dec; UK 9 Dec; NL complete 12 Dec. **Left:** AU again for ACT, NSW and Victoria
+     (Rob's go 5 Dec); note it in mcp-tools.md.
    - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
    - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
      `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` members out of the zips by range (stored uncompressed; `atlas/peek.py` has
@@ -228,8 +213,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 
 ## Rob's calls (open)
 
-1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first; waits on the EEA
-   (still 503 on 5 Dec).
+1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first, and the 2024
+   Natura 2000 licence (2019 said CC BY 4.0); waits on the EEA (every host still 503 on 12 Dec).
 2. **UK planning applications, step 1:** host REPD, curate the council layers, publish an LPA coverage file?
 3. **UK planning applications, step 2:** send licence emails to PlanIt, the GLA (London Datahub) and the Improvement
    Service (Scotland's premium fields; was call 3)? Drafts on request.
@@ -239,6 +224,10 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    agree (5 Dec plan review).
 6. **South Ayrshire's green belt**: ask the council to release it under OGL (it's non-commercial only, so the atlas
    doesn't serve it)? Draft on request.
+7. **TCEQ capture zones**: email SWPDATA@tceq.texas.gov about the host down since 2 Dec? Draft on request.
+8. **LandMark** (`c5bf5efd023d90cc`, `landmarkmap.org/data` 404 since 19 Nov): repoint or drop?
+9. **Commonwealth Heritage List**: keep CC BY 3.0 from the catalogue record against the service's "All rights
+   reserved" (open status unchanged)? Confirm.
 
 ## Ideas (not in the queue yet)
 

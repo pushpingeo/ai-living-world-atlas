@@ -2058,3 +2058,42 @@ Tobler's report appendix was printing curated licence text with who read it and 
 - **Conflicts**: where the stricter statement is applied, `licence` carries the stricter one, so a classifier reading `licence` alone doesn't call the record open.
 - **Commonwealth Heritage List**: `licence` CC BY 3.0 (catalogue record), note says the service's copyright text reads "All rights reserved". Open status unchanged; the atlas owner to confirm.
 - **NOAA critical habitat**: the item states no licence (its licence text only says the data aren't the legal definitions), so `licence` is `"unknown"`.
+
+## 2026-12-12: queue item 1 (checks that fail a run) finished; NL OSM on spec v2
+
+- **Due checks, 08:15.** DAERA NI's hosted layers answer again (all seven curated, HTTP 200). BGS Detailed Geology
+  returns a "Site Maintenance... We'll be back soon" page with HTTP 500: planned work, not a moved layer. UNH's GEBCO
+  still timing out from GitHub's runners (11 and 12 Dec); from the workspace the proxy can't reach it, so no reading.
+  Cook County: `gis12.cookcountyil.gov` answers, but `/arcgis/rest/services` is a 404 and the root redirects to their
+  Hub; the ArcGIS server is gone. 70 of 130 endpoints retired, the other 60 (failing since 26-28 Nov) will follow on
+  their own. None curated; nothing to do unless we want the Hub crawled.
+- **osm.yml: report-step failures fail the run.** `record.py` and saving the kept plan no longer end in `|| true`. A
+  failure still lets the report go out; it is written into `report-<market>.json` (`report_step_failed`), RUNS.txt
+  and the summary, and a new last step fails the run. The kept-plan line used to hide two cases under one `|| true`:
+  "not a fresh plan, nothing to save" (normal) and "saving failed". Only the second counts now. Tried locally with a
+  failing stub and with a plan made from the kept one.
+- **osm.yml: a stalled download is a failed try.** curl had no time limit, so a transfer that stalled could hold a
+  build job to its 300 minutes. Now `--speed-limit 10000 --speed-time 120 --connect-timeout 60`, and curl's exit code
+  counts: a transfer cut off after a 200 header used to read as `200` and hand osmium a partial file (which then failed
+  as "tags-filter failed", not retried). Tried against a local server that stalls, answers and returns 429.
+  Correction: the commit message (92452d7) says shard 5 of run 48951779478 sat for hours. It didn't: I misread the
+  elapsed time. It took ~60 minutes, which is the 15- and 30-minute back-off for two refused extracts, as designed.
+- **Sweep: what a failing host said.** After the checks, one small fetch (20 s, no retries, first 50 KB) per host that
+  was down and per curated service not answering, up to 40. REPORT.md shows the status and the start of the page
+  (title first, HTML stripped) after each curated line ("said today: ...") and under the down-hosts line. It tells a
+  maintenance page (BGS today) from a dead server (Cook County's IIS 404) from a host that doesn't answer. Wrapped so
+  a failure never costs the night's state or report. Four tests; tried live against BGS, Cook County and LandMark.
+- **probe.yml** clears the previous body and headers before each fetch (OPERATIONS' watch-out about stale bodies is
+  gone).
+- **mcp-check took 20 minutes, not 4-9: UNH's GEBCO.** Two readers (the values section's own, and
+  `atlas/sample_check.py` for the 15-city elevation section) read `sample_url`s directly with a 60 s timeout; with UNH
+  down since 11 Dec, ~17 reads each waited the full minute. Now 30 s, and a host that times out once is skipped
+  everywhere for the rest of the run (`sample_check.TIMED_OUT`, shared), with a line saying so. My first fix covered
+  only the values reader, and the 09:34 runs still took 20 minutes; the second covers both. Nothing wrong with the
+  Worker or D1.
+- **Surface water retry: not added.** The line passed on both 12 Dec runs (0.6 s and 1.2 s). The queue's condition
+  ("if it flakes") hasn't happened; the 07:23 failure was the wrong UK telecom cables box, already fixed.
+- **NL OSM published** (osm run 15, 48951779478; Rob's go 5 Dec, confirmed 08:20): release `2026-12-12`, 10 of 12
+  built on spec v2 including Noord-Brabant; Limburg and Zuid-Holland carried from `2026-12-03` (v2) after Geofabrik
+  refused shard 5's runner. All 12 now on v2. spike-osm, pages, deploy-mcp green; the two new steps green. Run file
+  back to `PUBLISH=no` with `[skip ci]` (no build started). Note in mcp-tools.md.
