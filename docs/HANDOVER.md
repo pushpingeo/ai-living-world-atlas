@@ -67,7 +67,17 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (9 Dec, evening)
+## Current state (12 Dec)
+
+- **12 Dec: `licence` / `licence_note` split pushed** (Tobler's request; mcp-tools.md 12 Dec, decisions.md 12 Dec). `licence` is the
+  publisher's statement or `"unknown"`; the curation is in `licence_note` (returned by `get_dataset` and `fetch_features`, not
+  `find_datasets`). 164 override rules split; US federal inference now `licence: unknown` plus a note. Worker deployed;
+  the data side is live at the next publish and D1 reload. **Parked (Rob, 12 Dec):** a `use_tier` field (`stated-open`,
+  `inferred-open`, `restricted`, `unknown`) so Tobler can offer strict and broad modes; derived automatically, hand-set
+  only for decided exceptions; build it only when Tobler wants the modes. Open: the Commonwealth Heritage List's CC BY 3.0
+  against the service's "All rights reserved" is Rob's call to confirm.
+
+## Earlier state (9 Dec, evening)
 
 - **9 Dec, evening: Tobler's Green Belt and conservation areas message answered** (`docs/green-belt-reply-2026-12-09.md`;
   decisions.md 9 Dec). England's Green Belt read live from MHCLG's WFS (`3564abcf6e20b945`, curated run 7);
