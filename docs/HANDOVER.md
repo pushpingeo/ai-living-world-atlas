@@ -135,7 +135,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |
 | Next look | EEA Natura 2000 end 2024 (Rob's call 1): product page and catalogue found; every EEA host (sdi, discomap) returns 503. 2024 files at `sdi.eea.europa.eu/webdav/datastore/public/eea_v_3035_100_k_natura2000_p_2024_v01_r00` (2022's GPKG was 1.2 GB). Licence for 2024 unconfirmed (2019 says CC BY 4.0). No third-party mirror found. Stopgap: the EMODnet copy (edition unchecked) |
 | 9-13 Dec | Retirements: 1,000-2,100 a night were projected; 12 Dec retired 807 (EEA discomap hosts among them). Look at the first night over 1,000 |
-| Each probe round | EEA (rerun spike-curated when it answers; Rob's call 2 needs sizes) and NGA (World Port Index terms) |
+| Each probe round | EEA (rerun spike-curated when it answers; Rob's call 1 needs sizes) and NGA (World Port Index terms) |
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
 | Each monthly files run (3rd) | `eng-conservation-areas-gaps`: if HE's layer has filled a council's gap (its "No data available" placeholder gone), take that council out of the spec's `exclude` and `lookup` |
 | Late Oct 2027 | MHCLG's Green Belt layer for 2026-27: repoint `uk-mhclg-green-belt-england` (type name, data_date, figures), pin its id in `vocab/record_ids.yaml` first |
