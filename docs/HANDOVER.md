@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (12 Dec 2026, afternoon)
+# AI Living World Atlas: handover (13 Dec 2026, night)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -247,6 +247,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 8. **LandMark** (`c5bf5efd023d90cc`, `landmarkmap.org/data` 404 since 19 Nov): repoint or drop?
 9. **Commonwealth Heritage List**: keep CC BY 3.0 from the catalogue record against the service's "All rights
    reserved" (open status unchanged)? Confirm.
+10. **Pages `live-check` failing:** rerun `pages` automatically once (a `workflow_dispatch` from the job), or leave it
+   to the failed-run email as now? Automatic is faster for Tobler but could loop on a GitHub-side fault (13 Dec).
 
 ## Ideas (not in the queue yet)
 
