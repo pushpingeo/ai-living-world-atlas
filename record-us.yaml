@@ -80,23 +80,24 @@ sources:
         - building
         minor-roads:
         - minor road
-      release: '2026-12-05'
-      data_date: '2026-12-04'
+      release: '2026-12-13'
+      data_date: '2026-12-12'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-12-04T21:21:30Z'
-        newest: '2026-12-04T21:21:30Z'
-      extracts: 7
-      extracts_missing: []
+        oldest: '2026-12-12T21:21:21Z'
+        newest: '2026-12-12T21:21:21Z'
+      extracts: 6
+      extracts_missing:
+      - us/colorado
       extracts_carried: []
       features:
-        buildings: 25254935
-        community: 64733
-        landuse: 348628
-        minor-roads: 9056756
-        transport: 913411
-        utilities: 218515
-        water: 2438941
+        buildings: 23465731
+        community: 60144
+        landuse: 333973
+        minor-roads: 8308250
+        transport: 841106
+        utilities: 202033
+        water: 1918085
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
@@ -219,12 +220,12 @@ sources:
               - 43.131
             - - -70.809
               - 43.242
-        - - - - -73.36
-              - 44.991
-            - - -73.348
+        - - - - -73.351
+              - 45.004
+            - - -73.347
               - 44.919
             - - -73.384
-              - 44.843
+              - 44.845
             - - -73.334
               - 44.797
             - - -73.363
@@ -351,8 +352,10 @@ sources:
               - 44.975
             - - -74.834
               - 45.008
-            - - -73.36
-              - 44.991
+            - - -74.149
+              - 44.983
+            - - -73.351
+              - 45.004
         - - - - -97.145
               - 25.956
             - - -97.346
@@ -623,16 +626,6 @@ sources:
               - 25.951
             - - -97.145
               - 25.956
-        - - - - -102.046
-              - 37.001
-            - - -109.036
-              - 37.009
-            - - -109.042
-              - 40.993
-            - - -102.057
-              - 40.994
-            - - -102.046
-              - 37.001
         - - - - -125.883
               - 41.98
             - - -122.332
@@ -800,5 +793,6 @@ sources:
             - - -117.035
               - 48.992
       coverage_outline_note: simplified (0.02 degrees) from the manifest's outline; test coverage against the manifest's
+      status_note: 1 extracts didn't build in release 2026-12-13; the copy's outline leaves them out
   - protocol: landing
     url: https://www.openstreetmap.org/copyright
