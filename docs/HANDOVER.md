@@ -69,6 +69,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 ## Current state (13 Dec)
 
+- **13 Dec, night: empty detail files on Pages fixed** (Tobler's request 13 Dec; decisions.md, mcp-tools.md). GitHub's
+  file sync for pages run 49142623814 served 1,478 `dz` files empty though our artifact was whole. Redeployed and checked.
+  `pages` now has a `live-check` job (every `dz` file, plain and gzipped); the Worker re-reads an empty shard uncached
+  and names the file in its error. If `live-check` fails, rerun `pages`.
 - **13 Dec, evening: US OSM copy live** (release `2026-12-13`, six of seven extracts; decisions.md 13 Dec). Colorado
   missing (Geofabrik refused its runner). `us` is in the quarterly builds. Tobler still has to add `"us"` to
   `osmSnapshotMarkets`. Rob wants the rest of the US next ("fill the gap").

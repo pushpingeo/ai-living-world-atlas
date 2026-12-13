@@ -138,22 +138,58 @@ const unwrap = (s) => (s ? s.split(",").filter(Boolean) : []);
 // Only good answers are cached: with a plain cacheTtl Cloudflare also keeps a 404 or 5xx for the hour, so a file
 // that was briefly missing (a Pages deploy) stayed "unreadable" (GEM tile 0_0, 18 Nov). A failed read is retried once.
 const GOOD_ONLY = { cacheTtlByStatus: { "200-299": 3600, "404": 0, "500-599": 0 } };
+// Pages deploy of 13 Dec 17:57 (pages run 49142623814) served 1,478 of 4,096 dz files as 200 with an empty body,
+// though the uploaded artifact had none empty: GitHub's file sync wrote them, and Pages' CDN then cached them. A 200
+// is cached here for an hour whatever its body, so a body that is empty or won't parse is read again past every cache
+// (fresh query string, no-store), and the error names the file. The bad copy may stay in Cloudflare's cache for the
+// hour, but every read through it takes the uncached retry.
+const NO_CACHE = { cache: "no-store", cf: { cacheTtl: 0 } };
+const shardName = (url) => String(url).replace(/^.*\/data\//, "").replace(/\?.*$/, "");
+async function parseShard(buf) {
+  const b = new Uint8Array(buf);
+  if (!b.length) throw new Error("came back empty (HTTP 200, 0 bytes)");
+  try {
+    if (b[0] === 0x1f && b[1] === 0x8b) {
+      const s = new Response(buf).body.pipeThrough(new DecompressionStream("gzip"));
+      return JSON.parse(await new Response(s).text());
+    }
+    return JSON.parse(new TextDecoder().decode(buf));
+  } catch (e) {
+    throw new Error(`won't parse (${b.length} bytes: ${e.message})`);
+  }
+}
+// null: the file isn't there (404, or another error twice). Throws, naming the file, when it is there but unreadable.
 async function readShard(url) {
   let r = await fetch(url, { cf: GOOD_ONLY });
   if (!r.ok && r.status !== 404) r = await fetch(url, { cf: GOOD_ONLY });
   if (!r.ok) return null;
-  const buf = await r.arrayBuffer();
-  const b = new Uint8Array(buf);
-  if (b[0] === 0x1f && b[1] === 0x8b) {
-    const s = new Response(buf).body.pipeThrough(new DecompressionStream("gzip"));
-    return JSON.parse(await new Response(s).text());
+  try {
+    return await parseShard(await r.arrayBuffer());
+  } catch (first) {
+    let again;
+    try {
+      again = await fetch(`${url}${sep(url)}fresh=${Date.now()}`, NO_CACHE);
+    } catch (e) {
+      throw new Error(`atlas data file ${shardName(url)} ${first.message}; re-read failed (${e.message})`);
+    }
+    if (!again.ok) throw new Error(`atlas data file ${shardName(url)} ${first.message}; re-read: HTTP ${again.status}`);
+    try {
+      return await parseShard(await again.arrayBuffer());
+    } catch (e) {
+      throw new Error(`atlas data file ${shardName(url)} ${first.message}, and again when re-read uncached`);
+    }
   }
-  return JSON.parse(new TextDecoder().decode(buf));
 }
 
+// The old layout (d/xx.json) hasn't been published since 17 Nov, so in practice the fallback 404s; it's kept because
+// it costs one request and only runs when the new file fails.
 async function details(env, id) {
-  const shard = (await readShard(`${env.DATA_BASE}dz/${id.slice(0, 3)}.json.gz`))
-    || (await readShard(`${env.DATA_BASE}d/${id.slice(0, 2)}.json`));
+  let shard = null, err = null;
+  try { shard = await readShard(`${env.DATA_BASE}dz/${id.slice(0, 3)}.json.gz`); } catch (e) { err = e; }
+  if (!shard) {
+    try { shard = await readShard(`${env.DATA_BASE}d/${id.slice(0, 2)}.json`); } catch (e) { err = err || e; }
+  }
+  if (!shard && err) throw err;
   return (shard && shard[id]) || null;
 }
 

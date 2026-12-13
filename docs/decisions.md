@@ -2181,3 +2181,25 @@ Tobler's report appendix was printing curated licence text with who read it and 
   ~06:15, one Geofabrik build a day). The kept plan (six states, 5 Dec) no longer matches the market, so a refused index
   request fails the plan step instead of quietly building six states; rerun the job. Live `us.json` is unchanged.
 
+
+## 2026-12-13: Empty detail files after a Pages deploy
+
+**What happened.** Pages run 49142623814 (dispatched 17:47, "success" at 17:57:48) left 1,478 of 4,096 `dz` files
+answering 200 with 0 bytes (Tobler's report: 1,385). The build log and the artifact (downloaded and checked) had no empty
+files: everything was written by 17:52, uploaded by 17:52:18. The empty files all carry a 17:57:33-36 timestamp, the end
+of GitHub's `syncing_files` phase, which took 5 minutes 10 seconds (the rerun's took about 7 s). Pages keeps the plain and
+gzip variants of a URL separately: on `dz/00a.json.gz` the gzip copy was whole (17:52:34) and the plain one empty
+(17:57:34); on `dz/cab.json.gz` the other way round. So the fault was GitHub's, mid-sync, and nothing in our workflow
+could have stopped it except checking the live site afterwards.
+
+**Done.** Reran `pages` (run 49159834194, deployed 20:33:25); all 4,096 `dz` files and a sample of 300 `f/`/`t/` files
+read non-empty both ways. `pages.yml` fails on any empty file under `_site/data` and has a `live-check` job
+(`.github/check-live-pages.sh`) that reads every `dz` file plain and gzipped after deploy, rechecks failures after 60 s,
+and fails the run if any remain. The script was run from the workspace during the redeploy: it found 1,818 bad answers on
+the old deploy and passed after it. The Worker's `readShard` re-reads an empty or unparsable body once with a fresh query
+string and `no-store`, then tries `d/`, and names the file in its error (`tests/test_read_shard.py`, run against the
+Worker's own source; 6 of its 10 cases fail on the old code).
+
+**Not done, and why.** The live check fails the run but doesn't redeploy by itself: an automatic rerun could loop on a
+GitHub-side fault. A bad copy already in Cloudflare's cache stays there up to the hour, but every read through it now
+takes the uncached retry.

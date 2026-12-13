@@ -103,6 +103,19 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (13 Dec, 20:50, **empty detail files on Pages; `get_dataset` / `fetch_features` errors now name the file**:
+  Tobler's `docs/atlas-requests.md`, 13 Dec. Done.) Pages run 49142623814 (17:57) served 1,478 of the 4,096
+  `dz/<xxx>.json.gz` files as 200 with 0 bytes; the uploaded artifact had none empty, so GitHub's file sync wrote them.
+  Redeployed 20:33; all 4,096 checked non-empty, plain and gzipped. No field changes. **Error wording changes:**
+  - Before: a bare `Unexpected end of JSON input` (or another `JSON.parse` message).
+  - Now, when a detail file is empty or won't parse, it is re-read once past every cache and then the old `d/` layout is
+    tried (gone since 17 Nov, so it 404s); if all fail the error is
+    `atlas data file dz/<xxx>.json.gz came back empty (HTTP 200, 0 bytes), and again when re-read uncached`, or
+    `... won't parse (<n> bytes: <reason>) ...`, or `...; re-read: HTTP <status>`. Hosted-file tiles in
+    `fetch_features` use the same reader, so an unreadable tile says `atlas data file f/<path>.json.gz ...`.
+    All start `atlas data file `, which Tobler can match to blame the atlas.
+  - `pages` now fails if the build has any empty data file, and a `live-check` job reads every live `dz` file (and 300
+    of `f/` and `t/`) plain and gzipped after each deploy, failing the run (and the email) if any is empty.
 - (12 Dec, evening, **`fetch_features` native: `accept_crs`, `native_tolerance`, both ArcGIS spatial references**:
   Tobler's phase B design, change 9. Noted here first, then made the same day.) Additive: with none of them, native mode
   answers exactly as in the afternoon entry below.

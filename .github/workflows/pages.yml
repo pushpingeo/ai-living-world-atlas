@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['files/**', 'site/**', 'atlas/viewer_data.py', 'atlas/combine.py', 'runs/published.txt', '.github/workflows/pages.yml']
+    paths: ['files/**', 'site/**', '.github/check-live-pages.sh', 'atlas/viewer_data.py', 'atlas/combine.py', 'runs/published.txt', '.github/workflows/pages.yml']
   workflow_run:
     workflows: [spike, tag, sweep]
     types: [completed]
@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       site_mb: ${{ steps.size.outputs.mb }}
+      sample: ${{ steps.empty.outputs.sample }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,6 +45,18 @@ jobs:
           TAGS=""; [ -f /tmp/pub/tags.parquet ] && TAGS=/tmp/pub/tags.parquet
           python -m atlas.viewer_data --datasets /tmp/pub/datasets.parquet ${TAGS:+--tags $TAGS} --out _site/data --only-passing \
             --meta "{\"built\":\"$(date -u +%F)\",\"only_passing\":true}"
+      - name: No empty data files (an empty detail file breaks get_dataset and fetch_features; 13 Dec)
+        run: |
+          EMPTY=$(find _site/data -type f -empty)
+          if [ -n "$EMPTY" ]; then
+            echo "::error::$(echo "$EMPTY" | wc -l) empty files under _site/data, e.g. $(echo "$EMPTY" | head -3 | paste -sd ' ' -)"
+            exit 1
+          fi
+          echo "dz: $(find _site/data/dz -type f | wc -l) files, none empty"
+          # a sample of the other data files for the live check after deploy (every dz file is checked anyway)
+          (cd _site/data && find f t d -type f 2>/dev/null | shuf -n 300) > /tmp/live-sample.txt
+          { echo 'sample<<EOF'; cat /tmp/live-sample.txt; echo EOF; } >> $GITHUB_OUTPUT
+        id: empty
       - name: Site size (GitHub Pages limit is 1 GB)
         id: size
         run: |
@@ -65,6 +78,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Reads every live dz file (and a sample of f/ and t/) after deploy, plain and gzipped, and fails if any is empty.
+  # deploy-pages reported success on 13 Dec while 1,478 dz files were served empty (decisions.md, 13 Dec).
+  live-check:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Live data files are non-empty
+        env:
+          SAMPLE: ${{ needs.build.outputs.sample }}
+        run: |
+          sleep 20
+          printf '%s\n' "$SAMPLE" | sed '/^$/d' > /tmp/sample.txt
+          bash .github/check-live-pages.sh "https://pushpingeo.github.io/ai-living-world-atlas/data/" /tmp/sample.txt
   # Fails on its own when the site nears the 1 GB limit, so GitHub's failed-run email goes out; deploy (and the MCP
   # deploy that follows pages) carry on regardless.
   size-limit:
