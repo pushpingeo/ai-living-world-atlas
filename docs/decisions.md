@@ -2161,3 +2161,19 @@ Tobler's report appendix was printing curated licence text with who read it and 
 - **Live:** deploy-mcp 48995881088 green (smoke test included); mcp-ask 48996451413 on the deployed MCP: the same
   calls answer as in the local run (0.1-5.9 s), the 5 m tolerance reported on the MCZs, and the MCZs without
   `native` unchanged.
+
+## 13 Dec 2026, evening: US OSM copy published (six states, Colorado to follow)
+
+- **Rob's go, 16:50:** "publish what we have, then fill the gap". osm run 16 (`MARKET=us`, `PUBLISH=yes`), ahead of AU's
+  rerun for ACT, NSW and Victoria. Geofabrik refused the plan step's index request; it planned from the plan kept on
+  5 Dec (same seven extracts).
+- **Published 6 of 7, release `2026-12-13`**, data as of 12 Dec 21:21 UTC, spec version 2: Texas, NorCal, SoCal, New York,
+  Washington, Maine. 35.1 million features; FlatGeobuf 12.3 GB + GeoParquet 5.6 GB. **Colorado missing**: curl exit 7
+  (HTTP 000) three times on shard 5's runner, the per-runner refusal of queue item 9. Nothing to carry on a first
+  release, so the outline leaves Colorado out and sites there go to Overpass.
+- **Checked from here:** `us.json` 200 with `Access-Control-Allow-Origin: https://asktobler.com`; range reads 206 with the
+  `fgb` magic bytes on Texas buildings, Maine water and NorCal minor roads; `outline_check` ok (no holes, no slivers);
+  record `osm-copy-us` written (16ccb55). Not checked: a lookup from Tobler's reader (Tobler doesn't read `us` yet).
+- `runs/osm.env` back to `PUBLISH=no`; `us` added to `runs/osm-quarterly.env` (first scheduled build 4 Feb 2027).
+- **Next:** Colorado (a US rerun, one Geofabrik build a day), then "fill the gap": a dry build of the rest of the US.
+

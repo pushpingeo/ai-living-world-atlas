@@ -67,7 +67,11 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (12 Dec)
+## Current state (13 Dec)
+
+- **13 Dec, evening: US OSM copy live** (release `2026-12-13`, six of seven extracts; decisions.md 13 Dec). Colorado
+  missing (Geofabrik refused its runner). `us` is in the quarterly builds. Tobler still has to add `"us"` to
+  `osmSnapshotMarkets`. Rob wants the rest of the US next ("fill the gap").
 
 - **12 Dec, evening: native mode's extras for Tobler's phase B** (design change 9; mcp-tools.md and decisions.md
   12 Dec evening). `accept_crs` (stored CRS not on the list: WGS 84 with the reason, in the same call),
@@ -140,7 +144,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat | OSM publishes: NL done 12 Dec. Next AU again (ACT, NSW, Victoria), then US six states (dry build 5 Dec clean; then `"us"` in Tobler's `osmSnapshotMarkets` via the Tobler chat). One a day, Rob's go 5 Dec (confirm each); reset the run file after each with `[skip ci]` |
+| Next chat | OSM: US published 13 Dec without Colorado. Next, one Geofabrik build a day, Rob to confirm each: a US run to bring in Colorado; a dry build of the whole US (Rob, 13 Dec: fill the gap; watch `outline_check` for state-border slivers, sizes, Geofabrik refusals); AU again (ACT, NSW, Victoria). Reset the run file after each with `[skip ci]` |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
 | Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |

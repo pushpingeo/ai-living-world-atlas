@@ -185,6 +185,14 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
       surface water `41de546bf15fc7fa` gives `native: false` (GetFeatureInfo); Welsh peat `02cc6d750c3c890b` (hosted)
       gives `conversion: "not recorded"` until the next files run.
 
+- (13 Dec, 18:05, **US OSM copy: first release**, `2026-12-13`, spec version 2; Rob's go 13 Dec 16:50)
+  `osm/us.json` is live: six of the seven planned extracts (Texas, NorCal, SoCal, New York, Washington, Maine), data as
+  of 12 Dec, 35.1 million features, 17.9 GB. **Colorado is `missing`** (Geofabrik refused its runner three times; a first
+  release has nothing to carry), so the outline leaves it out and Colorado sites go to Overpass until the next US run.
+  Manifest shape as for the other markets; `regions[]` ids are `us/texas`, `norcal`, `socal`, `us/new-york`,
+  `us/washington`, `us/maine`. Outline check: no holes, no slivers. Record `osm-copy-us`. For Tobler: add `"us"` to
+  `osmSnapshotMarkets` to start reading it.
+
 - (12 Dec, 09:21, **NL OSM copy: Noord-Brabant on spec version 2**, release `2026-12-12`; Rob's go 5 Dec, confirmed 12 Dec)
   `osm/nl.json` points to release `2026-12-12`. All 12 provinces now have the seven v2 groups, `minor-roads` included:
   ten built today (Noord-Brabant among them, no longer carried from v1), **Limburg and Zuid-Holland carried** from
