@@ -2176,4 +2176,8 @@ Tobler's report appendix was printing curated licence text with who read it and 
   record `osm-copy-us` written (16ccb55). Not checked: a lookup from Tobler's reader (Tobler doesn't read `us` yet).
 - `runs/osm.env` back to `PUBLISH=no`; `us` added to `runs/osm-quarterly.env` (first scheduled build 4 Feb 2027).
 - **Next:** Colorado (a US rerun, one Geofabrik build a day), then "fill the gap": a dry build of the rest of the US.
+- **18:40, Rob's yes to a whole-US dry build:** `osm/spec.json` US market back to root `us` with the five regional
+  bundles skipped (the definition before 5 Dec). Nothing rebuilds until `runs/osm.env` is pushed (set for Mon 14 Dec
+  ~06:15, one Geofabrik build a day). The kept plan (six states, 5 Dec) no longer matches the market, so a refused index
+  request fails the plan step instead of quietly building six states; rerun the job. Live `us.json` is unchanged.
 
