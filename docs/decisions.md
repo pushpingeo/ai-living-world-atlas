@@ -2203,3 +2203,21 @@ Worker's own source; 6 of its 10 cases fail on the old code).
 **Not done, and why.** The live check fails the run but doesn't redeploy by itself: an automatic rerun could loop on a
 GitHub-side fault. A bad copy already in Cloudflare's cache stays there up to the hour, but every read through it now
 takes the uncached retry.
+
+## 14 Dec 2026, morning: whole-US OSM dry build (osm run 17)
+
+- **Run** (Rob's yes 13 Dec 18:36; `PUBLISH=no`): 06:21-09:21 UTC. Plan from a fresh Geofabrik index: **54 extracts**
+  (49 states with California as NorCal and SoCal, DC, Puerto Rico, US Virgin Islands), 9 per shard.
+- **Built 45 of 54.** Shard 2's runner was refused every download (curl exit 7, HTTP 000, three tries each): Arizona,
+  Delaware, Illinois, Missouri, New Mexico, Oregon, Tennessee missing; Maine and Washington would be carried from the
+  live 13 Dec release. The other five shards got everything. This is queue item 9 (retry on a fresh runner, not in-job
+  waits), and a whole-US publish needs it first, or seven states are holes.
+- **Sizes for the 45:** 111.8 million features; FlatGeobuf 39.7 GB + GeoParquet 18.8 GB = **58.6 GB** (buildings 31.8,
+  minor roads 15.9, water 8.0). All 54 roughly 65-70 GB a release. Peak memory 2.3 GB (Texas): no memory problem.
+- **Outline check failed, as feared:** 7 slivers between extracts (317 km², widest 2.2 km) and 6 holes nowhere wider than
+  5 km (78 km²). Unlike Great Britain's, they are mostly **water between states**: Long Island Sound (307 km², NY/CT),
+  the sea off the NH/MA line, Lake Superior off Duluth-Superior (MN/WI), and three tiny ones (under 0.1 km²) on the
+  Chattahoochee (AL/GA). Not checked: whether any feature lies wholly inside them (the dry build uploads nothing).
+- Nothing published; live `us.json` is still the six-state release of 13 Dec. `runs/osm.env` stays `PUBLISH=no`.
+- **For Rob:** how to treat the water slivers, and the retry fix before a publish.
+
