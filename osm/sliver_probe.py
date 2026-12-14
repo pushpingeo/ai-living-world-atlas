@@ -47,16 +47,26 @@ def selectors(spec):
     return sorted(out)
 
 
-def ask(query):
+def ask(query, rounds=3, pause=60):
+    """Every server in turn, for a few rounds with long pauses: the public servers are shared and often busy. A reply that
+    isn't JSON (a rate-limit or timeout page) is a failed try; what it said goes into the error."""
     last = None
-    for url in SERVERS:
-        for _ in range(2):
+    for _ in range(rounds):
+        for url in SERVERS:
             try:
                 req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": query}).encode(), headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=200) as r:
-                    return json.load(r), url
+                    body = r.read()
+                try:
+                    data = json.loads(body)
+                except ValueError:
+                    last = f"{url}: not JSON: {body[:150]!r}"; continue
+                if data.get("remark", "").startswith("runtime error"):
+                    last = f"{url}: {data['remark'][:150]}"; continue
+                return data, url
             except Exception as e:
-                last = e; time.sleep(10)
+                last = f"{url}: {e}"
+        time.sleep(pause)
     raise RuntimeError(f"no Overpass server answered: {last}")
 
 
@@ -112,7 +122,7 @@ def main(argv=None):
         except Exception as e: row["error"] = str(e)
         rows.append(row)
         print(json.dumps(row)[:400], flush=True)
-        time.sleep(5)
+        time.sleep(20)
     json.dump({"plan": a.plan, "slivers": rows}, open(a.out, "w"), indent=1)
     return 1 if any("error" in r for r in rows) else 0
 
