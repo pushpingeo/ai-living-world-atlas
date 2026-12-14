@@ -2237,4 +2237,14 @@ takes the uncached retry.
   makes one pass with no in-job waits; refused extracts go to `retry1`, then `retry2`, each dealt over three fresh
   runners. Tests `tests/test_osm_retry.py`; refusal path run locally (a refused URL lands in the refused list). **Not yet
   run in Actions**: the next osm run is its first real test.
+- **10:05, Rob's yes: accept the probed slivers, then publish the whole US.** `osm/spec.json` US market has
+  `accepted_slivers` (8 entries: where, `max_area_km2`, what each loses, when probed). `publish.py`'s `outline_check`
+  passes a sliver or narrow hole only if a recorded point lies within about 2 km of it and it is no bigger than recorded;
+  passed ones are listed under `accepted`, entries that matched nothing under `accepted_not_seen`. A new, moved or grown
+  gap still fails the run. Checked on all 54 outlines: 8 slivers and 7 holes accepted, ok; with any one entry removed, it
+  fails. Tests in `tests/test_osm_outline.py` (22 OSM tests pass).
+- **Cost, corrected:** the bucket's lifecycle rule keeps a release 200 days (not 30), so at quarterly builds about three
+  US releases are kept at once: roughly 200 GB, about $3 a month, not $1-2 (plus this week's six-state release, 18 GB,
+  until it ages out). Said to Rob before the publish.
+- **Publish set for Tue 15 Dec ~06:15** (one Geofabrik build a day), the retry rounds' first real run.
 
