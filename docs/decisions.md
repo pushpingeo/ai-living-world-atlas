@@ -2221,3 +2221,20 @@ takes the uncached retry.
 - Nothing published; live `us.json` is still the six-state release of 13 Dec. `runs/osm.env` stays `PUBLISH=no`.
 - **For Rob:** how to treat the water slivers, and the retry fix before a publish.
 
+## 14 Dec 2026, mid-morning: what the US slivers hold; retry rounds built (Rob's go 09:38: probe, then the retry fix)
+
+- **All 54 outlines, checked here** (the dry build's check saw only the 47 it had): **8 slivers**, the 7 above plus one
+  on land at the Kansas, Missouri and Oklahoma corner (0.047 km², 90 m wide).
+- **osm-probe** (new: `osm/sliver_probe.py`, `.github/workflows/osm-probe.yml`; asks Overpass, by the spec's kinds, what
+  lies wholly inside each sliver; no Geofabrik downloads). Run 1 got 3 of 8 answers (busy servers sent non-JSON pages);
+  run 2, with longer pauses, got all 8:
+  - KS/MO/OK corner: **4 minor roads wholly inside** (ways 115433429, 115433445, 115433470, 115433492), 6 crossing.
+  - Lake Superior, MN/WI (1.3 km²): **one building wholly inside, Wisconsin Point Lighthouse** (way 1104395937).
+  - Long Island Sound (307 and 0.6 km²), the sea off NH/MA/ME (8.3 km²), the three on the Chattahoochee (AL/GA):
+    **nothing inside**. Crossing features (a power line, a water body) are whole in a neighbour's file already.
+  - So, across the whole US, a full publish would leave 5 features in no file.
+- **Retry rounds (queue item 9), built:** `osm/build_shard.sh` and `osm/upload.sh` (moved out of osm.yml); a build job
+  makes one pass with no in-job waits; refused extracts go to `retry1`, then `retry2`, each dealt over three fresh
+  runners. Tests `tests/test_osm_retry.py`; refusal path run locally (a refused URL lands in the refused list). **Not yet
+  run in Actions**: the next osm run is its first real test.
+
