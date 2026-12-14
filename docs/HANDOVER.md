@@ -211,8 +211,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    Contract change. Fits Tobler's own move off Pages.
 8. **STAC and registries** (`docs/stac-and-registries-scope.md`): CORS probe on ~20 AWS buckets, then a STAC wave at
    collection level, the AWS registry core set, Source Cooperative, a static STAC catalogue of our hosted data.
-9. **OSM copy:** US is six states (Rob, 5 Dec); more states by adding roots in `osm/spec.json`. In osm.yml, swap the in-job 15/30-minute waits for a retry job on a fresh
-   runner (refusals are per runner).
+9. **OSM copy:** ~~swap the in-job waits for a retry job on a fresh runner~~ built 14 Dec (two retry rounds of three fresh
+   runners, `osm/build_shard.sh`); first real test is the next osm run.
 10. **Later, roughly in order:** spike-global rerun (picks up LandMark's repoint); US data.gov and Hub joins (real
    licences and descriptions); pollution follow-ups (EU industrial emissions register, BRO soil decisions); other US
    states' wellhead layers; Africa (judge the authority rule, domain discovery for Nigeria and Tanzania); `data_date`

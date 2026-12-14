@@ -141,6 +141,7 @@ jobs:
         shard: ${{ fromJson(needs.plan.outputs.shards) }}
     env:
       PUBLISH: ${{ needs.plan.outputs.publish }}
+      PARQUET_FLAG: ${{ needs.plan.outputs.parquet == 'yes' && '--parquet' || '' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -153,59 +154,19 @@ jobs:
           df -h . | tail -1; free -g | head -2
       - uses: actions/download-artifact@v4
         with: { name: plan, path: plan }
-      - name: Build this shard's extracts
+      - name: Build this shard's extracts (osm/build_shard.sh; what Geofabrik refuses goes to the retry jobs)
         working-directory: osm
         run: |
-          FILTER=$(python3 build.py --print-filter)
           python3 -c "import json;[print(r['id']+'|'+r['pbf']) for r in json.load(open('../plan/regions.json'))['regions'] if r['shard']==${{ matrix.shard }}]" > ../my-regions.txt
-          one() {  # id url: download, filter, build; returns 2 when the download failed
-            local id=$1 url=$2 code
-            # Geofabrik: retry with pauses (it slows or refuses heavy users), and say what it answered if it fails.
-            # --speed-limit/--speed-time: a download that stalls (under 10 kB/s for 2 minutes) is a failed try, not a hang
-            # (12 Dec 2026: nothing else bounded a stalled transfer but the job's 300 minutes)
-            # curl's exit code counts too: a transfer cut off after a 200 header still says 200 (and left a partial file)
-            code=$(curl -sL -A "$UA" --retry 4 --retry-delay 30 --retry-all-errors --connect-timeout 60 --speed-limit 10000 --speed-time 120 \
-              -o in.osm.pbf -w '%{http_code}' "$url") \
-              || { echo "$id: download failed (curl exit $?, HTTP $code)"; rm -f in.osm.pbf; return 2; }
-            if [ "$code" != "200" ]; then echo "$id: download failed (HTTP $code)"; rm -f in.osm.pbf; return 2; fi
-            osmium tags-filter --overwrite -o filtered.osm.pbf in.osm.pbf $FILTER \
-              || { echo "::warning::$id: osmium tags-filter failed"; rm -f in.osm.pbf filtered.osm.pbf; return 1; }
-            python3 build.py --pbf filtered.osm.pbf --region "$id" --out "../out/$id" --source-bytes $(stat -c %s in.osm.pbf) \
-              ${{ needs.plan.outputs.parquet == 'yes' && '--parquet' || '' }} || { echo "::warning::$id: build failed"; rm -f "../out/$id/stats.json"; }
-            rm -f in.osm.pbf filtered.osm.pbf
-          }
-          : > ../retry.txt
-          while IFS='|' read -r id url; do
-            echo "::group::$id"; one "$id" "$url" || { [ $? = 2 ] && echo "$id|$url" >> ../retry.txt; }; echo "::endgroup::"
-          done < ../my-regions.txt
-          # Downloads Geofabrik refused: two more goes each, after longer pauses (backoff). 25 Nov it refused 4 of NL's 12
-          # for a while; 26 Nov a 3-minute pause wasn't enough for 2 of NL's 12. A little jitter so the shards, which all
-          # finish their first pass at about the same time, don't come back to Geofabrik in the same second.
-          for wait in ${RETRY_WAITS:-900 1800}; do
-            [ -s ../retry.txt ] || break
-            sleep $(( wait + RANDOM % 60 ))
-            mv ../retry.txt ../retry-prev.txt; : > ../retry.txt
-            while IFS='|' read -r id url; do
-              echo "::group::$id (after ${wait}s)"; one "$id" "$url" || { [ $? = 2 ] && echo "$id|$url" >> ../retry.txt; }; echo "::endgroup::"
-            done < ../retry-prev.txt
-          done
-          while IFS='|' read -r id url; do
-            echo "::warning::$id: download failed three times; left out of this release"
-          done < ../retry.txt
+          ./build_shard.sh ../my-regions.txt ../refused-${{ matrix.shard }}.txt
       - name: Upload to R2 (S3 API, multipart for big files)
         if: env.PUBLISH == 'yes'
-        run: |
-          S3ENV=$(osm/r2-s3-env.sh) || exit 1; eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
-          failed=0
-          # One extract per stats.json (ids can hold a slash, e.g. us/texas).
-          for st in $(find out -name stats.json); do d=$(dirname "$st"); id=${d#out/}
-            # An extract whose files didn't all go up is left out of the manifest (its stats.json is removed).
-            if ! aws s3 cp "$d" "s3://$BUCKET/osm/${{ needs.plan.outputs.release }}/$id/" --recursive --exclude "*" --include "*.fgb" --include "*.parquet" \
-                 --endpoint-url "$R2_ENDPOINT" --content-type application/octet-stream --cache-control "public, max-age=31536000, immutable" --only-show-errors; then
-              echo "::warning::$id: upload failed; left out of this release"; rm -f "$st"; failed=1
-            fi
-          done
-          [ "$failed" = 0 ] || echo "::warning::some extracts weren't uploaded"
+        run: osm/upload.sh ${{ needs.plan.outputs.release }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refused-${{ matrix.shard }}
+          path: refused-${{ matrix.shard }}.txt
+          retention-days: 3
       - uses: actions/upload-artifact@v4
         with:
           name: stats-${{ matrix.shard }}
@@ -213,8 +174,116 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  publish:
+  retry1:
+    # Round 1 for what Geofabrik refused (14 Dec 2026): refusals are per runner, so the refused extracts are dealt over
+    # three fresh runners. A slot with nothing to do stops in a few seconds.
     needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0, 1, 2]
+    env:
+      PUBLISH: ${{ needs.plan.outputs.publish }}
+      PARQUET_FLAG: ${{ needs.plan.outputs.parquet == 'yes' && '--parquet' || '' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "refused-[0-9]*", path: refused-in, merge-multiple: true }
+      - id: mine
+        run: |
+          cat refused-in/*.txt 2>/dev/null | grep . | sort -u | awk -v s=${{ matrix.slot }} 'NR%3==s' > /tmp/mine.txt || true
+          echo "n=$(grep -c . /tmp/mine.txt || true)" >> $GITHUB_OUTPUT; cat /tmp/mine.txt
+      - if: steps.mine.outputs.n != '0'
+        uses: actions/checkout@v4
+      - if: steps.mine.outputs.n != '0'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.mine.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install -q osmium shapely pyogrio pyarrow
+      - name: Build the refused extracts dealt to this runner
+        if: steps.mine.outputs.n != '0'
+        working-directory: osm
+        run: ./build_shard.sh /tmp/mine.txt ../refused-r1-${{ matrix.slot }}.txt
+      - name: Upload to R2
+        if: steps.mine.outputs.n != '0' && env.PUBLISH == 'yes'
+        run: osm/upload.sh ${{ needs.plan.outputs.release }}
+      - run: touch refused-r1-${{ matrix.slot }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refused-r1-${{ matrix.slot }}
+          path: refused-r1-${{ matrix.slot }}.txt
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: steps.mine.outputs.n != '0'
+        with:
+          name: stats-r1-${{ matrix.slot }}
+          path: out/**/stats.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  retry2:
+    # Round 2 for what Geofabrik refused (14 Dec 2026): refusals are per runner, so the refused extracts are dealt over
+    # three fresh runners. A slot with nothing to do stops in a few seconds.
+    needs: [plan, build, retry1]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [0, 1, 2]
+    env:
+      PUBLISH: ${{ needs.plan.outputs.publish }}
+      PARQUET_FLAG: ${{ needs.plan.outputs.parquet == 'yes' && '--parquet' || '' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "refused-r1-*", path: refused-in, merge-multiple: true }
+      - id: mine
+        run: |
+          cat refused-in/*.txt 2>/dev/null | grep . | sort -u | awk -v s=${{ matrix.slot }} 'NR%3==s' > /tmp/mine.txt || true
+          echo "n=$(grep -c . /tmp/mine.txt || true)" >> $GITHUB_OUTPUT; cat /tmp/mine.txt
+      - if: steps.mine.outputs.n != '0'
+        uses: actions/checkout@v4
+      - if: steps.mine.outputs.n != '0'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.mine.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install -q osmium shapely pyogrio pyarrow
+      - name: Build the refused extracts dealt to this runner
+        if: steps.mine.outputs.n != '0'
+        working-directory: osm
+        run: ./build_shard.sh /tmp/mine.txt ../refused-r2-${{ matrix.slot }}.txt
+      - name: Upload to R2
+        if: steps.mine.outputs.n != '0' && env.PUBLISH == 'yes'
+        run: osm/upload.sh ${{ needs.plan.outputs.release }}
+      - run: touch refused-r2-${{ matrix.slot }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refused-r2-${{ matrix.slot }}
+          path: refused-r2-${{ matrix.slot }}.txt
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: steps.mine.outputs.n != '0'
+        with:
+          name: stats-r2-${{ matrix.slot }}
+          path: out/**/stats.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [plan, build, retry1, retry2]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.go == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -235,6 +304,7 @@ jobs:
         with: { path: art }
       - name: Manifest and report
         run: |
+          cat art/refused-r2-*/*.txt 2>/dev/null | grep . | while IFS='|' read -r id url; do echo "::warning::$id: refused on three runners; left out of this release"; done || true
           # The live manifest, so an extract this run couldn't build keeps its last release (up to 100 days old).
           curl -sfL --retry 3 -o /tmp/live.json "${PUBLIC_BASE}$M.json" || { echo "no live manifest for $M yet"; rm -f /tmp/live.json; }
           python3 osm/publish.py --regions art/plan/regions.json --stats-dir art --release "$R" --previous /tmp/live.json \

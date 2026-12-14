@@ -77,10 +77,10 @@ back on `results/*` branches.
 - **A refused extract takes about 50 minutes to give up on** (the 15- and 30-minute back-off), so a build job running
   an hour is normal when Geofabrik refuses its runner. Downloads stalled under 10 kB/s for 2 minutes now count as a
   failed try (12 Dec). `report_step_failed` in a report means record.py or saving the kept plan failed: the run is red.
-- **Geofabrik refuses some runner addresses.** A refused plan job plans from the kept plan on results/osm; a refused whole
-  job: rerun it (`POST .../actions/runs/<id>/rerun-failed-jobs`, or `POST .../actions/jobs/<job id>/rerun` for a job that
-  "succeeded" with extracts left out), don't wait. Refusal is all-or-nothing per runner: the in-job 15/30-minute waits
-  have never rescued an extract. Don't run builds back to back.
+- **Geofabrik refuses some runner addresses.** A refused plan job plans from the kept plan on results/osm. Refusal is
+  all-or-nothing per runner, so since 14 Dec a build job makes one pass (`osm/build_shard.sh`, no in-job waits) and what
+  was refused goes to two retry rounds (`retry1`, `retry2` in osm.yml), each dealt over three fresh runners. Only what
+  all three runners refused is left out (a warning per extract in the publish job). Don't run builds back to back.
 - **GitHub starts scheduled runs late** (2.5 hours on 1 Dec, 9 on 28 Nov) and **once stopped serving the repo** (28 Nov
   18:37: jobs failed at checkout, no overnight runs). A slot that finds today's sweep done cancels itself (5 Dec), and
   pages, backup and deploy-mcp ignore cancelled runs.
