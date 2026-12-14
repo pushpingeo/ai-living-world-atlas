@@ -1,144 +1,727 @@
 {
  "market": "us",
- "release": "2026-12-13",
- "built_at": "2026-12-13T17:45:34Z",
- "extracts": 7,
- "built": 6,
- "carried": [],
- "missing": [
-  "us/colorado"
+ "release": "2026-12-14",
+ "built_at": "2026-12-14T09:21:32Z",
+ "extracts": 54,
+ "built": 45,
+ "carried": [
+  "us/maine",
+  "us/washington"
  ],
- "source_bytes": 3023227064,
- "filtered_bytes": 2366139018,
- "fgb_bytes": 12280152784,
- "parquet_bytes": 5611200643,
- "features": 35129322,
- "manifest_bytes": 56981,
+ "missing": [
+  "us/arizona",
+  "us/delaware",
+  "us/illinois",
+  "us/missouri",
+  "us/new-mexico",
+  "us/oregon",
+  "us/tennessee"
+ ],
+ "source_bytes": 10254796053,
+ "filtered_bytes": 7718002749,
+ "fgb_bytes": 39746756584,
+ "parquet_bytes": 18815668657,
+ "features": 111778813,
+ "manifest_bytes": 166558,
  "outline_check": {
-  "ok": true,
+  "ok": false,
   "narrower_than_km": 5,
-  "holes": 0,
+  "holes": 9,
   "slivers": {
-   "count": 0,
-   "area_km2": 0,
-   "widest_m": 0,
-   "largest": []
+   "count": 7,
+   "area_km2": 317.04,
+   "widest_m": 2249,
+   "largest": [
+    {
+     "width_m": 2249,
+     "area_km2": 306.761,
+     "at": [
+      -73.035,
+      41.0922
+     ]
+    },
+    {
+     "width_m": 608,
+     "area_km2": 8.277,
+     "at": [
+      -70.4967,
+      42.8914
+     ]
+    },
+    {
+     "width_m": 202,
+     "area_km2": 1.324,
+     "at": [
+      -91.9705,
+      46.7268
+     ]
+    },
+    {
+     "width_m": 255,
+     "area_km2": 0.609,
+     "at": [
+      -73.6382,
+      40.9723
+     ]
+    },
+    {
+     "width_m": 77,
+     "area_km2": 0.06,
+     "at": [
+      -85.0612,
+      31.6162
+     ]
+    },
+    {
+     "width_m": 22,
+     "area_km2": 0.004,
+     "at": [
+      -85.099,
+      32.6463
+     ]
+    },
+    {
+     "width_m": 26,
+     "area_km2": 0.004,
+     "at": [
+      -84.9634,
+      32.2151
+     ]
+    }
+   ]
   },
   "narrow_holes": {
-   "count": 0,
-   "area_km2": 0,
-   "widest_m": 0,
-   "largest": []
+   "count": 6,
+   "area_km2": 77.7,
+   "widest_m": 2462,
+   "largest": [
+    {
+     "width_m": 2462,
+     "area_km2": 40.996,
+     "at": [
+      -70.4561,
+      42.891
+     ]
+    },
+    {
+     "width_m": 1778,
+     "area_km2": 16.257,
+     "at": [
+      -91.9718,
+      46.7269
+     ]
+    },
+    {
+     "width_m": 1531,
+     "area_km2": 8.376,
+     "at": [
+      -73.6351,
+      40.9715
+     ]
+    },
+    {
+     "width_m": 1216,
+     "area_km2": 4.883,
+     "at": [
+      -85.0617,
+      31.6172
+     ]
+    },
+    {
+     "width_m": 1064,
+     "area_km2": 3.604,
+     "at": [
+      -85.0992,
+      32.6459
+     ]
+    },
+    {
+     "width_m": 1061,
+     "area_km2": 3.58,
+     "at": [
+      -84.9633,
+      32.2148
+     ]
+    }
+   ]
   }
  },
  "by_group": {
   "buildings": {
-   "features": 23465731,
-   "fgb_bytes": 7940697768,
-   "parquet_bytes": 3297496712
+   "features": 68637635,
+   "fgb_bytes": 22530304080,
+   "parquet_bytes": 9256389067
   },
   "community": {
-   "features": 60144,
-   "fgb_bytes": 24792288,
-   "parquet_bytes": 12022096
+   "features": 205235,
+   "fgb_bytes": 81185808,
+   "parquet_bytes": 39853663
   },
   "landuse": {
-   "features": 333973,
-   "fgb_bytes": 150503352,
-   "parquet_bytes": 75456285
+   "features": 1050342,
+   "fgb_bytes": 596428288,
+   "parquet_bytes": 352170042
   },
   "minor-roads": {
-   "features": 8308250,
-   "fgb_bytes": 2759224728,
-   "parquet_bytes": 1378629406
+   "features": 31497924,
+   "fgb_bytes": 10596363928,
+   "parquet_bytes": 5346881444
   },
   "transport": {
-   "features": 841106,
-   "fgb_bytes": 271249976,
-   "parquet_bytes": 119185542
+   "features": 2527817,
+   "fgb_bytes": 904771496,
+   "parquet_bytes": 435669816
   },
   "utilities": {
-   "features": 202033,
-   "fgb_bytes": 80574600,
-   "parquet_bytes": 39360420
+   "features": 594362,
+   "fgb_bytes": 251474576,
+   "parquet_bytes": 134173870
   },
   "water": {
-   "features": 1918085,
-   "fgb_bytes": 1053110072,
-   "parquet_bytes": 689050182
+   "features": 7265498,
+   "fgb_bytes": 4786228408,
+   "parquet_bytes": 3250530755
   }
  },
  "regions": [
   {
-   "region": "us/maine",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 91430953,
-   "filtered_bytes": 59439301,
-   "read_s": 31.9,
-   "total_s": 35.0,
-   "max_rss_mb": 777,
+   "region": "us/alabama",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 153410455,
+   "filtered_bytes": 119461451,
+   "read_s": 141.0,
+   "total_s": 150.0,
+   "max_rss_mb": 1014,
+   "skipped": {
+    "bad_geometry": 15
+   }
+  },
+  {
+   "region": "us/colorado",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 390804552,
+   "filtered_bytes": 233005450,
+   "read_s": 303.9,
+   "total_s": 323.2,
+   "max_rss_mb": 1341,
+   "skipped": {
+    "bad_geometry": 11
+   }
+  },
+  {
+   "region": "us/hawaii",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 27859291,
+   "filtered_bytes": 18083272,
+   "read_s": 27.0,
+   "total_s": 28.6,
+   "max_rss_mb": 547,
    "skipped": {
     "bad_geometry": 1
    }
   },
   {
-   "region": "us/texas",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 731004654,
-   "filtered_bytes": 614888937,
-   "read_s": 562.9,
-   "total_s": 612.1,
-   "max_rss_mb": 2316,
+   "region": "us/kentucky",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 156439271,
+   "filtered_bytes": 129596330,
+   "read_s": 150.0,
+   "total_s": 159.0,
+   "max_rss_mb": 923,
    "skipped": {
-    "bad_geometry": 46
+    "bad_geometry": 4
    }
   },
   {
-   "region": "norcal",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 658958081,
-   "filtered_bytes": 524121459,
-   "read_s": 287.1,
-   "total_s": 313.8,
-   "max_rss_mb": 1831,
+   "region": "us/minnesota",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 293677394,
+   "filtered_bytes": 220555145,
+   "read_s": 253.6,
+   "total_s": 268.6,
+   "max_rss_mb": 1431,
    "skipped": {
-    "bad_geometry": 12
+    "bad_geometry": 1
    }
   },
   {
-   "region": "socal",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 674509130,
-   "filtered_bytes": 559213978,
-   "read_s": 820.8,
-   "total_s": 864.0,
-   "max_rss_mb": 2235,
+   "region": "us/new-hampshire",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 73237198,
+   "filtered_bytes": 49698330,
+   "read_s": 55.7,
+   "total_s": 59.1,
+   "max_rss_mb": 672,
    "skipped": {
-    "bad_geometry": 20
+    "bad_geometry": 0
    }
   },
   {
-   "region": "us/new-york",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 500159449,
-   "filtered_bytes": 332505342,
-   "read_s": 323.3,
-   "total_s": 347.8,
-   "max_rss_mb": 1490,
+   "region": "us/ohio",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 329827253,
+   "filtered_bytes": 234410697,
+   "read_s": 367.9,
+   "total_s": 390.2,
+   "max_rss_mb": 1267,
+   "skipped": {
+    "bad_geometry": 29
+   }
+  },
+  {
+   "region": "us/south-carolina",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 167522287,
+   "filtered_bytes": 130380091,
+   "read_s": 162.9,
+   "total_s": 172.4,
+   "max_rss_mb": 1035,
+   "skipped": {
+    "bad_geometry": 4
+   }
+  },
+  {
+   "region": "us/vermont",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 46403438,
+   "filtered_bytes": 28818056,
+   "read_s": 30.3,
+   "total_s": 32.1,
+   "max_rss_mb": 587,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "us/alaska",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 144475490,
+   "filtered_bytes": 107914749,
+   "read_s": 70.8,
+   "total_s": 77.4,
+   "max_rss_mb": 1093,
+   "skipped": {
+    "bad_geometry": 1
+   }
+  },
+  {
+   "region": "us/connecticut",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 217926516,
+   "filtered_bytes": 159410818,
+   "read_s": 158.5,
+   "total_s": 169.9,
+   "max_rss_mb": 896,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "us/idaho",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 131211638,
+   "filtered_bytes": 100625322,
+   "read_s": 74.4,
+   "total_s": 79.9,
+   "max_rss_mb": 931,
+   "skipped": {
+    "bad_geometry": 6
+   }
+  },
+  {
+   "region": "us/louisiana",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 148067230,
+   "filtered_bytes": 122164638,
+   "read_s": 102.4,
+   "total_s": 109.7,
+   "max_rss_mb": 1207,
+   "skipped": {
+    "bad_geometry": 21
+   }
+  },
+  {
+   "region": "us/mississippi",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 95470116,
+   "filtered_bytes": 84173039,
+   "read_s": 67.6,
+   "total_s": 72.6,
+   "max_rss_mb": 785,
+   "skipped": {
+    "bad_geometry": 1
+   }
+  },
+  {
+   "region": "us/new-jersey",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 167030401,
+   "filtered_bytes": 110254487,
+   "read_s": 143.5,
+   "total_s": 153.4,
+   "max_rss_mb": 848,
+   "skipped": {
+    "bad_geometry": 7
+   }
+  },
+  {
+   "region": "us/oklahoma",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 171576488,
+   "filtered_bytes": 149561417,
+   "read_s": 114.2,
+   "total_s": 122.7,
+   "max_rss_mb": 1079,
    "skipped": {
     "bad_geometry": 13
    }
   },
   {
-   "region": "us/washington",
-   "data_as_of": "2026-12-12T21:21:21Z",
-   "source_bytes": 367164797,
-   "filtered_bytes": 275970001,
-   "read_s": 357.3,
-   "total_s": 381.4,
-   "max_rss_mb": 1316,
+   "region": "us/south-dakota",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 51246197,
+   "filtered_bytes": 39202832,
+   "read_s": 36.9,
+   "total_s": 39.4,
+   "max_rss_mb": 689,
+   "skipped": {
+    "bad_geometry": 1
+   }
+  },
+  {
+   "region": "us/virginia",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 430622138,
+   "filtered_bytes": 350956690,
+   "read_s": 330.2,
+   "total_s": 353.9,
+   "max_rss_mb": 1653,
+   "skipped": {
+    "bad_geometry": 2
+   }
+  },
+  {
+   "region": "us/arkansas",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 101343970,
+   "filtered_bytes": 79668565,
+   "read_s": 51.2,
+   "total_s": 55.7,
+   "max_rss_mb": 742,
+   "skipped": {
+    "bad_geometry": 7
+   }
+  },
+  {
+   "region": "us/district-of-columbia",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 21138493,
+   "filtered_bytes": 14455233,
+   "read_s": 12.4,
+   "total_s": 13.3,
+   "max_rss_mb": 518,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "us/indiana",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 204448830,
+   "filtered_bytes": 151145989,
+   "read_s": 135.6,
+   "total_s": 147.2,
+   "max_rss_mb": 991,
+   "skipped": {
+    "bad_geometry": 10
+   }
+  },
+  {
+   "region": "us/maryland",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 218102192,
+   "filtered_bytes": 170742600,
+   "read_s": 142.3,
+   "total_s": 153.3,
+   "max_rss_mb": 1013,
+   "skipped": {
+    "bad_geometry": 26
+   }
+  },
+  {
+   "region": "us/montana",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 102068675,
+   "filtered_bytes": 80206956,
+   "read_s": 41.3,
+   "total_s": 45.4,
+   "max_rss_mb": 822,
    "skipped": {
     "bad_geometry": 4
+   }
+  },
+  {
+   "region": "us/new-york",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 500276614,
+   "filtered_bytes": 332548442,
+   "read_s": 325.6,
+   "total_s": 350.9,
+   "max_rss_mb": 1469,
+   "skipped": {
+    "bad_geometry": 13
+   }
+  },
+  {
+   "region": "us/pennsylvania",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 352111656,
+   "filtered_bytes": 258498779,
+   "read_s": 204.7,
+   "total_s": 222.2,
+   "max_rss_mb": 1338,
+   "skipped": {
+    "bad_geometry": 13
+   }
+  },
+  {
+   "region": "us/texas",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 731123262,
+   "filtered_bytes": 614916901,
+   "read_s": 536.7,
+   "total_s": 582.8,
+   "max_rss_mb": 2322,
+   "skipped": {
+    "bad_geometry": 46
+   }
+  },
+  {
+   "region": "us/west-virginia",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 99683101,
+   "filtered_bytes": 53587891,
+   "read_s": 39.6,
+   "total_s": 43.1,
+   "max_rss_mb": 701,
+   "skipped": {
+    "bad_geometry": 10
+   }
+  },
+  {
+   "region": "norcal",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 659010656,
+   "filtered_bytes": 524151499,
+   "read_s": 410.4,
+   "total_s": 439.5,
+   "max_rss_mb": 1803,
+   "skipped": {
+    "bad_geometry": 12
+   }
+  },
+  {
+   "region": "us/florida",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 663777834,
+   "filtered_bytes": 423453105,
+   "read_s": 512.2,
+   "total_s": 549.1,
+   "max_rss_mb": 2026,
+   "skipped": {
+    "bad_geometry": 33
+   }
+  },
+  {
+   "region": "us/iowa",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 134915050,
+   "filtered_bytes": 104981299,
+   "read_s": 80.0,
+   "total_s": 85.7,
+   "max_rss_mb": 1121,
+   "skipped": {
+    "bad_geometry": 1
+   }
+  },
+  {
+   "region": "us/massachusetts",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 312761573,
+   "filtered_bytes": 221232920,
+   "read_s": 226.0,
+   "total_s": 241.1,
+   "max_rss_mb": 1130,
+   "skipped": {
+    "bad_geometry": 4
+   }
+  },
+  {
+   "region": "us/nebraska",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 102045004,
+   "filtered_bytes": 70884404,
+   "read_s": 63.0,
+   "total_s": 67.2,
+   "max_rss_mb": 709,
+   "skipped": {
+    "bad_geometry": 6
+   }
+  },
+  {
+   "region": "us/north-carolina",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 432317623,
+   "filtered_bytes": 349473634,
+   "read_s": 323.9,
+   "total_s": 347.2,
+   "max_rss_mb": 1493,
+   "skipped": {
+    "bad_geometry": 26
+   }
+  },
+  {
+   "region": "us/puerto-rico",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 74582485,
+   "filtered_bytes": 66654077,
+   "read_s": 109.7,
+   "total_s": 116.6,
+   "max_rss_mb": 745,
+   "skipped": {
+    "bad_geometry": 6
+   }
+  },
+  {
+   "region": "us/us-virgin-islands",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 3127468,
+   "filtered_bytes": 2506738,
+   "read_s": 3.7,
+   "total_s": 4.0,
+   "max_rss_mb": 306,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "us/wisconsin",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 296881238,
+   "filtered_bytes": 229692449,
+   "read_s": 212.7,
+   "total_s": 227.2,
+   "max_rss_mb": 1458,
+   "skipped": {
+    "bad_geometry": 2
+   }
+  },
+  {
+   "region": "socal",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 674559319,
+   "filtered_bytes": 559224719,
+   "read_s": 841.3,
+   "total_s": 887.0,
+   "max_rss_mb": 2234,
+   "skipped": {
+    "bad_geometry": 20
+   }
+  },
+  {
+   "region": "us/georgia",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 359655199,
+   "filtered_bytes": 306580603,
+   "read_s": 437.4,
+   "total_s": 463.3,
+   "max_rss_mb": 1528,
+   "skipped": {
+    "bad_geometry": 24
+   }
+  },
+  {
+   "region": "us/kansas",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 118711877,
+   "filtered_bytes": 83160025,
+   "read_s": 111.4,
+   "total_s": 117.9,
+   "max_rss_mb": 752,
+   "skipped": {
+    "bad_geometry": 6
+   }
+  },
+  {
+   "region": "us/michigan",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 319887041,
+   "filtered_bytes": 230836388,
+   "read_s": 372.8,
+   "total_s": 393.6,
+   "max_rss_mb": 1349,
+   "skipped": {
+    "bad_geometry": 43
+   }
+  },
+  {
+   "region": "us/nevada",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 124589384,
+   "filtered_bytes": 93262642,
+   "read_s": 140.2,
+   "total_s": 146.9,
+   "max_rss_mb": 856,
+   "skipped": {
+    "bad_geometry": 3
+   }
+  },
+  {
+   "region": "us/north-dakota",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 128631868,
+   "filtered_bytes": 105721227,
+   "read_s": 76.7,
+   "total_s": 81.7,
+   "max_rss_mb": 1035,
+   "skipped": {
+    "bad_geometry": 0
+   }
+  },
+  {
+   "region": "us/rhode-island",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 52631643,
+   "filtered_bytes": 32077350,
+   "read_s": 37.6,
+   "total_s": 39.8,
+   "max_rss_mb": 601,
+   "skipped": {
+    "bad_geometry": 7
+   }
+  },
+  {
+   "region": "us/utah",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 173043613,
+   "filtered_bytes": 110694750,
+   "read_s": 155.9,
+   "total_s": 164.5,
+   "max_rss_mb": 963,
+   "skipped": {
+    "bad_geometry": 19
+   }
+  },
+  {
+   "region": "us/wyoming",
+   "data_as_of": "2026-12-13T21:20:59Z",
+   "source_bytes": 96563032,
+   "filtered_bytes": 59370750,
+   "read_s": 57.5,
+   "total_s": 61.2,
+   "max_rss_mb": 865,
+   "skipped": {
+    "bad_geometry": 0
    }
   }
  ]
