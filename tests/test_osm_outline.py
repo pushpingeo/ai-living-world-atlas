@@ -72,3 +72,32 @@ def test_great_britain_is_whole_in_the_real_spec_and_a_plan_kept_before_that_is_
         assert False, "a county plan must not be reused once Great Britain is whole"
     except ValueError as e:
         assert "have changed" in str(e)
+
+
+# 14 Dec 2026: gaps that were probed and recorded (a market's accepted_slivers) pass; a new, moved or grown one fails.
+def _gap():
+    joined, outline = outline_of(counties(0.0005))
+    c = publish.outline_check(joined, outline)
+    return joined, outline, c["slivers"]["largest"][0]["at"]
+
+
+def test_an_accepted_sliver_passes_and_is_still_listed():
+    joined, outline, at = _gap()
+    c = publish.outline_check(joined, outline, accepted=[{"at": at, "max_area_km2": 200, "loses": "nothing"}])
+    assert c["ok"] and c["slivers"]["count"] == 0 and c["narrow_holes"]["count"] == 0
+    assert {a["kind"] for a in c["accepted"]} == {"sliver", "narrow_hole"} and c["accepted_not_seen"] == []
+
+
+def test_a_gap_elsewhere_or_bigger_than_recorded_still_fails():
+    joined, outline, at = _gap()
+    far = publish.outline_check(joined, outline, accepted=[{"at": [at[0] + 0.5, at[1]], "max_area_km2": 50, "loses": "x"}])
+    small = publish.outline_check(joined, outline, accepted=[{"at": at, "max_area_km2": 0.0001, "loses": "x"}])
+    assert not far["ok"] and far["accepted_not_seen"] == [[at[0] + 0.5, at[1]]]
+    assert not small["ok"]
+
+
+def test_the_us_market_records_what_each_accepted_sliver_loses():
+    us = json.loads((Path(__file__).resolve().parents[1] / "osm/spec.json").read_text())["markets"]["us"]
+    assert len(us["accepted_slivers"]) == 8
+    for a in us["accepted_slivers"]:
+        assert len(a["at"]) == 2 and a["max_area_km2"] > 0 and a["loses"] and a["probed"]

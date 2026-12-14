@@ -318,7 +318,7 @@ jobs:
           big = sorted(r["regions"], key=lambda x: -(x.get("max_rss_mb") or 0))[:5]
           print("- most memory: " + ", ".join(f"{x['region']} {x.get('max_rss_mb')} MB ({x['source_bytes']/1e6:.0f} MB extract, {x['total_s']:.0f} s)" for x in big))
           c = r.get("outline_check")
-          if c: print(f"- outline: {c['holes']} hole(s); slivers between extracts: {c['slivers']['count']} ({c['slivers']['area_km2']} km2); holes nowhere wider than {c['narrower_than_km']} km: {c['narrow_holes']['count']}" + ("" if c["ok"] else " **(the run fails on these at its end)**"))
+          if c: print(f"- outline: {c['holes']} hole(s); slivers between extracts: {c['slivers']['count']} ({c['slivers']['area_km2']} km2); holes nowhere wider than {c['narrower_than_km']} km: {c['narrow_holes']['count']}" + (f"; accepted (probed and recorded in osm/spec.json): {len(c['accepted'])}" if c.get("accepted") else "") + ("" if c["ok"] else " **(the run fails on these at its end)**"))
           PY
       - name: Publish the manifest last (so readers never see half a release)
         id: man

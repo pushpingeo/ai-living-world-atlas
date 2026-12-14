@@ -308,7 +308,82 @@
         "us-south",
         "us-west"
       ],
-      "why": "Rob, 13 Dec 2026: the whole country (\"fill the gap\"), after the six-state release of 13 Dec (Texas, California, New York, Washington, Colorado, Maine; Rob, 5 Dec). Geofabrik lists both regional bundles and the states under the US; the bundles are skipped so each state is built once, and California's sub-regions are built as separate extracts. Dry build first: watch outline_check for slivers where state outlines don't meet (as Great Britain's counties didn't, 9 Dec)."
+      "why": "Rob, 13 Dec 2026: the whole country (\"fill the gap\"), after the six-state release of 13 Dec (Texas, California, New York, Washington, Colorado, Maine; Rob, 5 Dec). Geofabrik lists both regional bundles and the states under the US; the bundles are skipped so each state is built once, and California's sub-regions are built as separate extracts. Dry build first: watch outline_check for slivers where state outlines don't meet (as Great Britain's counties didn't, 9 Dec).",
+      "accepted_slivers_why": "Gaps between Geofabrik's state outlines that no extract covers (whole-US dry build, osm run 17, 14 Dec 2026). Each was probed with osm/sliver_probe.py; 'loses' is what OpenStreetMap had wholly inside it, so in no file. Rob's yes 14 Dec 10:03: accept these, so the outline check passes them and still fails any new gap. max_area_km2 is about 1.5 times the larger of the sliver and the hole it leaves in the shrunk outline. The outline leaves them out, so sites there go to Overpass.",
+      "accepted_slivers": [
+        {
+          "at": [
+            -73.035,
+            41.0922
+          ],
+          "max_area_km2": 460,
+          "loses": "nothing (Long Island Sound, NY/CT, 307 km2 of open water)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -73.6382,
+            40.9723
+          ],
+          "max_area_km2": 12.6,
+          "loses": "nothing (western Long Island Sound, NY/CT)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -70.4967,
+            42.8914
+          ],
+          "max_area_km2": 62,
+          "loses": "nothing (sea off the NH/MA/ME line)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -91.9705,
+            46.7268
+          ],
+          "max_area_km2": 25,
+          "loses": "one building: Wisconsin Point Lighthouse, way 1104395937 (Lake Superior, MN/WI)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -94.6205,
+            37.0007
+          ],
+          "max_area_km2": 6.5,
+          "loses": "4 minor roads, ways 115433429, 115433445, 115433470, 115433492 (the Kansas, Missouri and Oklahoma corner)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -85.0612,
+            31.6162
+          ],
+          "max_area_km2": 7.5,
+          "loses": "nothing (Chattahoochee, AL/GA)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -85.099,
+            32.6463
+          ],
+          "max_area_km2": 5.5,
+          "loses": "nothing (Chattahoochee, AL/GA)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        },
+        {
+          "at": [
+            -84.9634,
+            32.2151
+          ],
+          "max_area_km2": 5.5,
+          "loses": "nothing (Chattahoochee, AL/GA)",
+          "probed": "osm-probe run 2, 14 Dec 2026"
+        }
+      ]
     }
   }
 }

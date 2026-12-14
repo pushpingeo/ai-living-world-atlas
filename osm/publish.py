@@ -49,21 +49,54 @@ def narrow_holes(geom, max_km=NARROW_KM):
         local = shapely.transform(h, lambda xy: np.column_stack(t.transform(xy[:, 0], xy[:, 1])))
         if not local.buffer(-max_km * 500).is_empty: continue
         area, per = geod.geometry_area_perimeter(h)
-        out.append({"width_m": round(2 * abs(area) / per) if per else 0, "area_km2": round(abs(area) / 1e6, 3), "at": [round(c.x, 4), round(c.y, 4)]})
+        out.append({"width_m": round(2 * abs(area) / per) if per else 0, "area_km2": round(abs(area) / 1e6, 3), "at": [round(c.x, 4), round(c.y, 4)],
+                    "_shape": h})
     return sorted(out, key=lambda x: -x["area_km2"])
 
 
-def outline_check(joined, outline, max_km=NARROW_KM):
+ACCEPT_NEAR = 0.02  # degrees, about 2 km: how far an accepted sliver's recorded point may lie from the gap it names
+
+
+def accepted_by(row, accepted):
+    """The accepted sliver (osm/spec.json, the market's accepted_slivers) that covers this gap, or None. A gap is covered
+    when the recorded point lies within about 2 km of it and it is no bigger than the recorded max_area_km2, so a gap
+    that grows, moves or is new still fails the run."""
+    for a in accepted:
+        if row["_shape"].distance(shapely.Point(a["at"])) <= ACCEPT_NEAR and row["area_km2"] <= a["max_area_km2"]:
+            return a
+    return None
+
+
+def outline_check(joined, outline, max_km=NARROW_KM, accepted=()):
     """What the build must not let through unnoticed (9 Dec 2026). Geofabrik's English county outlines left 412 slivers
     between neighbours, median 32 m wide; each county's file held only what its outline cut, so a feature wholly inside
     a sliver was in no file, and after the 1 km shrink the UK outline had 210 strips along county borders, sending
     Tobler's searches there to Overpass for a month before anyone saw why.
     slivers: narrow holes in the joined extracts, before any shrinking: ground no extract covers (a real gap in the data).
-    narrow_holes: the same in the finished outline. ok is False if there is either; osm.yml then fails the run at its end."""
+    narrow_holes: the same in the finished outline. ok is False if there is either, unless every one is covered by the
+    market's accepted_slivers (14 Dec 2026: gaps probed with osm/sliver_probe.py and recorded with what they lose); those
+    are still listed, under accepted, and the outline still leaves them out. osm.yml fails the run at its end if not ok."""
     sl, nh = narrow_holes(joined, max_km), narrow_holes(outline, max_km)
+    acc, used = [], set()
+    def keep(rows, kind):
+        out = []
+        for r in rows:
+            a = accepted_by(r, accepted)
+            if a:
+                used.add(tuple(a["at"]))
+                acc.append({"kind": kind, "width_m": r["width_m"], "area_km2": r["area_km2"], "at": r["at"], "accepted_at": a["at"], "loses": a["loses"]})
+            else:
+                out.append(r)
+        return out
+    sl, nh = keep(sl, "sliver"), keep(nh, "narrow_hole")
+    clean = lambda rows: [{k: v for k, v in r.items() if k != "_shape"} for r in rows]
     brief = lambda rows: {"count": len(rows), "area_km2": round(sum(r["area_km2"] for r in rows), 2),
-                          "widest_m": max((r["width_m"] for r in rows), default=0), "largest": rows[:10]}
-    return {"ok": not sl and not nh, "narrower_than_km": max_km, "holes": len(holes(outline)), "slivers": brief(sl), "narrow_holes": brief(nh)}
+                          "widest_m": max((r["width_m"] for r in rows), default=0), "largest": clean(rows[:10])}
+    out = {"ok": not sl and not nh, "narrower_than_km": max_km, "holes": len(holes(outline)), "slivers": brief(sl), "narrow_holes": brief(nh)}
+    if accepted:
+        out["accepted"] = acc
+        out["accepted_not_seen"] = [a["at"] for a in accepted if tuple(a["at"]) not in used]
+    return out
 
 
 def rounded(geom, nd=5):
@@ -127,7 +160,8 @@ def main(argv=None):
         joined = shapely.union_all(shapes)
         u = joined.simplify(TOL, preserve_topology=True).buffer(-TOL).buffer(0)
         outline = rounded(u)
-        check = outline_check(joined, shape(outline))  # the outline as published, after rounding
+        # the outline as published, after rounding; gaps already probed and recorded for this market pass (14 Dec 2026)
+        check = outline_check(joined, shape(outline), accepted=load_spec()["markets"].get(plan["market"], {}).get("accepted_slivers", []))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dates = sorted(x["data_as_of"] for x in built if x["data_as_of"])
     manifest = {"about": "A copy of OpenStreetMap (ODbL 1.0, © OpenStreetMap contributors) for site checks, hosted by the AI Living World Atlas and rebuilt every three months from Geofabrik extracts by osm/ in github.com/pushpingeo/ai-living-world-atlas. Files are FlatGeobuf with a spatial index; GeoParquet copies sit beside them where built (files.<group>.parquet).",
