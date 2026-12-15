@@ -122,6 +122,33 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (15 Dec, night, **coming, not live yet: `lookup_layer`, `dataset_key` and `first_seen`**, robustness plan phase 1;
+  Rob's yes 15 Dec 21:33. Answers Tobler's 26 Nov ask to look a service address up, and the 28 Nov SAC move.) Additive;
+  nothing existing changes. This entry will say when it's deployed; until then the tool isn't there.
+  - **`lookup_layer`** `{url, layer?, title?}`. `url` is a service or layer address (ArcGIS with or without the layer
+    number, `/query` or `?f=json`; OGC with or without `typeName`/`layers`/`#name`). `layer` (ArcGIS number or OGC
+    name) overrides one in the URL; `title` is the layer title you stored, used only to find a layer that moved within
+    the same service. Returns `status`, one of:
+    - `current`: in the index. `matches[]`.
+    - `moved`: this layer left but its dataset lives on. `moved` (`to`: service URL and layer, `basis`, `since`) and
+      `matches[]` for where it is now.
+    - `gone`: the layer left and its dataset with it. `gone` (`since`, `reason`, `last_ok`) and the last `dataset_id`
+      and `dataset_key`.
+    - `service_only`: no layer given or found, the service is known. `matches[]` for its datasets (up to 50, `total`).
+    - `not_in_atlas`: never published by the atlas. It means "not indexed", not "doesn't exist".
+  - Each `matches[]` entry: `dataset_id`, `dataset_key`, `title`, `layer`, `layer_title`, `protocol`, `publisher`,
+    `licence`, `open_licence`, `curated`, `first_seen`, `health` (`ok` or `failing since <date>`), `last_checked`.
+  - **"Moved" is only said on evidence the atlas holds:** the same dataset now on another layer, a hand repoint, or the
+    nightly sweep finding exactly one layer with the same title in the same service when the recorded one went. No
+    live look at the service during a lookup, and no guessing a move to another host from a similar title: that shows
+    as `gone` until a recrawl or repoint links them.
+  - **`dataset_key`** on `find_datasets`, `get_dataset` and `lookup_layer` results. Equal to `id` at first; kept when
+    the dataset's best endpoint, grouping or score changes, where `id` today can change. Worth storing beside `id`,
+    with the service URL, layer and title. Phase 3 will derive `id` from it, with a **Retiring:** note here first.
+  - **`first_seen`** (`YYYY-MM-DD`) and `first_seen_basis` (`crawl` | `publish`) on the same results: the earliest
+    crawl of any of the dataset's endpoints. For datasets crawled before 15 Dec it means "on or before".
+  - Tobler can use these as soon as this entry says deployed; no Tobler release is needed.
+
 - (15 Dec, ~06:30, **keep the contract for the live release, and the missing UKCS blocks record**: Tobler's
   `docs/atlas-requests.md`, 14 Dec ~23:30, and its watch's issue #1. Done; Rob's yes 15 Dec 05:49.) The rule is at the
   top of this page. No tool, field or meaning changes; nothing is retired.

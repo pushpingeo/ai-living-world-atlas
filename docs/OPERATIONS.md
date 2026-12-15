@@ -124,7 +124,7 @@ started the sweep; a night from GitHub's backup slot is a note to check atlas-cr
 **Checks on the results** (`atlas/watch.py`, `tests/test_watch.py`; 29 Nov). Runs in the sweep after `osm/health.py
 --json`, before results/liveness is published. Writes "## Checks" at the top of REPORT.md and, if a rule fails,
 `ALERTS`; the workflow's last step fails on it (and on `RETIRE_HELD`), so GitHub emails Rob. pages and backup still run.
-Fail rules: a UTC day with no sweep line in history.csv; resolving under 97% or down 0.5 points since the last run that
+Fail rules: a UTC day with no sweep line in history.csv; resolving under 95% (97% until 15 Dec) or down 0.5 points since the last run that
 checked something; curated not answering or due to retire, when the count rises (a standing one is a note, so a known
 problem doesn't make every night red); OSM lifecycle rule under 200 days, a manifest over 100 days or its files over
 170; a monthly-refreshed file over 38 days old; the nightly re-tag batch erroring (`RETAG_FAILED`). Notes only:

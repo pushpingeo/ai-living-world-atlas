@@ -28,7 +28,8 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-RESOLVING_FLOOR = 0.97      # 24 Nov 99.4%, 28 Nov 97.9% (one shared-host bug); below 97% something is wrong
+RESOLVING_FLOOR = 0.95      # was 97% (24 Nov 99.4%, 28 Nov 97.9%); 11-15 Dec sat at 95.4-96.2% with EEA and other hosts
+                            # down, failing every night. Lowered 15 Dec (Rob); the half-point drop rule catches sudden faults
 RESOLVING_DROP = 0.005      # half a point in one night is a host or a bug, not normal churn (~0.1 a night)
 BIG_RETIRE_NIGHT = 1000     # under the 3,000 cap but worth a look (9-13 Dec projected at 1,000-2,100)
 FILES_MAX_AGE_DAYS = 38     # monthly refresh on the 3rd: a copy older than this means a refresh was missed

@@ -49,8 +49,10 @@ def test_late_run_same_day_is_fine():
 
 def test_resolving_floor_and_drop():
     fails, _ = watch.sweep_rules(hist({"date": "2026-11-29", "resolving_rate": 0.965}), date(2026, 11, 29))
-    assert any("under the 97% floor" in f for f in fails)
-    assert any("fell from 97.9% to 96.5%" in f for f in fails)
+    assert not any("floor" in f for f in fails)  # 96.5% is over the 95% floor (15 Dec)...
+    assert any("fell from 97.9% to 96.5%" in f for f in fails)  # ...but a 1.4-point drop in a night still fails
+    fails, _ = watch.sweep_rules(hist({"date": "2026-11-29", "resolving_rate": 0.945}), date(2026, 11, 29))
+    assert any("under the 95% floor" in f for f in fails)
     # a drop measured against the last run that checked something, not the push run with nothing due
     fails, _ = watch.sweep_rules(hist({"date": "2026-11-29", "resolving_rate": 0.9775}), date(2026, 11, 29))
     assert fails == []
