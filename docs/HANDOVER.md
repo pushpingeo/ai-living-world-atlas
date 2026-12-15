@@ -157,7 +157,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat | OSM: whole-US publish set for Tue 15 Dec ~06:15 (Rob's yes 14 Dec 10:03; `MARKET=us`, `PUBLISH=yes`, RUN=18): first run of the retry rounds; the 8 probed slivers are accepted in `osm/spec.json`. After it: check `us.json` (regions, outline, `accepted` in the report), range reads, reset the run file with `[skip ci]`, note the new regions in mcp-tools.md, tell the Tobler chat to add `"us"`. Then AU again (ACT, NSW, Victoria). One Geofabrik build a day |
+| Next chat | OSM: whole US live 15 Dec (54 regions, decisions.md 15 Dec); Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; one Geofabrik build a day; Rob to confirm). Fault: pages.yml's live check fails on Pages' 429s (15 Dec), which stops the OSM record chain before deploy-mcp |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
 | Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |

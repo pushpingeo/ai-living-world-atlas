@@ -228,6 +228,14 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
       surface water `41de546bf15fc7fa` gives `native: false` (GetFeatureInfo); Welsh peat `02cc6d750c3c890b` (hosted)
       gives `conversion: "not recorded"` until the next files run.
 
+- (15 Dec, 08:10, **US OSM copy: the whole country**, release `2026-12-15`, spec version 2; Rob's yes 14 Dec 10:03.
+  Only adds, per the rule above.) `osm/us.json` now has 54 regions: every state (California as `norcal` and `socal`), DC,
+  Puerto Rico and the US Virgin Islands; ids `us/<state>`, so the six earlier ids stay and `us/colorado` is back. Data as
+  of 14 Dec, 133 million features, 69.7 GB; nothing carried or missing. The outline leaves out 8 small gaps between
+  state outlines that no extract covers (open water, bar the Wisconsin Point Lighthouse and 4 minor roads at the
+  Kansas/Missouri/Oklahoma corner; listed in `osm/spec.json`), so sites there go to Overpass. Record `osm-copy-us`.
+  For Tobler: add `"us"` to `osmSnapshotMarkets` to start reading it.
+
 - (13 Dec, 18:05, **US OSM copy: first release**, `2026-12-13`, spec version 2; Rob's go 13 Dec 16:50)
   `osm/us.json` is live: six of the seven planned extracts (Texas, NorCal, SoCal, New York, Washington, Maine), data as
   of 12 Dec, 35.1 million features, 17.9 GB. **Colorado is `missing`** (Geofabrik refused its runner three times; a first

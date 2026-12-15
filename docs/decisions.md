@@ -2288,3 +2288,22 @@ Tobler's request of 14 Dec ~23:30 (`docs/atlas-requests.md`) and its watch's iss
   calls). Nothing to do.
 - **Seen in passing:** the EA abstraction layer has `Licence_Holder_Name`, which can name individuals; it's served live
   by the EA, but like the EA permit copies it may want a `terms` note. Not done.
+
+## 15 Dec 2026, morning: whole-US OSM copy published (osm run 18)
+
+- `MARKET=us`, `PUBLISH=yes` pushed 06:15 (Rob's yes 14 Dec 10:03; cost said: about $3 a month). Builds 06:16-07:55.
+- **54 of 54 built**, release `2026-12-15`, data as of 14 Dec 21:21 UTC; 133.1 million features; FlatGeobuf 47.3 GB +
+  GeoParquet 22.4 GB = 69.7 GB. Nothing carried or missing; Colorado is in.
+- **Retry rounds:** no runner was refused, so all six retry slots found nothing to do and stopped in 5-13 s. Their
+  rebuild path is still untested in Actions.
+- **Outline check ok:** 0 slivers, 0 narrow holes, 15 accepted (the 8 probed slivers and 7 holes they leave),
+  `accepted_not_seen` empty.
+- **Checked from here:** `us.json` 200 with CORS for asktobler.com; 54 regions, the six earlier ids all present; range
+  reads 206 with the `fgb` magic bytes for buildings and water in Arizona, Colorado, Florida, Illinois, Puerto Rico;
+  record `osm-copy-us` retitled "United States" (ba06c12).
+- **The run is red, but not for OSM:** the record chain's pages run (49492707457) deployed fine, then its live check
+  ("Live data files are non-empty", added 13 Dec) got HTTP 429 from GitHub Pages on 3,193 of 8,792 files and failed,
+  so deploy-mcp wasn't started. Started by hand (49495966120, success). **Fault:** that live check asks Pages for every
+  data file at once; it needs to go slower, or count 429 as "not checked" rather than empty. Not fixed here.
+- `runs/osm.env` back to `PUBLISH=no`.
+
