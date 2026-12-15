@@ -38,8 +38,8 @@ downloads), with metadata, standard tags, an honest quality score and rolling li
 through a key-protected MCP server, and a product in its own right. It now has three tiers with different upkeep:
 
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
-2. **Curated records**: 277 hand-picked records on each body's own service, in one wave, `spike-curated` (UK packs,
-   US/NL/AU pollution, screening zones, values, Tobler's 22 sources, the NL and AU packs). Fixed ids; what Tobler's
+2. **Curated records**: 284 hand-picked records (281 passing; not the three EEA) on each body's own service, in one wave,
+   `spike-curated` (UK packs, US/NL/AU pollution, screening zones, values, Tobler's 26 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
 3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
    policy, SA heritage places, Peatlands of Wales, Welsh battle sites) the atlas serves itself.
