@@ -24,3 +24,4 @@ uk release 2026-12-09, run 48259376459, publish=yes, 2026-12-09T08:54:51Z
 nl release 2026-12-12, run 48951779478, publish=yes, 2026-12-12T09:21:35Z
 us release 2026-12-13, run 49136625443, publish=yes, 2026-12-13T17:45:48Z
 us release 2026-12-14, run 49226316509, publish=no, 2026-12-14T09:21:33Z
+us release 2026-12-15, run 49477762637, publish=yes, 2026-12-15T07:56:13Z
