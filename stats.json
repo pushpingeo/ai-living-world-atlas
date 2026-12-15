@@ -1,0 +1,108 @@
+{
+ "minutes": 0.0,
+ "http": {
+  "requests": 6,
+  "errors": 0,
+  "robots_blocked": 0
+ },
+ "portals": {
+  "total": 0,
+  "ok": 0,
+  "records_with_service_links": 0
+ },
+ "arcgis_roots": {
+  "total": 0,
+  "reachable": 0
+ },
+ "services": {
+  "attempted": 0,
+  "ok": 0,
+  "skipped_time": 0,
+  "by_type": {},
+  "top_errors": []
+ },
+ "layers": {
+  "total": 8,
+  "by_service_type": {
+   "cloud": 4,
+   "landing": 4
+  },
+  "with_bbox": 8,
+  "with_abstract_50": 8,
+  "with_licence_text": 8,
+  "with_open_licence": 8,
+  "with_keywords": 8,
+  "joined_to_catalogue": 0,
+  "codelike_titles": 0,
+  "junk_flagged": 0,
+  "declared_iso_theme": 0,
+  "declared_theme_how": {
+   "none": 8
+  },
+  "publisher_type": {
+   "civil-society": 8
+  },
+  "detail_source": {
+   "none": 8
+  },
+  "extent_source": {
+   "curated": 8
+  },
+  "extent_flags": {},
+  "cors_ok": 0,
+  "detail_level": {
+   "unknown": 8
+  },
+  "coverage_level": {
+   "global": 4,
+   "national": 4
+  },
+  "detail_level_passing": {
+   "unknown": 8
+  }
+ },
+ "checks": {
+  "by_status": {
+   "ok": 6,
+   "unchecked": 2
+  },
+  "live_rate_of_checked": 1.0,
+  "returns_data_or_empty_rate": 1.0
+ },
+ "quality": {
+  "pass": 8,
+  "pass_rate": 1.0,
+  "score_median": 82.0,
+  "score_bands": {
+   "[70, 80)": 2,
+   "[80, 101)": 6
+  }
+ },
+ "dedupe": {
+  "distinct_title_publisher": 4,
+  "distinct_among_passing": 4
+ },
+ "file_mb": 0.07,
+ "datasets": {
+  "total": 4,
+  "passing": 4,
+  "endpoints_per_dataset": {
+   "2": 4
+  },
+  "multi_protocol": 4,
+  "match_rules": {
+   "catalogue": 4
+  },
+  "role": {
+   "data": 4
+  },
+  "role_passing": {
+   "data": 4
+  },
+  "capabilities": {
+   "cloud": 4,
+   "download": 4
+  },
+  "detail_known_passing": 0
+ }
+}
