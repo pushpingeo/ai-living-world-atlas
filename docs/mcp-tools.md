@@ -21,6 +21,10 @@ asktobler.com (v1, v2…, cut by hand) and main on beta.asktobler.com. The relea
 - **The OSM copy** follows the same rule. If main needs a new spec before the release can take it, it's built beside
   the current one (its own manifest), not over it. *(To agree with the Tobler chat.)*
 
+**15 Dec 2026, evening: no contract change.** The Worker now reads dataset details from R2 first, with GitHub Pages as
+the fallback (decisions.md, 15 Dec evening). `get_dataset` and `fetch_features` answer exactly as before. Hosted file
+URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its own note here.
+
 ## Tools and fields Tobler uses
 
 **`find_datasets`**

@@ -5,9 +5,8 @@ name: curated-refresh
 # has fallen to zero, a geometry type has changed or a licence text has changed, so GitHub emails Rob; read REPORT.md.
 # Push runs/curated-refresh.env to run it now (ONLY= in that file limits a trial to some seed files).
 on:
-  schedule:
-    # 15 Feb, May, Aug, Nov: clear of the OSM builds (1st-4th) and the files refresh (3rd). GitHub starts schedules late.
-    - cron: '37 6 15 2,5,8,11 *'
+  # 15 Feb, May, Aug, Nov at 06:23 UTC, clear of the OSM builds (1st-4th) and the files refresh (3rd). From Cloudflare
+  # (cron/, atlas-cron) since 15 Dec, as a plain workflow_dispatch; was GitHub's '37 6 15 2,5,8,11 *'.
   push:
     branches: [main]
     paths: ['runs/curated-refresh.env']

@@ -1,0 +1,16 @@
+# atlas-cron: runs the atlas's scheduled GitHub workflows from Cloudflare (robustness plan, phase 0; Rob's yes 15 Dec
+# 2026). GitHub starts its own schedules late or not at all (OPERATIONS.md, "Watch out"). One trigger an hour; the
+# Worker decides what is due (src/index.js, SCHEDULE). Deployed by .github/workflows/deploy-cron.yml.
+name = "atlas-cron"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["23 * * * *"]
+
+[vars]
+REPO = "pushpingeo/ai-living-world-atlas"
+
+[observability]
+enabled = true

@@ -9,10 +9,12 @@ on:
   push:
     branches: [main]
     paths: ['runs/files.env']
-  schedule:
-    - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
+  # monthly on the 3rd, 04:23 UTC, from Cloudflare (cron/, atlas-cron) since 15 Dec; was GitHub's '17 4 3 * *'
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: set by atlas-cron (cron/), the Cloudflare Worker that runs the schedules; leave empty by hand
+        default: ""
       publish:
         description: publish even if nothing changed (tests the spike -> pages -> deploy-mcp step)
         type: boolean
@@ -31,8 +33,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q -r requirements.txt pyogrio openpyxl access-parser
       - name: Which specs
+        env:
+          SCHEDULED: ${{ inputs.scheduled }}
         run: |
-          f=runs/files.env; [ "${{ github.event_name }}" = schedule ] && f=runs/files-monthly.env
+          f=runs/files.env; [ -n "$SCHEDULED" ] && f=runs/files-monthly.env
           grep '^SPECS=' "$f" >> "$GITHUB_ENV"; echo "from $f: $(grep '^SPECS=' "$f")"
       - name: Download and convert
         env:

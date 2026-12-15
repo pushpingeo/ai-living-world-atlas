@@ -2,6 +2,8 @@
 // fake fetch, for tests/test_read_shard.py. Read from the source, so the test exercises what is deployed.
 // stdin: [{call: "readShard"|"details", arg, responses: {url-prefix: [answer, answer, ...]}}]; each answer is
 // {status, body} (body text) or {status, gz: text} (gzipped) or {throw: message}. Answers for a url are used in order.
+// A case may add r2: {key: answer} for the Worker's R2 binding (DATA): answer {body} or {gz} or {throw}; a key not
+// listed is missing. "details/current.json" given as {json: {...}} is the manifest. r2Seen lists the keys read.
 // Output per case: {value} or {error}, plus the urls fetched and whether each asked for no-store.
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
@@ -23,14 +25,30 @@ for (const c of cases) {
     const body = ans.gz !== undefined ? gzipSync(Buffer.from(ans.gz)) : Buffer.from(ans.body ?? "");
     return new Response(ans.status === 204 ? null : body, { status: ans.status });
   };
+  const r2Seen = [];
+  const DATA = c.r2 && {
+    get: async (key) => {
+      r2Seen.push(key);
+      const ans = c.r2[key];
+      if (!ans) return null;
+      if (ans.throw) throw new Error(ans.throw);
+      const body = ans.json !== undefined ? Buffer.from(JSON.stringify(ans.json))
+        : ans.gz !== undefined ? gzipSync(Buffer.from(ans.gz)) : Buffer.from(ans.body ?? "");
+      const ab = body.buffer.slice(body.byteOffset, body.byteOffset + body.length);
+      return { text: async () => body.toString("utf8"), arrayBuffer: async () => ab };
+    },
+  };
   const fns = new Function("fetch", "sep", src.slice(a, b) + "\nreturn { readShard, details };")(fetch, sep);
   try {
-    const value = c.call === "details"
-      ? await fns.details({ DATA_BASE: "https://x/data/" }, c.arg)
+    const env = { DATA_BASE: "https://x/data/", DATA };
+    const value = c.call === "details2"
+      ? [await fns.details(env, c.arg[0]), await fns.details(env, c.arg[1])]
+      : c.call === "details"
+      ? await fns.details({ DATA_BASE: "https://x/data/", DATA }, c.arg)
       : await fns.readShard(c.arg);
-    out.push({ value, seen });
+    out.push({ value, seen, r2Seen });
   } catch (e) {
-    out.push({ error: e.message, seen });
+    out.push({ error: e.message, seen, r2Seen });
   }
 }
 console.log(JSON.stringify(out));

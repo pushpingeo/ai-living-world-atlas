@@ -17,13 +17,11 @@ on:
     inputs:
       market: { description: "uk, nl, au or us", default: "uk" }
       publish: { description: "upload to atlas-data (yes/no)", default: "no" }
-  schedule:
-    # Every three months, one market a day so they don't queue on each other or lean on Geofabrik (weekly until 28 Nov).
-    # GitHub starts scheduled runs late (28 Nov: nine hours); the day matters, not the hour.
-    - cron: '41 5 1 2,5,8,11 *'   # uk
-    - cron: '41 5 2 2,5,8,11 *'   # nl
-    - cron: '41 5 3 2,5,8,11 *'   # au
-    - cron: '41 5 4 2,5,8,11 *'   # us (the big one)
+      scheduled: { description: "set by atlas-cron (cron/) to one of the quarterly slots below; leave empty by hand", default: "" }
+  # Every three months, one market a day so they don't queue on each other or lean on Geofabrik (weekly until 28 Nov).
+  # Since 15 Dec the slots come from Cloudflare (cron/, atlas-cron), which dispatches with `scheduled` set to the
+  # slot's old GitHub cron string; the strings below are what it sends:
+  #   '41 5 1 2,5,8,11 *' uk, '41 5 2 2,5,8,11 *' nl, '41 5 3 2,5,8,11 *' au, '41 5 4 2,5,8,11 *' us (the big one)
 permissions:
   contents: write
   actions: write   # to start spike-osm, pages and deploy-mcp after a record change
@@ -59,9 +57,11 @@ jobs:
         run: |
           set -euo pipefail
           val() { grep -E "^$1=" "$2" 2>/dev/null | tail -1 | cut -d= -f2- | sed 's/[[:space:]]*#.*//' || true; }
-          case "${{ github.event_name }}" in
+          EV="${{ github.event_name }}"; SCHED="${{ github.event.schedule }}"
+          if [ "$EV" = workflow_dispatch ] && [ -n "${{ github.event.inputs.scheduled }}" ]; then EV=schedule; SCHED="${{ github.event.inputs.scheduled }}"; fi
+          case "$EV" in
             schedule)
-              case "${{ github.event.schedule }}" in
+              case "$SCHED" in
                 '41 5 1 2,5,8,11 *') MARKET=uk;; '41 5 2 2,5,8,11 *') MARKET=nl;; '41 5 3 2,5,8,11 *') MARKET=au;; '41 5 4 2,5,8,11 *') MARKET=us;; *) MARKET=;;
               esac
               PUBLISH=yes; PARQUET=yes; SHARDS=6; MAXP=6

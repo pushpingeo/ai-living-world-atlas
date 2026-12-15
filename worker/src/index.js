@@ -183,7 +183,41 @@ async function readShard(url) {
 
 // The old layout (d/xx.json) hasn't been published since 17 Nov, so in practice the fallback 404s; it's kept because
 // it costs one request and only runs when the new file fails.
+// Since 15 Dec the pages build also writes the shards to R2 (atlas/shards_r2.py): details/current.json says which
+// object holds each shard (details/dz/<xxx>.<hash>.json.gz; objects are never overwritten). R2 is read first. Pages
+// stays as the fallback, used when the binding or manifest is missing, a read fails, or the id isn't in R2's shard
+// (a build R2 didn't get), until 14 clean nights retire it (robustness plan, phase 0).
+const MANIFEST_KEY = "details/current.json", MANIFEST_TTL_MS = 60000;
+const detailsKey = (shard, h) => `details/dz/${shard}.${h}.json.gz`;
+let manifestCache = { at: 0, value: null };
+async function detailsManifest(env) {
+  if (!env.DATA) return null;
+  const now = Date.now();
+  if (manifestCache.value && now - manifestCache.at < MANIFEST_TTL_MS) return manifestCache.value;
+  try {
+    const o = await env.DATA.get(MANIFEST_KEY);
+    const m = o ? JSON.parse(await o.text()) : null;
+    if (m && m.dz) manifestCache = { at: now, value: m };
+  } catch { /* keep the last good manifest, or none */ }
+  return manifestCache.value;
+}
+// {shard} from R2; {shard: null} when R2 says there's no such shard; null when R2 couldn't answer.
+async function detailsFromR2(env, id) {
+  const m = await detailsManifest(env);
+  if (!m) return null;
+  const p = id.slice(0, 3), h = m.dz[p];
+  if (!h) return { shard: null };
+  try {
+    const o = await env.DATA.get(detailsKey(p, h));
+    return o ? { shard: await parseShard(await o.arrayBuffer()) } : null;
+  } catch { return null; }
+}
+
 async function details(env, id) {
+  const r2 = await detailsFromR2(env, id);
+  const seen = (src) => { if (env.TRACE) env.TRACE.add(src); };
+  if (r2 && r2.shard && r2.shard[id]) { seen("r2"); return r2.shard[id]; }
+  seen(r2 ? "pages-after-r2" : "pages");
   let shard = null, err = null;
   try { shard = await readShard(`${env.DATA_BASE}dz/${id.slice(0, 3)}.json.gz`); } catch (e) { err = e; }
   if (!shard) {
@@ -1068,13 +1102,17 @@ export default {
     if (!authorised(req, env)) return json({ error: "unauthorised" }, 401, { "www-authenticate": "Bearer" });
     if (req.method === "GET") return new Response("Server-sent events are not used by this server.", { status: 405, headers: cors() });
     if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+    // which copy of the detail shards answered, as a response header (x-atlas-details) for the live checks
+    const trace = new Set();
+    env = { ...env, TRACE: trace };
+    const withTrace = (r) => { if (trace.size) r.headers.set("x-atlas-details", [...trace].join(",")); return r; };
     let body;
     try { body = await req.json(); } catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
     if (Array.isArray(body)) {
       const out = (await Promise.all(body.map((m) => rpc(env, m)))).filter(Boolean);
-      return out.length ? json(out) : new Response(null, { status: 202, headers: cors() });
+      return out.length ? withTrace(json(out)) : new Response(null, { status: 202, headers: cors() });
     }
     const res = await rpc(env, body);
-    return res ? json(res) : new Response(null, { status: 202, headers: cors() });
+    return res ? withTrace(json(res)) : new Response(null, { status: 202, headers: cors() });
   },
 };

@@ -6,7 +6,9 @@ now, what's due and what's next are in `docs/HANDOVER.md`; why things are as the
 ## How it runs
 
 Everything runs on GitHub Actions. To start a workflow, edit its run file under `runs/` and push to `main`. Results come
-back on `results/*` branches.
+back on `results/*` branches. **Schedules come from Cloudflare** since 15 Dec: the Worker `atlas-cron` (`cron/`) fires
+at :23 every hour and dispatches what `cron/src/schedule.js` says is due, with a `scheduled` input; GitHub keeps only
+the sweep's 21:23 backup slot. To change a schedule, edit schedule.js (deploy-cron deploys it on push).
 
 | Workflow | Run file | What it does |
 |---|---|---|
@@ -14,7 +16,7 @@ back on `results/*` branches.
 | `remerge` | `runs/remerge.env` | Redoes the merge from an earlier run's shard artifacts (kept 7 days) |
 | `collections` | `runs/collections.env` | One dataset per council for local plans; `spike-inspire` becomes `spike-europe` |
 | `tag` | `runs/tag-<wave>.env` | Haiku 5.5 via the Batch API; skips tagged datasets; writes `COST.md`; refuses over `MAX_DATASETS` (200k, ~$18). `RETAG_CONCEPTS`, `RETAG_TITLE`. Resume with `BATCH_ID=...`; **clear `BATCH_ID` before reusing a file**. Always by hand |
-| `sweep` | `runs/sweep.env`; four slots a day (03:23, 09:23, 15:23, 21:23 UTC), the first that finds today undone runs; the others cancel themselves | Liveness sweep (below). `RETIRE_CAP` overrides the cap for one run. Pushing it on a day that already had its sweep writes a day of zeros to REPORT.md |
+| `sweep` | `runs/sweep.env`; Cloudflare slots 03:23, 09:23, 15:23 and GitHub's 21:23 backup (UTC); the first that finds today undone runs, the others cancel themselves | Liveness sweep (below). `RETIRE_CAP` overrides the cap for one run. Pushing it on a day that already had its sweep writes a day of zeros to REPORT.md |
 | `backup` | automatic | After every tag run and sweep |
 | `tests` | automatic | On a push touching `atlas/`, `osm/`, `worker/`, `vocab/`, `tests/` or the pins. Seconds, no network |
 | `pages` | automatic | **Runs the tests first; a failing test stops the publish.** Rebuilds the viewer from `runs/published.txt` with the sweep applied. After spike, tag, sweep, and a push of `published.txt` |
@@ -25,6 +27,7 @@ back on `results/*` branches.
 | `mcp-check` / `mcp-ask` | `runs/mcp-check.env` / `runs/mcp-ask.jsonl` | Live test of the three tools Tobler uses / quick live MCP calls (results on `results/mcp-ask`) |
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
+| `deploy-cron` | automatic, on a push to `cron/` | Deploys `atlas-cron`, the Cloudflare Worker that runs the schedules, with the `ATLAS_DISPATCH_TOKEN` secret (a fine-grained GitHub token: this repo, Actions read and write). Fails on purpose without it. Logs: Workers Logs for atlas-cron |
 | `voice` | `runs/voice.env` | Copies Tobler's voice model (Kokoro-82M ONNX, two voices) from Hugging Face to `atlas-data/voice/<version>/` with a manifest; never overwrites a version's files; reads back with both Tobler origins. Report on `results/voice`. Added 2 Dec |
 
 **Workspace notes**
@@ -56,8 +59,11 @@ back on `results/*` branches.
 
 ## Watch out
 
-- **The MCP Worker reads dataset details from the viewer's files on Pages** (`data/dz/xxx.json.gz`). A change to the
-  viewer's data layout is a contract change. Run `mcp-check` after any publishing change.
+- **The MCP Worker reads dataset details from R2 first** (`atlas-data`, `details/current.json` naming
+  `details/dz/<xxx>.<hash>.json.gz`; written by pages, `atlas/shards_r2.py`) and from the viewer's files on Pages
+  (`data/dz/xxx.json.gz`) as the fallback (15 Dec). The `x-atlas-details` response header says which answered. Keep the
+  shard keying (3 characters of the id) in step on both. Run `mcp-check` after any publishing change. To roll R2 back
+  a build, copy a file from `details/manifests/` over `details/current.json`.
 - **A vocab or publish-rule change can stop the publish** (pages runs the tests first). See "Tests and pins".
 - **A curated record that fails its check is left out of the publish, silently.** Publishing reads only passing records
   from each wave, and the first wave holding a dataset wins; a failing curated copy falls back to a crawled copy with
@@ -109,6 +115,11 @@ the seed, pin its old id in `vocab/record_ids.yaml`, bump `runs/spike-curated.en
 `manual_check` endpoints (FEMA, TCEQ) are left out. After the checks, one small fetch per down host and per curated service not answering (`look_at`,
 up to 40) records what each said: REPORT.md shows it as "said today: HTTP 500: "Site Maintenance..."", so a maintenance
 page, a dead server and a host that doesn't answer read differently (12 Dec).
+
+**Capacity** (`atlas/capacity.py`, 15 Dec). The sweep times its index rebuild and itself; `capacity.csv` and a
+"Capacity" section at the end of REPORT.md give tonight, the most in 14 nights and the share of each limit (runner
+memory; the job's 350 minutes, `JOB_LIMIT_MIN`, kept in step with sweep.yml). Over 75% is a note. Also says what
+started the sweep; a night from GitHub's backup slot is a note to check atlas-cron.
 
 **Checks on the results** (`atlas/watch.py`, `tests/test_watch.py`; 29 Nov). Runs in the sweep after `osm/health.py
 --json`, before results/liveness is published. Writes "## Checks" at the top of REPORT.md and, if a rule fails,

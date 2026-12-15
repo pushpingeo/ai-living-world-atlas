@@ -1,4 +1,4 @@
-"""The osm workflow picks its market by matching the cron line that fired. A cron edited in one place and not the
+"""The osm workflow picks its market by matching the cron line that fired (atlas-cron's slot string since 15 Dec). A cron edited in one place and not the
 other would start runs that do nothing, with a green tick."""
 import re
 import sys
@@ -12,7 +12,9 @@ WF = (ROOT / ".github/workflows/osm.yml").read_text()
 
 
 def test_every_cron_picks_a_market_and_every_market_has_one():
-    crons = [c["cron"] for c in yaml.safe_load(WF)[True]["schedule"]]  # YAML reads the key "on" as True
+    # since 15 Dec atlas-cron (cron/src/schedule.js) sends the slot strings as the `scheduled` input
+    sched = (ROOT / "cron/src/schedule.js").read_text()
+    crons = re.findall(r'workflow: "osm.yml", inputs: \{ scheduled: "([^"]+)" \}', sched)
     picks = dict(re.findall(r"'([^']+)'\) MARKET=(\w+);;", WF))
     assert sorted(crons) == sorted(picks), "the schedule and the case statement list different crons"
     assert sorted(picks.values()) == ["au", "nl", "uk", "us"]

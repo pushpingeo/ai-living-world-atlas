@@ -5,17 +5,20 @@ name: sweep
 # rebuild after it (pages runs on sweep completion) and drop retired endpoints.
 # Settings in runs/sweep.env; editing that file and pushing runs it straight away.
 on:
-  # Four slots a day: GitHub runs schedules on a best-effort basis (17 Nov's 03:23 started at 12:07; 18 Nov's never
-  # started). A scheduled run that finds today's sweep already in history.csv stops straight away.
+  # Since 15 Dec the slots come from Cloudflare (cron/, atlas-cron: 03:23, 09:23, 15:23 UTC, as workflow_dispatch with
+  # `scheduled` set): GitHub runs its own schedules on a best-effort basis (17 Nov's 03:23 started at 12:07; 18 Nov's
+  # never started). GitHub's 21:23 slot stays as the backup. A scheduled run that finds today's sweep already in
+  # history.csv stops straight away, whichever started it.
   schedule:
-    - cron: '23 3 * * *'
-    - cron: '23 9 * * *'
-    - cron: '23 15 * * *'
     - cron: '23 21 * * *'
   push:
     branches: [main]
     paths: ['runs/sweep.env']
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: set by atlas-cron (cron/), the Cloudflare Worker that runs the schedules; leave empty by hand
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -35,10 +38,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: d
+        env:
+          SCHEDULED: ${{ inputs.scheduled }}
         run: |
           today=$(date -u +%F)
           done_today=no
-          if [ "${{ github.event_name }}" = "schedule" ] && git fetch -q origin results/liveness 2>/dev/null; then
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "$SCHEDULED" ]; } && git fetch -q origin results/liveness 2>/dev/null; then
             git show FETCH_HEAD:history.csv 2>/dev/null | cut -d, -f1 | grep -qx "$today" && done_today=yes
           fi
           if [ "$done_today" = yes ]; then echo "run=false" >> $GITHUB_OUTPUT; echo "Today's sweep already ran: skipping this slot."
@@ -53,8 +58,10 @@ jobs:
     needs: due
     if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 350  # atlas/capacity.py JOB_LIMIT_MIN: keep the two in step
     steps:
+      - name: Note the job's start (atlas/capacity.py)
+        run: echo "JOB_T0=$(date +%s)" >> $GITHUB_ENV
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -63,16 +70,20 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Published index (before liveness is applied) and the previous sweep state
         run: |
-          SKIP_LIVENESS=1 bash .github/actions-fetch.sh
+          # timed: peak memory and minutes of the full index rebuild go into REPORT.md's Capacity section
+          /usr/bin/time -v -o /tmp/rebuild-time.txt env SKIP_LIVENESS=1 bash .github/actions-fetch.sh
+          grep -E "Maximum resident|Elapsed" /tmp/rebuild-time.txt
           mkdir -p /tmp/prev
           if git fetch -q origin results/liveness 2>/dev/null; then
-            for f in state.parquet history.csv PENDING_BATCH; do git show FETCH_HEAD:$f > /tmp/prev/$f 2>/dev/null || rm -f /tmp/prev/$f; done
+            for f in state.parquet history.csv PENDING_BATCH capacity.csv; do git show FETCH_HEAD:$f > /tmp/prev/$f 2>/dev/null || rm -f /tmp/prev/$f; done
           fi
           ls -la /tmp/prev
       - name: Check services that are due
         run: |
           set -a; . runs/sweep.env; set +a
           set -o pipefail
+          T1=$(date +%s)
+          trap 'echo $(( $(date +%s) - T1 )) > /tmp/check-seconds' EXIT
           python -m atlas.sweep --datasets /tmp/pub/datasets.parquet --layers /tmp/pub/layers.parquet \
             --state /tmp/prev/state.parquet --history /tmp/prev/history.csv --out out \
             --minutes "${MINUTES:-240}" --max-services "${MAX_SERVICES:-45000}" --retag-cap "${RETAG_CAP:-50000}" \
@@ -99,6 +110,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: mkdir -p out && python3 osm/health.py --json out/osm-health.json >> out/REPORT.md || true
+      # How close the rebuild's memory and the job's minutes are to their limits (robustness plan phase 0, 15 Dec):
+      # capacity.csv and a "Capacity" section at the end of REPORT.md. Notes only; never fails the run.
+      - name: Capacity
+        if: always()
+        env:
+          TRIGGER: ${{ inputs.scheduled != '' && 'cloudflare' || github.event_name == 'schedule' && 'github-schedule' || github.event_name }}
+        run: |
+          [ -s out/history.csv ] || { echo "no sweep this run: nothing to measure"; exit 0; }
+          python -m atlas.capacity --prev /tmp/prev/capacity.csv --rebuild-time /tmp/rebuild-time.txt \
+            --check-seconds "$(cat /tmp/check-seconds 2>/dev/null)" --job-start "$JOB_T0" --trigger "$TRIGGER" --out out || echo "::warning::capacity measurement failed"
       # Turns wrong-looking results into a failed run (atlas/watch.py): missed nights, resolving rate, new curated
       # failures, OSM copy ages, the monthly files refresh. Writes the "Checks" section at the top of REPORT.md and,
       # if a rule fails, out/ALERTS, which the last step fails on after everything is published.

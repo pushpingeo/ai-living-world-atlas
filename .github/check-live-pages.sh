@@ -12,7 +12,7 @@ printf 'dz/%03x.json.gz\n' $(seq 0 4095) > "$LIST"
 check() {  # $1 = list file; writes "path variant status bytes" for every bad answer
   local enc
   for enc in identity gzip; do
-    xargs -P 32 -I{} curl -s -o /dev/null --retry 2 --max-time 30 -H "Accept-Encoding: $enc" \
+    xargs -P 8 -I{} curl -s -o /dev/null --retry 2 --max-time 30 -H "Accept-Encoding: $enc" \
       -w "{} $enc %{http_code} %{size_download}\n" "$BASE{}" < "$1"
   done | awk '$3 != 200 || $4 == 0'
 }
@@ -23,6 +23,14 @@ if [ -s "$BAD" ]; then
   sleep 60
   awk '{print $1}' "$BAD" | sort -u > "$LIST.again"
   check "$LIST.again" > "$BAD"
+fi
+# HTTP 429 is Pages refusing the pace, not a bad file (15 Dec: 3,193 of 8,792 on the first pass stopped the OSM chain
+# before deploy-mcp). After the second pass, files that only ever got 429 are "not checked": a warning, not a failure.
+# The Worker reads R2's copy first since 15 Dec, so Pages is now the fallback.
+if [ -s "$BAD" ] && ! awk '$3 != 429 {bad=1} END {exit !bad}' "$BAD"; then
+  echo "::warning::$(awk '{print $1}' "$BAD" | sort -u | wc -l) live data files not checked: Pages answered HTTP 429 (too many requests) twice"
+  echo "Live check: $(wc -l < "$BAD") answers were 429 (not checked); nothing came back empty or broken" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  exit 0
 fi
 if [ -s "$BAD" ]; then
   echo "::error::$(awk '{print $1}' "$BAD" | sort -u | wc -l) live data files are empty or failing after deploy (e.g. $(head -3 "$BAD" | awk '{print $1" ("$2": HTTP "$3", "$4" bytes)"}' | paste -sd ';' -)). Re-run pages."

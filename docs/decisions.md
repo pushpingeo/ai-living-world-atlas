@@ -2307,3 +2307,42 @@ Tobler's request of 14 Dec ~23:30 (`docs/atlas-requests.md`) and its watch's iss
   data file at once; it needs to go slower, or count 429 as "not checked" rather than empty. Not fixed here.
 - `runs/osm.env` back to `PUBLISH=no`.
 
+
+## 15 Dec 2026, evening: robustness plan phase 0 started (detail shards on R2, capacity measured, schedules on Cloudflare)
+
+Plan: `claude/atlas-robustness-plan-2026-12-15.md` in the claude.ai project (agreed in outline that morning). Rob's
+yeses at 20:27: items 1 (shards to R2) and 2 (measurements), and Cloudflare Cron Triggers (decision 3).
+
+- **Detail shards on R2.** The pages build now also writes every `dz/<xxx>.json.gz` to `atlas-data` under `details/`
+  (`atlas/shards_r2.py`): objects named by content hash (`details/dz/<xxx>.<hash16>.json.gz`, never overwritten, so an
+  unchanged shard isn't uploaded again and a reader never sees half a build), then `details/current.json` last, only
+  after R2 lists every object it names with a size above zero; a copy of each manifest under `details/manifests/`.
+  The Worker (`details()`) reads R2 first through the `DATA` binding (manifest cached 60 s per isolate) and falls back
+  to Pages when the binding or manifest is missing, a read fails, or the id isn't in R2's shard. A response header
+  `x-atlas-details` (`r2`, `pages`, `pages-after-r2`) says which answered; deploy-mcp's smoke test prints it and warns
+  if not `r2`. **No contract change**: `get_dataset` and `fetch_features` return the same. The Pages copy and the
+  fallback go after 14 clean nights (the plan's phase 0 gate). **Not moved:** the hosted files (`files/` -> `data/f/`),
+  because their Pages URLs are in records Tobler reads; that is its own step with a contract note. **Nothing is
+  deleted:** old shard objects stay until Rob agrees a prune (about 100 MB per build at most; most shards change
+  little). Tested: `tests/test_shards_r2.py`, nine new cases in `tests/test_read_shard.py` (R2 first, every fallback,
+  manifest read once), and `wrangler dev --local` with a local R2 and a one-row D1: an id in R2's shard answered with
+  `x-atlas-details: r2`, one not in it went to Pages.
+- **Pages live check and 429s** (fault noted this morning): 8 requests at a time instead of 32, and files that only ever
+  got HTTP 429 are a warning ("not checked"), not a failed run, so the OSM record chain reaches deploy-mcp.
+- **Capacity measured nightly** (`atlas/capacity.py`): the sweep times its full index rebuild (`/usr/bin/time -v`:
+  peak memory, minutes), the service checks and the whole job, and writes `capacity.csv` and a "Capacity" section at
+  the end of REPORT.md on results/liveness: tonight, the most in 14 nights, the limit (runner memory, 350 minutes) and
+  the share. Over 75% of a limit is a note, never a failed run. This turns the review's "3-5x ceiling" into a trend.
+- **Schedules on Cloudflare** (`cron/`, Worker `atlas-cron`, deployed by `deploy-cron.yml`). One Cron Trigger at :23
+  each hour (1 of 250 on Workers Paid; no new cost); `cron/src/schedule.js` lists what is due and dispatches it through
+  `workflow_dispatch` with a `scheduled` input: sweep 03:23, 09:23, 15:23; files on the 3rd 04:23; curated refresh 15
+  Feb/May/Aug/Nov 06:23; publishers Mondays 10:23; OSM quarterly 05:23 on the 1st-4th, sending the old cron strings
+  that osm.yml maps to a market. GitHub's schedules are gone from those workflows (two triggers would build OSM
+  twice); **the sweep keeps GitHub's 21:23 slot as a backup** (it stops if today's ran). The sweep records what
+  started it (`trigger` in capacity.csv) and REPORT.md notes a night started by the backup. A dispatch is retried twice
+  on a 5xx; a 401/403/404/422 stops at once and the scheduled event fails (Workers Logs, observability on).
+  **Needs Rob:** a fine-grained GitHub token (this repo only, Actions: read and write) in the repo secret
+  `ATLAS_DISPATCH_TOKEN`; until then deploy-cron fails on purpose, the sweep runs only from the 21:23 backup, and
+  the first other workflow due is publishers on Monday 21 Dec. Tested: `tests/test_cron.py` (every slot, inputs each
+  workflow declares, no workflow left with a GitHub schedule but the sweep, retries), `test_osm_schedule.py` now reads
+  the slot strings from schedule.js, and a `wrangler dev --test-scheduled` firing.

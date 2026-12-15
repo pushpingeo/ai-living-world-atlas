@@ -7,8 +7,7 @@ name: publishers
 #   or closes it after ticking boxes, the added ones go into vocab/publishers.yaml and the rest of that issue's
 #   candidates into vocab/publishers_declined.yaml. Only acts on issues the workflow opened, and only for Rob.
 on:
-  schedule:
-    - cron: '41 10 * * 1'
+  # Mondays 10:23 UTC from Cloudflare (cron/, atlas-cron) since 15 Dec, as a plain workflow_dispatch; was GitHub's '41 10 * * 1'
   push:
     branches: [main]
     paths: ['runs/publishers.env']

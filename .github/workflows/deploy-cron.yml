@@ -1,0 +1,43 @@
+name: deploy-cron
+# Deploys atlas-cron (cron/), the Cloudflare Worker that runs the atlas's schedules (15 Dec 2026), and gives it the
+# GitHub token it dispatches with. Needs repo secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
+# ATLAS_DISPATCH_TOKEN (Rob: a fine-grained token for this repo only, Actions read and write). Without the last it
+# stops before deploying, so the old Worker (or none) keeps running and GitHub's backup sweep slot still fires.
+on:
+  push:
+    branches: [main]
+    paths: ['cron/**', '.github/workflows/deploy-cron.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-cron
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DISPATCH_TOKEN: ${{ secrets.ATLAS_DISPATCH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tests
+        run: pip install -q pyyaml pytest && python -m pytest tests/test_cron.py -q
+      - name: Check the dispatch token (never printed)
+        run: |
+          [ -n "$DISPATCH_TOKEN" ] || { echo "::error::No ATLAS_DISPATCH_TOKEN secret: atlas-cron not deployed. See docs/OPERATIONS.md, atlas-cron."; exit 1; }
+          code=$(curl -s -o /tmp/wf.json -w '%{http_code}' -H "Authorization: Bearer $DISPATCH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/sweep.yml")
+          [ "$code" = 200 ] || { echo "::error::ATLAS_DISPATCH_TOKEN can't read this repo's workflows (HTTP $code)"; exit 1; }
+          echo "token reads the workflows"
+      - name: Deploy
+        working-directory: cron
+        run: |
+          npm i -g wrangler@4.169.0 >/dev/null
+          printf '{"GITHUB_TOKEN":"%s"}' "$DISPATCH_TOKEN" > /tmp/secrets.json
+          wrangler deploy --secrets-file /tmp/secrets.json
+          rm -f /tmp/secrets.json
+          echo "atlas-cron deployed; schedule in cron/src/schedule.js" >> $GITHUB_STEP_SUMMARY

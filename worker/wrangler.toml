@@ -6,6 +6,11 @@ compatibility_date = "2026-11-01"
 # Detail shards and the viewer live on GitHub Pages
 DATA_BASE = "https://pushpingeo.github.io/ai-living-world-atlas/data/"
 
+# Detail shards on R2 (atlas/shards_r2.py, 15 Dec 2026): read first; DATA_BASE (Pages) is the fallback
+[[r2_buckets]]
+binding = "DATA"
+bucket_name = "atlas-data"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "atlas"
