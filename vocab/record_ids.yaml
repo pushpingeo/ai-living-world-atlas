@@ -32,6 +32,12 @@ tce-wind-site-agreements-ewni: 4d4f3f1290943689
 unep-wcmc-coral-reefs-2003: 26712d28f51a6645
 unep-wcmc-marpol-special-areas: 751ddc65885f897d
 
+# Four more crawled datasets Tobler binds (anchors.json, config/uk.json), curated on 15 Dec 2026 (tobler-sources.yaml).
+nsta-ukcs-blocks: b7511d28c5973e49
+nsta-offshore-surface-points: ccf3d4481f921797
+nsta-offshore-hydrocarbon-fields: ec6cbc6727d51fb9
+ea-water-abstraction-licences: 02f871844d7c6748
+
 # The EMODnet copy of the EEA Natura 2000 polygons, crawled (spike-emodnet), curated on 30 Nov 2026 as the European fallback for
 # the Netherlands data pack (vocab/seeds/nl-pack.yaml) with the id it was published with.
 eu-emodnet-natura2000: 2edf9cd303464f05

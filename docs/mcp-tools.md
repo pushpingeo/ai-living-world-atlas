@@ -3,8 +3,23 @@
 Tobler (github.com/pushpingeo/tobler) uses the atlas through the MCP server at
 `https://atlas-mcp.robdunfey.workers.dev/mcp`, reached from Tobler's own Worker by a service binding.
 The Tobler and atlas chats work separately, so this page is the agreement between them: the atlas chat
-keeps everything listed here working, and changes or removes any of it only after a note under
-"Requests and changes" below. New, optional parameters can be added freely.
+keeps everything listed here working, and changes or removes any of it only as the rule below allows.
+
+**How this contract changes (from 15 Dec 2026).** Two Tobler versions read the atlas at once: the release on
+asktobler.com (v1, v2…, cut by hand) and main on beta.asktobler.com. The release can't change until the next one, so:
+- **Adding is always fine:** a new tool, optional input, output field, concept id or dataset id.
+- **Anything else waits a release.** Retiring or renaming a tool, input, output field or concept id, changing what a
+  field or behaviour means, or retiring a dataset id Tobler binds needs a dated entry under "Requests and changes"
+  starting **Retiring:**, saying what goes and what replaces it. It happens only after Tobler has tagged a release
+  (`v*` in pushpingeo/tobler) dated after that entry.
+- **A retired dataset id keeps answering `get_dataset`** with its last record until then.
+- **Ids Tobler binds** are every `atlas_id` under `catalogue/` on Tobler's main and its newest release tag. The atlas
+  keeps them as curated records with pinned ids, so a recrawl, regroup, quality rule or the liveness sweep can't change
+  or drop one. Every publish reads that list (`atlas/tobler_bound.py`) and keeps each id: one that failed the quality
+  bar is brought back from its wave, and retired endpoints stay on it marked `"status": "failing"`. The run's summary
+  lists what it held. An id that is in no wave can't be held and is reported as an error.
+- **The OSM copy** follows the same rule. If main needs a new spec before the release can take it, it's built beside
+  the current one (its own manifest), not over it. *(To agree with the Tobler chat.)*
 
 ## Tools and fields Tobler uses
 
@@ -102,6 +117,21 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (15 Dec, ~06:30, **keep the contract for the live release, and the missing UKCS blocks record**: Tobler's
+  `docs/atlas-requests.md`, 14 Dec ~23:30, and its watch's issue #1. Done; Rob's yes 15 Dec 05:49.) The rule is at the
+  top of this page. No tool, field or meaning changes; nothing is retired.
+  - **UKCS blocks `b7511d28c5973e49`** wasn't re-id'd or merged. Its 35-character description failed the quality bar in
+    the GB crawl (16 Nov); Tobler bound it that morning, while the MCP still served failing records, and it dropped out
+    when the index went passing-only that afternoon. Same id, back now.
+  - **Tobler's four crawled ids are now curated** with the ids they had (`vocab/seeds/tobler-sources.yaml`, pinned in
+    `vocab/record_ids.yaml`): UKCS blocks `b7511d28c5973e49`, NSTA surface points `ccf3d4481f921797`, NSTA hydrocarbon
+    fields `ec6cbc6727d51fb9`, EA water abstraction licences `02f871844d7c6748`. All 207 ids Tobler binds are now curated
+    (193) or hosted copies (14). Record values may change a little at the curated run (descriptions written by hand,
+    the surface points' extent measured from its features, the EA's publisher type `public-body`); ids and fields don't.
+  - **Held at publish**, as above, from the next pages and MCP deploy.
+  - **Load:** Tobler's nightly check (~400 `get_dataset` calls) reads one database row and one cached detail file per
+    call and never calls a publisher. No need to spread it out.
 
 - (13 Dec, 20:50, **empty detail files on Pages; `get_dataset` / `fetch_features` errors now name the file**:
   Tobler's `docs/atlas-requests.md`, 13 Dec. Done.) Pages run 49142623814 (17:57) served 1,478 of the 4,096

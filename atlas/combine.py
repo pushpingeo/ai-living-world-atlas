@@ -21,13 +21,15 @@ from .sampling import add_sample
 from .titles import fix_titles
 
 
-def apply_liveness(ds, d: Path):
+def apply_liveness(ds, d: Path, hold: frozenset = frozenset()):
     """Fold the rolling liveness sweep into the published datasets.
     - Retired endpoints are removed; a dataset with none left is dropped.
     - Endpoints failing but not yet retired get "status": "failing" (nothing is added while they're fine, so the
       MCP database only sees writes when something actually changes).
     - The endpoint's "check" takes the latest sampled data check.
-    - Publisher edits to a layer's title or description replace the dataset's text where it was that layer's text."""
+    - Publisher edits to a layer's title or description replace the dataset's text where it was that layer's text.
+    - A dataset Tobler binds (`hold`, atlas/tobler_bound.py) keeps its retired endpoints, marked "failing", so its id
+      keeps answering get_dataset until Tobler stops binding it (contract rule, 15 Dec 2026)."""
     import json
 
     from .sweep import FAILING, patched_datasets
@@ -43,11 +45,14 @@ def apply_liveness(ds, d: Path):
     no_query = set(st.loc[st["data_detail"].astype(str).str.contains("query refused", regex=False), "uid"])
     new_eps, n_eps, protos, caps, keep = [], [], [], [], []
     dropped_eps = 0
-    for eps_json, p0, c0, n0 in zip(ds["endpoints"], ds["protocols"], ds["capabilities"], ds["n_endpoints"]):
+    held_retired = 0
+    for did, eps_json, p0, c0, n0 in zip(ds["dataset_id"], ds["endpoints"], ds["protocols"], ds["capabilities"], ds["n_endpoints"]):
         eps = json.loads(eps_json)
-        kept = [e for e in eps if e["uid"] not in retired]
+        held = did in hold
+        kept = [e for e in eps if held or e["uid"] not in retired]
+        held_retired += sum(1 for e in eps if held and e["uid"] in retired)
         dropped_eps += len(eps) - len(kept)
-        if len(kept) == len(eps) and not any(e["uid"] in failing or e.get("status") or data.get(e["uid"], e.get("check")) != e.get("check")
+        if len(kept) == len(eps) and not any(e["uid"] in failing or e["uid"] in retired or e.get("status") or data.get(e["uid"], e.get("check")) != e.get("check")
                                              or (e["uid"] in no_query and "query" in (e.get("capabilities") or [])) for e in eps):
             new_eps.append(eps_json); n_eps.append(n0); protos.append(p0); caps.append(c0); keep.append(True)
             continue
@@ -57,7 +62,7 @@ def apply_liveness(ds, d: Path):
             if e["uid"] in no_query and "query" in (e.get("capabilities") or []):
                 e["capabilities"] = [x for x in e["capabilities"] if x != "query"]
                 e["query_refused"] = True
-            if e["uid"] in failing:
+            if e["uid"] in failing or e["uid"] in retired:  # retired ones are only here when held
                 e["status"] = "failing"
             else:
                 e.pop("status", None)
@@ -91,7 +96,7 @@ def apply_liveness(ds, d: Path):
                     ds.loc[idx, col] = new_txt.where(good, ds.loc[idx, col]).values
                 edits = len(p)
     print(f"liveness: {dropped_eps} retired endpoints removed, {gone} datasets dropped, {len(failing)} endpoints failing, "
-          f"{edits} datasets with publisher text edits", flush=True)
+          f"{edits} datasets with publisher text edits, {held_retired} retired endpoints kept on held datasets", flush=True)
     return ds
 
 
@@ -149,7 +154,7 @@ def flag_wide_local(ds):
     return ds.assign(extent_flags=flags)
 
 
-def drop_covered(ds):
+def drop_covered(ds, hold: frozenset = frozenset()):
     """Drop a dataset whose endpoints all belong to a dataset from an earlier wave in runs/published.txt.
 
     A focused wave (e.g. spike-emodnet, which groups a layer's WFS and WMS) can find what a broad wave found as a
@@ -157,16 +162,54 @@ def drop_covered(ds):
     """
     import json as _json
     seen, keep = set(), []
-    for eps in ds["endpoints"]:
+    for did, eps in zip(ds["dataset_id"], ds["endpoints"]):
         try:
             u = {e.get("uid") for e in _json.loads(eps or "[]")} - {None, ""}
         except Exception:
             u = set()
-        keep.append(not (u and u <= seen))
+        keep.append(did in hold or not (u and u <= seen))
         seen |= u
     n = len(keep) - sum(keep)
     print(f"combine: {n:,} datasets dropped because an earlier wave's dataset already holds all their endpoints", flush=True)
     return ds[keep] if n else ds
+
+
+def add_held(ds, hold: frozenset, paths: list[str]):
+    """Bring back any dataset Tobler binds that the passing-only read left out (it failed the quality bar, as UKCS
+    blocks did from 16 Nov to 15 Dec 2026), from the first wave that has it, marked passing so the viewer and MCP
+    builds keep it. Returns the datasets and a list of (id, what happened) for the report; "in no wave" means the
+    id can't be held (regrouped or never in the atlas) and get_dataset won't answer for it."""
+    missing = set(hold) - set(ds["dataset_id"])
+    report = []
+    if not missing:
+        return ds, report
+    found = []
+    for p in paths:
+        if not missing or not Path(p).exists():
+            continue
+        g = gpd.read_parquet(p, filters=[("dataset_id", "in", sorted(missing))])
+        if len(g):
+            g = g.assign(q_pass=True)
+            found.append(g)
+            for i in g["dataset_id"]:
+                report.append((i, f"held: failed the quality bar in {Path(p).name.split('.')[0]}, kept for Tobler"))
+            missing -= set(g["dataset_id"])
+    report += [(i, "in no wave: can't be held; get_dataset won't answer") for i in sorted(missing)]
+    if found:
+        ds = gpd.GeoDataFrame(pd.concat([ds, *found], ignore_index=True), geometry="geometry", crs="EPSG:4326")
+    return ds, report
+
+
+def write_held_report(out: Path, report: list) -> None:
+    import os
+    lines = [f"{i}: {why}" for i, why in report]
+    (out / "HELD.txt").write_text("\n".join(lines) + ("\n" if lines else ""))
+    for i, why in report:
+        level = "error" if why.startswith("in no wave") else "warning"
+        print(f"::{level}::Tobler binds {i}: {why}", flush=True)
+    if report and os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("### Ids Tobler binds that needed holding\n\n" + "".join(f"- {ln}\n" for ln in lines))
 
 
 def main():
@@ -177,15 +220,26 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--only-passing", action="store_true", help="keep only datasets that pass the quality bar (and their layers)")
     ap.add_argument("--liveness", default="", help="results/liveness checkout: drop retired endpoints, apply text edits")
+    ap.add_argument("--hold", default="", help="file of dataset ids Tobler binds (atlas/tobler_bound.py): never lost at publish")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     flt = [("q_pass", "==", True)] if a.only_passing else None  # filter while reading: Europe alone is millions of rows
     ds = pd.concat([gpd.read_parquet(p, filters=flt) for p in a.datasets if Path(p).exists()], ignore_index=True)
     ds = gpd.GeoDataFrame(ds.drop_duplicates("dataset_id"), geometry="geometry", crs="EPSG:4326")
-    ds = drop_covered(ds)
+    hold = frozenset()
+    if a.hold and Path(a.hold).exists():
+        from .tobler_bound import read as read_bound
+        hold = frozenset(read_bound(Path(a.hold)))
+    report = []
+    if hold and a.only_passing:
+        ds, report = add_held(ds, hold, a.datasets)
+    ds = drop_covered(ds, hold)
     if a.liveness and (Path(a.liveness) / "state.parquet").exists():
-        ds = apply_liveness(ds, Path(a.liveness))
+        ds = apply_liveness(ds, Path(a.liveness), hold)
+    if hold:
+        print(f"hold: {len(hold)} ids Tobler binds, {len(hold & set(ds['dataset_id']))} in this publish", flush=True)
+        write_held_report(out, report)
     ds, splits = fix_titles(ds)  # status words from service names; live and removed services split apart
     ds = recognise_licences(ds)  # current open-licence rule over every wave's licence text
     ds = infer_licences(ds)  # e.g. US federal works; the wave files keep what was crawled

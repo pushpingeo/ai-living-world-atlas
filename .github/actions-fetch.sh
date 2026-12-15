@@ -26,4 +26,6 @@ if [ "${SKIP_LIVENESS:-0}" != "1" ] && git fetch -q origin results/liveness 2>/d
   git show FETCH_HEAD:state.parquet > /tmp/liveness/state.parquet 2>/dev/null && LV=/tmp/liveness
   git show FETCH_HEAD:changes.parquet > /tmp/liveness/changes.parquet 2>/dev/null || rm -f /tmp/liveness/changes.parquet
 fi
-python -m atlas.combine "${DS[@]}" --layers "${LY[@]}" ${TG[@]:+--tags "${TG[@]}"} --out /tmp/pub --only-passing ${LV:+--liveness $LV}  # the viewer and MCP carry passing datasets only; the full index stays in the wave files
+# the dataset ids Tobler's main and newest release bind: a publish never loses one (contract rule, 15 Dec 2026)
+python -m atlas.tobler_bound --out /tmp/pub/bound.txt
+python -m atlas.combine "${DS[@]}" --layers "${LY[@]}" ${TG[@]:+--tags "${TG[@]}"} --out /tmp/pub --only-passing ${LV:+--liveness $LV} --hold /tmp/pub/bound.txt  # the viewer and MCP carry passing datasets only; the full index stays in the wave files
