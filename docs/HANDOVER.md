@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (13 Dec 2026, night)
+# AI Living World Atlas: handover (15 Dec 2026, morning)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -67,7 +67,16 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (13 Dec)
+## Current state (15 Dec)
+
+- **15 Dec, early: the contract rule for Tobler's releases** (Tobler's request 14 Dec ~23:30; Rob's yes 05:49;
+  mcp-tools.md top and 15 Dec entry; decisions.md 15 Dec). Only add; anything else after a dated **Retiring:** note and
+  Tobler's next `v*` tag. **Every publish holds the ids Tobler binds** (`atlas/tobler_bound.py`, `combine.py --hold`):
+  207 today, from Tobler's main (no release tag yet). UKCS blocks `b7511d28c5973e49` was out of the index since 16 Nov
+  (failed the bar; not re-id'd) and is back. Tobler's four crawled ids are curated with their ids (curated run 8; tag
+  run 5). **When Tobler binds something new**, the next publish reads it from GitHub; refresh the fallback with
+  `python -m atlas.tobler_bound --out /tmp/b.txt --snapshot` now and then. **Before any change Tobler could see**
+  (field, meaning, ranking, OSM spec, a pinned id), read the rule at the top of mcp-tools.md.
 
 - **13 Dec, night: empty detail files on Pages fixed** (Tobler's request 13 Dec; decisions.md, mcp-tools.md). GitHub's
   file sync for pages run 49142623814 served 1,478 `dz` files empty though our artifact was whole. Redeployed and checked.
@@ -180,7 +189,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    - (iv) Travel time (figshare 7638134): ports 1-5 and cities 11-12 to COGs (set nodata 65535), seven values records.
      Layer 10 has a nodata cell on land at Linlithgow: leave it out.
    - (v) OurAirports, scheduled only (4,337 rows). Then the World Port Index (3,809) once NGA's terms are read.
-3. **Ranking** (Rob's pick, 30 Nov). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
+3. **Ranking** (Rob's pick, 30 Nov). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
+   behaviour change and ship it only after Tobler's next release (or behind an opt-in input first). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
    a designation / inventory / scheme / grid tag for `protected-area` and `heritage-site`, superseded editions
    (Built Up Areas, LSOAs under `settlement`), one dataset under two publishers (Chalk Rivers). Built offline: `atlas/trust.py`, `vocab/best_in_class.yaml`, tests. Left: licence
    classes (`docs/trusted-services-design.md` (d)); wire trust and licence class into combine.py and api_data (new D1
@@ -213,7 +223,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    collection level, the AWS registry core set, Source Cooperative, a static STAC catalogue of our hosted data.
 9. **OSM copy:** ~~swap the in-job waits for a retry job on a fresh runner~~ built 14 Dec (two retry rounds of three fresh
    runners, `osm/build_shard.sh`); first real test is the next osm run.
-10. **Later, roughly in order:** spike-global rerun (picks up LandMark's repoint); US data.gov and Hub joins (real
+10. **Later, roughly in order:** spike-global rerun (the first recrawl since the contract rule: crawled ids can change;
+   Tobler binds none now) (picks up LandMark's repoint); US data.gov and Hub joins (real
    licences and descriptions); pollution follow-ups (EU industrial emissions register, BRO soil decisions); other US
    states' wellhead layers; Africa (judge the authority rule, domain discovery for Nigeria and Tanzania); `data_date`
    for crawled ArcGIS layers from `editingInfo`; footprints for offshore ranking; WMTS/WCS data checks; trim credit
@@ -223,7 +234,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
 **Waiting on Rob via the Tobler chat** (in Tobler's `claude/cloudflare-costs-2026-12-04.md`, not yet in
 `docs/atlas-requests.md`): a contact address in the atlas Worker's User-Agent; caching `fetch_features` answers in the
-Worker; why EMODnet gets 36 calls a screen. Also the two LLA `mcp-ask` lines (`claude/eskdalemuir-lla-handback-2026-12-02.md`).
+Worker; why EMODnet gets 36 calls a screen. Also Tobler's `layer_count` ask (14 Dec ~17:30, F101; Rob's call). Also the two LLA `mcp-ask` lines (`claude/eskdalemuir-lla-handback-2026-12-02.md`).
 Take them into the queue when Rob passes them on.
 
 **Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends; the runners warn on every job). GEM

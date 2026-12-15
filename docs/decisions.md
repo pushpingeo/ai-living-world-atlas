@@ -2248,3 +2248,43 @@ takes the uncached retry.
   until it ages out). Said to Rob before the publish.
 - **Publish set for Tue 15 Dec ~06:15** (one Geofabrik build a day), the retry rounds' first real run.
 
+
+## 2026-12-15 (early): contract rule for Tobler's releases; UKCS blocks back; ids Tobler binds held at publish
+
+Tobler's request of 14 Dec ~23:30 (`docs/atlas-requests.md`) and its watch's issue #1. Rob's yes 05:49.
+
+- **Why the request.** asktobler.com now runs a hand-cut release (v1, v2…) while beta follows main; both read the live
+  atlas, and the release can't change until the next one.
+- **UKCS blocks (`b7511d28c5973e49`) was dropped, not re-id'd.** GB crawl, 16 Nov 01:15: scored 60 but failed the bar
+  (description 35 characters; a pass needs 50 whatever the total; no licence). Tobler bound it at 07:20 (its `defad9a`),
+  when the MCP still served failing records; the index went passing-only at 16:57 (`f5d9efb`) and it dropped at the next
+  load. Unseen for a month because place-finding reads NSTA directly. NSTA's layer is live, last edited Jan 2026.
+- **How ids behave.** Curated: from the slug, pinned when repointed, never retired by the sweep. Hosted: the
+  publisher's landing-page address (moving our files to R2 doesn't change them). Crawled: the best-scoring endpoint's
+  hash in its group, so a recrawl or remerge can swap it (23% of published records, 62k, have more than one endpoint),
+  and a quality rule, retirement or passing-only can drop it. No crawled wave has been recrawled since 15-16 Nov, so no
+  crawled id has actually been re-minted yet; retirements happen nightly. The spike-global rerun would be the first.
+- **Of the 207 ids Tobler binds** (main `ded48a3`; no release tag yet): 189 curated, 14 hosted, 4 crawled. The 4 are now
+  curated with their ids (curated run 8, `tobler-sources.yaml`, pinned): UKCS blocks, NSTA surface points
+  `ccf3d4481f921797`, NSTA hydrocarbon fields `ec6cbc6727d51fb9`, EA water abstraction licences `02f871844d7c6748`.
+  Licences as the items state (read 15 Dec): blocks and surface points none (unknown); fields "NSTA Open User Licence"
+  (terms not read, no rule); EA OGL v3. The surface points' declared extent reaches longitude -133: measured from its
+  309 features instead. curated_check: 284 present, 281 passing (the three EEA).
+- **The rule** (top of `docs/mcp-tools.md`): only add; anything else after a dated **Retiring:** note and Tobler's next
+  `v*` tag after it; a retired id keeps answering until then; the OSM copy too (a new spec beside the current one, to
+  agree with the Tobler chat).
+- **Held at publish** (`atlas/tobler_bound.py`, `combine.py --hold`, called from `.github/actions-fetch.sh`, so pages,
+  deploy-mcp, publishers and the sweep all see it): every `atlas_id` in Tobler's `catalogue/` on main and the newest
+  `v*` tag (fallback `vocab/tobler_bound.txt`, refresh with `--snapshot`). A bound id that failed the bar comes back from
+  its wave, marked passing; retired endpoints stay on it, `"status": "failing"`; never dropped as covered. An id in no
+  wave is an error annotation, not a failed run: Tobler's own nightly check catches it too, and failing every publish
+  over a Tobler typo would stop the atlas. The hold ends when neither main nor the release binds the id. Tests
+  `tests/test_tobler_hold.py`; checked on the GB wave with the live state (blocks back with its id).
+- **Costs of the rule:** meaning changes become new fields plus a wait; a dead service Tobler binds stays listed
+  (failing) until the release moves on. **Would have broken it:** the four crawled ids (now fixed); ranking (queue item
+  3) changes what `find_datasets` returns, so note it as a behaviour change and wait a release; a kinds spec change on
+  the shared OSM manifest.
+- **Load:** Tobler's nightly check is ~400 `get_dataset` calls (one D1 row and one cached detail file each, no publisher
+  calls). Nothing to do.
+- **Seen in passing:** the EA abstraction layer has `Licence_Holder_Name`, which can name individuals; it's served live
+  by the EA, but like the EA permit copies it may want a `terms` note. Not done.
