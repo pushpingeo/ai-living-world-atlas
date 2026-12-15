@@ -74,7 +74,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
   contract ids, 4 shrink, 5 grow) now head the queue. Built tonight: detail shards on R2 with Pages as fallback
   (`atlas/shards_r2.py`, `x-atlas-details` header); a nightly Capacity section in REPORT.md (`atlas/capacity.py`);
   schedules from Cloudflare (`cron/`, Worker `atlas-cron`; GitHub keeps only the sweep's 21:23 backup); the Pages live
-  check no longer fails on 429s alone. **atlas-cron waits on Rob's token** (Rob's call 11).
+  check no longer fails on 429s alone. **atlas-cron live** 21:25 (deploy-cron 49651115225; token in, trigger
+  `23 * * * *`); its first dispatch is the 03:23 sweep on 16 Dec.
 
 - **15 Dec, early: the contract rule for Tobler's releases** (Tobler's request 14 Dec ~23:30; Rob's yes 05:49;
   mcp-tools.md top and 15 Dec entry; decisions.md 15 Dec). Only add; anything else after a dated **Retiring:** note and
@@ -164,7 +165,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. Still to see: the first sweep's Capacity section (16 Dec, 21:23 backup slot unless the token is in by 03:23) (fill in the plan's real figures); deploy-cron green once Rob's token is in, then a 03:23 sweep with "Started by: Cloudflare's cron". OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
+| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. Still to see: the 16 Dec 03:23 sweep started by atlas-cron (REPORT.md "Started by: Cloudflare's cron"; if it didn't start, Workers Logs for atlas-cron) and its Capacity section (put the real figures in the plan doc). OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 16-29 Dec | Phase 0 gate: 14 nights of mcp-check green, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -255,12 +256,6 @@ bioenergy has 9 "NaT" dates; they go at its next manual refresh. deploy-mcp's `c
 deploy that has already finished (7 Dec 13:51; decisions.md): check its steps before rerunning.
 
 ## Rob's calls (open)
-
-11. **GitHub token for atlas-cron** (15 Dec; your yes to Cron Triggers): create a fine-grained token, repository
-   access "Only select repositories" = ai-living-world-atlas, permission Actions: Read and write (nothing else), and add
-   it as the repo secret `ATLAS_DISPATCH_TOKEN`; then re-run deploy-cron. Before Monday 21 Dec 10:23 (publishers); the
-   sweep runs from GitHub's 21:23 slot meanwhile. Set an expiry you'll remember: when it lapses, deploy-cron and the
-   nightly "Started by" note say so.
 
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first, and the 2024
    Natura 2000 licence (2019 said CC BY 4.0); waits on the EEA (every host still 503 on 12 Dec).
