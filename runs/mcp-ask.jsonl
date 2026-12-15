@@ -7,3 +7,8 @@
 {"label":"ZH NNN WFS, 28992 not accepted","tool":"fetch_features","args":{"id":"4c505f40f1311973","lon":4.4,"lat":51.8,"radius_km":3,"limit":3,"native":true,"accept_crs":[27700]}}
 {"label":"Bad accept_crs","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"native":true,"accept_crs":["BNG"]}}
 {"label":"MCZ without native (unchanged)","tool":"fetch_features","args":{"id":"2470b667af95db9c","lon":-1.5,"lat":50.6,"radius_km":60,"limit":20}}
+{"label":"15 Dec: UKCS blocks back (held, curated)","tool":"get_dataset","args":{"id":"b7511d28c5973e49"}}
+{"label":"15 Dec: NSTA surface points curated","tool":"get_dataset","args":{"id":"ccf3d4481f921797"}}
+{"label":"15 Dec: NSTA hydrocarbon fields curated","tool":"get_dataset","args":{"id":"ec6cbc6727d51fb9"}}
+{"label":"15 Dec: EA water abstraction licences curated","tool":"get_dataset","args":{"id":"02f871844d7c6748"}}
+{"label":"15 Dec: block 30/2 by name","tool":"fetch_features","args":{"id":"b7511d28c5973e49","lon":2.0,"lat":56.9,"radius_km":30,"limit":5,"text":"30/2"}}
