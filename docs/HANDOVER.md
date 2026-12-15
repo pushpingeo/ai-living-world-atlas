@@ -164,7 +164,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 | When | Check |
 |---|---|
-| Next chat | Phase 0: the first pages run's "Detail shards to R2" step and deploy-mcp's smoke line `get_dataset details from: r2`; the first sweep's Capacity section (fill in the plan's real figures); deploy-cron green once Rob's token is in, then a 03:23 sweep with "Started by: Cloudflare's cron". OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
+| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. Still to see: the first sweep's Capacity section (16 Dec, 21:23 backup slot unless the token is in by 03:23) (fill in the plan's real figures); deploy-cron green once Rob's token is in, then a 03:23 sweep with "Started by: Cloudflare's cron". OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 16-29 Dec | Phase 0 gate: 14 nights of mcp-check green, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -277,7 +277,7 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 8. **LandMark** (`c5bf5efd023d90cc`, `landmarkmap.org/data` 404 since 19 Nov): repoint or drop?
 9. **Commonwealth Heritage List**: keep CC BY 3.0 from the catalogue record against the service's "All rights
    reserved" (open status unchanged)? Confirm.
-10. **Pages `live-check` failing:** rerun `pages` automatically once (a `workflow_dispatch` from the job), or leave it
+10. **Probably moot (15 Dec):** the live check no longer fails on 429s alone and the Worker reads R2 first. **Pages `live-check` failing:** rerun `pages` automatically once (a `workflow_dispatch` from the job), or leave it
    to the failed-run email as now? Automatic is faster for Tobler but could loop on a GitHub-side fault (13 Dec).
 
 ## Ideas (not in the queue yet)

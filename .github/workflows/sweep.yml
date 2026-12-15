@@ -71,8 +71,13 @@ jobs:
       - name: Published index (before liveness is applied) and the previous sweep state
         run: |
           # timed: peak memory and minutes of the full index rebuild go into REPORT.md's Capacity section
-          /usr/bin/time -v -o /tmp/rebuild-time.txt env SKIP_LIVENESS=1 bash .github/actions-fetch.sh
-          grep -E "Maximum resident|Elapsed" /tmp/rebuild-time.txt
+          # (GNU time; if a runner image lacks it, the rebuild runs untimed and the report says "not measured")
+          if [ -x /usr/bin/time ]; then
+            /usr/bin/time -v -o /tmp/rebuild-time.txt env SKIP_LIVENESS=1 bash .github/actions-fetch.sh
+            grep -E "Maximum resident|Elapsed" /tmp/rebuild-time.txt || true
+          else
+            echo "::warning::no /usr/bin/time on this runner: rebuild not measured"; SKIP_LIVENESS=1 bash .github/actions-fetch.sh
+          fi
           mkdir -p /tmp/prev
           if git fetch -q origin results/liveness 2>/dev/null; then
             for f in state.parquet history.csv PENDING_BATCH capacity.csv; do git show FETCH_HEAD:$f > /tmp/prev/$f 2>/dev/null || rm -f /tmp/prev/$f; done
