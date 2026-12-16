@@ -73,7 +73,7 @@ FAILING = {"fail", "missing", "host-down"}
 STATE_COLS = ["uid", "dataset_id", "service_url", "protocol", "status", "detail", "last_checked", "last_ok",
               "fails_in_row", "first_fail", "retired", "retired_at", "data_check", "data_checked",
               "data_detail", "cur_title", "cur_abstract", "text_changed", "text_seen", "title_from_service",
-              "abstract_from_service"]
+              "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since"]
 
 
 # ArcGIS Online's shared hosts (services2.arcgis.com, tiles.arcgis.com, ...) serve thousands of organisations, each under
@@ -145,6 +145,22 @@ def name_keys(svc: str, ident: str) -> list[str]:
     base, i = norm_url(svc), str(ident).lower()
     keys = {i, i.rsplit(":", 1)[-1], i.rsplit("__", 1)[-1]}
     return [f"name:{base}#{k}" for k in keys if k]
+
+
+def _tkey(t) -> str:
+    return " ".join(str(t or "").split()).casefold()
+
+
+def same_title(title, layers, gone_key: str = "") -> str | None:
+    """Robustness plan phase 1 (16 Dec): when a layer is no longer listed, the one other layer in the same service with
+    exactly its title (case and spacing aside), as that layer's address; None when there is none or more than one.
+    The sweep already has the service's layers in hand, so this costs no request. It is evidence for "moved", which
+    the publish writes into the endpoint register (atlas/identity.py); England's SAC went from layer 0 to 1 this way."""
+    t = _tkey(title)
+    if not t:
+        return None
+    hits = [L for L in layers if _tkey(L.title) == t and layer_key(L.layer_url) != gone_key]
+    return hits[0].layer_url if len(hits) == 1 else None
 
 
 def population(datasets: str, layers: str) -> pd.DataFrame:
@@ -327,7 +343,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         st.drop(columns=["dataset_id", "service_url", "protocol"]), on="uid", how="left")
     for col in ("status", "detail", "last_checked", "last_ok", "first_fail", "retired_at", "data_check", "data_detail",
                 "data_checked", "cur_title", "cur_abstract", "text_changed", "orig_title", "orig_abstract", "text_seen",
-                "title_from_service", "abstract_from_service"):
+                "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since"):
         st[col] = st[col].astype(object).where(st[col].notna(), None)  # NaN from the merge -> None
     st["retired"] = st["retired"].fillna(False).astype(bool)
     st["fails_in_row"] = st["fails_in_row"].fillna(0).astype(int)
@@ -392,6 +408,18 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         else:
             s = "host-down" if host_key(r["service_url"]) in down else "fail"
         r["status"], r["detail"], r["last_checked"] = s, detail, t
+        if s == "missing":
+            # the title it was last listed under: the service's own for a curated record (seen_title), else the
+            # publisher's current or crawled text
+            title = r.get("seen_title") or r.get("cur_title") or r.get("orig_title")
+            gone = r["match_key"] if str(r["match_key"]).startswith("url:") else ""
+            to = same_title(title, results[k][2], gone)
+            if to and to != r.get("moved_hint_url"):
+                r["moved_hint_url"], r["moved_hint_since"] = to, t
+            elif not to:
+                r["moved_hint_url"], r["moved_hint_since"] = None, None
+        elif s in RESOLVING:
+            r["moved_hint_url"], r["moved_hint_since"] = None, None
         if s in RESOLVING:
             if r["retired"]:
                 r["detail"] = "revived: " + str(r["detail"])
@@ -411,6 +439,8 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         if du in data_by_uid:
             r["data_check"], r["data_detail"], r["data_checked"] = data_by_uid[du][0], str(data_by_uid[du][1])[:120], t
         if r["match_key"] != r["uid"]:
+            if L is not None and _norm(L.title):
+                r["seen_title"] = _norm(L.title)  # for the same-title match if the layer goes (see same_title)
             outcomes.append((r["uid"], r["status"]))
             continue  # a curated record's text is ours, not the service's: no publisher-edit tracking
         # publisher edits to the title or description. The first visit records a baseline of what the service
@@ -555,6 +585,7 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
            f"(a moved layer means repointing the record and pinning its id in vocab/record_ids.yaml):"]
           + [f"  - {r.dataset_id} {r.status} ({r.detail}; since {_day(r.first_fail) or _day(r.last_checked)}): {r.service_url}"
              + (f" (said today: {looks[r.service_url]})" if r.service_url in looks else "")
+             + (f" (a layer with the same title is now at {r.moved_hint_url})" if isinstance(getattr(r, "moved_hint_url", None), str) else "")
              for r in cur.sort_values(["status", "dataset_id"]).head(40).itertuples()]
           + ([f"  - and {len(cur) - 40} more"] if len(cur) > 40 else []) + [""]
           if len(cur) else ["- Curated endpoints: all answering", ""]),

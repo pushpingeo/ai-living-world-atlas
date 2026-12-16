@@ -206,3 +206,47 @@ def test_the_report_shows_what_a_curated_service_and_a_down_host_said():
                          {url: 'HTTP 500: "Site Maintenance"', "down.org": "no answer (TimeoutError)"})
     assert '(said today: HTTP 500: "Site Maintenance")' in md
     assert "  - down.org said: no answer (TimeoutError)" in md
+
+
+# Robustness plan phase 1 (16 Dec): when a layer is no longer listed, one other layer in the service with the same title
+# is recorded as evidence that it moved (atlas/identity.py turns it into "moved" at publish).
+def _svc(pop, i=0):
+    return pop.loc[i, "service_url"]
+
+
+def test_missing_layer_with_one_same_title_layer_is_recorded_as_moved():
+    pop, st = world(1, fails=0, curated=(0,))
+    st.loc[0, "seen_title"] = "Special Areas of Conservation"
+    moved = SimpleNamespace(uid="x1", layer_url=_svc(pop) + "/1", title="special areas  of conservation", abstract="")
+    other = SimpleNamespace(uid="x2", layer_url=_svc(pop) + "/2", title="Ramsar", abstract="")
+    out = sweep.apply(pop, st, {(_svc(pop), "arcgis-mapserver"): ("ok", "", [moved, other], None, None)}, TODAY)[0]
+    assert out.loc[0, "status"] == "missing"
+    assert (out.loc[0, "moved_hint_url"], out.loc[0, "moved_hint_since"]) == (_svc(pop) + "/1", TODAY.isoformat())
+    md, _ = sweep.report(out, [("u0", "missing")], {}, set(), 0, "", TODAY, 60, {}, 1)
+    assert f"a layer with the same title is now at {_svc(pop)}/1" in md
+
+
+def test_two_same_title_layers_are_not_evidence():
+    pop, st = world(1, fails=0, curated=(0,))
+    st.loc[0, "seen_title"] = "Sites"
+    a = SimpleNamespace(uid="x1", layer_url=_svc(pop) + "/1", title="Sites", abstract="")
+    b = SimpleNamespace(uid="x2", layer_url=_svc(pop) + "/2", title="Sites", abstract="")
+    out = sweep.apply(pop, st, {(_svc(pop), "arcgis-mapserver"): ("ok", "", [a, b], None, None)}, TODAY)[0]
+    assert out.loc[0, "status"] == "missing" and out.loc[0, "moved_hint_url"] is None
+
+
+def test_crawled_layer_uses_its_published_title_and_the_hint_clears_when_it_answers():
+    pop, st = world(2, fails=0)
+    pop.loc[0, "orig_title"] = "Flood zones"
+    sib = SimpleNamespace(uid="u1x", layer_url=_svc(pop) + "/7", title="Flood Zones", abstract="")
+    keep = SimpleNamespace(uid="kept", layer_url=_svc(pop) + "/8", title="Other", abstract="")
+    res = {(_svc(pop), "arcgis-mapserver"): ("ok", "", [sib, keep], None, None)}
+    pop.loc[1, "service_url"] = _svc(pop)  # a second published layer on the service is still listed, so u0 is "missing"
+    pop.loc[1, ["uid", "match_key"]] = ["kept", "kept"]
+    st.loc[1, "uid"] = "kept"
+    out = sweep.apply(pop, st, res, TODAY)[0].set_index("uid")
+    assert out.loc["u0", "moved_hint_url"] == _svc(pop) + "/7"
+    back = SimpleNamespace(uid="u0", layer_url=_svc(pop) + "/0", title="Flood zones", abstract="")
+    out2 = sweep.apply(pop, out.reset_index()[sweep.STATE_COLS], {(_svc(pop), "arcgis-mapserver"): ("ok", "", [back, keep], None, None)},
+                       date(2026, 12, 2))[0].set_index("uid")
+    assert out2.loc["u0", "status"] == "ok" and out2.loc["u0", "moved_hint_url"] is None
