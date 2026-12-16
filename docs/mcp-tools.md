@@ -79,6 +79,7 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 | Path | What | Caching |
 |---|---|---|
 | `osm/<market>.json` | The manifest for a market: `uk`, `nl`, `au`, `us` | 5 minutes |
+| `osm/<market>/<release>.json` | That release's manifest, never overwritten: the market manifest as published, with each file's hashes (16 Dec) | immutable |
 | `osm/<release>/<extract id>/<group>.fgb` | FlatGeobuf with a packed Hilbert R-tree; one per extract and group | immutable |
 | `osm/<release>/<extract id>/<group>.parquet` | GeoParquet 1.1 (bbox covering column, zstd), same features | immutable |
 
@@ -90,6 +91,9 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
   release folder is never written into once it exists (the build refuses), and an older release is kept for as
   long as a manifest may still point into it (see `carried`). The bucket's lifecycle rule deletes release folders
   (`osm/20…`) 200 days after upload; manifests are outside the rule (28 Nov; it was 30 days while the copy was weekly).
+- **Release manifests** (16 Dec, Tobler's ask): `osm/<market>/<release>.json` is uploaded before `osm/<market>.json`
+  moves to that release, and never overwritten (the build fails rather than replace one). It outlives its files: the
+  lifecycle rule doesn't touch it, so an old one says what a release held after its folder has gone.
 - Features in both formats: `osm_type` (`node` | `way` | `relation`), `osm_id`, `tags` (JSON text holding only the spec's
   `keep_tags`), geometry in WGS84 (points, lines, polygons and multipolygons mixed; FlatGeobuf geometry type Unknown).
   Closed ways and multipolygon relations of area kinds are whole polygons; line kinds stay lines.
@@ -110,6 +114,8 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 | **`outline`** | GeoJSON Polygon or MultiPolygon the copy covers: the union of the built extracts, simplified and drawn about 1 km inside, so it never claims ground it doesn't hold. A search box must be inside it to use the copy |
 | **`regions[]`** | One per built extract: `id`, `name`, **`data_as_of`**, **`bbox`** [w, s, e, n], **`files`** |
 | **`regions[].files.<group>`** | **`path`** (to the `.fgb`), **`features`** (0 means skip), `bytes`, and `parquet` (path to the `.parquet`, when built; added 25 Nov) |
+| `regions[].files.<group>` hashes | From 16 Dec, in release manifests and in market manifests from the next build on: `sha256` (hex, of the `.fgb` bytes), `etag` (R2's ETag, quotes removed; not an MD5 for files uploaded in parts), `size` (bytes, as R2 has it); and `parquet_sha256`, `parquet_etag`, `parquet_size` for the `.parquet`. Read from the bucket after upload, so they describe what is served |
+| `pinned` | Only where the hashes are: `{about, hash: "sha256"}` |
 | `carried` | Extract ids this run couldn't build that kept their entry from the previous manifest (release under 100 days old; 14 before 28 Nov). Their `files` paths point into that older release folder, and their own `data_as_of` stays. Added by Tobler's workflow on 25 Nov, kept |
 | `missing` | Extract ids planned but neither built nor carried (they're outside `outline`) |
 
@@ -121,6 +127,15 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (16 Dec, ~17:45, Tobler's ask in its atlas-requests.md: **versions Tobler can pin**, items 3-4; **OSM done
+  16 Dec evening**, hosted copies to follow.) **OSM:** each release now has its own manifest,
+  `osm/<market>/<release>.json`, never overwritten, with `sha256`, `etag` and `size` for every `.fgb` and `.parquet`
+  (fields in the table above). Back-filled for the four live releases by `osm-pin.yml`; new builds write theirs
+  (`osm.yml`) before the market manifest moves, and the market manifest then carries the same hashes. Additive: no
+  field changes meaning, the market manifests' shape is unchanged until their next build. The 200-day lifecycle on
+  release folders stays. **The voice:** `voice/kokoro-82m-v1.0/` stays until Rob says the preview and the release read
+  Tobler's copy.
 
 - (16 Dec, ~09:30, Tobler's ask in its atlas-requests.md: **a page that fails no longer clears "may be more"**; done
   16 Dec evening.) `fetch_features` on ArcGIS, when a layer's pages are read in parallel: a further page that errors,

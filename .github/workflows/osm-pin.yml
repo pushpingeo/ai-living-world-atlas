@@ -1,0 +1,71 @@
+# Writes the manifest for a market's live release as osm/<market>/<release>.json, with each file's SHA-256, R2 ETag and
+# size read from the bucket (osm/release_manifest.py), so Tobler can pin a release (its ask, 16 Dec 2026). New releases
+# get theirs from osm.yml as they publish; this back-fills releases published before that, and can be re-run safely:
+# a release manifest that already exists is never overwritten. By hand only.
+name: osm-pin
+on:
+  workflow_dispatch:
+    inputs:
+      markets: { description: "markets, space-separated", default: "uk nl au us" }
+permissions:
+  contents: read
+env:
+  BUCKET: atlas-data
+  PUBLIC_BASE: https://data.asktobler.com/osm/
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      markets: ${{ steps.m.outputs.markets }}
+    steps:
+      - id: m
+        run: |
+          echo "markets=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "${{ github.event.inputs.markets }}")" >> $GITHUB_OUTPUT
+  pin:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        market: ${{ fromJson(needs.plan.outputs.markets) }}
+    env:
+      M: ${{ matrix.market }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: Pin the live release
+        run: |
+          set -euo pipefail
+          S3ENV=$(osm/r2-s3-env.sh); eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          curl -sfL --retry 3 -o /tmp/live.json "${PUBLIC_BASE}$M.json"
+          R=$(python3 -c "import json; print(json.load(open('/tmp/live.json'))['release'])")
+          echo "R=$R" >> $GITHUB_ENV
+          if aws s3api head-object --bucket "$BUCKET" --key "osm/$M/$R.json" --endpoint-url "$R2_ENDPOINT" >/dev/null 2>&1; then
+            echo "osm/$M/$R.json already exists: left as it is" | tee -a $GITHUB_STEP_SUMMARY; echo "SKIP=1" >> $GITHUB_ENV; exit 0
+          fi
+          python3 osm/release_manifest.py --manifest /tmp/live.json --out /tmp/pinned.json --workers 12 | tee /tmp/pin.txt
+          # the live manifest mustn't have moved while the files were read
+          curl -sfL --retry 3 -o /tmp/live2.json "${PUBLIC_BASE}$M.json"
+          cmp -s /tmp/live.json /tmp/live2.json || { echo "::error::osm/$M.json changed while pinning; run again"; exit 1; }
+          aws s3 cp /tmp/pinned.json "s3://$BUCKET/osm/$M/$R.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors \
+            --content-type application/json --cache-control "public, max-age=31536000, immutable"
+      - name: Check it from the public address
+        if: env.SKIP != '1'
+        run: |
+          set -euo pipefail
+          curl -sfL --retry 3 -o /tmp/public.json "${PUBLIC_BASE}$M/$R.json"
+          cmp /tmp/pinned.json /tmp/public.json
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json, os
+          p = json.load(open("/tmp/public.json"))
+          fs = [f for r in p["regions"] for f in r["files"].values()]
+          n = len(fs) + sum(1 for f in fs if f.get("parquet_sha256"))
+          print(f"## osm/{p['market']}/{p['release']}.json\n")
+          print(f"- {n} files with SHA-256, ETag and size; FlatGeobuf {sum(f['size'] for f in fs)/1e9:.2f} GB")
+          print(f"- {open('/tmp/pin.txt').read().strip()}")
+          PY
