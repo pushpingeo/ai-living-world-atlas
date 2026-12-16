@@ -237,7 +237,7 @@ sources:
     Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features
     for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
   licence: CC BY 4.0, stated on the Digital Atlas of Australia record (creativecommons.org/licenses/by/4.0)
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::ramsar-wetlands-of-australia-1
+  landing_page: https://digital.atlas.gov.au/datasets/7be865b1681d4abfa305fba67d5b27d1
   bbox:
   - 96.7999
   - -42.8288
@@ -332,7 +332,7 @@ sources:
       - EPSG:4283
       opaque: false
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::ramsar-wetlands-of-australia-1
+    url: https://digital.atlas.gov.au/datasets/7be865b1681d4abfa305fba67d5b27d1
 - kind: record
   id: au-world-heritage-areas
   title: World Heritage areas and buffer zones, Australia

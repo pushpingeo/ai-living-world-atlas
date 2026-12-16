@@ -318,7 +318,7 @@ sources:
     tips are mostly not in it). A curated record for Australia pollution screening (Tobler, 25 Nov 2026): the publisher''s
     own service, checked to return lon/lat features for a bounding box.'
   licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), © Commonwealth of Australia (Geoscience Australia)
-  landing_page: https://digital.atlas.gov.au/datasets/digitalatlas::waste-management-facilities-1
+  landing_page: https://digital.atlas.gov.au/datasets/c5d5e60a204043878ec6bd04272cdd81
   bbox:
   - 96.82
   - -43.33
@@ -346,7 +346,7 @@ sources:
         in it
     check_url: https://services.ga.gov.au/gis/rest/services/Waste_Management_Facilities/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://digital.atlas.gov.au/datasets/digitalatlas::waste-management-facilities-1
+    url: https://digital.atlas.gov.au/datasets/c5d5e60a204043878ec6bd04272cdd81
 - kind: record
   id: au-ga-mine-waste
   title: Mine waste (tailings, waste rock), Australia (Geoscience Australia)
