@@ -131,10 +131,19 @@ def test_moved_by_the_callers_title(db):
 
 
 def test_not_in_atlas(db):
-    got = look(db, {"url": "https://made-up.example.com/arcgis/rest/services/Nothing/FeatureServer/0"},
-               {"url": f"{ARC}/9"}, {"url": f"{ARC}/9", "title": "Not a title here"})
-    assert [g["status"] for g in got] == ["not_in_atlas"] * 3
-    assert "doesn't mean it doesn't exist" in got[0]["note"]
+    (v,) = look(db, {"url": "https://made-up.example.com/arcgis/rest/services/Nothing/FeatureServer/0"})
+    assert v["status"] == "not_in_atlas" and "doesn't mean it doesn't exist" in v["note"]
+
+
+def test_a_layer_not_on_record_gets_the_service(db):
+    got = look(db, {"url": f"{ARC}/9"}, {"url": f"{ARC}/9", "title": "Not a title here"})
+    assert [g["status"] for g in got] == ["service_only"] * 2
+    assert got[0]["total"] == 3 and "no record of layer 9" in got[0]["note"]
+
+
+def test_a_service_whose_layers_have_all_left(db):
+    (v,) = look(db, {"url": TILED.rsplit("/", 1)[0] + "/MapServer/7"})
+    assert v["status"] == "service_only" and v["total"] == 0 and "none of its layers" in v["note"]
 
 
 def test_bad_input(db):

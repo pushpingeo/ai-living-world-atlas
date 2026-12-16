@@ -585,19 +585,21 @@ async function lookupLayer(env, a) {
     // the address itself is what the atlas indexed (a download, a landing page, an API), whatever layer it names
     if (!rows.length) rows = ls.filter((r) => r.layer === "" && PLAIN_PROTOCOLS.has(r.protocol));
   }
+  // service_only: the service is known and no layer was given, or the one given isn't on record (contract: "no layer
+  // given or found"): every layer of the service in the index now
+  const serviceOnly = async (why) => {
+    const live = (await readAll()).filter(isLive);
+    const m = await matchesFor(env, live.slice(0, MATCH_CAP), svcs);
+    const notes = [why, live.length > MATCH_CAP ? `The first ${MATCH_CAP} of ${live.length} layers; give a layer for one.` : "",
+      !live.length ? "The atlas knows this service, but none of its layers is in the index now." : ""].filter(Boolean);
+    return { status: "service_only", ...out, total: live.length, matches: m, ...(notes.length ? { note: notes.join(" ") } : {}) };
+  };
   if (!layer) {
     const ls = await readAll();
     // an address the atlas indexed as it is (a tiled MapServer, a download) answers for itself; otherwise every layer
     const own = ls.filter((r) => r.layer === "");
-    const layers = ls.filter((r) => r.layer !== "" && isLive(r));
-    const live = [...own.filter(isLive), ...layers];
-    if (own.length && !layers.length) rows = own;
-    else {
-      const m = await matchesFor(env, live.slice(0, MATCH_CAP), svcs);
-      return { status: "service_only", ...out, total: live.length, matches: m,
-        ...(live.length > MATCH_CAP ? { note: `The first ${MATCH_CAP} of ${live.length} layers; give a layer for one.` } : {}),
-        ...(!live.length ? { note: "The atlas knows this service, but none of its layers is in the index now." } : {}) };
-    }
+    if (own.length && !ls.some((r) => r.layer !== "" && isLive(r))) rows = own;
+    else return serviceOnly("");
   }
   if (!rows.length) {
     // rule 3 of "moved": the caller's stored title matches exactly one layer in the index on this service
@@ -610,7 +612,7 @@ async function lookupLayer(env, a) {
           matches: await matchesFor(env, same, svcs) };
       }
     }
-    return notIn;
+    return serviceOnly(`The atlas has no record of layer ${layer} on this service.`);
   }
   const live = rows.filter(isLive);
   if (live.length) return { status: "current", ...out, matches: await matchesFor(env, live.slice(0, MATCH_CAP), svcs) };
