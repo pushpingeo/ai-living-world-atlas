@@ -67,7 +67,15 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (15 Dec)
+## Current state (16 Dec)
+
+- **15 Dec, night: phase 1 designed and agreed; sweep floor 95%.** Design: `claude/atlas-phase1-design-2026-12-15.md`
+  in the claude.ai project (Rob's yes 21:33: design, the name `lookup_layer`). Contract note pushed in
+  `docs/mcp-tools.md`, marked "coming, not live yet" (commit 1da79bc). "Moved" is evidence-only: the nightly sweep
+  records a same-title layer in the same service when a layer goes; no live look during a lookup. Nothing built yet.
+  Sweep resolving floor lowered from 97% to 95% (Rob): the sweep had failed on it every night 11-15 Dec at 95.4-96.2%;
+  the half-point-drop rule still catches sudden faults. History.csv shows full-quota sweeps checking for 206-222
+  minutes against the 350-minute limit (review said 168): interim figure in the plan doc until the Capacity section.
 
 - **15 Dec, evening: robustness plan, phase 0 started** (plan: `claude/atlas-robustness-plan-2026-12-15.md` in the
   claude.ai project; decisions.md 15 Dec evening). The plan's phases (0 platform, 1 expand, 2 Tobler switches, 3
@@ -184,7 +192,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 **Robustness plan first** (Rob, 15 Dec; `claude/atlas-robustness-plan-2026-12-15.md`). Phase 0 is under way (see
 Current state); left in it: the 14-night gate, then retiring the Pages fallback, and the hosted files (`data/f/`) to R2
 (their Pages URLs are in records Tobler reads: contract note first). Phase 1 (lookup by service URL + layer name,
-`first_seen`, `dataset_key`; additive) can start alongside phase 0; it takes over the "lookup by service address" part
+`first_seen`, `dataset_key`; additive) is designed and agreed (16 Dec: build next, order of work in the design doc); it takes over the "lookup by service address" part
 of item 3. Rob's decisions 1 and 4 in the plan are needed by phases 3 and 4.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
