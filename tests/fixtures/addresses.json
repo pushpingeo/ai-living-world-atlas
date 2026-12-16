@@ -1,0 +1,29 @@
+{
+  "_why": "Address normalisation for lookup_layer: atlas/identity.py parse_address and the Worker's parseAddress must give the same [service, layer] for every line (tests/test_identity.py).",
+  "cases": [
+    ["https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1", ["services.arcgis.com/jjzesw51tqey9uat/arcgis/rest/services/special_areas_of_conservation_england/featureserver", "1"]],
+    ["https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer", ["services.arcgis.com/jjzesw51tqey9uat/arcgis/rest/services/special_areas_of_conservation_england/featureserver", ""]],
+    ["http://services.arcgis.com/JJzESW51TqeY9uat/ArcGIS/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1/", ["services.arcgis.com/jjzesw51tqey9uat/arcgis/rest/services/special_areas_of_conservation_england/featureserver", "1"]],
+    ["https://maps.gov.scot/server/rest/services/ScotGov/ProtectedSites/MapServer/0/query?where=1%3D1&f=json", ["maps.gov.scot/server/rest/services/scotgov/protectedsites/mapserver", "0"]],
+    ["https://maps.gov.scot/server/rest/services/ScotGov/ProtectedSites/MapServer?f=pjson", ["maps.gov.scot/server/rest/services/scotgov/protectedsites/mapserver", ""]],
+    ["https://maps.gov.scot/server/rest/services/ScotGov/ProtectedSites/MapServer/query", ["maps.gov.scot/server/rest/services/scotgov/protectedsites/mapserver", ""]],
+    ["https://MAPS.gov.scot//server/rest/services/ScotGov/ProtectedSites/MapServer//0", ["maps.gov.scot/server/rest/services/scotgov/protectedsites/mapserver", "0"]],
+    ["https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer#BGS.50k.Artificial.ground", ["map.bgs.ac.uk/arcgis/services/bgs_detailed_geology/mapserver/wmsserver", "BGS.50k.Artificial.ground"]],
+    ["https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer?service=WMS&request=GetMap&layers=BGS.50k.Artificial.ground,Other", ["map.bgs.ac.uk/arcgis/services/bgs_detailed_geology/mapserver/wmsserver", "BGS.50k.Artificial.ground"]],
+    ["https://datamap.gov.wales/geoserver/ows#inspire-wg:Cadw_SAM", ["datamap.gov.wales/geoserver/ows", "inspire-wg:Cadw_SAM"]],
+    ["https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire-wg:Cadw_SAM", ["datamap.gov.wales/geoserver/ows", "inspire-wg:Cadw_SAM"]],
+    ["https://datamap.gov.wales/geoserver/ows?SERVICE=WFS&TYPENAME=inspire-wg%3ACadw_SAM", ["datamap.gov.wales/geoserver/ows", "inspire-wg:Cadw_SAM"]],
+    ["https://datamap.gov.wales/geoserver/ows?service=WFS&request=GetCapabilities", ["datamap.gov.wales/geoserver/ows", ""]],
+    ["https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCoverage&coverageId=Elevacion4258_5", ["servicios.idee.es/wcs-inspire/mdt", "Elevacion4258_5"]],
+    ["https://api.pdok.nl/rvo/natura2000/ogc/v1/collections/natura2000", ["api.pdok.nl/rvo/natura2000/ogc/v1", "natura2000"]],
+    ["https://api.pdok.nl/rvo/natura2000/ogc/v1/collections/natura2000/items?f=json&limit=10", ["api.pdok.nl/rvo/natura2000/ogc/v1", "natura2000"]],
+    ["https://api.pdok.nl/rvo/natura2000/ogc/v1/collections/natura2000/items/42", ["api.pdok.nl/rvo/natura2000/ogc/v1", "natura2000"]],
+    ["https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-areas-of-conservation-england", ["naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-areas-of-conservation-england", ""]],
+    ["https://copernicus-dem-30m.s3.amazonaws.com/", ["copernicus-dem-30m.s3.amazonaws.com", ""]],
+    ["https://gis.ccom.unh.edu/server/rest/services/GEBCO2026/gebco_2026_IS/ImageServer", ["gis.ccom.unh.edu/server/rest/services/gebco2026/gebco_2026_is/imageserver", ""]],
+    ["https://tiles.arcgis.com/tiles/abc/arcgis/rest/services/Base/VectorTileServer/tile/1/0/0.pbf", ["tiles.arcgis.com/tiles/abc/arcgis/rest/services/base/vectortileserver/tile/1/0/0.pbf", ""]],
+    ["https://example.org/geoserver/wms?SERVICE=WMS&LAYERS=ns%3Arivers&STYLES=", ["example.org/geoserver/wms", "ns:rivers"]],
+    ["  https://example.org/geoserver/wfs/  ", ["example.org/geoserver/wfs", ""]],
+    ["https://example.org/data/query", ["example.org/data", ""]]
+  ]
+}
