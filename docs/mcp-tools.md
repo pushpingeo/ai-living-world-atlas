@@ -122,9 +122,14 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (15 Dec, night, **coming, not live yet: `lookup_layer`, `dataset_key` and `first_seen`**, robustness plan phase 1;
-  Rob's yes 15 Dec 21:33. Answers Tobler's 26 Nov ask to look a service address up, and the 28 Nov SAC move.) Additive;
-  nothing existing changes. This entry will say when it's deployed; until then the tool isn't there.
+- (15 Dec, night; **deployed 16 Dec 2026, 07:00 UTC: `lookup_layer`, `dataset_key` and `first_seen`**, robustness plan
+  phase 1; Rob's yes 15 Dec 21:33. Answers Tobler's 26 Nov ask to look a service address up, and the 28 Nov SAC move.)
+  Additive; nothing existing changes. Live and checked (mcp-check 16 Dec: one line per status). As built, beyond the
+  list below, all additive: each answer also carries `url` and `layer` (as asked) and `service` (the service as the
+  atlas records it), and `note` where there is something to say; `moved.to` is `{url, layer}`; `gone` holds the last
+  `dataset_id` and `dataset_key` inside it; `moved.since` is null when the move was found from your `title`; matches
+  carry `first_seen_basis` too. A layer given but not on record for a known service answers `service_only` (with a
+  note), as below. http and https, case in ArcGIS paths, `/query` and query strings don't matter.
   - **`lookup_layer`** `{url, layer?, title?}`. `url` is a service or layer address (ArcGIS with or without the layer
     number, `/query` or `?f=json`; OGC with or without `typeName`/`layers`/`#name`). `layer` (ArcGIS number or OGC
     name) overrides one in the URL; `title` is the layer title you stored, used only to find a layer that moved within
@@ -146,8 +151,12 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     the dataset's best endpoint, grouping or score changes, where `id` today can change. Worth storing beside `id`,
     with the service URL, layer and title. Phase 3 will derive `id` from it, with a **Retiring:** note here first.
   - **`first_seen`** (`YYYY-MM-DD`) and `first_seen_basis` (`crawl` | `publish`) on the same results: the earliest
-    crawl of any of the dataset's endpoints. For datasets crawled before 15 Dec it means "on or before".
-  - Tobler can use these as soon as this entry says deployed; no Tobler release is needed.
+    crawl of any of the dataset's endpoints, or the earliest publish seen (the liveness backups go back to 28 Nov). For
+    dates before 16 Dec it means "on or before".
+  - Tobler can use these now; no Tobler release is needed.
+  - Known: England's SAC on layer 0 answers `gone` ("layer no longer listed", 13 Dec): that was a crawled copy, retired
+    before the sweep recorded moves. The curated SAC on layer 1 (`a9cad137cd6e2466`) is `current`. A layer that goes
+    from now on, with one same-title layer left in its service, shows as `moved`.
 
 - (15 Dec, ~06:30, **keep the contract for the live release, and the missing UKCS blocks record**: Tobler's
   `docs/atlas-requests.md`, 14 Dec ~23:30, and its watch's issue #1. Done; Rob's yes 15 Dec 05:49.) The rule is at the

@@ -70,15 +70,20 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 ## Current state (16 Dec)
 
-- **16 Dec, morning: phase 1 built** (design `claude/atlas-phase1-design-2026-12-15.md`; decisions.md 16 Dec). Pushed:
-  `atlas/identity.py` + tests (254a311); the sweep's same-title evidence for "moved" (1d52a32); `results/identity`
-  with the first_seen backfill (earliest of the 18 liveness backups, 28 Nov-15 Dec). **Measured ID churn** (replay
-  over the 18 backups): 14 -> 15 Dec, 0 ids and 0 keys changed; all 17 steps, 5 ids changed (EMODnet WMS into curated,
-  2 Dec), 0 keys. No crawled-wave recrawl in the window, so the recrawl figure is still to come (phase 3's gate).
-  Steps 3-4 (register in the publish, `svc`/`ep` in D1, `lookup_layer`, the fields) committed as 0bffe9f, waiting
-  on Rob's go because the push forces the one-off full D1 reload. Tested locally: 292 tests, the Worker's lookup
-  against SQLite in node, `wrangler dev --local` on the fixture publish (all four tools). Estimated D1 added: ~120 MB
-  (identity tables 118 MB in SQLite from a register of the real 578k endpoints) plus ~10 MB of new datasets columns.
+- **16 Dec, morning: robustness phase 1 live** (design `claude/atlas-phase1-design-2026-12-15.md`; decisions.md
+  16 Dec). `lookup_layer`, and `dataset_key`, `first_seen`, `first_seen_basis` on find_datasets and get_dataset.
+  Contract note in mcp-tools.md now says deployed (07:00 UTC). Endpoint register (`atlas/identity.py`) built by
+  deploy-mcp and kept on `results/identity` + R2 after each load: first one 578,129 endpoints (4,293 tombstones from
+  liveness retirements), 265,833 datasets keyed (key = id). The sweep records same-title evidence for "moved"
+  (`moved_hint_url`; REPORT.md's curated lines name it). **D1 now 821 MB** (was ~660 MB recorded: ~160 MB added; the
+  identity tables were 118 MB in a local SQLite). The full reload ran once (Rob's go 16 Dec); deploys since are
+  incremental (identity: 0 rows on a quiet run). Checked live: smoke test (`lookup_layer current`), mcp-check green
+  with four lookup lines (SAC service `service_only`, Cadw SAM WFS by type name `current`, USGS imagery topo layer 0
+  `gone` since 2 Dec, made-up URL `not_in_atlas`), mcp-ask (SAC layer 1 over http with /query: `current`; old SAC
+  layer 0: `gone`, a crawled copy retired 13 Dec before the sweep recorded moves). **Measured ID churn** (replay over
+  the 18 liveness backups): 14 -> 15 Dec 0 ids and 0 keys changed; all 17 steps 5 ids changed (EMODnet WMS into
+  curated, 2 Dec), 0 keys. No crawled recrawl in the window: phase 3's gate gives that figure. Not tested live: a
+  "moved" answer (none exists yet; covered by tests/test_lookup.py against SQLite), `aliases.parquet` (no merges yet).
 
 - **15 Dec, night: phase 1 designed and agreed; sweep floor 95%.** Design: `claude/atlas-phase1-design-2026-12-15.md`
   in the claude.ai project (Rob's yes 21:33: design, the name `lookup_layer`). Contract note pushed in
@@ -185,6 +190,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 | When | Check |
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. Still to see: the 16 Dec 03:23 sweep started by atlas-cron (REPORT.md "Started by: Cloudflare's cron"; if it didn't start, Workers Logs for atlas-cron) and its Capacity section (put the real figures in the plan doc). OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
+| 17 Dec | First nightly publish with the register: deploy-mcp's load plan says "identity incremental" with a few hundred rows at most (svc rows for services the sweep checked, up to ~45k), IDENTITY.txt on results/identity shows "0 new"-ish counts and no ::warning:: about endpoints leaving. The sweep's REPORT.md: any "(a layer with the same title is now at ...)" on a curated line is the first live "moved" evidence |
 | 16-29 Dec | Phase 0 gate: 14 nights of mcp-check green, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -202,9 +208,9 @@ Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 50
 
 **Robustness plan first** (Rob, 15 Dec; `claude/atlas-robustness-plan-2026-12-15.md`). Phase 0 is under way (see
 Current state); left in it: the 14-night gate, then retiring the Pages fallback, and the hosted files (`data/f/`) to R2
-(their Pages URLs are in records Tobler reads: contract note first). Phase 1 (lookup by service URL + layer name,
-`first_seen`, `dataset_key`; additive) is designed and agreed (16 Dec: build next, order of work in the design doc); it takes over the "lookup by service address" part
-of item 3. Rob's decisions 1 and 4 in the plan are needed by phases 3 and 4.
+(their Pages URLs are in records Tobler reads: contract note first). Phase 1 (`lookup_layer`, `first_seen`, `dataset_key`) is **live since 16 Dec**; it took over the "lookup by service
+address" part of item 3. Next in the plan: phase 2 is Tobler's (it stores service URL + layer + title and resolves
+through `lookup_layer`); Rob passes the go. Rob's decisions 1 and 4 in the plan are needed by phases 3 and 4.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -229,9 +235,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    (Built Up Areas, LSOAs under `settlement`), one dataset under two publishers (Chalk Rivers). Built offline: `atlas/trust.py`, `vocab/best_in_class.yaml`, tests. Left: licence
    classes (`docs/trusted-services-design.md` (d)); wire trust and licence class into combine.py and api_data (new D1
    columns: full reload); the Worker's ranking (curated first for their concepts, then best in class, then the trusted
-   boost), `trusted_only`, `exclude_licence_class`; **lookup by service address** (Tobler, 26 Nov: `find_datasets({url})`
-   or `get_dataset` by address, with or without the layer number; an address table in D1); one contract note and one
-   full reload. GIBS descriptions via CMR first. Test cases: Natura 2000 NL 18th near Nijkerk, NFHL not in Houston's
+   boost), `trusted_only`, `exclude_licence_class` (lookup by service address: done as `lookup_layer`, 16 Dec); one
+   contract note and one full reload. GIBS descriptions via CMR first. Test cases: Natura 2000 NL 18th near Nijkerk, NFHL not in Houston's
    top 20, the OSM copy 9th for roads, MMO cases 5th-6th at the Tyne mouth. Then retire publisher issues #2-#13.
 4. **The gate's gaps, to curate** (`docs/gate-gaps-reply-2026-11-29.md`): landscape character (3 nations), Local Nature
    Reserves (3), conservation areas Wales (England done 9 Dec), national trails (Peatlands of Wales done 9 Dec). A 15th seed
