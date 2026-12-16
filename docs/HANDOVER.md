@@ -91,7 +91,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
   records a same-title layer in the same service when a layer goes; no live look during a lookup. Nothing built yet.
   Sweep resolving floor lowered from 97% to 95% (Rob): the sweep had failed on it every night 11-15 Dec at 95.4-96.2%;
   the half-point-drop rule still catches sudden faults. History.csv shows full-quota sweeps checking for 206-222
-  minutes against the 350-minute limit (review said 168): interim figure in the plan doc until the Capacity section.
+  minutes against the 350-minute limit (review said 168). Measured 16 Dec: see Due.
 
 - **15 Dec, evening: robustness plan, phase 0 started** (plan: `claude/atlas-robustness-plan-2026-12-15.md` in the
   claude.ai project; decisions.md 15 Dec evening). The plan's phases (0 platform, 1 expand, 2 Tobler switches, 3
@@ -189,7 +189,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 | When | Check |
 |---|---|
-| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. Still to see: the 16 Dec 03:23 sweep started by atlas-cron (REPORT.md "Started by: Cloudflare's cron"; if it didn't start, Workers Logs for atlas-cron) and its Capacity section (put the real figures in the plan doc). OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
+| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 17 Dec | First nightly publish with the register: deploy-mcp's load plan says "identity incremental" with a few hundred rows at most (svc rows for services the sweep checked, up to ~45k), IDENTITY.txt on results/identity shows "0 new"-ish counts and no ::warning:: about endpoints leaving. The sweep's REPORT.md: any "(a layer with the same title is now at ...)" on a curated line is the first live "moved" evidence |
 | 16-29 Dec | Phase 0 gate: 14 nights of mcp-check green, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
