@@ -84,6 +84,9 @@ class Layer:
     extent_flags: list[str] = field(default_factory=list)  # why the declared extent looked wrong
     crawled_at: str = ""
     service_ms: int = 0
+    # ArcGIS Online item behind the catalogue record that links to it (16 Dec, standing step 1). Not used yet.
+    agol_item: str = ""
+    agol_views: int | None = None
 
     @property
     def uid(self) -> str:

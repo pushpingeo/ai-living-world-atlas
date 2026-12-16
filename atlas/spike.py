@@ -239,6 +239,7 @@ async def run(args):
                 L.stated_scale = getattr(r, "scale", None)
                 L.landing_page = r.landing_page
                 L.declared_themes = r.themes
+                L.agol_item, L.agol_views = getattr(r, "item_id", ""), getattr(r, "views", None)
                 if not L.listed_by:
                     L.publisher = L.publisher or r.publisher
                 joined += 1

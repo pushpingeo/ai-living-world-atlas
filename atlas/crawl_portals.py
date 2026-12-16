@@ -30,6 +30,10 @@ class PortalRecord:
     scale: float | None = None  # scale denominator stated in the metadata (ISO/INSPIRE)
     country: str = ""  # ISO2, when the catalogue states it per record
     layer_names: list[tuple[str, str]] = field(default_factory=list)  # (OGC server base, layer name) the record names
+    # ArcGIS Online item behind the record, where the catalogue says (16 Dec, standing step 1): its id and numViews as
+    # read today. A Hub feed gives the id but not the views; those come later from the capped nightly backfill.
+    item_id: str = ""
+    views: int | None = None
 
 
 def ogc_layer_key(url: str, name: str) -> tuple[str, str]:
@@ -70,6 +74,16 @@ def _classify(url: str, fmt: str) -> tuple[str, str] | None:
     return None
 
 
+ITEM_ID = re.compile(r"(?:[?&]id=|/items/|/datasets/|/maps/|/apps/)([0-9a-f]{32})(?:_\d+)?(?:[/?#&]|$)", re.I)
+
+
+def hub_item_id(s: str) -> str:
+    """The ArcGIS Online item id in a Hub feed's identifier or landing page, when it holds one (a 32-hex id, maybe
+    with _<layer>); "" for slug-style addresses (owner::name), which need a lookup."""
+    m = ITEM_ID.search(s or "")
+    return m.group(1).lower() if m else ""
+
+
 def _placeholder(s: str) -> str:
     """Hub feeds leave template tokens like {{source}} when the org never filled them in."""
     return "" if re.fullmatch(r"\s*\{\{[^}]*\}\}\s*", s or "") else (s or "")
@@ -102,6 +116,7 @@ async def harvest_hub(c: Client, feed_url: str, portal: str) -> tuple[list[Porta
             themes=[t for t in (theme if isinstance(theme, list) else [theme]) if t],
             publisher=_placeholder(((d.get("publisher") or {}).get("name") or "")),
             landing_page=d.get("landingPage") or "", links=links,
+            item_id=hub_item_id(d.get("identifier") or "") or hub_item_id(d.get("landingPage") or ""),
         ))
     st.update(ok=True, records=len(out), total=len(j.get("dataset") or []))
     return out, st
@@ -211,6 +226,7 @@ async def harvest_arcgis_online(c: Client, query: str, portal: str, max_records:
                     licence=clean_text(it.get("licenseInfo") or ""), keywords=(it.get("tags") or [])[:30], themes=[],
                     publisher=(credits[:120] if credits else it.get("owner", "")),
                     landing_page=f"https://www.arcgis.com/home/item.html?id={it.get('id')}", links=[k],
+                    item_id=it.get("id") or "", views=it.get("numViews") if isinstance(it.get("numViews"), int) else None,
                 ))
             start = j.get("nextStart", -1)
     st.update(ok=st["scanned"] > 0, records=len(out))
