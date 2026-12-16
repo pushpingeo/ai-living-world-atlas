@@ -70,6 +70,13 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (16 Dec)
 
+- **16 Dec, evening: Rob's decisions on the robustness plan** (decisions.md 16 Dec evening). Curated tier kept, as
+  "the records Tobler binds" (all 208 of Tobler's kept records are curated). The publisher registry stops waiting on
+  Rob: replaced by an automatic *standing* (authority level, own service vs copy, health, licence class, ArcGIS Online
+  views as a capped small boost, Tobler use), tested against an 80-search reference set. Design:
+  `claude/atlas-standing-design-2026-12-16.md` in the claude.ai project; it is queue item 3 now. Phase 4's new repo:
+  yes, Rob creates it when phase 4 starts. Tobler has done phase 2 (its atlas-requests.md, 16 Dec ~08:30).
+
 - **16 Dec, morning: robustness phase 1 live** (design `claude/atlas-phase1-design-2026-12-15.md`; decisions.md
   16 Dec). `lookup_layer`, and `dataset_key`, `first_seen`, `first_seen_basis` on find_datasets and get_dataset.
   Contract note in mcp-tools.md now says deployed (07:00 UTC). Endpoint register (`atlas/identity.py`) built by
@@ -229,7 +236,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    - (iv) Travel time (figshare 7638134): ports 1-5 and cities 11-12 to COGs (set nodata 65535), seven values records.
      Layer 10 has a nodata cell on land at Linlithgow: leave it out.
    - (v) OurAirports, scheduled only (4,337 rows). Then the World Port Index (3,809) once NGA's terms are read.
-3. **Ranking** (Rob's pick, 30 Nov). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
+3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
+   `claude/atlas-standing-design-2026-12-16.md`, which supersedes the details below where they differ). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
    behaviour change and ship it only after Tobler's next release (or behind an opt-in input first). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
    a designation / inventory / scheme / grid tag for `protected-area` and `heritage-site`, superseded editions
    (Built Up Areas, LSOAs under `settlement`), one dataset under two publishers (Chalk Rivers). Built offline: `atlas/trust.py`, `vocab/best_in_class.yaml`, tests. Left: licence

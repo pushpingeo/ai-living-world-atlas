@@ -2369,3 +2369,25 @@ building, beyond the design:
 - **ID churn, measured** by replaying key assignment over the 18 backups: 14 -> 15 Dec 0 ids, 0 keys changed; over all
   17 steps 5 ids changed (five EMODnet WMS layers moving from crawled datasets into curated records, 2 Dec), 0 keys.
   No crawled-wave recrawl fell in the window: the recrawl figure waits for phase 3's gate.
+
+## 2026-12-16 (evening): Rob's decisions on the robustness plan; standing replaces the publisher registry
+
+- **Curated tier kept, as "the records Tobler binds".** All 208 records in Tobler's `catalogue/kept.json` are curated
+  (284 in the tier; the rest are packs for Tobler). No hand-picking beyond binds and packs. The `curated` field keeps its
+  name. Rob had read the plan's "a curated tier that never got curated" as this tier; the part that stalled is the
+  publisher registry (four entries in `vocab/publishers.yaml`, issues #2-#13 unticked).
+- **Standing replaces the manual registry.** An automatic score per dataset: authority level of the publisher (rules,
+  `best_in_class.yaml`, a pre-filled national list for UK/US/AU/NL with evidence links, a one-off model pass for the
+  rest), own service vs Esri copy (`trust.py`), health from the sweep history, licence class, completeness, freshness,
+  ArcGIS Online `numViews` (Rob: yes, small boost only; capped, neutral when missing, compared within a country), and
+  Tobler use. Rob sees edge cases only, in a chat; silence keeps the rule's answer. Tested against an 80-search
+  reference set (60/40 development/held back; measured: authority in the top 3, missed from the top 20, copy above own
+  service, failing layer in the top 5). Ships behind `rank: "standing"` until Tobler's next release. Design:
+  `claude/atlas-standing-design-2026-12-16.md` (claude.ai project). Takes over queue item 3.
+- **Phase 4's new repo for OSM extracts and hosted copies: yes.** Rob creates it, empty, when phase 4 starts.
+- **Phase 2 seen done on Tobler's side**: its `docs/atlas-requests.md` (16 Dec ~08:30) says it no longer depends on
+  stable ids; 205 of 208 kept records found by `lookup_layer`. Runs still call `fetch_features` by id until Tobler's
+  publisher-reader switch.
+- **Two new Tobler asks, not yet in the queue** (its atlas-requests.md, 16 Dec): `readEndpoints` paging clears
+  `exceededTransferLimit` on a failed page (so `may_be_more` reads false with a page missing); SNES `b22a06982f5260d2`
+  answers 503 on `fetch_features` (read without geometry).
