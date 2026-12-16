@@ -20,7 +20,7 @@ the sweep's 21:23 backup slot. To change a schedule, edit schedule.js (deploy-cr
 | `backup` | automatic | After every tag run and sweep |
 | `tests` | automatic | On a push touching `atlas/`, `osm/`, `worker/`, `vocab/`, `tests/` or the pins. Seconds, no network |
 | `pages` | automatic | **Runs the tests first; a failing test stops the publish.** Rebuilds the viewer from `runs/published.txt` with the sweep applied. After spike, tag, sweep, and a push of `published.txt` |
-| `deploy-mcp` | automatic | Incremental D1 load by row hash (`results/mcp-deploy`), ~4 MB pieces, then a smoke test |
+| `deploy-mcp` | automatic | Incremental D1 load by row hash (`results/mcp-deploy`), ~4 MB pieces, then a smoke test. Builds the endpoint register (`IDENTITY=1`) and keeps it on `results/identity` and R2 after a load that worked |
 | `osm` | `runs/osm.env`; quarterly per `runs/osm-quarterly.env` | The hosted OSM copy (below). Also REST dispatch with `market` and `publish` |
 | `files` | `runs/files.env`; monthly on the 3rd via `runs/files-monthly.env` | Hosted downloads (`vocab/files/*.yaml`); publishes its own refreshes |
 | `curated-refresh` | `runs/curated-refresh.env`; quarterly, 15 Feb/May/Aug/Nov | Re-reads every curated endpoint's count, fields, geometry and licence text; results on `results/curated-refresh`. `ONLY=` for a trial (not published) |
@@ -187,6 +187,18 @@ are skipped; 6 shards is fine.
 **Values at a point** (capability `sample`; `atlas/sampling.py`, `vocab/sample_rules.yaml`; the records are in
 spike-curated, seed `values.yaml`). Add false-positive image services to `never` in sample_rules.yaml. GEBCO's OPeNDAP
 at CEDA is slow, sometimes 403.
+
+**Endpoint register** (`atlas/identity.py`, robustness plan phase 1, 16 Dec). Every endpoint ever published, keyed by
+service address + layer, never deleted: `dataset_key` (equal to `id` at first, then sticky), `first_seen`, and for one
+that left, `gone_since`/`gone_reason` and any `moved_*`. Built by combine.py `--identity` in deploy-mcp only (pages and
+the sweep don't), from the last register on `results/identity`; kept there and in R2 `atlas-backup/identity/` after a
+load that worked. A register that exists but can't be read stops the deploy (starting from nothing would hand out new
+keys). Over 5% of endpoints leaving in one publish is a warning (look at SOURCES.txt for a skipped wave). D1 tables
+`svc` and `ep` (WITHOUT ROWID; own row hashes under `__identity__` in rows.json, so they never force a datasets reload),
+read by `lookup_layer`. Address parsing is written twice (`parse_address`, the Worker's `parseAddress`):
+`tests/test_identity.py` runs both on `tests/fixtures/addresses.json`; `tests/test_lookup.py` runs the Worker's lookup
+against SQLite (node). "Moved" evidence: a new layer in the same dataset and service, a hand-repointed curated record,
+or the sweep's same-title match (`moved_hint_url` in the liveness state, shown on REPORT.md's curated lines).
 
 **Search for Tobler.** `find_datasets` returns `geometry` (point/line/polygon where known) and filters by it (unknowns
 kept). A new D1 column forces a full reload (`__schema__` in rows.json). `parts get` streams part by part with a column

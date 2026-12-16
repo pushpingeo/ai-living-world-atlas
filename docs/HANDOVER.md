@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (15 Dec 2026, evening)
+# AI Living World Atlas: handover (16 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -54,6 +54,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 | Crawl results | orphan branches `results/spike-<wave>` (big parquet split into `-000`, `-001`) |
 | Tags | `results/tags-<wave>`; sweep re-tags in `results/tags-sweep` |
 | Liveness | `results/liveness`: state.parquet, REPORT.md, history.csv |
+| Endpoint register | `results/identity`: identity.parquet, aliases.parquet, seed.parquet (first_seen backfill); R2 `atlas-backup/identity/` |
 | Backups | releases `tags-backup` and `liveness-backup` (newest 30); R2 `atlas-backup/` (private, all kept) |
 | Hosted data | R2 `atlas-data`, public read at `https://data.asktobler.com/` (CORS for range reads); `osm/` holds the OSM copy |
 | OSM reports | `results/osm`: last report, manifest, record and kept plan per market; `RUNS.txt` |
@@ -68,6 +69,16 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
 
 ## Current state (16 Dec)
+
+- **16 Dec, morning: phase 1 built** (design `claude/atlas-phase1-design-2026-12-15.md`; decisions.md 16 Dec). Pushed:
+  `atlas/identity.py` + tests (254a311); the sweep's same-title evidence for "moved" (1d52a32); `results/identity`
+  with the first_seen backfill (earliest of the 18 liveness backups, 28 Nov-15 Dec). **Measured ID churn** (replay
+  over the 18 backups): 14 -> 15 Dec, 0 ids and 0 keys changed; all 17 steps, 5 ids changed (EMODnet WMS into curated,
+  2 Dec), 0 keys. No crawled-wave recrawl in the window, so the recrawl figure is still to come (phase 3's gate).
+  Steps 3-4 (register in the publish, `svc`/`ep` in D1, `lookup_layer`, the fields) committed as 0bffe9f, waiting
+  on Rob's go because the push forces the one-off full D1 reload. Tested locally: 292 tests, the Worker's lookup
+  against SQLite in node, `wrangler dev --local` on the fixture publish (all four tools). Estimated D1 added: ~120 MB
+  (identity tables 118 MB in SQLite from a register of the real 578k endpoints) plus ~10 MB of new datasets columns.
 
 - **15 Dec, night: phase 1 designed and agreed; sweep floor 95%.** Design: `claude/atlas-phase1-design-2026-12-15.md`
   in the claude.ai project (Rob's yes 21:33: design, the name `lookup_layer`). Contract note pushed in

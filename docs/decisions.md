@@ -2346,3 +2346,26 @@ yeses at 20:27: items 1 (shards to R2) and 2 (measurements), and Cloudflare Cron
   the first other workflow due is publishers on Monday 21 Dec. Tested: `tests/test_cron.py` (every slot, inputs each
   workflow declares, no workflow left with a GitHub schedule but the sweep, retries), `test_osm_schedule.py` now reads
   the slot strings from schedule.js, and a `wrangler dev --test-scheduled` firing.
+
+## 16 Dec 2026, morning: robustness phase 1 built (endpoint register, dataset_key, first_seen, lookup_layer)
+
+Design agreed 15 Dec (`claude/atlas-phase1-design-2026-12-15.md` in the claude.ai project). What was decided while
+building, beyond the design:
+- **`ep`'s primary key is (skey, layer, ekey)**, not (skey, layer): one layer can have several published endpoints
+  (a crawled copy and a curated record of the same layer; WMS and WFS on one OGC address). Still one key range read.
+- **Three columns on `datasets`**: `dkey`, `first_seen` and `fs_basis` (the contract promises `first_seen_basis`).
+- **The register stores `moved_skey`/`moved_layer`/`moved_url`**, not a `moved_to` endpoint key: the sweep's
+  same-title target may not be in the index at all.
+- **A dataset with no endpoint carrying a key keeps its id as key** when that id was a key last time: a curated record
+  repointed by hand keeps its pinned id though every endpoint is new.
+- **"Same dataset, new layer" and "repointed" need the replacement to arrive when or after the old endpoint left**:
+  a sibling that was there all along isn't where it went. The first register marks no moves (no order of events).
+- **`svc.last_checked`** carries `last_checked` for matches: one row per service, up to ~45k writes a night, where per
+  endpoint it would be ~250k.
+- **Only deploy-mcp builds the register** (`IDENTITY=1` in actions-fetch.sh), and keeps it only after a load that
+  worked, so the next publish starts from what D1 holds. pages and the sweep don't build it.
+- **first_seen backfill**: the earliest of the 18 liveness backups (28 Nov to 15 Dec) holding each endpoint, with the
+  crawl date where earlier. Curated records were all crawled again on 15 Dec, so the backups matter for them.
+- **ID churn, measured** by replaying key assignment over the 18 backups: 14 -> 15 Dec 0 ids, 0 keys changed; over all
+  17 steps 5 ids changed (five EMODnet WMS layers moving from crawled datasets into curated records, 2 Dec), 0 keys.
+  No crawled-wave recrawl fell in the window: the recrawl figure waits for phase 3's gate.
