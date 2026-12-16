@@ -339,10 +339,13 @@ jobs:
             LR=$(python3 -c "import json; print(json.load(open('/tmp/live.json'))['release'])")
             curl -sfL --retry 3 -o /tmp/live-pinned.json "${PUBLIC_BASE}$M/$LR.json" && known=(--known /tmp/live-pinned.json) || true
           fi
-          python3 osm/release_manifest.py --manifest /tmp/manifest.json --out /tmp/pinned.json --workers 12 "${known[@]}"
+          # the release manifest sits a folder deeper, so its base is "../" (Tobler's ask, 16 Dec ~20:45); the market
+          # manifest keeps its own base
+          python3 osm/release_manifest.py --manifest /tmp/manifest.json --out /tmp/pinned.json \
+            --market-out /tmp/market.json --workers 12 "${known[@]}"
           aws s3 cp /tmp/pinned.json "s3://$BUCKET/osm/$M/$R.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors \
             --content-type application/json --cache-control "public, max-age=31536000, immutable"
-          cp /tmp/pinned.json /tmp/manifest.json
+          cp /tmp/market.json /tmp/manifest.json
           npx -y wrangler@4.169.0 r2 object put "$BUCKET/osm/$M.json" --file /tmp/manifest.json --remote \
             --content-type application/json --cache-control "public, max-age=300"
           echo "published=1" >> $GITHUB_OUTPUT

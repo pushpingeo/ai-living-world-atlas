@@ -39,6 +39,9 @@ URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its o
 - Inputs: `id`; `lon`, `lat`, `radius_km` or `bbox`; `limit` (50–100); `text` (name-like fields, server-side on
   ArcGIS, filtered after fetching on others).
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
+- Also on ArcGIS answers: `may_be_more`, `pages_read`, `pages_note` (paging stopped early: a page didn't come back, or
+  the answer got too big; 16 Dec), and on an empty answer `layer_count` or `layer_count_error` (the whole layer's count;
+  16 Dec, late). Details under "Requests and changes".
 - WFS requests must keep giving the bbox in CRS84 (fixed 17 Nov; without it, layers in a national grid came back empty).
 - `native: true` (12 Dec): geometry in the layer's stored CRS, untransformed and unsimplified, with `native`,
   `native_crs`, `axis_order`, `crs_basis` (and `esri_wkid`/`esri_latest_wkid` on ArcGIS, `conversion` on hosted
@@ -109,14 +112,14 @@ Tobler stores only that folder URL; every path in a manifest is relative to the 
 | **`kind_groups`** | `{kind name: group}` for every kind in the release (e.g. `"railway": "transport"`) |
 | **`release`** | The release folder, `YYYY-MM-DD` |
 | `built_at` | When the manifest was made (ISO 8601, UTC) |
-| **`base`** | Prefix for file paths, relative to the manifest URL; empty means beside the manifest |
+| **`base`** | Prefix for file paths, relative to the manifest URL; empty means beside the manifest. In a release manifest (`osm/<market>/<release>.json`, a folder deeper) it is `"../"` from the next build on; the four back-filled on 16 Dec (uk `2026-12-09`, nl `2026-12-12`, au `2026-12-05`, us `2026-12-15`) keep `""` and their paths are relative to `osm/`. They are never rewritten |
 | `data_as_of` | `{oldest, newest}`: OpenStreetMap replication times of the extracts (ISO 8601, UTC) |
 | **`outline`** | GeoJSON Polygon or MultiPolygon the copy covers: the union of the built extracts, simplified and drawn about 1 km inside, so it never claims ground it doesn't hold. A search box must be inside it to use the copy |
 | **`regions[]`** | One per built extract: `id`, `name`, **`data_as_of`**, **`bbox`** [w, s, e, n], **`files`** |
 | **`regions[].files.<group>`** | **`path`** (to the `.fgb`), **`features`** (0 means skip), `bytes`, and `parquet` (path to the `.parquet`, when built; added 25 Nov) |
 | `regions[].files.<group>` hashes | From 16 Dec, in release manifests and in market manifests from the next build on: `sha256` (hex, of the `.fgb` bytes), `etag` (R2's ETag, quotes removed; not an MD5 for files uploaded in parts), `size` (bytes, as R2 has it); and `parquet_sha256`, `parquet_etag`, `parquet_size` for the `.parquet`. Read from the bucket after upload, so they describe what is served |
 | `pinned` | Only where the hashes are: `{about, hash: "sha256"}` |
-| `carried` | Extract ids this run couldn't build that kept their entry from the previous manifest (release under 100 days old; 14 before 28 Nov). Their `files` paths point into that older release folder, and their own `data_as_of` stays. Added by Tobler's workflow on 25 Nov, kept |
+| `carried` | Extract ids this run couldn't build that kept their entry from the previous manifest (release under 100 days old; 14 before 28 Nov). Their `files` paths point into that older release folder, and their own `data_as_of` stays. Added by Tobler's workflow on 25 Nov, kept. The 200-day lifecycle counts from each folder's own upload, so a carried extract's files go 200 days after *their* release folder was uploaded, before the manifest's `release` would suggest: count a pin's life from the oldest folder its paths name |
 | `missing` | Extract ids planned but neither built nor carried (they're outside `outline`) |
 
 **Atlas records.** One per market copy, `osm-copy-<market>` in `vocab/seeds/osm.yaml` (wave `spike-osm`): publisher
@@ -127,6 +130,37 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (16 Dec, late night: **`layer_count`, a size budget for `fetch_features`, and two OSM manifest notes**; Tobler's
+  asks in its atlas-requests.md of 14 Dec ~17:30 (F101), 15 Dec ~21:10 (SNES) and 16 Dec ~20:45. Noted here in the
+  same commit as the Worker change, deployed after it. All additive; nothing retired.)
+  - **`layer_count` / `layer_count_error`** (new outputs, ArcGIS only). When `fetch_features` on an ArcGIS feature or
+    map layer gets no features back for the area and no error, the Worker asks the layer once more,
+    `<layer>/query?where=1=1&returnCountOnly=true&f=json`: no geometry filter, and without Tobler's `where` or `text`
+    (the question is whether the layer holds anything, not whether the filter matched). The answer then carries
+    `layer_count` (an integer, 0 included) or, if that request fails, `layer_count_error` (one of "the count request
+    answered HTTP <n>", "the count request failed: <the server's message>", "the count request didn't answer JSON",
+    "the count request timed out after 15 s"). Uncached, 15 s at most, never turns the answer into an error. Not on
+    WFS, OGC API, hosted copies or GetFeatureInfo answers, and not when features came back and only the atlas's own
+    after-the-fetch `text` filter left none. Absent means "not asked", as on older answers.
+  - **Size budget** (SNES `b22a06982f5260d2`). The 503s were the Worker, not DCCEEW: the layer sends 7 species a page,
+    about 8 MB a page with geometry (continent-wide ranges at the detail a small box gets), and reading the next pages
+    in parallel took the Worker past its 128 MB memory, which Cloudflare answers with a bare 503. Now further ArcGIS
+    pages are read only while the publisher's bytes stay under 8 MB; when that stops paging, `may_be_more` is true and
+    `pages_note` says so, e.g. "stopped after 1 page (8.1 MB from the publisher, with geometry): reading more would
+    overrun the atlas's memory, so there may be more; include_geometry: false reads the rest far smaller". A single
+    answer over 9 MB isn't parsed: that endpoint fails with "the publisher's answer was <n> MB, more than the atlas can
+    pass on (with geometry): ask with include_geometry: false, or for a smaller area". **For SNES, ask with
+    `include_geometry: false`:** the same page is 3 KB, and species names per box (`VERNACULAR_NAME`,
+    `SCIENTIFIC_NAME`, `PRESENCE_CATEGORY`) read whole to `limit`. No rule for this one record: the budget applies to
+    every ArcGIS layer. `may_be_more` keeps its meaning; `pages_note` has a second reason. A failed page still wins
+    (its wording is unchanged).
+  - **OSM release manifests' `base`** (16 Dec ~20:45, item 1): from the next build, `osm/<market>/<release>.json`
+    carries `base: "../"`, so its paths resolve against the manifest as this page says. The four back-filled on 16 Dec
+    keep `base: ""` (paths relative to `osm/`) and are never rewritten. Market manifests keep `base: ""`.
+  - **Carried extracts and the 200-day delete** (item 2): noted beside `carried` above.
+  - **14 Dec ~23:30, keep the contract for the live release: done 15 Dec** (the rule at the top of this page). The
+    load of Tobler's nightly check was answered in the 15 Dec entry: no need to spread it out.
 
 - (16 Dec, ~17:45, Tobler's ask in its atlas-requests.md: **versions Tobler can pin**, items 1-4; **done 16 Dec
   evening**; item 5, source coordinates, is its own later step.) **Hosted copies:** every copy in `files/` is also

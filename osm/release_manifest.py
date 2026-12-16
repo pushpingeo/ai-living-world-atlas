@@ -6,7 +6,14 @@ itself, so the hashes are of what is served. Everything else is copied as it is.
 osm/<market>/<release>.json, before the market manifest moves on, and never overwritten (osm.yml; osm-pin.yml back-fills
 releases published before this).
 
-    python3 osm/release_manifest.py --manifest m.json --out pinned.json [--known older-pinned.json ...] [--workers 8]
+    python3 osm/release_manifest.py --manifest m.json --out release.json [--market-out market.json]
+        [--known older-pinned.json ...] [--workers 8]
+
+--out is the release manifest, for osm/<market>/<release>.json: one folder deeper than the market manifest, so its
+`base` is moved up a folder ("" becomes "../"; Tobler's ask, 16 Dec ~20:45) and its paths resolve to the same files.
+--market-out is the same with the market manifest's own `base`, for osm/<market>.json. The four release manifests
+back-filled on 16 Dec (uk 2026-12-09, nl 2026-12-12, au 2026-12-05, us 2026-12-15) keep `base: ""` and are never
+rewritten: Tobler pins them by their SHA-256, and reads an empty base there as relative to osm/.
 
 --known: release manifests already made; a file whose path and ETag match one there isn't downloaded again (a carried
 extract points into an older release). A file whose size in the bucket differs from the manifest's `bytes`, or that
@@ -97,10 +104,27 @@ def pin(manifest, hashes):
     return out
 
 
+def release_base(base):
+    """The base for a manifest one folder below the one `base` was written for: relative paths gain one "../";
+    an absolute URL or a root-relative path stays as it is."""
+    base = base or ""
+    if "://" in base or base.startswith("/"):
+        return base
+    return "../" + base
+
+
+def as_release(pinned):
+    """The release manifest: `pinned` (the market manifest with hashes) with its base moved up a folder."""
+    out = json.loads(json.dumps(pinned))
+    out["base"] = release_base(pinned.get("base"))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", required=True, help="the release manifest (base moved up a folder)")
+    ap.add_argument("--market-out", help="the market manifest: the same with the market manifest's own base")
     ap.add_argument("--known", action="append", default=[])
     ap.add_argument("--prefix", default="osm/", help="key prefix of the manifest's folder in the bucket")
     ap.add_argument("--workers", type=int, default=8)
@@ -123,7 +147,9 @@ def main(argv=None):
         got = dict(ex.map(one, files))
     hashes = {p: h for p, h in got.items() if h}
     pinned = pin(m, hashes)
-    json.dump(pinned, open(a.out, "w"), separators=(",", ":"))
+    json.dump(as_release(pinned), open(a.out, "w"), separators=(",", ":"))
+    if a.market_out:
+        json.dump(pinned, open(a.market_out, "w"), separators=(",", ":"))
     read = sum(1 for h in hashes.values() if not h["reused"])
     gb = sum(h["size"] for h in hashes.values() if not h["reused"]) / 1e9
     print(f"{m['market']} {m['release']}: {len(hashes)} files pinned ({read} read, {gb:.1f} GB; {len(hashes) - read} from earlier pins)")

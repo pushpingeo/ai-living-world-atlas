@@ -53,7 +53,9 @@ const TOOLS = [
   {
     name: "fetch_features",
     description: "Fetch features from a dataset within an area, as GeoJSON in WGS84 (or, with native: true, in the layer's stored CRS). Geometry is simplified to suit the area, " +
-      "and results are capped, so use counts for totals and a smaller area for detail. Works for datasets with a 'query' capability.",
+      "and results are capped, so use counts for totals and a smaller area for detail. Works for datasets with a 'query' capability. " +
+      "An empty ArcGIS answer carries layer_count (the whole layer's count), so 'none here' can be told from 'the server sent nothing'. " +
+      "Layers with very large shapes read fastest with include_geometry: false.",
     inputSchema: {
       type: "object",
       properties: {
@@ -658,6 +660,42 @@ function mergePages(gj, got) {
   return { added, stop: false, failed: false };
 }
 
+// How much publisher JSON one answer may hold (16 Dec night; Tobler's SNES 503s). SNES's species ranges come 7 a page
+// at about 8 MB a page with geometry, and reading three pages took the Worker past its 128 MB memory, which Cloudflare
+// reports as a bare 503. Measured in Node on the Worker's own code: an 8 MB answer peaks at about 81 MB of heap
+// through to the MCP reply, 10.4 MB at 102 MB. So further pages are read only while the bytes so far stay under
+// PAGE_BUDGET, and a single answer over ANSWER_CAP isn't parsed at all: the error says how big it was and what to ask.
+const PAGE_BUDGET = 8e6, ANSWER_CAP = 9e6;
+// Further pages to read next: at most `left`, at most 8 at once, and only as many as fit in the budget at the size of
+// the pages seen so far.
+function pagesToRead(pageBytes, usedBytes, left, budget = PAGE_BUDGET) {
+  const room = Math.floor((budget - usedBytes) / Math.max(pageBytes, 1));
+  return Math.max(0, Math.min(left, room, 8));
+}
+const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0);
+function bigNote(pages, usedBytes, geometry) {
+  return `stopped after ${pages} page${pages === 1 ? "" : "s"} (${mb(usedBytes)} MB from the publisher${geometry ? ", with geometry" : ""}): ` +
+    "reading more would overrun the atlas's memory, so there may be more" +
+    (geometry ? "; include_geometry: false reads the rest far smaller" : "; a smaller area may read whole");
+}
+function tooBig(bytes, geometry) {
+  return `the publisher's answer was ${mb(bytes)} MB, more than the atlas can pass on` +
+    (geometry ? " (with geometry): ask with include_geometry: false, or for a smaller area" : ": ask for a smaller area");
+}
+
+// A whole-layer count beside an empty ArcGIS answer (Tobler's F101, 14 Dec): with no geometry filter and without the
+// caller's `where`, since the question is whether the layer holds anything at all, not whether the filter matched.
+const layerCountUrl = (layerUrl) => `${layerUrl.split("#")[0].replace(/\/$/, "")}/query?where=1%3D1&returnCountOnly=true&f=json`;
+// {layer_count} or {layer_count_error} from the count request's HTTP status and body (null status: it never answered)
+function readLayerCount(status, body, why) {
+  if (status == null) return { layer_count_error: why || "the count request didn't answer" };
+  if (status < 200 || status > 299) return { layer_count_error: `the count request answered HTTP ${status}` };
+  let j;
+  try { j = JSON.parse(body); } catch { return { layer_count_error: "the count request didn't answer JSON" }; }
+  if (j && Number.isInteger(j.count) && j.count >= 0) return { layer_count: j.count };
+  return { layer_count_error: `the count request failed: ${j?.error?.message || "no count in the answer"}` };
+}
+
 /* ---------------- tools ---------------- */
 const CAND = 3000;
 
@@ -908,6 +946,18 @@ async function describe(url) {
   return r.json();
 }
 
+// The whole-layer count for an empty ArcGIS answer: one request, uncached (a server that sent nothing for a while
+// shouldn't be remembered as empty), 15 s at most. Never throws: a failure is layer_count_error.
+async function layerCount(layerUrl) {
+  try {
+    const r = await fetch(layerCountUrl(layerUrl), { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" },
+      cf: { cacheTtl: 0 }, signal: AbortSignal.timeout(15000) });
+    return readLayerCount(r.status, await r.text());
+  } catch (err) {
+    return readLayerCount(null, null, err.name === "TimeoutError" ? "the count request timed out after 15 s" : `the count request failed: ${err.message || err}`);
+  }
+}
+
 // One pass over a dataset's feature endpoints, in WGS 84 as before or (nat) in each layer's stored CRS.
 async function readEndpoints(d, a, v, limit, eps, nat) {
   const errors = [];
@@ -1009,7 +1059,8 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       continue;
     }
     try {
-      let r, gj, used = url, contentCrs = null;
+      let r, gj, used = url, contentCrs = null, firstBytes = 0;
+      const geometry = a.include_geometry !== false;
       // One wait per endpoint, not per attempt: a WFS that times out on 1.1.0 won't answer 1.0.0 any faster, and two
       // 25 s waits made EMODnet Seabed Habitats' point layers fail after ~52 s (Tobler, 22 Nov). A timeout ends the
       // endpoint; other errors still try the alternative request.
@@ -1020,6 +1071,9 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         if (!r.ok) continue;
         contentCrs = r.headers.get("content-crs");
         const t = await r.text();
+        firstBytes = t.length;
+        // too big to parse safely: say so (the alternative request would be the same size or bigger)
+        if (t.length > ANSWER_CAP) { gj = { error: { message: tooBig(t.length, geometry) }, _tooBig: true }; break; }
         try { gj = JSON.parse(t); } catch { gj = { error: { message: t.trimStart().startsWith("<") ? "the server answered in XML (an exception report)" : "not JSON" } }; }
         if (!nat && Array.isArray(gj.features) && notDegrees(gj.features)) {
           // Some WFS servers (MapServer, e.g. PDOK) ignore the requested CRS and answer in their own projected CRS
@@ -1031,22 +1085,29 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       }
       // ArcGIS layers whose page is smaller than the limit (Natural England's Marine Conservation Zones: 3 a page)
       // say exceededTransferLimit: read the next pages in parallel, up to the limit.
-      let pages = 1, pagesFailed = false;
+      // Pages are read in batches of up to 8, and only while the publisher's bytes stay under PAGE_BUDGET.
+      let pages = 1, pagesFailed = false, pagesStopped = null, usedBytes = firstBytes;
       if (e.protocol !== "wfs" && Array.isArray(gj?.features) && used === url && gj.features.length && gj.features.length < limit
           && (gj.exceededTransferLimit || gj.properties?.exceededTransferLimit)) {
         const size = gj.features.length;
         const more = Math.min(Math.ceil((limit - size) / size), MAX_PAGES - 1);
-        const urls = Array.from({ length: more }, (_, i) => `${used}&resultOffset=${(i + 1) * size}`);
-        for (let i = 0; i < urls.length; i += 8) {
-          const got = await Promise.all(urls.slice(i, i + 8).map((u) => fetch(u, { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" }, signal: AbortSignal.timeout(wait) })
-            .then((x) => (x.ok ? x.json() : null)).catch(() => null)));
+        let next = 1;
+        while (next <= more) {
+          const n = pagesToRead(usedBytes / pages, usedBytes, more - next + 1);
+          if (!n) { pagesStopped = bigNote(pages, usedBytes, geometry); break; }
+          const got = await Promise.all(Array.from({ length: n }, (_, i) => fetch(`${used}&resultOffset=${(next + i) * size}`,
+            { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" }, signal: AbortSignal.timeout(wait) })
+            .then((x) => (x.ok ? x.text() : null))
+            .then((t) => { if (t == null) return null; usedBytes += t.length; try { return JSON.parse(t); } catch { return null; } })
+            .catch(() => null)));
+          next += n;
           const m = mergePages(gj, got);
           pages += m.added; pagesFailed = m.failed;
           if (m.stop || gj.features.length >= limit) break;
         }
       }
       if (!r.ok && !gj) { errors.push(`${e.protocol}: HTTP ${r.status}`); continue; }
-      if (!Array.isArray(gj.features) && a.text && !e._filterAfter && e.protocol !== "wfs") {
+      if (!Array.isArray(gj.features) && !gj._tooBig && a.text && !e._filterAfter && e.protocol !== "wfs") {
         // The server refused the text filter (some don't allow UPPER or LIKE): fetch without it and filter here.
         e._filterAfter = true;
         const plain = used.replace(/where=[^&]*/, `where=${encodeURIComponent(a.where || "1=1")}`).replace(/resultRecordCount=\d+/, "resultRecordCount=2000");
@@ -1101,6 +1162,8 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         const t = String(a.text).toLowerCase();
         raw = raw.filter((f) => Object.values(f.properties || {}).some((x) => typeof x === "string" && x.toLowerCase().includes(t)));
       }
+      // nothing sent for the box (and no error): how many the whole layer holds tells "none here" from "sent nothing"
+      const count = isArc && gj.features.length === 0 ? await layerCount(e.url) : null;
       const feats = raw.slice(0, limit).map((f) => ({
         type: "Feature",
         geometry: a.include_geometry === false ? null : f.geometry,
@@ -1111,7 +1174,9 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         dataset: a.id, endpoint: { protocol: e.protocol, url: e.url.split("#")[0] }, area: v.map((n) => +n.toFixed(5)),
         returned: feats.length, may_be_more: feats.length >= limit || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
-        ...(pagesFailed ? { pages_note: "a page of the answer didn't come back, so there may be more" } : {}),
+        ...(pagesFailed ? { pages_note: "a page of the answer didn't come back, so there may be more" }
+          : pagesStopped ? { pages_note: pagesStopped } : {}),
+        ...(count || {}),
         licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
         ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north" } : {}),
         type: "FeatureCollection", features: feats,

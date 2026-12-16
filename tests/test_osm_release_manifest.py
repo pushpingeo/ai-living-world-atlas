@@ -107,3 +107,36 @@ def test_hash_object_reads_and_reuses():
     # a different ETag means the object changed: read it again
     rm.hash_object(s3, "b", "k", {"sha256": "0" * 64, "etag": "old", "size": 20_000_000})
     assert s3.gets == 2
+
+
+@pytest.mark.parametrize("base, want", [("", "../"), (None, "../"), ("sub/", "../sub/"),
+                                        ("https://data.asktobler.com/osm/", "https://data.asktobler.com/osm/"),
+                                        ("/osm/", "/osm/")])
+def test_release_base_moves_up_a_folder(base, want):
+    assert rm.release_base(base) == want
+
+
+def test_release_manifest_paths_resolve_to_the_same_files():
+    # Tobler's ask, 16 Dec ~20:45: a release manifest sits at osm/<market>/<release>.json, a folder below the market
+    # manifest, so with base "../" its paths reach the same objects as the market manifest's do with base ""
+    from posixpath import join, normpath
+    pinned = rm.pin(manifest(), HASHES)
+    rel = rm.as_release(pinned)
+    assert rel["base"] == "../" and pinned["base"] == ""
+    market_dir, release_dir = "osm", "osm/nl"
+    for a, b in zip(rm.file_paths(pinned), rm.file_paths(rel)):
+        assert normpath(join(market_dir, a[3])) == normpath(join(release_dir, b[3]))
+    rel.pop("base"); pinned.pop("base")
+    assert rel == pinned  # nothing else differs
+
+
+def test_main_writes_both(tmp_path, monkeypatch):
+    m = tmp_path / "m.json"
+    m.write_text(json.dumps(manifest()))
+    monkeypatch.setenv("BUCKET", "b")
+    monkeypatch.setattr(rm, "s3_client", lambda: None)
+    monkeypatch.setattr(rm, "hash_object", lambda s3, bucket, key, known=None: {**HASHES[key[len("osm/"):]], "reused": False})
+    rm.main(["--manifest", str(m), "--out", str(tmp_path / "r.json"), "--market-out", str(tmp_path / "k.json")])
+    r, k = json.loads((tmp_path / "r.json").read_text()), json.loads((tmp_path / "k.json").read_text())
+    assert r["base"] == "../" and k["base"] == ""
+    assert r["regions"] == k["regions"] and r["regions"][0]["files"]["buildings"]["sha256"] == "a" * 64
