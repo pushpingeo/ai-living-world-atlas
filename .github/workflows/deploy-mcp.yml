@@ -115,6 +115,17 @@ jobs:
           curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"lookup_layer","arguments":{"url":"https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1"}}}' \
             | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('lookup_layer', s['status'], [m['dataset_id'] for m in s.get('matches', [])]); assert s['status'] == 'current', s" | tee -a /tmp/smoke.txt
+      # How big the database is, and which tables hold it (Workers Paid allows 10 GB; the free plan 500 MB). A note,
+      # never a failure: dbstat may not be offered.
+      - name: Database size
+        if: steps.have.outputs.ok == '1'
+        continue-on-error: true
+        working-directory: worker
+        run: |
+          wrangler d1 info atlas --json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); d=d[0] if isinstance(d,list) else d; print('D1 size:', round((d.get('database_size') or d.get('file_size') or 0)/1e6), 'MB')" | tee -a /tmp/smoke.txt
+          wrangler d1 execute atlas --remote --json --command "SELECT name, SUM(pgsize) AS bytes FROM dbstat GROUP BY name ORDER BY bytes DESC LIMIT 12" 2>/dev/null \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)[0]['results']; [print(f'  {x[\"name\"]}: {round(x[\"bytes\"]/1e6)} MB') for x in r]" | tee -a /tmp/smoke.txt \
+            || echo "  (per-table sizes: dbstat not available)" | tee -a /tmp/smoke.txt
       # The endpoint register this load put in D1, kept for the next publish (atlas/identity.py). Only after a load
       # that worked: the next run starts from the register D1 actually holds. A copy per load goes to R2.
       - name: Keep the endpoint register (results/identity, R2 atlas-backup/identity/)
