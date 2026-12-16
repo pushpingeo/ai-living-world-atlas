@@ -129,3 +129,19 @@ def test_no_count_on_wfs():
            "capabilities": ["query"], "info": json.dumps({"output_formats": ["application/json"], "type_name": "a:b"})}
     r = one([{"match": "GetFeature", "page": {"features": 0}}], eps=[wfs])
     assert r["result"]["returned"] == 0 and "layer_count" not in r["result"]
+
+
+def test_overlapping_pages_are_deduplicated_and_say_so():
+    # SNES's real offsets on 16 Dec (Latrobe box, no geometry): 0 -> 7 records, 7 -> 4 (three repeated), 14 -> 3
+    ids = {0: [113, 212, 213, 220, 316, 340, 415], 7: [316, 340, 415, 439], 14: [415, 439, 450]}
+    routes = [{"match": f"resultOffset={o}", "body": {"type": "FeatureCollection", "exceededTransferLimit": True,
+                                                       "features": [{"type": "Feature", "id": i, "geometry": None,
+                                                                     "properties": {"i": i}} for i in v]}}
+              for o, v in ids.items() if o]
+    routes.append({"match": "/query?", "body": {"type": "FeatureCollection", "exceededTransferLimit": True,
+                                                "features": [{"type": "Feature", "id": i, "geometry": None,
+                                                              "properties": {"i": i}} for i in ids[0]]}})
+    res = one(routes, include_geometry=False)["result"]
+    assert res["features"] == [113, 212, 213, 220, 316, 340, 415, 439, 450]
+    assert res["returned"] == 9 and res["may_be_more"] is True and res["pages_repeated"] == 5
+    assert res["pages_note"].startswith("the publisher's pages overlapped (5 repeated features left out)")

@@ -641,23 +641,38 @@ async function lookupLayer(env, a) {
 // Adds a batch of further ArcGIS pages (in order, as fetched) to the first answer. A page that came back says whether
 // there's more; a page that failed (null, an error, no features array) says nothing, so the answer keeps "there may be
 // more" and notes the missing page (Tobler, 16 Dec: clearing exceededTransferLimit there let a layer read as whole with
-// a page missing). Returns { added, stop, failed }.
+// a page missing). A feature already in the answer (same object id) isn't added again: some servers' pages overlap
+// (DCCEEW's SNES layer, 16 Dec: offset 7 repeats three of the first page's species), and a server whose pages overlap
+// may skip some too, so the caller keeps "may be more" when any were dropped. Returns { added, stop, failed, dropped }.
+function featureKey(f) {
+  if (f?.id != null) return String(f.id);
+  const a = f?.attributes || f?.properties || {};
+  for (const k of Object.keys(a)) if (/^(objectid|fid|oid)$/i.test(k) && a[k] != null) return String(a[k]);
+  return null;
+}
 function mergePages(gj, got) {
-  let added = 0;
+  let added = 0, dropped = 0;
+  const seen = new Set(gj.features.map(featureKey).filter((k) => k != null));
   for (const g of got) {
     if (!g || !Array.isArray(g.features)) {
       gj.exceededTransferLimit = true;
       if (gj.properties) gj.properties.exceededTransferLimit = true;
-      return { added, stop: true, failed: true };
+      return { added, stop: true, failed: true, dropped };
     }
-    gj.features.push(...g.features); added++;
+    for (const f of g.features) {
+      const k = featureKey(f);
+      if (k != null && seen.has(k)) { dropped++; continue; }
+      if (k != null) seen.add(k);
+      gj.features.push(f);
+    }
+    added++;
     if (!(g.exceededTransferLimit || g.properties?.exceededTransferLimit)) {
       gj.exceededTransferLimit = false;
       if (gj.properties) gj.properties.exceededTransferLimit = false;
-      return { added, stop: true, failed: false };
+      return { added, stop: true, failed: false, dropped };
     }
   }
-  return { added, stop: false, failed: false };
+  return { added, stop: false, failed: false, dropped };
 }
 
 // How much publisher JSON one answer may hold (16 Dec night; Tobler's SNES 503s). SNES's species ranges come 7 a page
@@ -1086,7 +1101,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       // ArcGIS layers whose page is smaller than the limit (Natural England's Marine Conservation Zones: 3 a page)
       // say exceededTransferLimit: read the next pages in parallel, up to the limit.
       // Pages are read in batches of up to 8, and only while the publisher's bytes stay under PAGE_BUDGET.
-      let pages = 1, pagesFailed = false, pagesStopped = null, usedBytes = firstBytes;
+      let pages = 1, pagesFailed = false, pagesStopped = null, usedBytes = firstBytes, repeated = 0;
       if (e.protocol !== "wfs" && Array.isArray(gj?.features) && used === url && gj.features.length && gj.features.length < limit
           && (gj.exceededTransferLimit || gj.properties?.exceededTransferLimit)) {
         const size = gj.features.length;
@@ -1102,7 +1117,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
             .catch(() => null)));
           next += n;
           const m = mergePages(gj, got);
-          pages += m.added; pagesFailed = m.failed;
+          pages += m.added; pagesFailed = m.failed; repeated += m.dropped;
           if (m.stop || gj.features.length >= limit) break;
         }
       }
@@ -1172,10 +1187,12 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       }));
       return {
         dataset: a.id, endpoint: { protocol: e.protocol, url: e.url.split("#")[0] }, area: v.map((n) => +n.toFixed(5)),
-        returned: feats.length, may_be_more: feats.length >= limit || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
+        returned: feats.length, may_be_more: feats.length >= limit || repeated > 0 || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
         ...(pagesFailed ? { pages_note: "a page of the answer didn't come back, so there may be more" }
-          : pagesStopped ? { pages_note: pagesStopped } : {}),
+          : pagesStopped ? { pages_note: pagesStopped }
+          : repeated ? { pages_note: `the publisher's pages overlapped (${repeated} repeated feature${repeated === 1 ? "" : "s"} left out), so its paging may skip some too: there may be more` } : {}),
+        ...(repeated ? { pages_repeated: repeated } : {}),
         ...(count || {}),
         licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
         ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north" } : {}),

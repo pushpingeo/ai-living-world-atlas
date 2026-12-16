@@ -40,7 +40,7 @@ URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its o
   ArcGIS, filtered after fetching on others).
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
 - Also on ArcGIS answers: `may_be_more`, `pages_read`, `pages_note` (paging stopped early: a page didn't come back, or
-  the answer got too big; 16 Dec), and on an empty answer `layer_count` or `layer_count_error` (the whole layer's count;
+  the answer got too big; or the publisher's pages overlapped, with `pages_repeated`; 16 Dec), and on an empty answer `layer_count` or `layer_count_error` (the whole layer's count;
   16 Dec, late). Details under "Requests and changes".
 - WFS requests must keep giving the bbox in CRS84 (fixed 17 Nov; without it, layers in a national grid came back empty).
 - `native: true` (12 Dec): geometry in the layer's stored CRS, untransformed and unsimplified, with `native`,
@@ -155,6 +155,14 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     `SCIENTIFIC_NAME`, `PRESENCE_CATEGORY`) read whole to `limit`. No rule for this one record: the budget applies to
     every ArcGIS layer. `may_be_more` keeps its meaning; `pages_note` has a second reason. A failed page still wins
     (its wording is unchanged).
+  - **Overlapping pages: `pages_repeated`** (new output). Checking SNES live showed DCCEEW's server pages badly: in the
+    Latrobe box, offset 7 repeats three of the first page's seven species and offset 14 repeats two more, so the atlas
+    was passing on duplicates. Further pages now leave out any feature already in the answer (same object id: the
+    GeoJSON `id`, or an `OBJECTID` / `FID` / `OID` attribute; features with none are all kept). When any are left out,
+    `pages_repeated` says how many, `may_be_more` is true (a server whose pages overlap may skip some too) and
+    `pages_note` says "the publisher's pages overlapped (<n> repeated features left out), so its paging may skip some
+    too: there may be more". A failed page's or the size budget's note takes its place if either also happened.
+    For a species list in a box from SNES, treat the answer as possibly short.
   - **OSM release manifests' `base`** (16 Dec ~20:45, item 1): from the next build, `osm/<market>/<release>.json`
     carries `base: "../"`, so its paths resolve against the manifest as this page says. The four back-filled on 16 Dec
     keep `base: ""` (paths relative to `osm/`) and are never rewritten. Market manifests keep `base: ""`.
