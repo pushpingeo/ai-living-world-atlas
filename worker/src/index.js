@@ -72,6 +72,23 @@ const TOOLS = [
     },
   },
   {
+    name: "lookup_layer",
+    description: "Look up a public map service or layer by its address (ArcGIS REST or OGC: WMS, WFS, WCS, WMTS, OGC API). " +
+      "status is one of: current (in the index: matches), moved (it left, but the atlas has evidence of where it went: moved.to, moved.basis, " +
+      "and matches for where it is now), gone (it left: gone.since, gone.reason), service_only (no layer given: matches for every layer on the service), " +
+      "or not_in_atlas (not indexed, which doesn't mean it doesn't exist). Each match has the dataset's id and dataset_key, licence, publisher " +
+      "and health; use get_dataset for the rest. 'moved' is only reported on the atlas's own evidence, never guessed from a similar title on another host.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "A service or layer address, e.g. .../MapServer, .../FeatureServer/3, a WFS address with typeName=..., an OGC API collection. Query strings and /query are fine." },
+        layer: { type: ["string", "integer"], description: "ArcGIS layer number, or OGC layer or type name. Overrides one in the url." },
+        title: { type: "string", description: "The layer's title as you stored it. Used only to find a layer that has moved within the same service." },
+      },
+      required: ["url"],
+    },
+  },
+  {
     name: "vocabulary",
     description: "The controlled lists: ISO 19115 themes, concepts (with definitions and their theme), roles, capabilities and detail levels.",
     inputSchema: { type: "object", properties: {} },
@@ -471,6 +488,150 @@ function swapAxes(g) {
   return { ...g, coordinates: sw(g.coordinates) };
 }
 
+/* ---------------- lookup by address (16 Dec) ---------------- */
+// lookup_layer (robustness plan phase 1): a service or layer address -> the atlas's record for it, from the endpoint
+// register (atlas/identity.py) in D1: svc (one row per service address) and ep (one row per endpoint ever published,
+// tombstones included, keyed skey, layer, ekey). A lookup is one primary-key read on svc and one key range on ep.
+// parseAddress must give what atlas/identity.py parse_address gives: tests/test_identity.py runs both on
+// tests/fixtures/addresses.json. tests/lookup_driver.mjs runs this whole block against a local SQLite.
+const ARC_RE = /^(.*\/(?:mapserver|featureserver|imageserver|vectortileserver))(?:\/(\d+))?(?:\/query)?$/;
+const ARC_ANY = /\/(?:mapserver|featureserver|imageserver|vectortileserver)(?:\/|$)/i;
+const OAPI_RE = /^(.*)\/collections\/([^/]+)(?:\/items(?:\/[^/]*)?)?$/;
+const LAYER_PARAMS = ["typenames", "typename", "layers", "layer", "coverageid", "coverage", "identifier"];
+const PLAIN_PROTOCOLS = new Set(["download", "cloud", "api", "landing", "geojson", "opendap"]);
+const EP_CAP = 5000, MATCH_CAP = 50;
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+function parseAddress(url) {
+  let u = String(url ?? "").trim();
+  if (u && !u.includes("://")) u = "https://" + u;
+  const m0 = u.match(/^([a-z][a-z0-9+.-]*):\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?(?:#(.*))?$/i);
+  if (!m0) return ["", ""];
+  const host = m0[2].toLowerCase(), query = m0[4] || "", frag = m0[5] || "";
+  let path = decode(m0[3]).replace(/\/+/g, "/").replace(/\/+$/, "");
+  if (ARC_ANY.test(path)) {
+    path = path.toLowerCase();
+    const m = path.match(ARC_RE);
+    if (m) return [host + m[1], m[2] || ""];
+  }
+  const o = path.match(OAPI_RE);
+  if (o) return [host + o[1], o[2]];
+  let layer = "";
+  const q = {};
+  for (const part of query.split("&")) {
+    if (!part) continue;
+    const i = part.indexOf("=");
+    if (i < 0) continue;  // a key with no value, as Python's parse_qsl skips it
+    const k = decode(part.slice(0, i).replace(/\+/g, " ")).toLowerCase(), v = decode(part.slice(i + 1).replace(/\+/g, " "));
+    if (v) q[k] = v;      // the last one wins, as in Python's dict
+  }
+  for (const k of LAYER_PARAMS) if (q[k]) { layer = q[k].split(",")[0].trim(); break; }
+  if (!layer && frag) layer = decode(frag).trim();
+  if (path.endsWith("/query") && !layer) path = path.slice(0, -"/query".length);
+  return [host + path, layer];
+}
+async function skeyOf(service) {
+  const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(service));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+const titleKey = (t) => String(t || "").split(/\s+/).filter(Boolean).join(" ").toLowerCase();
+const bareName = (l) => String(l).toLowerCase().split(":").pop().split("__").pop();
+const isLive = (r) => !r.gone_since && !r.moved_skey;
+// Matches for endpoint rows: one per row, curated and healthy first, with the dataset's title, publisher and licence.
+async function matchesFor(env, rows, svcUrls) {
+  const ids = [...new Set(rows.map((r) => r.dataset_id))].slice(0, 100);
+  const ds = new Map();
+  if (ids.length) {
+    const res = await env.DB.prepare(`SELECT id, title, publisher, licence, open_licence, dkey, first_seen, fs_basis FROM datasets WHERE id IN (${ids.map(() => "?").join(",")})`)
+      .bind(...ids).all();
+    for (const d of res.results) ds.set(d.id, d);
+  }
+  return rows
+    .slice()
+    .sort((x, y) => (y.curated - x.curated) || ((x.failing_since ? 1 : 0) - (y.failing_since ? 1 : 0)) ||
+      String(x.layer).localeCompare(String(y.layer)) || String(x.protocol).localeCompare(String(y.protocol)))
+    .map((r) => {
+      const d = ds.get(r.dataset_id) || {};
+      return {
+        dataset_id: r.dataset_id, dataset_key: d.dkey || r.dataset_key, title: d.title ?? null,
+        layer: r.layer || null, layer_title: r.layer_title || null, protocol: r.protocol,
+        publisher: d.publisher ?? null, licence: d.licence || "not stated", open_licence: !!d.open_licence,
+        curated: !!r.curated, first_seen: d.first_seen || r.first_seen || null,
+        first_seen_basis: d.fs_basis || r.first_seen_basis || null,
+        health: r.failing_since ? `failing since ${r.failing_since}` : "ok",
+        last_checked: svcUrls.get(r.skey)?.last_checked || null,
+      };
+    });
+}
+async function lookupLayer(env, a) {
+  if (typeof a.url !== "string" || !a.url.trim()) throw new Error("Give url: a public service or layer address (ArcGIS REST or OGC).");
+  const [service, fromUrl] = parseAddress(a.url);
+  if (!service) throw new Error("That doesn't look like a web address.");
+  const layer = a.layer !== undefined && a.layer !== null && String(a.layer).trim() !== "" ? String(a.layer).trim() : fromUrl;
+  const skey = await skeyOf(service);
+  const out = { url: a.url, layer: layer || null };
+  const notIn = { status: "not_in_atlas", ...out, note: "The atlas hasn't indexed this address. That doesn't mean it doesn't exist." };
+  const svc = await env.DB.prepare("SELECT skey, url, last_checked FROM svc WHERE skey = ?").bind(skey).first();
+  if (!svc) return notIn;
+  out.service = svc.url;
+  const svcs = new Map([[skey, svc]]);
+  let rows = layer ? (await env.DB.prepare(`SELECT * FROM ep WHERE skey = ? AND layer = ? LIMIT ${EP_CAP}`).bind(skey, layer).all()).results : [];
+  let all = null;
+  const readAll = async () => (all ??= (await env.DB.prepare(`SELECT * FROM ep WHERE skey = ? LIMIT ${EP_CAP}`).bind(skey).all()).results);
+  if (layer && !rows.length) {
+    // the same layer written another way: case, or with or without a namespace ("ns:rivers", "rivers")
+    const ls = await readAll();
+    rows = ls.filter((r) => String(r.layer).toLowerCase() === layer.toLowerCase());
+    if (!rows.length) rows = ls.filter((r) => r.layer && bareName(r.layer) === bareName(layer));
+    // the address itself is what the atlas indexed (a download, a landing page, an API), whatever layer it names
+    if (!rows.length) rows = ls.filter((r) => r.layer === "" && PLAIN_PROTOCOLS.has(r.protocol));
+  }
+  if (!layer) {
+    const ls = await readAll();
+    // an address the atlas indexed as it is (a tiled MapServer, a download) answers for itself; otherwise every layer
+    const own = ls.filter((r) => r.layer === "");
+    const layers = ls.filter((r) => r.layer !== "" && isLive(r));
+    const live = [...own.filter(isLive), ...layers];
+    if (own.length && !layers.length) rows = own;
+    else {
+      const m = await matchesFor(env, live.slice(0, MATCH_CAP), svcs);
+      return { status: "service_only", ...out, total: live.length, matches: m,
+        ...(live.length > MATCH_CAP ? { note: `The first ${MATCH_CAP} of ${live.length} layers; give a layer for one.` } : {}),
+        ...(!live.length ? { note: "The atlas knows this service, but none of its layers is in the index now." } : {}) };
+    }
+  }
+  if (!rows.length) {
+    // rule 3 of "moved": the caller's stored title matches exactly one layer in the index on this service
+    const t = titleKey(a.title);
+    if (t) {
+      const same = (await readAll()).filter((r) => isLive(r) && titleKey(r.layer_title) === t);
+      const where = [...new Set(same.map((r) => r.layer))];
+      if (where.length === 1) {
+        return { status: "moved", ...out, moved: { to: { url: svc.url, layer: where[0] }, basis: "same title in the same service", since: null },
+          matches: await matchesFor(env, same, svcs) };
+      }
+    }
+    return notIn;
+  }
+  const live = rows.filter(isLive);
+  if (live.length) return { status: "current", ...out, matches: await matchesFor(env, live.slice(0, MATCH_CAP), svcs) };
+  const mv = rows.filter((r) => r.moved_skey).sort((x, y) => String(y.moved_since || "").localeCompare(String(x.moved_since || "")))[0];
+  if (mv) {
+    let there = [];
+    if (mv.moved_skey === skey) there = (await readAll()).filter((r) => r.layer === mv.moved_layer && isLive(r));
+    else {
+      const s2 = await env.DB.prepare("SELECT skey, url, last_checked FROM svc WHERE skey = ?").bind(mv.moved_skey).first();
+      if (s2) svcs.set(s2.skey, s2);
+      there = (await env.DB.prepare(`SELECT * FROM ep WHERE skey = ? AND layer = ? LIMIT ${MATCH_CAP}`).bind(mv.moved_skey, mv.moved_layer || "").all()).results.filter(isLive);
+    }
+    return { status: "moved", ...out, moved: { to: { url: mv.moved_url, layer: mv.moved_layer || null }, basis: mv.moved_basis, since: mv.moved_since || null },
+      matches: await matchesFor(env, there, svcs),
+      ...(!there.length ? { note: "Where it went isn't in the atlas's index yet: matches is empty until a recrawl or repoint." } : {}) };
+  }
+  const g = rows.slice().sort((x, y) => String(y.gone_since).localeCompare(String(x.gone_since)))[0];
+  return { status: "gone", ...out, gone: { since: g.gone_since, reason: g.gone_reason, last_ok: g.last_ok || null,
+    dataset_id: g.dataset_id, dataset_key: g.dataset_key } };
+}
+
 /* ---------------- tools ---------------- */
 const CAND = 3000;
 
@@ -630,7 +791,8 @@ async function findDatasets(env, a) {
     matches: n,
     ...(capped ? { matches_capped: true } : {}),
     results: kept.map(({ r, f, also }) => ({
-      id: r.id, title: r.title, publisher: r.publisher, publisher_type: r.ptype, role: r.role,
+      id: r.id, dataset_key: r.dkey || r.id, first_seen: r.first_seen || null, first_seen_basis: r.fs_basis || null,
+      title: r.title, publisher: r.publisher, publisher_type: r.ptype, role: r.role,
       fit: +f.toFixed(3), coverage: r.coverage, detail: r.detail || null,
       themes: unwrap(r.themes), themes_source: r.themes_src || null, concepts: unwrap(r.concepts),
       protocols: unwrap(r.protocols), capabilities: unwrap(r.caps),
@@ -657,7 +819,8 @@ async function getDataset(env, a) {
   if (!row) throw new Error(`No dataset with id ${a.id}`);
   const d = (await details(env, a.id)) || {};
   return {
-    id: row.id, title: row.title, publisher: row.publisher, publisher_type: row.ptype, role: row.role,
+    id: row.id, dataset_key: row.dkey || row.id, first_seen: row.first_seen || null, first_seen_basis: row.fs_basis || null,
+    title: row.title, publisher: row.publisher, publisher_type: row.ptype, role: row.role,
     description: d.abstract || "", licence: d.licence || row.licence || "not stated", open_licence: !!row.open_licence,
     ...(d.licence_note ? { licence_note: d.licence_note } : {}),
     ...(d.attribution ? { attribution: d.attribution } : {}), ...(d.terms ? { terms: d.terms } : {}),
@@ -1056,6 +1219,7 @@ const HANDLERS = {
   find_datasets: findDatasets,
   get_dataset: getDataset,
   fetch_features: fetchFeatures,
+  lookup_layer: lookupLayer,
   vocabulary: async () => VOCAB,
 };
 
@@ -1071,6 +1235,7 @@ async function rpc(env, msg) {
         protocolVersion: v, capabilities: { tools: {} }, serverInfo: SERVER,
         instructions: "An index of public map services (UK, Canada, Australia, NZ, US, plus global sources so far), ranked by how well each dataset's extent fits your area. " +
           "Typical flow: find_datasets for a place and concept, get_dataset for licence and endpoints, fetch_features for data. " +
+          "lookup_layer finds the record for a service or layer address you already have. " +
           "Publisher text is quoted as published; themes and concepts marked 'ai' were assigned by a model from fixed lists.",
       });
     }

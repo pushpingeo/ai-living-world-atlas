@@ -48,14 +48,16 @@ jobs:
         run: |
           set -o pipefail  # a crash in api_data (piped to tee) must stop the deploy
           pip install -q -r requirements.txt
-          bash .github/actions-fetch.sh
+          IDENTITY=1 bash .github/actions-fetch.sh  # IDENTITY=1: also the endpoint register (results/identity), for lookup_layer
           cp /tmp/pub/datasets.parquet /tmp/datasets.parquet
           TAGS=""; [ -f /tmp/pub/tags.parquet ] && TAGS=/tmp/pub/tags.parquet
           # previous load's row hashes, so only changed rows are written (D1 free tier: 100k row writes a day)
           PREV=""
           if git fetch -q origin results/mcp-deploy 2>/dev/null && git show FETCH_HEAD:rows.json > /tmp/prev_rows.json 2>/dev/null && [ -s /tmp/prev_rows.json ]; then PREV=/tmp/prev_rows.json; else rm -f /tmp/prev_rows.json; fi
           python -m atlas.api_data --datasets /tmp/datasets.parquet ${TAGS:+--tags $TAGS} --layers /tmp/pub/layers.parquet --out /tmp/api.sql --only-passing \
-            --built "$(date -u +%F)" ${PREV:+--previous $PREV} --hashes-out /tmp/rows.json | tee /tmp/load-plan.txt
+            --built "$(date -u +%F)" ${PREV:+--previous $PREV} --hashes-out /tmp/rows.json \
+            --identity /tmp/pub/identity.parquet --liveness /tmp/liveness/state.parquet | tee /tmp/load-plan.txt
+          cat /tmp/pub/IDENTITY.txt | tee -a /tmp/load-plan.txt
       - name: Deploy Worker and load D1
         if: steps.have.outputs.ok == '1'
         working-directory: worker
@@ -80,6 +82,7 @@ jobs:
             for f in /tmp/sql/*.sql; do echo "loading $f"; wrangler d1 execute atlas --remote --file "$f" -y > /dev/null; done
           else echo "No data changes; database left as is"; fi
           cp /tmp/rows.json /tmp/rows.loaded.json  # only reached if the load succeeded
+          touch /tmp/identity.loaded              # and so the register this load used is the one to keep
           wrangler deploy
           printf '%s' "$ATLAS_MCP_KEY" | wrangler secret put ATLAS_KEY
       - name: Smoke test
@@ -108,6 +111,27 @@ jobs:
           echo "get_dataset details from: ${src:-not recorded}" | tee -a /tmp/smoke.txt
           [ "$src" = r2 ] || echo "::warning::get_dataset's details came from ${src:-?}, not R2 (details/current.json on atlas-data)"
           echo "no-key request: $code" >> /tmp/smoke.txt
+          # lookup_layer (robustness plan phase 1): England's SAC service, a curated record Tobler checks against
+          curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+            -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"lookup_layer","arguments":{"url":"https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1"}}}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('lookup_layer', s['status'], [m['dataset_id'] for m in s.get('matches', [])]); assert s['status'] == 'current', s" | tee -a /tmp/smoke.txt
+      # The endpoint register this load put in D1, kept for the next publish (atlas/identity.py). Only after a load
+      # that worked: the next run starts from the register D1 actually holds. A copy per load goes to R2.
+      - name: Keep the endpoint register (results/identity, R2 atlas-backup/identity/)
+        if: always() && steps.have.outputs.ok == '1'
+        run: |
+          [ -f /tmp/identity.loaded ] && [ -s /tmp/pub/identity.parquet ] || { echo "no register to keep (the load didn't finish)"; exit 0; }
+          mkdir -p /tmp/idr && cp /tmp/pub/identity.parquet /tmp/pub/aliases.parquet /tmp/pub/IDENTITY.txt /tmp/idr/
+          [ -s /tmp/identity/seed.parquet ] && cp /tmp/identity/seed.parquet /tmp/idr/
+          git fetch -q origin results/identity && git show FETCH_HEAD:README.md > /tmp/idr/README.md 2>/dev/null || true
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > /tmp/idr/RUN.txt
+          (cd worker && h=$(sha256sum /tmp/idr/identity.parquet | cut -c1-12) && \
+            wrangler r2 object put "atlas-backup/identity/identity-$(date -u +%F)-$h.parquet" --file /tmp/idr/identity.parquet --remote >/dev/null && \
+            echo "r2: identity-$(date -u +%F)-$h.parquet") || echo "::warning::the register's R2 copy failed (results/identity still has it)"
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan idtmp && git rm -rfq . && git clean -fdxq
+          cp /tmp/idr/* . && git add -A && git commit -qm "Endpoint register: $(cat IDENTITY.txt | cut -c1-120)" && git push -qf origin HEAD:refs/heads/results/identity
+          git checkout -q -f "$GITHUB_SHA"
       - name: Publish result (never the key)
         if: always() && steps.have.outputs.ok == '1'
         run: |

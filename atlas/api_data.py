@@ -20,7 +20,7 @@ CREATE TABLE datasets_next (
   xmin REAL, ymin REAL, xmax REAL, ymax REAL, area REAL,
   pass INTEGER, score INTEGER, themes TEXT, themes_src TEXT, concepts TEXT, protocols TEXT, caps TEXT,
   detail TEXT, detail_m REAL, coverage TEXT, cors INTEGER, xsus INTEGER, open_licence INTEGER, licence TEXT,
-  gtypes TEXT, home TEXT
+  gtypes TEXT, home TEXT, dkey TEXT, first_seen TEXT, fs_basis TEXT
 ) WITHOUT ROWID;
 CREATE INDEX ix_x_{s} ON datasets_next (xmin, xmax);
 CREATE INDEX ix_y_{s} ON datasets_next (ymin, ymax);
@@ -97,6 +97,9 @@ def home_of():
     return home
 
 
+GTYPES, HOME = 25, 26  # positions in a datasets row (the CREATE TABLE's order)
+
+
 def build_rows(ds, tags, gtypes=None, home=None, fts=None, cells=None) -> dict:
     import json
 
@@ -119,12 +122,13 @@ def build_rows(ds, tags, gtypes=None, home=None, fts=None, cells=None) -> dict:
             bool(flags) and r.get("extent_source", "declared") != "measured",
             bool(r.get("open_licence")), _txt(r.get("licence"))[:200],
             wrap(gtypes.get(r["dataset_id"], [])), home(r) if home else "",
+            _txt(r.get("dataset_key")) or r["dataset_id"], _txt(r.get("first_seen")) or None, _txt(r.get("first_seen_basis")) or None,
         ]
         if fts is not None:
             fts[r["dataset_id"]] = fts_row(r, tg)
         if cells is not None:
             row = rows[r["dataset_id"]]
-            cells[r["dataset_id"]] = cell_keys(x0, y0, x1, y1, row[-1], [c for c in row[15].split(",") if c])
+            cells[r["dataset_id"]] = cell_keys(x0, y0, x1, y1, row[HOME], [c for c in row[15].split(",") if c])
     return rows
 
 
@@ -213,6 +217,79 @@ def inserts(values, verb: str = "INSERT", table: str = "datasets", cols: str = "
         yield f"{verb} INTO {table}{cols} VALUES " + ",".join(batch) + ";"
 
 
+# The endpoint register (atlas/identity.py, robustness plan phase 1, 16 Dec 2026) for lookup_layer. svc: one row per
+# service address (skey = sha1 of the normalised address, as identity.parse_address and the Worker's parseAddress make
+# it), with the last day the sweep checked it. ep: one row per endpoint the atlas has ever published, tombstones
+# included, keyed (skey, layer, ekey) so a lookup is a primary-key read on svc and a key range on ep. Both WITHOUT
+# ROWID: no secondary index. Loaded by the same row-hash scheme as datasets, under their own hashes and layout hash
+# (rows.json "__identity__"), so a change here never forces the datasets table to reload, nor the reverse.
+ID_SCHEMA_TEMPLATE = """DROP TABLE IF EXISTS svc_next;
+CREATE TABLE svc_next (skey TEXT PRIMARY KEY, url TEXT, last_checked TEXT) WITHOUT ROWID;
+DROP TABLE IF EXISTS ep_next;
+CREATE TABLE ep_next (skey TEXT, layer TEXT, ekey TEXT, layer_title TEXT, protocol TEXT, curated INTEGER, dataset_id TEXT, dataset_key TEXT, first_seen TEXT, first_seen_basis TEXT, last_ok TEXT, failing_since TEXT, gone_since TEXT, gone_reason TEXT, moved_skey TEXT, moved_layer TEXT, moved_url TEXT, moved_basis TEXT, moved_since TEXT, PRIMARY KEY (skey, layer, ekey)) WITHOUT ROWID;
+"""
+ID_SWAP = ("DROP TABLE IF EXISTS svc;\nALTER TABLE svc_next RENAME TO svc;\n"
+           "DROP TABLE IF EXISTS ep;\nALTER TABLE ep_next RENAME TO ep;\n")
+ID_SCHEMA = ID_SCHEMA_TEMPLATE
+EP_COLS = ["skey", "layer", "ekey", "layer_title", "protocol", "curated", "dataset_id", "dataset_key", "first_seen",
+           "first_seen_basis", "last_ok", "failing_since", "gone_since", "gone_reason", "moved_skey", "moved_layer",
+           "moved_url", "moved_basis", "moved_since"]
+
+
+def identity_rows(reg, state=None) -> tuple[dict, dict]:
+    """({skey: svc values}, {"skey|layer|ekey": ep values}) as SQL value strings, from the register and the liveness
+    state (the day each service was last checked)."""
+    from .identity import parse_address, skey_of
+
+    checked = {}
+    if state is not None and len(state):
+        st = state[["service_url", "last_checked"]].dropna()
+        st = st[st["last_checked"].astype(str) != ""].groupby("service_url")["last_checked"].max()
+        for u, d in st.items():
+            k = skey_of(parse_address(u)[0])
+            if d > checked.get(k, ""):
+                checked[k] = d
+    svc = {}
+    for k, u in zip(reg["skey"], reg["service_url"]):
+        if k not in svc:
+            svc[k] = "(" + ",".join(q(v) for v in (k, u, checked.get(k))) + ")"
+    ep = {}
+    for r in reg[EP_COLS].itertuples(index=False):
+        vals = [None if (isinstance(v, float) and v != v) else v for v in r]
+        vals[5] = bool(vals[5])
+        ep[f"{r.skey}|{r.layer}|{r.ekey}"] = "(" + ",".join(q(v) for v in vals) + ")"
+    return svc, ep
+
+
+def identity_sql(svc: dict, ep: dict, prev: dict | None, built: str) -> tuple[list, dict, str]:
+    """SQL lines for svc and ep, the hashes to keep, and what was done."""
+    import hashlib
+    import itertools
+
+    hashes = {"s:" + k: hashlib.sha1(v.encode()).hexdigest()[:12] for k, v in svc.items()}
+    hashes.update({"e:" + k: hashlib.sha1(v.encode()).hexdigest()[:12] for k, v in ep.items()})
+    hashes["__schema__"] = hashlib.sha1(ID_SCHEMA.encode()).hexdigest()[:12]
+    if prev is not None and prev.get("__schema__") != hashes["__schema__"]:
+        prev = None
+    if prev is None:
+        suffix = hashlib.sha1(f"{built}{len(ep)}".encode()).hexdigest()[:6]
+        lines = itertools.chain([ID_SCHEMA_TEMPLATE.replace("{s}", suffix)], inserts(svc.values(), table="svc_next", rows=200),
+                                inserts(ep.values(), table="ep_next", rows=100), [ID_SWAP])
+        return lines, hashes, f"identity full: {len(svc):,} services, {len(ep):,} endpoints"
+    ch = [k for k, h in hashes.items() if prev.get(k) != h and k != "__schema__"]
+    rm = [k for k in prev if k not in hashes and k != "__schema__"]
+    head = []
+    for k in rm:  # one statement each: keys hold "|", and a removal is rare (an address read differently)
+        if k.startswith("s:"):
+            head.append(f"DELETE FROM svc WHERE skey = {q(k[2:])};")
+        elif k.startswith("e:"):
+            sk, layer, ek = k[2:].split("|", 1)[0], *k[2:].split("|", 1)[1].rsplit("|", 1)
+            head.append(f"DELETE FROM ep WHERE skey = {q(sk)} AND layer = {q(layer)} AND ekey = {q(ek)};")
+    lines = itertools.chain(head, inserts((svc[k[2:]] for k in ch if k.startswith("s:")), "INSERT OR REPLACE", table="svc", rows=200),
+                            inserts((ep[k[2:]] for k in ch if k.startswith("e:")), "INSERT OR REPLACE", table="ep", rows=100))
+    return lines, hashes, f"identity incremental: {sum(k.startswith('s:') for k in ch):,} services and {sum(k.startswith('e:') for k in ch):,} endpoints to write, {len(rm):,} to delete"
+
+
 def main():
     import hashlib
     import itertools
@@ -228,6 +305,8 @@ def main():
     ap.add_argument("--built", default="")
     ap.add_argument("--previous", default="", help="rows.json from the last load: only changed rows are written")
     ap.add_argument("--hashes-out", default="", help="where to write rows.json for next time")
+    ap.add_argument("--identity", default="", help="identity.parquet (the endpoint register) for lookup_layer's tables")
+    ap.add_argument("--liveness", default="", help="the liveness state.parquet: the day each service was last checked")
     args = ap.parse_args()
 
     ds = gpd.read_parquet(args.datasets)
@@ -242,7 +321,7 @@ def main():
     fts, cells = {}, {}
     rows = build_rows(ds, tags, gt, home_of(), fts, cells)
     print(f"cell keys: {sum(map(len, cells.values()))} for {len(cells)} datasets")
-    print(f"geometry types known for {sum(1 for v in rows.values() if v[-2])} datasets; home country set for {sum(1 for v in rows.values() if v[-1])}")
+    print(f"geometry types known for {sum(1 for v in rows.values() if v[GTYPES])} datasets; home country set for {sum(1 for v in rows.values() if v[HOME])}")
     sql_vals = {k: "(" + ",".join(q(v) for v in vals) + ")" for k, vals in rows.items()}
     fts_vals = {k: "(" + ",".join(q(v) for v in vals) + ")" for k, vals in fts.items()}
     def box(k):
@@ -279,8 +358,8 @@ def main():
                                 inserts(cell_vals(rows), "INSERT OR IGNORE", table="ds_cell_next", rows=500), [SWAP])
         mode, changed, removed = "full", len(rows), 0
     else:
-        changed_ids = [k for k, h in hashes.items() if prev.get(k) != h and k != "__schema__"]
-        removed_ids = [k for k in prev if k not in hashes and k != "__schema__"]
+        changed_ids = [k for k, h in hashes.items() if prev.get(k) != h and not k.startswith("__")]
+        removed_ids = [k for k in prev if k not in hashes and not k.startswith("__")]
         head = [CREATE_IF_MISSING] if (changed_ids or removed_ids) else []
         for i in range(0, len(removed_ids), 200):
             head.append("DELETE FROM datasets WHERE id IN (" + ",".join(q(x) for x in removed_ids[i:i + 200]) + ");")
@@ -292,6 +371,16 @@ def main():
                                 inserts((fts_vals[k] for k in changed_ids if k in fts_vals), table="ds_fts", cols=FTS_COLS),
                                 inserts(cell_vals(changed_ids), "INSERT OR IGNORE", table="ds_cell", rows=500))
         mode, changed, removed = "incremental", len(changed_ids), len(removed_ids)
+    id_note = ""
+    if args.identity and Path(args.identity).exists():
+        reg = pd.read_parquet(args.identity)
+        state = pd.read_parquet(args.liveness, columns=["service_url", "last_checked"]) if args.liveness and Path(args.liveness).exists() else None
+        svc, ep = identity_rows(reg, state)
+        id_prev = (json.loads(Path(args.previous).read_text()) if args.previous and Path(args.previous).exists() else {}).get("__identity__")
+        id_lines, id_hashes, id_note = identity_sql(svc, ep, id_prev, args.built)
+        lines = itertools.chain(lines, id_lines)
+        hashes["__identity__"] = id_hashes
+        print(id_note)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     wrote = 0
     with open(args.out, "w", encoding="utf-8") as f:

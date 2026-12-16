@@ -24,6 +24,10 @@
     ["https://tiles.arcgis.com/tiles/abc/arcgis/rest/services/Base/VectorTileServer/tile/1/0/0.pbf", ["tiles.arcgis.com/tiles/abc/arcgis/rest/services/base/vectortileserver/tile/1/0/0.pbf", ""]],
     ["https://example.org/geoserver/wms?SERVICE=WMS&LAYERS=ns%3Arivers&STYLES=", ["example.org/geoserver/wms", "ns:rivers"]],
     ["  https://example.org/geoserver/wfs/  ", ["example.org/geoserver/wfs", ""]],
-    ["https://example.org/data/query", ["example.org/data", ""]]
+    ["https://example.org/data/query", ["example.org/data", ""]],
+    ["maps.gov.scot/server/rest/services/ScotGov/ProtectedSites/MapServer/1", ["maps.gov.scot/server/rest/services/scotgov/protectedsites/mapserver", "1"]],
+    ["https://example.org/geoserver/ows?typeName=a:one&TYPENAME=b:two", ["example.org/geoserver/ows", "b:two"]],
+    ["https://example.org/geoserver/ows?service=WFS#ns%3Ahabitats", ["example.org/geoserver/ows", "ns:habitats"]],
+    ["https://example.org/Some%20Path/wms?layers=Roads%20A", ["example.org/Some Path/wms", "Roads A"]]
   ]
 }

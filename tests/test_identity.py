@@ -234,3 +234,13 @@ def test_worker_parses_addresses_the_same():
     js = [list(x[:2]) for x in got]
     assert js == py
     assert [x[2] for x in got] == [I.skey_of(s) for s, _ in py]  # the key the Worker reads svc by
+
+
+def test_register_read_back_from_parquet_changes_nothing(tmp_path):
+    # NaN from a parquet round trip is truthy; the second publish must not read every endpoint as "back" (16 Dec)
+    g = {"A": [ep("a1", 0), ep("a2", 1)], "B": [ep("b1", 2)]}
+    reg, *_ = run(I.empty_register(), g, T0)
+    reg.to_parquet(tmp_path / "identity.parquet")
+    reg2, f2, al, c = run(I.read_register(tmp_path / "identity.parquet"), g, T1)
+    assert (c["new"], c["revived"], c["current"], c["moved"], c["newly_gone"]) == (0, 0, 3, 0, 0)
+    assert reg2.drop(columns="last_published").equals(reg.drop(columns="last_published"))

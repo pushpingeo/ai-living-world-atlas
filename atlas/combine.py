@@ -212,6 +212,65 @@ def write_held_report(out: Path, report: list) -> None:
             f.write("### Ids Tobler binds that needed holding\n\n" + "".join(f"- {ln}\n" for ln in lines))
 
 
+def add_identity(ds, pre, a, out: Path):
+    """The endpoint register (atlas/identity.py, robustness plan phase 1): from the last register (--identity, which
+    need not exist yet), this publish's endpoints before and after the liveness sweep, the sweep's state and the crawl
+    dates. Writes identity.parquet, aliases.parquet and IDENTITY.txt to out, and returns the datasets with
+    dataset_key, first_seen and first_seen_basis."""
+    import os
+    from datetime import datetime, timezone
+
+    from . import identity as idt
+
+    today = a.today or datetime.now(timezone.utc).date().isoformat()
+    import json as _json
+    uids = {e["uid"] for eps in pre["endpoints"] for e in _json.loads(eps or "[]") if e.get("uid")}
+    titles, crawled = {}, {}
+    for p in a.layers:
+        if not Path(p).exists():
+            continue
+        names = pq.read_schema(p).names
+        cols = [c for c in ("uid", "title", "crawled_at") if c in names]
+        if "uid" not in cols:
+            continue
+        ly = pd.read_parquet(p, columns=cols, filters=[("uid", "in", uids)]).drop_duplicates("uid")  # Europe alone is millions
+        if "title" in ly.columns:
+            for u, t in zip(ly["uid"], ly["title"]):
+                titles.setdefault(u, t)
+        if "crawled_at" in ly.columns:
+            for u, t in zip(ly["uid"], ly["crawled_at"]):
+                if isinstance(t, str) and t and (u not in crawled or t < crawled[u]):
+                    crawled[u] = t
+    seed = {}
+    prev = idt.read_register(a.identity)
+    if not len(prev) and a.identity_seed and Path(a.identity_seed).exists():
+        sd = pd.read_parquet(a.identity_seed)
+        seed = dict(zip(sd["uid"], sd["first_published"]))
+    state = None
+    if a.liveness and (Path(a.liveness) / "state.parquet").exists():
+        state = pd.read_parquet(Path(a.liveness) / "state.parquet")
+    cur = idt.endpoint_rows(ds, titles)
+    pre_rows = idt.endpoint_rows(pre, titles)
+    reg, fields, aliases, c = idt.build(prev, cur, pre_rows, state, today, crawled, seed)
+    old_al = idt.read_aliases(Path(a.identity).with_name("aliases.parquet") if a.identity else None)
+    aliases = pd.concat([old_al, aliases], ignore_index=True).drop_duplicates(["old_key", "new_key"])
+    reg.to_parquet(out / "identity.parquet", compression="zstd")
+    aliases.to_parquet(out / "aliases.parquet")
+    line = idt.summary_line(c) + ("" if len(prev) else f"; first register (backfill: {len(seed):,} from the liveness backups)")
+    (out / "IDENTITY.txt").write_text(line + "\n")
+    print(line, flush=True)
+    if c["warn"]:
+        msg = (f"identity: {c['newly_gone']:,} of {c['live_prev']:,} endpoints left the index in one publish; "
+               "check SOURCES.txt for a wave that couldn't be read")
+        print(f"::warning::{msg}", flush=True)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                f.write(f"**{msg}**\n")
+    f = fields.set_index("dataset_id")
+    return ds.assign(dataset_key=ds["dataset_id"].map(f["dataset_key"]), first_seen=ds["dataset_id"].map(f["first_seen"]),
+                     first_seen_basis=ds["dataset_id"].map(f["first_seen_basis"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("datasets", nargs="+")
@@ -221,6 +280,10 @@ def main():
     ap.add_argument("--only-passing", action="store_true", help="keep only datasets that pass the quality bar (and their layers)")
     ap.add_argument("--liveness", default="", help="results/liveness checkout: drop retired endpoints, apply text edits")
     ap.add_argument("--hold", default="", help="file of dataset ids Tobler binds (atlas/tobler_bound.py): never lost at publish")
+    ap.add_argument("--identity", default=None, help="the last endpoint register (results/identity identity.parquet; "
+                    "need not exist): write the new one and add dataset_key and first_seen (atlas/identity.py)")
+    ap.add_argument("--identity-seed", default="", help="first_seen backfill, read only when there is no register yet")
+    ap.add_argument("--today", default="", help="the publish date (default: today, UTC)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -235,6 +298,7 @@ def main():
     if hold and a.only_passing:
         ds, report = add_held(ds, hold, a.datasets)
     ds = drop_covered(ds, hold)
+    pre = ds[["dataset_id", "endpoints"]].copy() if a.identity is not None else None  # retired endpoints included
     if a.liveness and (Path(a.liveness) / "state.parquet").exists():
         ds = apply_liveness(ds, Path(a.liveness), hold)
     if hold:
@@ -249,6 +313,8 @@ def main():
     ds = flag_wide_local(ds)  # council layers claiming a national or bigger extent, whatever their publisher type
     if a.layers:
         ds = add_native_crs(ds, a.layers)  # each endpoint's stored CRS, for clients that must declare it (QGIS)
+    if a.identity is not None:
+        ds = add_identity(ds, pre, a, out)  # dataset_key, first_seen; the endpoint register for lookup_layer
     ds.to_parquet(out / "datasets.parquet", write_covering_bbox=True, compression="zstd")
     if a.layers:
         cols = ["uid", "dataset_id", "fields", "title", "abstract", "geometry_type"]  # title/abstract: the liveness sweep compares against them; geometry_type: the MCP search

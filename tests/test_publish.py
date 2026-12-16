@@ -32,7 +32,7 @@ def _list(v):
 def summary(out: Path) -> dict:
     ds = pd.read_parquet(out / "datasets.parquet", columns=[
         "dataset_id", "title", "abstract", "publisher_type", "licence", "licence_note", "open_licence", "attribution", "terms",
-        "protocols", "capabilities", "n_endpoints", "endpoints"])
+        "protocols", "capabilities", "n_endpoints", "endpoints", "dataset_key", "first_seen", "first_seen_basis"])
     tg = pd.read_parquet(out / "tags.parquet").set_index("dataset_id")
     res = {}
     for r in ds.sort_values("dataset_id").to_dict("records"):
@@ -49,6 +49,7 @@ def summary(out: Path) -> dict:
             "attribution": r["attribution"] or "", "terms": r["terms"] or "",
             "protocols": _list(r["protocols"]), "capabilities": _list(r["capabilities"]), "n_endpoints": int(r["n_endpoints"]),
             "endpoints": eps,
+            "dataset_key": r["dataset_key"], "first_seen": r["first_seen"], "first_seen_basis": r["first_seen_basis"],
             "concepts": _list(tg.loc[r["dataset_id"], "concepts"]) if r["dataset_id"] in tg.index else None,
         }
     return res
@@ -60,7 +61,8 @@ def published(tmp_path_factory):
     waves = sorted(str(p) for p in (FIX / "waves").glob("*.parquet"))  # file names start with the publish order
     argv = sys.argv
     sys.argv = ["combine", *waves, "--layers", str(FIX / "layers.parquet"), "--tags", str(FIX / "tags.parquet"),
-                "--out", str(out), "--only-passing", "--liveness", str(FIX / "liveness")]
+                "--out", str(out), "--only-passing", "--liveness", str(FIX / "liveness"),
+                "--identity", str(out / "no-register-yet.parquet"), "--today", "2026-12-16"]
     try:
         combine.main()
     finally:
@@ -159,3 +161,9 @@ def test_override_licences_hold_only_the_publishers_statement():
     for r in rules:
         assert not bad.search(str(r.get("licence") or "")), r["licence"]
         assert not re.search(r"\bRob\b", str(r.get("licence_note") or "")), r["licence_note"]
+
+
+def test_first_register_gives_every_dataset_its_id_as_key_and_a_first_seen(published):
+    # robustness plan phase 1: on the first register dataset_key == id, and every dataset has a date (16 Dec 2026)
+    assert all(v["dataset_key"] == d for d, v in published.items())
+    assert all(v["first_seen"] and v["first_seen_basis"] in ("crawl", "publish") for v in published.values())

@@ -68,7 +68,10 @@ def parse_address(url: str) -> tuple[str, str]:
     meet), host lower-cased, trailing slashes, query and a trailing /query dropped; ArcGIS REST paths are lower-cased
     too (ArcGIS servers ignore case). The layer is an ArcGIS layer number, an OGC API collection, or an OGC layer or
     type name from the query (typeName, layers, coverageId...) or the "#name" the atlas writes; "" when none."""
-    p = urlsplit(str(url or "").strip())
+    u = str(url or "").strip()
+    if u and "://" not in u:
+        u = "https://" + u  # pasted without a scheme
+    p = urlsplit(u)
     host = p.netloc.lower()
     path = re.sub(r"/+", "/", unquote(p.path)).rstrip("/")
     if _ARC_ANY.search(path):
@@ -257,6 +260,7 @@ def build(prev: pd.DataFrame, cur: pd.DataFrame, pre: pd.DataFrame, state: pd.Da
     first_seen_basis], aliases, counts)."""
     crawled, seed = crawled or {}, seed or {}
     prev = prev if len(prev) else empty_register()
+    prev = prev.astype(object).where(prev.notna(), None)  # NaN is truthy: every "is it gone?" below reads None
     keys, aliases = assign_keys(cur[["ekey", "dataset_id"]], prev, today)
     st = {}
     if state is not None and len(state):
