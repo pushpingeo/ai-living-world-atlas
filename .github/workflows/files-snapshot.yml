@@ -1,0 +1,91 @@
+# Publishes each hosted copy (files/<id>/) as a dated snapshot that never changes, files/<id>/<converted>/ in R2
+# atlas-data, with each tile's SHA-256 and the conversion record in its index (atlas/snapshots.py; Tobler's ask,
+# 16 Dec 2026). The files workflow does this after every conversion; this one does it for copies already converted.
+# Safe to re-run: a snapshot already there is left alone. Copies converted before files.py recorded `conversion` get it
+# worked out from the spec, or from the CRS stated in the publisher's current file, downloaded here only for that
+# (never converted again). By hand only.
+name: files-snapshot
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "copy ids, space-separated; empty for every copy in files/", default: "" }
+permissions:
+  contents: read
+concurrency: files
+env:
+  PIP_CONSTRAINT: constraints.txt
+  BUCKET: atlas-data
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt pyogrio boto3
+      - name: The publishers' files, for copies whose conversion wasn't recorded and isn't settled by the spec
+        env:
+          SCOT_DATA_HUB: ${{ secrets.SCOT_DATA_HUB }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/src
+          python3 - > /tmp/need.txt <<'PY'
+          import json, os
+          from atlas import snapshots
+          for cid in snapshots.copy_ids(os.environ["IDS"].split()):
+              idx = json.load(open(f"files/{cid}/index.json"))
+              spec = snapshots.spec_for(cid)
+              if idx["atlas_source"].get("conversion") is None and spec and snapshots.conversion_from_spec(spec) is None and spec.get("source_url"):
+                  print(f"vocab/files/{cid}.yaml")
+          PY
+          for spec in $(cat /tmp/need.txt); do
+            url=$(python3 -c "import yaml; print(yaml.safe_load(open('$spec')).get('source_url') or '')")
+            url=$(URL="$url" python3 -c 'import os, re, sys
+          u = os.environ["URL"]
+          def fill(m):
+              v = os.environ.get(m.group(1), "")
+              if not v: sys.exit(f"secret {m.group(1)} is not set")
+              return v
+          print(re.sub(r"\$\{(SCOT_DATA_HUB)\}", fill, u))') || { echo "::warning::$spec: secret missing"; continue; }
+            name=$(python3 -c "import yaml; print(yaml.safe_load(open('$spec'))['source'].split('!')[0])")
+            curl -sSfL -m 600 -A "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)" -o "/tmp/src/$name" "$url" \
+              || { echo "::warning::$spec: download failed; its snapshot says the conversion wasn't recorded"; rm -f "/tmp/src/$name"; }
+          done
+          ls -la /tmp/src
+      - name: Snapshots to R2
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -euo pipefail
+          S3ENV=$(osm/r2-s3-env.sh); eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          python -m atlas.snapshots upload --source-dir /tmp/src --out /tmp/snapshots.json $IDS | tee /tmp/snap.txt
+      - name: Check from the public address
+        if: always()
+        run: |
+          set -uo pipefail
+          [ -s /tmp/snapshots.json ] || exit 0
+          python3 - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import gzip, hashlib, json, subprocess
+          rows = json.load(open("/tmp/snapshots.json"))
+          print("## Hosted copies: dated snapshots\n")
+          print("| copy | snapshot | tiles | conversion | result | public check |\n|---|---|---|---|---|---|")
+          bad = 0
+          for r in rows:
+              ok = "not checked"
+              try:
+                  idx = json.loads(subprocess.run(["curl", "-sfL", "-m", "30", r["url"]], capture_output=True, check=True).stdout)
+                  t = idx["tiles"][0]
+                  tile = subprocess.run(["curl", "-sfL", "-m", "60", r["url"].replace("index.json", f"{t['key']}.json.gz")],
+                                        capture_output=True, check=True).stdout
+                  ok = "ok" if hashlib.sha256(tile).hexdigest() == t["sha256"] and gzip.decompress(tile) else "HASH DIFFERS"
+              except Exception as e:  # noqa: BLE001
+                  ok = f"failed ({type(e).__name__})"
+              bad += ok != "ok"
+              c = r["conversion"]
+              c = c.get("operation") if isinstance(c, dict) else c
+              print(f"| {r['id']} | {r['snapshot']} | {r['tiles']} | {c} | {r.get('result')} | {ok} |")
+          open("/tmp/public-bad", "w").write(str(bad))
+          PY
+          [ "$(cat /tmp/public-bad)" = "0" ] || { echo "::error::some snapshots didn't check out from the public address"; exit 1; }

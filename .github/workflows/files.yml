@@ -103,6 +103,21 @@ jobs:
           git commit -qm "files: converted $SPECS" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
           echo "changed=1" >> "$GITHUB_ENV"
+      - name: Dated snapshots in R2 (files/<id>/<converted>/, never overwritten; atlas/snapshots.py, 16 Dec)
+        if: env.changed == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUCKET: atlas-data
+        run: |
+          set -euo pipefail
+          ids=""
+          for spec in $SPECS; do grep -q "^$spec " /tmp/failed.txt && continue; ids="$ids $(python3 -c "import yaml; print(yaml.safe_load(open('$spec'))['id'])")"; done
+          [ -n "$ids" ] || exit 0
+          pip install -q boto3
+          S3ENV=$(osm/r2-s3-env.sh); eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          # a failure here (e.g. the same copy converted twice in a day) doesn't hold up publishing; the last step fails the run
+          python -m atlas.snapshots upload $ids || echo "snapshots (a dated snapshot failed; see its step)" >> /tmp/failed.txt
       - name: Publish (spike-files, then pages, then deploy-mcp)
         # Runs started with the workflow token don't fire workflow_run, so the usual spike -> pages -> deploy-mcp chain
         # doesn't follow on its own: start each one here and wait for it. Record ids are fixed, so a refresh needs no

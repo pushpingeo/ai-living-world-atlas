@@ -128,8 +128,19 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (16 Dec, ~17:45, Tobler's ask in its atlas-requests.md: **versions Tobler can pin**, items 3-4; **OSM done
-  16 Dec evening**, hosted copies to follow.) **OSM:** each release now has its own manifest,
+- (16 Dec, ~17:45, Tobler's ask in its atlas-requests.md: **versions Tobler can pin**, items 1-4; **done 16 Dec
+  evening**; item 5, source coordinates, is its own later step.) **Hosted copies:** every copy in `files/` is also
+  published to R2 as `https://data.asktobler.com/files/<id>/<YYYY-MM-DD>/index.json` plus its tiles
+  (`<key>.json.gz`, `application/gzip`, no content-encoding, so the SHA-256 is of the bytes served), cached as
+  immutable and never overwritten. The date is the copy's `atlas_source.converted`. The first snapshots are today's
+  tiles byte for byte (no reconversion); from the next conversion, `files.yml` publishes a new dated folder each time.
+  Kept for good for now (about 67 MB for all 50 copies; no lifecycle rule), so a pin is never cut short by the atlas.
+  The snapshot's `index.json` is the copy's index with, added: `tiles[].sha256` and `tiles[].bytes`;
+  `atlas_source.conversion` (as files.py records it: `{from, operation, accuracy_m, best_available}`, or a "none
+  (...)" line, or `null` where it couldn't be worked out) and `atlas_source.conversion_basis` (recorded at conversion,
+  or worked out later from the spec or from the CRS in the publisher's current file, with the dates); and `snapshot`
+  (`date`, `of`, `made`, `about`). `data/f/<id>/` on Pages is unchanged and stays "the newest" until robustness phase 4
+  retires it (with its own note here). The Worker's `fetch_features` still reads Pages. **OSM:** each release now has its own manifest,
   `osm/<market>/<release>.json`, never overwritten, with `sha256`, `etag` and `size` for every `.fgb` and `.parquet`
   (fields in the table above). Back-filled for the four live releases by `osm-pin.yml`; new builds write theirs
   (`osm.yml`) before the market manifest moves, and the market manifest then carries the same hashes. Additive: no
