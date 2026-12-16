@@ -634,6 +634,30 @@ async function lookupLayer(env, a) {
     dataset_id: g.dataset_id, dataset_key: g.dataset_key } };
 }
 
+/* ---------------- paging (16 Dec) ---------------- */
+
+// Adds a batch of further ArcGIS pages (in order, as fetched) to the first answer. A page that came back says whether
+// there's more; a page that failed (null, an error, no features array) says nothing, so the answer keeps "there may be
+// more" and notes the missing page (Tobler, 16 Dec: clearing exceededTransferLimit there let a layer read as whole with
+// a page missing). Returns { added, stop, failed }.
+function mergePages(gj, got) {
+  let added = 0;
+  for (const g of got) {
+    if (!g || !Array.isArray(g.features)) {
+      gj.exceededTransferLimit = true;
+      if (gj.properties) gj.properties.exceededTransferLimit = true;
+      return { added, stop: true, failed: true };
+    }
+    gj.features.push(...g.features); added++;
+    if (!(g.exceededTransferLimit || g.properties?.exceededTransferLimit)) {
+      gj.exceededTransferLimit = false;
+      if (gj.properties) gj.properties.exceededTransferLimit = false;
+      return { added, stop: true, failed: false };
+    }
+  }
+  return { added, stop: false, failed: false };
+}
+
 /* ---------------- tools ---------------- */
 const CAND = 3000;
 
@@ -1007,7 +1031,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       }
       // ArcGIS layers whose page is smaller than the limit (Natural England's Marine Conservation Zones: 3 a page)
       // say exceededTransferLimit: read the next pages in parallel, up to the limit.
-      let pages = 1;
+      let pages = 1, pagesFailed = false;
       if (e.protocol !== "wfs" && Array.isArray(gj?.features) && used === url && gj.features.length && gj.features.length < limit
           && (gj.exceededTransferLimit || gj.properties?.exceededTransferLimit)) {
         const size = gj.features.length;
@@ -1016,13 +1040,9 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         for (let i = 0; i < urls.length; i += 8) {
           const got = await Promise.all(urls.slice(i, i + 8).map((u) => fetch(u, { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" }, signal: AbortSignal.timeout(wait) })
             .then((x) => (x.ok ? x.json() : null)).catch(() => null)));
-          let last = false;
-          for (const g of got) {
-            if (!g || !Array.isArray(g.features)) { last = true; break; }
-            gj.features.push(...g.features); pages++;
-            if (!(g.exceededTransferLimit || g.properties?.exceededTransferLimit)) { last = true; break; }
-          }
-          if (last || gj.features.length >= limit) { if (last) { gj.exceededTransferLimit = false; if (gj.properties) gj.properties.exceededTransferLimit = false; } break; }
+          const m = mergePages(gj, got);
+          pages += m.added; pagesFailed = m.failed;
+          if (m.stop || gj.features.length >= limit) break;
         }
       }
       if (!r.ok && !gj) { errors.push(`${e.protocol}: HTTP ${r.status}`); continue; }
@@ -1091,6 +1111,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         dataset: a.id, endpoint: { protocol: e.protocol, url: e.url.split("#")[0] }, area: v.map((n) => +n.toFixed(5)),
         returned: feats.length, may_be_more: feats.length >= limit || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
+        ...(pagesFailed ? { pages_note: "a page of the answer didn't come back, so there may be more" } : {}),
         licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
         ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north" } : {}),
         type: "FeatureCollection", features: feats,

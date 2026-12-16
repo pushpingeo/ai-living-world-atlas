@@ -122,6 +122,15 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (16 Dec, ~09:30, Tobler's ask in its atlas-requests.md: **a page that fails no longer clears "may be more"**; done
+  16 Dec evening.) `fetch_features` on ArcGIS, when a layer's pages are read in parallel: a further page that errors,
+  times out or has no `features` now ends paging with `may_be_more: true`, and the answer carries
+  `pages_note: "a page of the answer didn't come back, so there may be more"` (the wording Tobler's own reader uses).
+  Pages after the missing one aren't added, so the features stay in the server's order. Before, that case cleared
+  `exceededTransferLimit` and `may_be_more` could read false with a page missing. A page that comes back saying
+  nothing more still clears it, as before. Additive: `pages_note` is new; `may_be_more` now says what it always meant.
+  Tested on the Worker's own code (`tests/test_paging.py`); not reproduced live (needs a publisher to fail mid-answer).
+
 - (15 Dec, night; **deployed 16 Dec 2026, 07:00 UTC: `lookup_layer`, `dataset_key` and `first_seen`**, robustness plan
   phase 1; Rob's yes 15 Dec 21:33. Answers Tobler's 26 Nov ask to look a service address up, and the 28 Nov SAC move.)
   Additive; nothing existing changes. Live and checked (mcp-check 16 Dec: one line per status). As built, beyond the
