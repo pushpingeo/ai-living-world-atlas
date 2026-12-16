@@ -1,0 +1,1371 @@
+{
+ "aggregate": {
+  "dev/all": {
+   "n": 48,
+   "errors": 0,
+   "top3": 26,
+   "missed": 12,
+   "copy_above": 0,
+   "failing_top5": 4,
+   "mrr": 0.488
+  },
+  "dev/au": {
+   "n": 12,
+   "errors": 0,
+   "top3": 7,
+   "missed": 2,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "mrr": 0.562
+  },
+  "dev/nl": {
+   "n": 12,
+   "errors": 0,
+   "top3": 6,
+   "missed": 3,
+   "copy_above": 0,
+   "failing_top5": 1,
+   "mrr": 0.336
+  },
+  "dev/uk": {
+   "n": 12,
+   "errors": 0,
+   "top3": 9,
+   "missed": 1,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "mrr": 0.738
+  },
+  "dev/us": {
+   "n": 12,
+   "errors": 0,
+   "top3": 4,
+   "missed": 6,
+   "copy_above": 0,
+   "failing_top5": 3,
+   "mrr": 0.314
+  },
+  "held/all": {
+   "n": 32,
+   "errors": 0,
+   "top3": 17,
+   "missed": 3,
+   "copy_above": 1,
+   "failing_top5": 2,
+   "mrr": 0.444
+  },
+  "held/au": {
+   "n": 8,
+   "errors": 0,
+   "top3": 7,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "mrr": 0.771
+  },
+  "held/nl": {
+   "n": 8,
+   "errors": 0,
+   "top3": 4,
+   "missed": 1,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "mrr": 0.361
+  },
+  "held/uk": {
+   "n": 8,
+   "errors": 0,
+   "top3": 5,
+   "missed": 0,
+   "copy_above": 1,
+   "failing_top5": 0,
+   "mrr": 0.449
+  },
+  "held/us": {
+   "n": 8,
+   "errors": 0,
+   "top3": 1,
+   "missed": 2,
+   "copy_above": 0,
+   "failing_top5": 2,
+   "mrr": 0.196
+  }
+ },
+ "searches": [
+  {
+   "id": "uk-sssi-hexham",
+   "market": "uk",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Defra group ArcGIS Online organisation | Sites of Special Scientific Interest Condition Uni",
+    "Natural England | Sssi Impact Risk Zones England",
+    "Defra group ArcGIS Online organisation | SSSI Impact Risk Zones (England) \u00a9 Natural England"
+   ]
+  },
+  {
+   "id": "uk-flood-york",
+   "market": "uk",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "City of York Council | SFRA Flood Zones",
+    "City of York Council | Flood Signs",
+    "City of York Council | Forward Control Points"
+   ]
+  },
+  {
+   "id": "uk-flood-perth",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Scottish Environment Protection Agency | Geomorphic Risk Buffer",
+    "Scottish Environment Protection Agency | NFRA PVA Flood Risk Data Latest",
+    "Scottish Environment Protection Agency | NFRA Flood Risk Grid Latest"
+   ]
+  },
+  {
+   "id": "uk-flood-carmarthen",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Natural Resources Wales | Flood Map for Planning: sea, Wales (Natural Resour",
+    "Natural Resources Wales | Flood Map for Planning: surface water and small wa",
+    "Natural Resources Wales | Flood Map for Planning: rivers, Wales (Natural Res"
+   ]
+  },
+  {
+   "id": "uk-listed-bath",
+   "market": "uk",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Wiltshire Council | Listed Buildings",
+    "Historic England | Listed Buildings, England (Historic England)",
+    "Derby City Council | Conservation Areas"
+   ]
+  },
+  {
+   "id": "uk-scheduled-brecon",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Cadw (Welsh Government) | Scheduled Monuments, Wales (Cadw)",
+    "Historic England | Scheduled Monuments, England (Historic England)",
+    "Historic England | Scheduled Monuments"
+   ]
+  },
+  {
+   "id": "uk-listed-stirling",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Historic Environment Scotland | Listed Buildings boundaries",
+    "Historic Environment Scotland | Listed Buildings by Category",
+    "Stirling Council - insights by location | listed buildings (stirling) historic environment s"
+   ]
+  },
+  {
+   "id": "uk-geology-sheffield",
+   "market": "uk",
+   "split": "held",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Oil & Gas Authority | Coal Authority 3D seismic (BNG)",
+    "Oil & Gas Authority | UKOGL 3D Seismic (WebMercator)",
+    "Oil & Gas Authority | Coal Authority 3D seismic (WebMercator)"
+   ]
+  },
+  {
+   "id": "uk-sssi-aviemore",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NatureScot | Sites of Special Scientific Interest",
+    "NatureScot | Geological Conservation Review Sites",
+    "NatureScot | 30 x 30 Protected Areas"
+   ]
+  },
+  {
+   "id": "uk-ancient-woodland-sevenoaks",
+   "market": "uk",
+   "split": "held",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Defra group ArcGIS Online organisation | Ancient Woodland - Revised (England) \u00a9 Natural Eng",
+    "Defra group ArcGIS Online organisation | Ancient Woodland \u00a9 Natural England",
+    "Natural England | Ancient Woodland (England)"
+   ]
+  },
+  {
+   "id": "uk-mcz-tyne",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Natural England | Marine Conservation Zones (England)",
+    "Joint Nature Conservation Committee (JNC | UK offshore Marine Protected Areas (JNCC)",
+    "Defra group ArcGIS Online organisation | Conservation Advice Package Status (England) \u00a9 Nat"
+   ]
+  },
+  {
+   "id": "uk-mmo-licences-tyne",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Marine Management Organisation (MMO) | Marine licence cases, variation requested: points,",
+    "Marine Management Organisation (MMO) | Marine licence cases, variation requested: areas, ",
+    "Marine Management Organisation (MMO) | Marine licence cases, decided: lines, England and "
+   ]
+  },
+  {
+   "id": "uk-roads-linlithgow",
+   "market": "uk",
+   "split": "held",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "failing_top5": false,
+   "first": [
+    "Stirling Council - insights by location | ordnance survey open usrn for forth valley - open ",
+    "Department for Transport | RoadLength Kilometres RDL0202 GB DfT Poly 2025",
+    "Department for Transport | RoadLength Miles RDL0102 GB DfT Poly 2024"
+   ]
+  },
+  {
+   "id": "uk-councils-leeds",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Office for National Statistics | Local Enterprise Partnerships Overlapping Parts (A",
+    "Office for National Statistics | Local Enterprise Partnerships Overlapping Parts (A",
+    "Office for National Statistics | Local Enterprise Partnerships Overlapping Parts (A"
+   ]
+  },
+  {
+   "id": "uk-coal-wigan",
+   "market": "uk",
+   "split": "held",
+   "rank": 5,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Forestry Commission | Forestry England Mineshafts",
+    "Environment Agency | Inventory of Closed Mining Waste Facilities",
+    "British Geological Survey (BGS) | GBR BGS Opencast coal prospecting sites"
+   ]
+  },
+  {
+   "id": "uk-aqma-westminster",
+   "market": "uk",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "London Borough of Lambeth | Ultra Low Emission Zone",
+    "Transport for London | Ultra Low Emission Zone",
+    "London Borough of Lambeth | Lambeth Smoke Control Zone"
+   ]
+  },
+  {
+   "id": "uk-assi-strangford",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "ArcGIS Online | DAERA | ASSI Habitat Points 2026",
+    "ArcGIS Online | DAERA | Area of Special Scientific Interest",
+    "Department of Agriculture, Environment a | Areas of Special Scientific Interest (ASSI), North"
+   ]
+  },
+  {
+   "id": "uk-green-belt-guildford",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Ministry of Housing, Communities and Loc | Green Belt, England (MHCLG, from local planning au",
+    "North Hertfordshire District Council | Rural Area beyond the Green Belt",
+    "North Hertfordshire District Council | Green Belt"
+   ]
+  },
+  {
+   "id": "uk-spz-reading",
+   "market": "uk",
+   "split": "held",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Defra group ArcGIS Online organisation | Nitrate Sensitive Areas \u00a9 Defra",
+    "Natural England | Nitrate Sensitive Areas",
+    "Environment Agency | Groundwater Management Units coloured according to"
+   ]
+  },
+  {
+   "id": "uk-bathymetry-irish-sea",
+   "market": "uk",
+   "split": "dev",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "South Atlantic Environmental Research In | Kinetic energy at the seabed due to currents in th",
+    "Department for Environment, Food and Rur | Marine Digital Elevation Model 6 arc seconds Index",
+    "Defra group ArcGIS Online organisation | Pacific Oyster Cultivation"
+   ]
+  },
+  {
+   "id": "us-nfhl-houston",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Hc, Texas | Survey (HCFCD)",
+    "Hc, Texas | LOMRs",
+    "Hc, Texas | 10-yr Flood Zone"
+   ]
+  },
+  {
+   "id": "us-wetlands-gainesville",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "St. Lucie County, Florida | FloridaMangroves",
+    "Florida Dep | Mitigation Banks",
+    "Florida Dep | May, 2012 Potentiometric Contours (feet)"
+   ]
+  },
+  {
+   "id": "us-critical-habitat-sacramento",
+   "market": "us",
+   "split": "held",
+   "rank": 10,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "NOAA Coast | Critical Habitat Linear Features by NMFS",
+    "NOAA Office for Coastal Management | Critical Habitat Areas by NMFS",
+    "NOAA Fisheries (National Marine Fisherie | ESA critical habitat designated by NOAA Fisheries "
+   ]
+  },
+  {
+   "id": "us-padus-boise",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Land Management | BLM ID NLCS Wilderness Study Area (WSA) - Released",
+    "Bureau of Land Management | BLM ID NLCS Wilderness Area",
+    "Idaho Department of Fish and Game | Wildlife Habitat Areas"
+   ]
+  },
+  {
+   "id": "us-nrhp-savannah",
+   "market": "us",
+   "split": "held",
+   "rank": 11,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Savannah Area Geographic Information Sys | Local Historic District",
+    "Savannah Area Geographic Information Sys | Local Historic Districts",
+    "Savannah Area Geographic Information Sys | National Register - Historic Listed Districts"
+   ]
+  },
+  {
+   "id": "us-geology-denver",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "City of Boulder, Colorado | Surficial Geology",
+    "City of Boulder, Colorado | Surficial Geology Lines",
+    "Colorado School of Mines | Denver Basin Upper Arapahoe Base Subcrop"
+   ]
+  },
+  {
+   "id": "us-soils-ames",
+   "market": "us",
+   "split": "dev",
+   "rank": 8,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Story County | Soils",
+    "Purdue University Libraries | Dominant Soil Parent Material",
+    "State of Delaware | Soil Feasibility Studies"
+   ]
+  },
+  {
+   "id": "us-elevation-asheville",
+   "market": "us",
+   "split": "held",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NOAA Office of Coast Survey | NOAA RSD FY20 FY21 Priorities May 2020",
+    "National Oceanic and Atmospheric Adminis | USGS Proposed 3DHP April 2025",
+    "3D National Hydrography Program | Contours US 100 Foot Lines"
+   ]
+  },
+  {
+   "id": "us-superfund-newark",
+   "market": "us",
+   "split": "dev",
+   "rank": 7,
+   "folded": true,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NJ Department of Health | Brownfield Inventory",
+    "NJ Department of Health | Groundwater Contamination Areas (CKE)",
+    "NJ Department of Health | Deed Notice Areas"
+   ]
+  },
+  {
+   "id": "us-tribal-phoenix",
+   "market": "us",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Maricopa County | Native American Land",
+    "Nevada Department of Transportation | BIA National Land Area Representation",
+    "USDA Forest Service | Tribal Land"
+   ]
+  },
+  {
+   "id": "us-wildfire-redding",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "USFS | Annual burn probability 300m",
+    "USFS | Annual burn probability 300m normalized",
+    "City of Ca, California | Wildfires"
+   ]
+  },
+  {
+   "id": "us-fhsz-santa-rosa",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Sonoma County, California | Local Responsibility Area Fire Hazard Severity Zon",
+    "Housing and Community Development | Fire Hazard Severity Zones - State Responsibility ",
+    "Sonoma County, California | State Responsibility Area Fire Hazard Severity Zon"
+   ]
+  },
+  {
+   "id": "us-farmland-fresno",
+   "market": "us",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "California Department of Conservation | Urban and Built-up Land",
+    "California Department of Conservation | First Mapped",
+    "California Department of Conservation | Williamson Act Enrollment 2021"
+   ]
+  },
+  {
+   "id": "us-rivers-st-louis",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Missouri Department of Conservation | Trout Lakes",
+    "U.S. Environmental Protection Agency | IEPA Impaired Lakes 2022",
+    "U.S. Environmental Protection Agency | Impaired 303d Lakes 2024"
+   ]
+  },
+  {
+   "id": "us-power-plants-pittsburgh",
+   "market": "us",
+   "split": "held",
+   "rank": 18,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Cbf | PowerPlants",
+    "co2public.er.usgs.gov | U.S. Large-Scale Solar Photovoltaic Database",
+    "NOAA GeoPlatform | Power Plants"
+   ]
+  },
+  {
+   "id": "us-counties-chicago",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "GIS Consortium | Fire Districts",
+    "Pace Suburban Bus | ILHouse",
+    "Pace Suburban Bus | ILSenate"
+   ]
+  },
+  {
+   "id": "us-wa-phs-olympia",
+   "market": "us",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "USFS | Collaborative Forest Landscape Restoration Project",
+    "Washington Department of Fish and Wildli | PHS - Herbaceous Balds",
+    "Washington Department of Fish and Wildli | PHS - Cliffs"
+   ]
+  },
+  {
+   "id": "us-tx-wells-midland",
+   "market": "us",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "Bureau of Land Management | APD Polygons (1:250,000)",
+    "Bureau of Land Management | APD Lines (1:250,000)",
+    "Bureau of Land Management | APD Points (1:250,000)"
+   ]
+  },
+  {
+   "id": "us-marine-ch-monterey",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "NOAA Coast | Critical Habitat Linear Features by NMFS",
+    "NOAA Office for Coastal Management | Critical Habitat Areas by NMFS",
+    "NOAA Fisheries (National Marine Fisherie | ESA critical habitat designated by NOAA Fisheries "
+   ]
+  },
+  {
+   "id": "us-epa-tri-baton-rouge",
+   "market": "us",
+   "split": "held",
+   "rank": 14,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Mississippi Department of Environmental  | Air Permits",
+    "Mississippi Department of Environmental  | Stormwater Permits",
+    "Mississippi Department of Environmental  | Point Source Permits"
+   ]
+  },
+  {
+   "id": "au-bushfire-katoomba",
+   "market": "au",
+   "split": "dev",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Spatial Services (DCS) | Fire type",
+    "Spatial Services (DCS) | NSWBushFireProneLand",
+    "NSW Rural Fire Service | Bush fire prone land, New South Wales"
+   ]
+  },
+  {
+   "id": "au-ramsar-lakes-entrance",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Australian Government Department of Clim | Ramsar wetlands, Australia"
+   ]
+  },
+  {
+   "id": "au-capad-cairns",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Great Barrier Reef Marine Park Authority | Great Barrier Reef Marine Park zoning (GDA2020)",
+    "Natural Resources and Mines, Manufacturi | QPWS Reef Protection Markers (RPM)",
+    "Natural Resources and Mines, Manufacturi | QPWS Moorings"
+   ]
+  },
+  {
+   "id": "au-nhl-sydney",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Australian Government Department of Clim | National Heritage List places, Australia",
+    "gis.environment.gov.au | EPBC Heritage Boundaries (related to shipwrecks)",
+    "EMODnet Human Activities | Heritage Ship Wrecks"
+   ]
+  },
+  {
+   "id": "au-nsw-heritage-parramatta",
+   "market": "au",
+   "split": "held",
+   "rank": 2,
+   "folded": true,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Department of Climate Change, Energy | State Heritage Register Curtilage",
+    "Spatial Services (DCS) | State Heritage Register",
+    "NSW Department of Climate Change, Energy | State Heritage Register curtilages, New South Wale"
+   ]
+  },
+  {
+   "id": "au-vic-heritage-ballarat",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Victorian Government (Department of Tran | Victorian Heritage Register places, Victoria",
+    "Centre for eResearch and Digital Innovat | Heritage Status"
+   ]
+  },
+  {
+   "id": "au-geology-kalgoorlie",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": true,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Government of Western Australia, Landgat | Regionally significant basic raw materials 1:100 0",
+    "Department of Energy, Mines, Industry Re | 1:50 000 Geological Map Sheet Index (DMIRS-094)",
+    "Government of Western Australia, Landgat | Interpreted bedrock geology lines 1:100 000 (DMIRS"
+   ]
+  },
+  {
+   "id": "au-npi-newcastle",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Environment Protection Authority | Environment protection licences, New South Wales (",
+    "NSW Department of Climate Change, Energy | EPA Licenced Premises",
+    "Department of Climate Change, Energy, th | National Pollutant Inventory reporting facilities,"
+   ]
+  },
+  {
+   "id": "au-epl-wollongong",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Environment Protection Authority | Environment protection licences, New South Wales (",
+    "NSW Department of Climate Change, Energy | EPA Licenced Premises"
+   ]
+  },
+  {
+   "id": "au-ea-gladstone",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Queensland Department of Environment, To | Environmental authority locations, Queensland (Dep",
+    "Natural Resources and Mines, Manufacturi | Environmental authority locations"
+   ]
+  },
+  {
+   "id": "au-flood-brisbane",
+   "market": "au",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "brisbaneopendata | [Superseded] City Plan 2014 \u2014 v34.00\u20132025 \u2014 LTIP \u2014",
+    "brisbaneopendata | [Superseded] City Plan 2014 \u2014 v29.00\u20132023 \u2014 LTIP \u2014",
+    "BrisMAP Public | City Plan 2014 \u2014 LTIP \u2014 Other plans \u2014 Stormwater \u2014"
+   ]
+  },
+  {
+   "id": "au-flood-shepparton",
+   "market": "au",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Department of Planning, Housing and  | Flood Planning Map",
+    "NSW Department of Planning, Housing and  | Flood Prone Land Map",
+    "Spatial Services (DCS) | 1 in 100 AEP Flood Extents"
+   ]
+  },
+  {
+   "id": "au-marine-parks-townsville",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Great Barrier Reef Marine Park Authority | Great Barrier Reef Marine Park zoning (GDA2020)",
+    "Australian Government Department of Clim | Australian Marine Parks (Commonwealth waters), wit",
+    "gis.environment.gov.au | Great Barrier Reef Marine Park"
+   ]
+  },
+  {
+   "id": "au-native-title-broome",
+   "market": "au",
+   "split": "dev",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Government of Western Australia, Landgat | Aboriginal Settlements - Wetlands (DPLH-018)",
+    "Government of Western Australia, Landgat | Aboriginal Settlements - Recommended Settlement Zo",
+    "Government of Western Australia, Landgat | Aboriginal Settlements (DPLH-011)"
+   ]
+  },
+  {
+   "id": "au-acid-sulfate-port-macquarie",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": true,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Spatial Services (DCS) | Acid Sulfate Soils",
+    "Spatial Services (DCS) | Acid Sulfate Soils",
+    "Spatial Services (DCS) | Acid Sulfate Soils Map"
+   ]
+  },
+  {
+   "id": "au-land-use-mildura",
+   "market": "au",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Victorian Government | Land Cover 2014",
+    "Victorian Government | Land Use Secondary 2014",
+    "NSW Department of Climate Change, Energy | Labels"
+   ]
+  },
+  {
+   "id": "au-elevation-hobart",
+   "market": "au",
+   "split": "dev",
+   "rank": 19,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Land Information System Tasmania (LIST) | LiDAR Mt. Wellington Index",
+    "Mineral Resources Tasmania | North West Elevation NE sun",
+    "Mineral Resources Tasmania | North West Elevation NW sun"
+   ]
+  },
+  {
+   "id": "au-waste-adelaide",
+   "market": "au",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Dept of Climate Change, Energy, the Envi | Healthy Soils Fund Projects",
+    "Geoscience Australia | Mine waste (tailings, waste rock), Australia (Geos",
+    "Geoscience Australia | Waste management facilities, Australia (Geoscience"
+   ]
+  },
+  {
+   "id": "au-mines-port-hedland",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": true,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Government of Western Australia, Landgat | Basic raw materials 1:200 000 (DMIRS-043)",
+    "Government of Western Australia, Landgat | Western Australian Petroleum Pipeline Polygons (DM",
+    "Government of Western Australia, Landgat | Tenements - Amalgamation pending (DMIRS-031)"
+   ]
+  },
+  {
+   "id": "au-wetlands-darwin",
+   "market": "au",
+   "split": "held",
+   "rank": 6,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Meteorology | AHGF Waterbody - Largest",
+    "Digital Earth Australia | Digital Earth Australia Water Observations Multi-Y",
+    "Geoscience Australia | DEA Wetness Percentiles (Landsat)"
+   ]
+  },
+  {
+   "id": "nl-natura2000-nijkerk",
+   "market": "nl",
+   "split": "dev",
+   "rank": 5,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": true,
+   "first": [
+    "geoservices.provinciegroningen.nl | Natura 2000-gebieden",
+    "European Environment Agency | Natura 2000 Centroids",
+    "European Environment Agency | Birds Directive Sites (SPA)"
+   ]
+  },
+  {
+   "id": "nl-nnn-arnhem",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "PDOK | Natuurnetwerk Nederland - Provincies (INSPIRE geha",
+    "Interprovinciaal Overleg (IPO), for the  | Natuurnetwerk Nederland (NNN), national, from the ",
+    "geoservices.provinciegroningen.nl | Natura2000Gebieden"
+   ]
+  },
+  {
+   "id": "nl-flood-dordrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": 6,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geodata.zuid-holland.nl | Keerconstructies (keerwand of keermuur) langs wate",
+    "geodata.zuid-holland.nl | Risicoanalyse Wateroverlast Hevige Neerslag - Bere",
+    "geodata.zuid-holland.nl | Omgevingsbeleid - werkingsgebied Regionale waterke"
+   ]
+  },
+  {
+   "id": "nl-soil-wageningen",
+   "market": "nl",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geo.rijkswaterstaat.nl | beekdalen",
+    "Rijksdienst voor het Cultureel Erfgoed | Bodemkaart - gedetailleerd en digitaal",
+    "Rijksdienst voor het Cultureel Erfgoed | Bodemkaart - gedetailleerd en analoog"
+   ]
+  },
+  {
+   "id": "nl-geology-utrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": 19,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "RVO.nl | WKORestrDiepte",
+    "RVO.nl | WKORestrictieOrdening",
+    "RVO.nl | WKORestrSpecProvBeleid"
+   ]
+  },
+  {
+   "id": "nl-buildings-amsterdam",
+   "market": "nl",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Gemeente Amsterdam | Panden naar ligging: Half vrijstaand gebouw",
+    "Gemeente Amsterdam | 1995-2005",
+    "Gemeente Amsterdam | Panden naar Status: Pand buiten gebruik"
+   ]
+  },
+  {
+   "id": "nl-parcels-zwolle",
+   "market": "nl",
+   "split": "dev",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "gisservices.zwolle.nl | ParticipatieVlak",
+    "gisservices.zwolle.nl | ParticipatiePunt",
+    "Kadaster | Soil Protection Act decisions on serious contamina"
+   ]
+  },
+  {
+   "id": "nl-monuments-delft",
+   "market": "nl",
+   "split": "held",
+   "rank": 6,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "PDOK | Protected Sites - Landscape",
+    "PDOK | Erfgoedwet: Afschrift inschrijving monument of arc",
+    "PDOK | Aardkundige waarden - Provincies (INSPIRE geharmon"
+   ]
+  },
+  {
+   "id": "nl-groundwater-enschede",
+   "market": "nl",
+   "split": "dev",
+   "rank": 12,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "data.rivm.nl | NO3 in bovenste meter grondwater natuur",
+    "Geologischer Dienst NRW | Risiko des Stoffeintrags",
+    "RIVM (National Institute for Public Heal | Groundwater protection areas around drinking water"
+   ]
+  },
+  {
+   "id": "nl-elevation-rotterdam",
+   "market": "nl",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geodata.zuid-holland.nl | Basiskaart Natuurlijk Systeem Zuid-Holland - eenhe",
+    "geo.rijkswaterstaat.nl | Altitude of coast 2000",
+    "Rijkswaterstaat / Het Waterschapshuis (A | Netherlands: AHN 50 cm terrain model (DTM) heights"
+   ]
+  },
+  {
+   "id": "nl-municipalities-eindhoven",
+   "market": "nl",
+   "split": "dev",
+   "rank": 12,
+   "folded": true,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geoservices.wallonie.be | Zones de secours/Hilfeleistungszones",
+    "geoservices.noord-holland.nl | Waterbeheer",
+    "geoservices.noord-holland.nl | Waterschappen"
+   ]
+  },
+  {
+   "id": "nl-cbs-groningen",
+   "market": "nl",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "RVO.nl | WoonKernen",
+    "PDOK | Vierkant 500m",
+    "PDOK | Vierkant 100m 2015"
+   ]
+  },
+  {
+   "id": "nl-wind-north-sea",
+   "market": "nl",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geoservices.noord-holland.nl | VAWOZ zeeroutes",
+    "geoservices.noord-holland.nl | Wind Aanlanding Varianten",
+    "geoservices.noord-holland.nl | VAWOZ - Voorkeur zeeroutes"
+   ]
+  },
+  {
+   "id": "nl-contaminated-utrecht",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Kadaster | Soil Protection Act decisions on serious contamina",
+    "data.rivm.nl | Ecologisch kapitaal bodem, niet door diffuse bodem",
+    "Provincie Flevoland | Verdachtgebied Ontplofbare Oorlogsresten2023"
+   ]
+  },
+  {
+   "id": "nl-roads-amersfoort",
+   "market": "nl",
+   "split": "dev",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "gisservices.zwolle.nl | Beperking",
+    "gisservices.zwolle.nl | Omleiding",
+    "geo.rijkswaterstaat.nl | hectometerborden"
+   ]
+  },
+  {
+   "id": "nl-rail-utrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Gemeente Utrecht Produktie | Spoor",
+    "Copyright ProRail. | NTGI binnen basisuurpatroon",
+    "Copyright ProRail. | NTGI buiten basisuurpatroon"
+   ]
+  },
+  {
+   "id": "nl-external-safety-rotterdam",
+   "market": "nl",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "geodata.zuid-holland.nl | Omgevingsbeleid - werkingsgebied Stortplaats Wet m",
+    "RIVM (National Institute for Public Heal | Industrial pollutant releases to air and water, Ne",
+    "data.rivm.nl | Afgevoerde hoeveelheid afval in 2018 vanuit de ind"
+   ]
+  },
+  {
+   "id": "nl-landscape-maastricht",
+   "market": "nl",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Interprovinciaal Overleg (IPO), for the  | Provinciaal Landschapsbeleid (formerly Nationale L",
+    "Service public de Wallonie | Existing Land Use objects according to the Hierarc",
+    "Service public de Wallonie | Existing Land Use objects according to the Hierarc"
+   ]
+  },
+  {
+   "id": "nl-bathymetry-north-sea",
+   "market": "nl",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Rijksdienst voor het Cultureel Erfgoed | Historic map Western Wadden Sea 1584 - Waghenaer",
+    "geo.rijkswaterstaat.nl | Hydrographic locations on the North Sea",
+    "Rijksdienst voor het Cultureel Erfgoed | Historic map Western Wadden Sea 1799 - English Adm"
+   ]
+  },
+  {
+   "id": "nl-archaeology-nijmegen",
+   "market": "nl",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "failing_top5": false,
+   "first": [
+    "Rijksdienst voor het Cultureel Erfgoed | Indicatieve Kaart Archeologischewaarden (2008) - I",
+    "Rijksdienst voor het Cultureel Erfgoed | Gemeentelijke archeologische kaarten",
+    "RVO.nl | Archeologische Waarden"
+   ]
+  }
+ ]
+}
