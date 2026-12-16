@@ -2427,7 +2427,13 @@ then standing steps 1-2.
   again: from the spec where it settles it (EA's easting/northing columns: "Inverse of British National Grid + OSGB36
   to WGS 84 (6)", the ~2 m Helmert; GEM's lon/lat sheets: none), else from the CRS the publisher's current file states
   (pyogrio `read_info`), with `conversion_basis` saying which and when. GEM's two vector files (no download URL) stay
-  `null`, "not recorded".
+  `null`, "not recorded". **First snapshots, files-snapshot run 49883937141:** 49 copies, all public and checked
+  (a tile per copy hashed from data.asktobler.com; scot-green-belt every tile against the repo; CORS for asktobler.com).
+  The 14 Tobler binds, as recorded: the EA three and the three Spatial Hub layers (their GeoJSON states EPSG:27700)
+  via "OSGB36 to WGS 84 (6)", ~2 m; NL BRO soil map from RD New via "Amersfoort to WGS 84 (4)", ~1 m (not
+  RDNAPTRANS); NNN and landscape policy from EPSG:3035 via "ETRS89 to WGS 84 (1)"; SA heritage from GDA2020 via
+  "GDA2020 to WGS 84 (2)", ~3 m; JNCC, NPI, England's conservation area gaps and Peatlands of Wales: none (WGS 84
+  already). The uploads took ~45 minutes (one tile at a time); fine for a monthly run of a few copies.
 - **Standing step 1: how many published datasets have an ArcGIS Online item.** Of 263,405 published (the R2 detail
   shards, 16 Dec 07:02): an item page as landing page 5,035; a Hub landing page 27,788; hosted on ArcGIS Online 1,393:
   **34,216 certain (13%)**. Another 108,077 are on other ArcGIS servers; a sample of 400 searched on ArcGIS Online by
