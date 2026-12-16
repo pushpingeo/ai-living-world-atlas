@@ -70,6 +70,14 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (16 Dec)
 
+- **16 Dec, night: Tobler's phase 3 asks, paging, AU landing pages, standing steps 1-2** (decisions.md 16 Dec night).
+  Worker: a failed ArcGIS page keeps `may_be_more` and says `pages_note` (deployed). OSM: `osm/<market>/<release>.json`
+  with SHA-256, ETag and size per file, back-filled for uk/nl/au/us and written by osm.yml from now on. Hosted copies:
+  `files/<id>/<converted>/` snapshots in R2 with tile hashes and the conversion record (`files-snapshot.yml` made the
+  first; files.yml makes one per conversion). AU Ramsar and GA waste landing pages repointed to Hub item-id addresses
+  (curated run 9). Views: ~56k of 263k published datasets have an ArcGIS Online item (34k certain, ~22k estimated);
+  `numViews` now kept in the harvest. Reference set of 80 searches with a baseline (development MRR 0.488).
+
 - **16 Dec, evening: Rob's decisions on the robustness plan** (decisions.md 16 Dec evening). Curated tier kept, as
   "the records Tobler binds" (all 208 of Tobler's kept records are curated). The publisher registry stops waiting on
   Rob: replaced by an automatic *standing* (authority level, own service vs copy, health, licence class, ArcGIS Online
@@ -198,6 +206,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 17 Dec | First nightly publish with the register: deploy-mcp's load plan says "identity incremental" with a few hundred rows at most (svc rows for services the sweep checked, up to ~45k), IDENTITY.txt on results/identity shows "0 new"-ish counts and no ::warning:: about endpoints leaving. The sweep's REPORT.md: any "(a layer with the same title is now at ...)" on a curated line is the first live "moved" evidence |
+| 17 Dec | Sweep: AU `19cf6887948dea7f` and `3e2cf0ee7b684466` off the curated not-answering list (landing pages repointed, curated run 9, published tonight) |
 | 16-29 Dec | Phase 0 gate: 14 nights of mcp-check green, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -208,7 +217,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | 4 Dec+ | Nottingham's planning layers moved (82 is now 91): the sweep should mark them missing; recrawl or repoint |
 | Each monthly files run (3rd) | `eng-conservation-areas-gaps`: if HE's layer has filled a council's gap (its "No data available" placeholder gone), take that council out of the spec's `exclude` and `lookup` |
 | Late Oct 2027 | MHCLG's Green Belt layer for 2026-27: repoint `uk-mhclg-green-belt-england` (type name, data_date, figures), pin its id in `vocab/record_ids.yaml` first |
-| 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines. New this run: each index.json has `conversion` (BNG copies should say "OSGB36 to WGS 84 (6)") and `fetch_features` `native: true` on a hosted copy shows it instead of "not recorded" |
+| 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines. New this run: files.yml makes a dated snapshot per converted copy in R2 (`files/<id>/2027-01-03/`; its step's log), and each index.json has `conversion` (BNG copies should say "OSGB36 to WGS 84 (6)") and `fetch_features` `native: true` on a hosted copy shows it instead of "not recorded" |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
 ## The queue
@@ -219,27 +228,21 @@ Current state); left in it: the 14-night gate, then retiring the Pages fallback,
 address" part of item 3. Next in the plan: phase 2 is Tobler's (it stores service URL + layer + title and resolves
 through `lookup_layer`); Rob passes the go. Rob's decisions 1 and 4 in the plan are needed by phases 3 and 4.
 
-**Tobler's asks passed on by Rob, 16 Dec 19:10** (tobler `docs/atlas-requests.md`), ahead of item 2 because they block
-Tobler's invariant 15 phase 3 (Rob's yes to its design 16 Dec 17:37, `claude/hosted-copies-pin-design-2026-12-16.md`):
-- **P3a. Dated hosted snapshots** (ask 16 Dec ~17:45, items 1-2). `files/<id>/<YYYY-MM-DD>/index.json` + tiles in R2
-  `atlas-data`, never overwritten, each tile's SHA-256 in the index; `data/f/<id>/` stays "newest" until phase 4. First
-  snapshot = today's tiles byte for byte (no reconversion). Keep ~13 months. Write `conversion` into each snapshot's
-  index: it's absent from all 50 `files/*/index.json` today because no conversion has run since files.py gained it
-  (12 Dec); for the byte-for-byte first snapshot, compute it with `conversion_record` on a runner (same pyproj, no
-  OSTN15 grid) and say so in the index. Contract note in mcp-tools.md first.
-- **P3b. Per-release OSM manifests** (items 3-4). `osm/<market>/<release>.json`, same content plus each file's SHA-256
-  and R2 ETag, uploaded before `osm/<market>.json` moves; back-fill uk 2026-12-09, nl 2026-12-12, au 2026-12-05,
-  us 2026-12-15 (hashing US's 47 GB is runner minutes, no egress). 200-day lifecycle stays. **Don't delete
-  `voice/kokoro-82m-v1.0/`** until Rob says the preview and release read Tobler's copy.
-- **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected copies (item 5).
-- **Paging fix** (ask 16 Dec ~09:30): `readEndpoints` sets `last = true` on a failed page and then clears
-  `exceededTransferLimit` (worker/src/index.js ~1021-1025), so `may_be_more` reads false with a page missing. Stop
-  paging on a failed page with the flag left as it was, and say so.
+**Tobler's asks passed on by Rob, 16 Dec 19:10** (tobler `docs/atlas-requests.md`). Done 16 Dec night: paging fix,
+phase 3 items 1-4 (dated hosted snapshots, per-release OSM manifests), the two AU landing pages (decisions.md 16 Dec
+night; contract notes in mcp-tools.md). Left, in this order:
 - **SNES `b22a06982f5260d2` 503** (ask 15 Dec ~21:10, Tobler's A10): read without geometry as its description says, or
   name the timeout in the error.
 - **`layer_count`** on an empty ArcGIS answer (ask 14 Dec ~17:30, Tobler's A8): one `returnCountOnly` call, no
   geometry filter, without Tobler's `where`; `layer_count_error` if it fails. Contract addition first.
-- Tobler's A9 (keep the contract for the live release) was **done 15 Dec** (Current state); Tobler's list is stale.
+- **74 curated Hub landing pages by `owner::slug`**: repoint to `/datasets/<item id>` (a Hub lookup finds each id),
+  before an owner change breaks them as it did Ramsar's. One curated run.
+- **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected hosted copies (item 5).
+- Don't delete `voice/kokoro-82m-v1.0/` until Rob says Tobler's preview and release read its own copy.
+
+**Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
+night (decisions.md). Next: build the views backfill as planned there (`views.yml`, 3,000 searches a night), then step
+3 (authority levels; the model pass needs a cost estimate to Rob first). Rob's call 11 on the reference set's two flaws.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -328,6 +331,10 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    reserved" (open status unchanged)? Confirm.
 10. **Probably moot (15 Dec):** the live check no longer fails on 429s alone and the Worker reads R2 first. **Pages `live-check` failing:** rerun `pages` automatically once (a `workflow_dispatch` from the job), or leave it
    to the failed-run email as now? Automatic is faster for Tobler but could loop on a GitHub-side fault (13 Dec).
+
+11. **Ranking reference set, two flaws** (decisions.md 16 Dec night): matching is on the publisher only (so a wrong
+   layer from the right body counts), and `nl-landscape-maastricht` leaves out IPO. Add an optional title pattern to
+   every search and correct that one, written before the next score? Or leave the set as written?
 
 ## Ideas (not in the queue yet)
 

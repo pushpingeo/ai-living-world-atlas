@@ -2391,3 +2391,67 @@ building, beyond the design:
 - **Two new Tobler asks, not yet in the queue** (its atlas-requests.md, 16 Dec): `readEndpoints` paging clears
   `exceededTransferLimit` on a failed page (so `may_be_more` reads false with a page missing); SNES `b22a06982f5260d2`
   answers 503 on `fetch_features` (read without geometry).
+
+## 2026-12-16 (night): Tobler's phase 3 asks built; paging fix; two AU landing pages; standing steps 1 and 2
+
+Rob passed on Tobler's asks at 19:10 and said "go with what you think best" on the order: paging, the AU 404s, phase 3,
+then standing steps 1-2.
+- **Paging** (Tobler's ask 16 Dec ~09:30). `mergePages` in the Worker: a further ArcGIS page that fails ends paging with
+  `exceededTransferLimit` kept, so `may_be_more` stays true, and the answer says `pages_note`. Pages after the gap are
+  dropped so features stay in the server's order. Tested on the Worker's source (`tests/test_paging.py`); deployed
+  (deploy-mcp 49881999654, smoke test green). Not reproduced live: it needs a publisher to fail mid-answer.
+- **AU Ramsar `19cf6887948dea7f` and GA waste facilities `3e2cf0ee7b684466` "404 since 16 Dec"**: only their Hub landing
+  pages, not the data (both services answer). Hub serves a crawler version of its pages to user agents that look like
+  bots (ours has "+https://...", so does Googlebot's); that version 404s when Hub can't resolve the `owner::slug`
+  address. Ramsar's item changed owner (`erin` -> `DCCEEW_Geospatial`); the GA slug went too. The other 30 Hub
+  landing pages pass with the same agent, so this isn't a blanket block. Repointed both to item-id addresses on the
+  Digital Atlas (`/datasets/<item id>`), which don't depend on owner or slug and answer our agent; Ramsar's points at
+  the Digital Atlas item, whose CC BY 4.0 is the licence the record cites (AMSIS's copy says CC BY 3.0 AU). Ids
+  unchanged (an id comes from the first endpoint, the data service). Curated run 9 (49882566388): 284 present, 281
+  passing (the three EEA, as before). **Seventy-four other curated landing pages use `owner::slug` Hub addresses** and
+  can break the same way: queued (repoint to item ids by a Hub lookup).
+- **OSM release manifests** (phase 3, items 3-4). `osm/release_manifest.py` reads every file of a release back from R2
+  (`head_object` for ETag and size, a streamed read for SHA-256) and writes `osm/<market>/<release>.json` = the market
+  manifest plus `sha256`/`etag`/`size` (and `parquet_*`) per file, and `pinned`. Fails on a missing file or a size
+  that disagrees with the manifest. osm.yml now writes it (never over an existing one) before the market manifest,
+  which then carries the same hashes; a carried extract reuses the hashes from the live release's manifest when its
+  ETag still matches. `osm-pin.yml` back-filled the four live releases (run 49883169006): uk 2026-12-09 (28 files,
+  13.4 GB), nl 2026-12-12 (168), au 2026-12-05 (190), us 2026-12-15 (756, 69.7 GB, under 4 minutes). Checked from
+  data.asktobler.com: each equals its live manifest apart from the hashes; sampled files' SHA-256, size and the
+  public ETag match. Release manifests sit outside the lifecycle rule, so they outlive their files.
+- **Hosted copy snapshots** (phase 3, items 1-2). `atlas/snapshots.py`: `files/<id>/<converted>/` in R2 with the tiles
+  byte for byte and an index adding each tile's `sha256` and `bytes`, `atlas_source.conversion`, `conversion_basis`
+  and `snapshot`. Never overwritten (same tiles: left alone; different tiles under the same date: the run fails).
+  Kept for good for now (67 MB for all 50). `files-snapshot.yml` made the first ones; files.yml now makes one after
+  every conversion. **Conversion records for copies converted before 12 Dec** were worked out without converting
+  again: from the spec where it settles it (EA's easting/northing columns: "Inverse of British National Grid + OSGB36
+  to WGS 84 (6)", the ~2 m Helmert; GEM's lon/lat sheets: none), else from the CRS the publisher's current file states
+  (pyogrio `read_info`), with `conversion_basis` saying which and when. GEM's two vector files (no download URL) stay
+  `null`, "not recorded".
+- **Standing step 1: how many published datasets have an ArcGIS Online item.** Of 263,405 published (the R2 detail
+  shards, 16 Dec 07:02): an item page as landing page 5,035; a Hub landing page 27,788; hosted on ArcGIS Online 1,393:
+  **34,216 certain (13%)**. Another 108,077 are on other ArcGIS servers; a sample of 400 searched on ArcGIS Online by
+  service address (https and http, service and layer) found an item for 82, 20.5% (95%: 16.5-24.5%), so about
+  **22,000 more (18-26k)**. 121,112 have no ArcGIS endpoint (not counted; OGC items exist but are rare). **About
+  56,000 in all (52-61k), 21%.** Rob guessed ~30k: right for the certain part, about half the likely total. Median
+  views among the sampled hits: 2,504. Item ids are already known for 9,241 distinct items (12,037 datasets); 20,615
+  datasets have only a Hub slug page.
+- **`numViews` kept in the harvest**: `PortalRecord.item_id`/`views` (ArcGIS Online harvest: id and views; Hub feeds:
+  the id when the identifier or landing page holds one), carried onto `Layer.agol_item`/`agol_views` in spike. Not
+  in datasets, D1 or the contract yet. Tests: `tests/test_portal_items.py`.
+- **Backfill, planned (not built):** a separate nightly job (`views.yml`, from atlas-cron), not inside the sweep: the
+  sweep runs 213 of 350 minutes and this shouldn't share its failure. (1) Known ids: `id:(a OR b ...)` searches, 100
+  items a request, ~95 requests for all 9,241. (2) By service address, `url:"https://..." OR url:"http://..."`, one
+  search a service: ~34k other-server services, the 20,615 slug-only Hub datasets and the 1,393 hosted ones, **capped
+  at 3,000 searches a night** (~2.5 weeks), anonymous, 2 a second, with the atlas's agent. (3) Then refresh views for
+  known items monthly, by id (cheap). Results on `results/views` (`views.parquet`: dataset_id, item_id, views,
+  views_at, found_by), backed up to R2. Used only from step 5 (ranking), as a percentile within its country.
+- **Standing step 2: the reference set.** `tests/ranking/searches.yaml`: 80 searches, 20 a market, 12 development and
+  8 held back each, written from who publishes what; scorer `tests/ranking/score.py`; `ranking-eval.yml` runs it
+  live. **Baseline** (run 49885602913, results/ranking): development 48: top 3 26, missed 12, Esri copy above 0,
+  failing in the top 5 4, MRR 0.488 (UK 0.738, AU 0.562, NL 0.336, US 0.314: US missed 6 of 12, FEMA's NFHL among
+  them). Held back 32: top 3 17, missed 3, copy above 1, failing in top 5 2, MRR 0.444. **Two flaws seen in the set**
+  (left as written; Rob's call whether to correct): matching is on the publisher only, so `uk-councils-leeds` scores
+  #1 on an ONS layer that isn't council boundaries; and `nl-landscape-maastricht` doesn't accept IPO, which publishes
+  Provinciaal Landschapsbeleid for the provinces (it came top). Fixing either after seeing results risks fitting the
+  set to the ranking, so it needs a rule written first (e.g. an optional title pattern for every search).
