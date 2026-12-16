@@ -219,6 +219,28 @@ Current state); left in it: the 14-night gate, then retiring the Pages fallback,
 address" part of item 3. Next in the plan: phase 2 is Tobler's (it stores service URL + layer + title and resolves
 through `lookup_layer`); Rob passes the go. Rob's decisions 1 and 4 in the plan are needed by phases 3 and 4.
 
+**Tobler's asks passed on by Rob, 16 Dec 19:10** (tobler `docs/atlas-requests.md`), ahead of item 2 because they block
+Tobler's invariant 15 phase 3 (Rob's yes to its design 16 Dec 17:37, `claude/hosted-copies-pin-design-2026-12-16.md`):
+- **P3a. Dated hosted snapshots** (ask 16 Dec ~17:45, items 1-2). `files/<id>/<YYYY-MM-DD>/index.json` + tiles in R2
+  `atlas-data`, never overwritten, each tile's SHA-256 in the index; `data/f/<id>/` stays "newest" until phase 4. First
+  snapshot = today's tiles byte for byte (no reconversion). Keep ~13 months. Write `conversion` into each snapshot's
+  index: it's absent from all 50 `files/*/index.json` today because no conversion has run since files.py gained it
+  (12 Dec); for the byte-for-byte first snapshot, compute it with `conversion_record` on a runner (same pyproj, no
+  OSTN15 grid) and say so in the index. Contract note in mcp-tools.md first.
+- **P3b. Per-release OSM manifests** (items 3-4). `osm/<market>/<release>.json`, same content plus each file's SHA-256
+  and R2 ETag, uploaded before `osm/<market>.json` moves; back-fill uk 2026-12-09, nl 2026-12-12, au 2026-12-05,
+  us 2026-12-15 (hashing US's 47 GB is runner minutes, no egress). 200-day lifecycle stays. **Don't delete
+  `voice/kokoro-82m-v1.0/`** until Rob says the preview and release read Tobler's copy.
+- **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected copies (item 5).
+- **Paging fix** (ask 16 Dec ~09:30): `readEndpoints` sets `last = true` on a failed page and then clears
+  `exceededTransferLimit` (worker/src/index.js ~1021-1025), so `may_be_more` reads false with a page missing. Stop
+  paging on a failed page with the flag left as it was, and say so.
+- **SNES `b22a06982f5260d2` 503** (ask 15 Dec ~21:10, Tobler's A10): read without geometry as its description says, or
+  name the timeout in the error.
+- **`layer_count`** on an empty ArcGIS answer (ask 14 Dec ~17:30, Tobler's A8): one `returnCountOnly` call, no
+  geometry filter, without Tobler's `where`; `layer_count_error` if it fails. Contract addition first.
+- Tobler's A9 (keep the contract for the live release) was **done 15 Dec** (Current state); Tobler's list is stale.
+
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
@@ -280,7 +302,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
 
 **Waiting on Rob via the Tobler chat** (in Tobler's `claude/cloudflare-costs-2026-12-04.md`, not yet in
 `docs/atlas-requests.md`): a contact address in the atlas Worker's User-Agent; caching `fetch_features` answers in the
-Worker; why EMODnet gets 36 calls a screen. Also Tobler's `layer_count` ask (14 Dec ~17:30, F101; Rob's call). Also the two LLA `mcp-ask` lines (`claude/eskdalemuir-lla-handback-2026-12-02.md`).
+Worker; why EMODnet gets 36 calls a screen. (`layer_count` passed on 16 Dec: in the queue above.) Also the two LLA `mcp-ask` lines (`claude/eskdalemuir-lla-handback-2026-12-02.md`).
 Take them into the queue when Rob passes them on.
 
 **Housekeeping, any time:** bump Node 20 actions (checkout@v4 and friends; the runners warn on every job). GEM
