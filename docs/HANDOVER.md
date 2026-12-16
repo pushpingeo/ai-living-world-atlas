@@ -66,7 +66,7 @@ through a key-protected MCP server, and a product in its own right. It now has t
 Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `HEALTHCHECKS_PING_URL`, `SCOT_DATA_HUB`, `ATLAS_MCP_KEY`, `CLOUDFLARE_API_TOKEN`
 (**must have D1 Edit**, Workers, R2 on both buckets; `osm/r2-s3-env.sh` derives S3 credentials from it), `CLOUDFLARE_ACCOUNT_ID`.
 
-Cloudflare is on Workers Paid ($5/month). D1 is ~660 MB, over the free plan's 500 MB: switching Paid off needs a trim first.
+Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
 ## Current state (16 Dec)
 
