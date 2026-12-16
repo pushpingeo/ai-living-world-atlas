@@ -257,14 +257,15 @@ jobs:
           bands = sorted({(f.get("properties") or {}).get("risk_band") for f in (r or {}).get("features", [])} - {None})
           need("surface water flood risk, Hull", bool(r) and bool(r.get("returned")) and bool(bands), f"{status}, {s:.1f}s, returned {r.get('returned') if r else None}, bands {bands}")
           # lookup_layer (robustness plan phase 1, 16 Dec): one line per status Tobler will meet first. The retired one is
-          # USGS's USGSImageryTopo MapServer (404 "Service not found", retired 2 Dec); if USGS ever brings it back, pick
+          # USGS's USGSImageryTopo MapServer layer 0 (404 "Service not found", retired 2 Dec; the service address alone
+          # answers service_only with no layers, as it should); if USGS ever brings it back, pick
           # another retired endpoint from results/liveness.
           SAC = "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer"
           for label, args, want, check in [
               ("England SAC service, no layer", {"url": SAC}, "service_only", lambda r: "a9cad137cd6e2466" in [m["dataset_id"] for m in r.get("matches", [])]),
               ("Cadw scheduled monuments, WFS by type name", {"url": "https://datamap.gov.wales/geoserver/ows?service=WFS&request=GetFeature&typeNames=inspire-wg:Cadw_SAM"},
                "current", lambda r: any(m["dataset_id"] == "2a620f0931d8f136" and m["curated"] for m in r.get("matches", []))),
-              ("retired endpoint (USGS imagery topo)", {"url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer"},
+              ("retired endpoint (USGS imagery topo)", {"url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/0"},
                "gone", lambda r: bool((r.get("gone") or {}).get("since"))),
               ("made-up address", {"url": "https://made-up.example.com/arcgis/rest/services/Nothing/FeatureServer/0"}, "not_in_atlas", lambda r: True),
           ]:
