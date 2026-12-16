@@ -1,0 +1,584 @@
+# Ranking reference set (standing step 2, 16 Dec 2026; design claude/atlas-standing-design-2026-12-16.md).
+#
+# Each search is a place and a need, with the body that should answer it: written from who publishes what in each
+# market, NOT from today's results (that would only reward the current ranking). `expect` is a case-insensitive regex
+# on the result's publisher; several names are allowed where a body is known by more than one (renamed, or a national
+# portal that carries the body's own data, e.g. PDOK for Dutch ministries). `split`: dev (tune weights on these) or
+# held (scored only at the end, aggregates only until then). 12 dev and 8 held per market.
+#
+# Rules for editing: add a search only with a reason in `why`; never change `expect` to fit a result; a search that
+# turns out to be wrong (the body doesn't publish it) is marked `retired: <reason>`, not deleted.
+# `noted`: the cases seen before this set existed (handover queue item 3).
+version: 1
+searches:
+  # ---------------- UK ----------------
+  - id: uk-sssi-hexham
+    market: uk
+    split: dev
+    where: {lon: -2.10, lat: 54.97, radius_km: 10}
+    ask: {concept: protected-area, text: SSSI}
+    expect: "natural england"
+    why: SSSIs in England are notified and published by Natural England.
+  - id: uk-flood-york
+    market: uk
+    split: dev
+    where: {lon: -1.08, lat: 53.96, radius_km: 5}
+    ask: {concept: flood-risk}
+    expect: "environment agency"
+    why: Flood Map for Planning (zones 2 and 3) in England is the Environment Agency's.
+  - id: uk-flood-perth
+    market: uk
+    split: held
+    where: {lon: -3.43, lat: 56.40, radius_km: 5}
+    ask: {concept: flood-risk}
+    expect: "scottish environment protection|sepa"
+    why: Flood maps in Scotland are SEPA's.
+  - id: uk-flood-carmarthen
+    market: uk
+    split: dev
+    where: {lon: -4.31, lat: 51.86, radius_km: 5}
+    ask: {concept: flood-risk}
+    expect: "natural resources wales|cyfoeth naturiol"
+    why: Flood Map for Planning in Wales is Natural Resources Wales's.
+  - id: uk-listed-bath
+    market: uk
+    split: held
+    where: {lon: -2.36, lat: 51.38, radius_km: 3}
+    ask: {concept: heritage-site, text: listed}
+    expect: "historic england"
+    why: The National Heritage List for England (listed buildings) is Historic England's.
+  - id: uk-scheduled-brecon
+    market: uk
+    split: dev
+    where: {lon: -3.39, lat: 51.95, radius_km: 10}
+    ask: {concept: heritage-site, text: scheduled}
+    expect: "cadw"
+    why: Scheduled monuments in Wales are designated and published by Cadw.
+  - id: uk-listed-stirling
+    market: uk
+    split: dev
+    where: {lon: -3.94, lat: 56.12, radius_km: 3}
+    ask: {concept: heritage-site, text: listed}
+    expect: "historic environment scotland"
+    why: Listed buildings in Scotland are Historic Environment Scotland's.
+  - id: uk-geology-sheffield
+    market: uk
+    split: held
+    where: {lon: -1.47, lat: 53.38, radius_km: 10}
+    ask: {concept: geology}
+    expect: "british geological survey|\\bbgs\\b"
+    why: Bedrock and superficial geology maps of Great Britain are BGS's.
+  - id: uk-sssi-aviemore
+    market: uk
+    split: dev
+    where: {lon: -3.83, lat: 57.19, radius_km: 10}
+    ask: {concept: protected-area, text: SSSI}
+    expect: "naturescot|scottish natural heritage"
+    why: SSSIs in Scotland are NatureScot's (formerly Scottish Natural Heritage).
+  - id: uk-ancient-woodland-sevenoaks
+    market: uk
+    split: held
+    where: {lon: 0.19, lat: 51.27, radius_km: 10}
+    ask: {concept: woodland, text: ancient}
+    expect: "natural england"
+    why: The Ancient Woodland Inventory for England is Natural England's.
+  - id: uk-mcz-tyne
+    market: uk
+    split: dev
+    where: {lon: -1.42, lat: 55.01, radius_km: 15}
+    ask: {concept: protected-area, text: marine conservation zone}
+    expect: "natural england|jncc|joint nature conservation|defra|department for environment"
+    why: Inshore MCZ boundaries are published by Natural England for Defra; offshore ones by JNCC.
+  - id: uk-mmo-licences-tyne
+    market: uk
+    split: dev
+    where: {lon: -1.42, lat: 55.01, radius_km: 15}
+    ask: {concept: marine-activity, text: licence}
+    expect: "marine management organisation|\\bmmo\\b"
+    why: Marine licences in English waters are the MMO's.
+    noted: MMO cases were 5th-6th at the Tyne mouth (30 Nov).
+  - id: uk-roads-linlithgow
+    market: uk
+    split: held
+    where: {lon: -3.60, lat: 55.98, radius_km: 5}
+    ask: {concept: road}
+    expect: "openstreetmap|ordnance survey"
+    why: Roads come from the atlas's OpenStreetMap copy (what Tobler reads) or Ordnance Survey's open roads.
+    noted: The OSM copy was 9th for roads (30 Nov).
+  - id: uk-councils-leeds
+    market: uk
+    split: dev
+    where: {lon: -1.55, lat: 53.80, radius_km: 5}
+    ask: {concept: admin-boundary}
+    expect: "ordnance survey|office for national statistics|\\bons\\b"
+    why: Local authority boundaries are OS Boundary-Line and the ONS's boundary files.
+  - id: uk-coal-wigan
+    market: uk
+    split: held
+    where: {lon: -2.63, lat: 53.55, radius_km: 5}
+    ask: {concept: mining-legacy}
+    expect: "coal authority|mining remediation authority"
+    why: Coal mining reporting areas and hazards are the Coal Authority's (renamed Mining Remediation Authority, 2025).
+  - id: uk-aqma-westminster
+    market: uk
+    split: dev
+    where: {lon: -0.13, lat: 51.50, radius_km: 3}
+    ask: {concept: air-quality-area}
+    expect: "defra|department for environment"
+    why: The national AQMA dataset is Defra's (UK-AIR), drawn from councils' declarations.
+  - id: uk-assi-strangford
+    market: uk
+    split: held
+    where: {lon: -5.62, lat: 54.47, radius_km: 10}
+    ask: {concept: protected-area, text: ASSI}
+    expect: "daera|northern ireland environment agency|agriculture, environment and rural affairs"
+    why: Areas of Special Scientific Interest in Northern Ireland are DAERA's (NIEA).
+  - id: uk-green-belt-guildford
+    market: uk
+    split: dev
+    where: {lon: -0.57, lat: 51.24, radius_km: 5}
+    ask: {concept: land-use-plan, text: green belt}
+    expect: "housing, communities|mhclg|ministry of housing|planning data"
+    why: England's Green Belt dataset is MHCLG's (planning.data.gov.uk), from councils' local plans.
+  - id: uk-spz-reading
+    market: uk
+    split: held
+    where: {lon: -0.97, lat: 51.45, radius_km: 10}
+    ask: {concept: groundwater-protection}
+    expect: "environment agency"
+    why: Source Protection Zones in England are the Environment Agency's.
+  - id: uk-bathymetry-irish-sea
+    market: uk
+    split: dev
+    where: {lon: -4.5, lat: 53.8, radius_km: 50}
+    ask: {concept: bathymetry}
+    expect: "hydrographic|ukho|emodnet"
+    why: Survey bathymetry is the UK Hydrographic Office's; EMODnet's DTM is the standard compiled grid.
+
+  # ---------------- US ----------------
+  - id: us-nfhl-houston
+    market: us
+    split: dev
+    where: {lon: -95.37, lat: 29.76, radius_km: 5}
+    ask: {concept: flood-risk}
+    expect: "fema|federal emergency management"
+    why: The National Flood Hazard Layer is FEMA's.
+    noted: NFHL wasn't in Houston's top 20 (30 Nov).
+  - id: us-wetlands-gainesville
+    market: us
+    split: dev
+    where: {lon: -82.32, lat: 29.65, radius_km: 10}
+    ask: {concept: wetland}
+    expect: "fish and wildlife|usfws"
+    why: The National Wetlands Inventory is the US Fish and Wildlife Service's.
+  - id: us-critical-habitat-sacramento
+    market: us
+    split: held
+    where: {lon: -121.49, lat: 38.58, radius_km: 20}
+    ask: {concept: habitat, text: critical habitat}
+    expect: "fish and wildlife|usfws"
+    why: Onshore ESA critical habitat is designated and published by USFWS.
+  - id: us-padus-boise
+    market: us
+    split: dev
+    where: {lon: -116.20, lat: 43.62, radius_km: 20}
+    ask: {concept: protected-area}
+    expect: "geological survey|usgs|bureau of land management|\\bblm\\b"
+    why: PAD-US is USGS's national inventory; around Boise much of the land is BLM's.
+  - id: us-nrhp-savannah
+    market: us
+    split: held
+    where: {lon: -81.09, lat: 32.08, radius_km: 3}
+    ask: {concept: heritage-site}
+    expect: "national park service|\\bnps\\b"
+    why: The National Register of Historic Places is kept by the National Park Service.
+  - id: us-geology-denver
+    market: us
+    split: dev
+    where: {lon: -104.99, lat: 39.74, radius_km: 20}
+    ask: {concept: geology}
+    expect: "geological survey|usgs|colorado geological"
+    why: Geologic maps are USGS's (and the state survey's).
+  - id: us-soils-ames
+    market: us
+    split: dev
+    where: {lon: -93.62, lat: 42.03, radius_km: 10}
+    ask: {concept: soil}
+    expect: "natural resources conservation|nrcs|department of agriculture|usda"
+    why: SSURGO soil surveys are NRCS's (USDA).
+  - id: us-elevation-asheville
+    market: us
+    split: held
+    where: {lon: -82.55, lat: 35.60, radius_km: 10}
+    ask: {concept: elevation}
+    expect: "geological survey|usgs"
+    why: 3DEP elevation is USGS's.
+  - id: us-superfund-newark
+    market: us
+    split: dev
+    where: {lon: -74.17, lat: 40.74, radius_km: 10}
+    ask: {concept: contaminated-land}
+    expect: "environmental protection agency|\\bepa\\b|new jersey department of environmental protection|njdep"
+    why: Superfund (NPL) sites are EPA's; New Jersey's known contaminated sites are NJDEP's.
+  - id: us-tribal-phoenix
+    market: us
+    split: held
+    where: {lon: -112.07, lat: 33.45, radius_km: 30}
+    ask: {concept: indigenous-land}
+    expect: "census bureau|bureau of indian affairs|\\bbia\\b"
+    why: American Indian and Alaska Native areas are the Census Bureau's (BIA for land status).
+  - id: us-wildfire-redding
+    market: us
+    split: dev
+    where: {lon: -122.39, lat: 40.59, radius_km: 20}
+    ask: {concept: natural-hazard, text: wildfire}
+    expect: "forest service|usfs|department of agriculture|cal fire|forestry and fire protection"
+    why: Wildfire hazard potential is the US Forest Service's; California's hazard zones are CAL FIRE's.
+  - id: us-fhsz-santa-rosa
+    market: us
+    split: dev
+    where: {lon: -122.71, lat: 38.44, radius_km: 10}
+    ask: {concept: natural-hazard, text: fire hazard severity}
+    expect: "cal fire|forestry and fire protection"
+    why: Fire Hazard Severity Zones in California are CAL FIRE's.
+  - id: us-farmland-fresno
+    market: us
+    split: held
+    where: {lon: -119.79, lat: 36.74, radius_km: 20}
+    ask: {concept: agriculture, text: farmland}
+    expect: "california department of conservation|conservation, california|natural resources conservation|nrcs"
+    why: Important Farmland (FMMP) is the California Department of Conservation's; NRCS classifies farmland nationally.
+  - id: us-rivers-st-louis
+    market: us
+    split: dev
+    where: {lon: -90.20, lat: 38.63, radius_km: 10}
+    ask: {concept: river}
+    expect: "geological survey|usgs"
+    why: The National Hydrography Dataset is USGS's.
+  - id: us-power-plants-pittsburgh
+    market: us
+    split: held
+    where: {lon: -80.00, lat: 40.44, radius_km: 30}
+    ask: {concept: power-plant}
+    expect: "energy information administration|\\beia\\b"
+    why: Operating power plants (Form 860) are the EIA's.
+  - id: us-counties-chicago
+    market: us
+    split: dev
+    where: {lon: -87.63, lat: 41.88, radius_km: 10}
+    ask: {concept: admin-boundary}
+    expect: "census bureau"
+    why: County and place boundaries (TIGER) are the Census Bureau's.
+  - id: us-wa-phs-olympia
+    market: us
+    split: dev
+    where: {lon: -122.90, lat: 47.04, radius_km: 10}
+    ask: {concept: habitat, text: priority}
+    expect: "washington department of fish|wdfw"
+    why: Priority Habitats and Species is the Washington Department of Fish and Wildlife's.
+  - id: us-tx-wells-midland
+    market: us
+    split: held
+    where: {lon: -102.08, lat: 31.99, radius_km: 10}
+    ask: {concept: oil-gas}
+    expect: "railroad commission"
+    why: Oil and gas wells in Texas are regulated and mapped by the Railroad Commission of Texas.
+  - id: us-marine-ch-monterey
+    market: us
+    split: dev
+    where: {lon: -121.9, lat: 36.8, radius_km: 20}
+    ask: {concept: habitat, text: critical habitat}
+    expect: "noaa|national marine fisheries|national oceanic"
+    why: Marine critical habitat is designated by NOAA Fisheries.
+  - id: us-epa-tri-baton-rouge
+    market: us
+    split: held
+    where: {lon: -91.15, lat: 30.45, radius_km: 10}
+    ask: {concept: pollution-source}
+    expect: "environmental protection agency|\\bepa\\b"
+    why: Toxics Release Inventory and FRS facilities are EPA's.
+
+  # ---------------- AU ----------------
+  - id: au-bushfire-katoomba
+    market: au
+    split: dev
+    where: {lon: 150.31, lat: -33.71, radius_km: 10}
+    ask: {concept: natural-hazard, text: bush fire}
+    expect: "rural fire service|\\brfs\\b|nsw department of planning|planning, housing|nsw planning"
+    why: Bush fire prone land in NSW is certified by the RFS and published through NSW Planning.
+  - id: au-ramsar-lakes-entrance
+    market: au
+    split: dev
+    where: {lon: 147.98, lat: -37.88, radius_km: 20}
+    ask: {concept: wetland, text: ramsar}
+    expect: "climate change, energy, the environment and water|dcceew|department of the environment"
+    why: Australia's Ramsar wetlands dataset is DCCEEW's.
+  - id: au-capad-cairns
+    market: au
+    split: held
+    where: {lon: 145.77, lat: -16.92, radius_km: 20}
+    ask: {concept: protected-area}
+    expect: "climate change, energy, the environment and water|dcceew|department of the environment|great barrier reef marine park"
+    why: CAPAD (the national protected area database) is DCCEEW's; off Cairns, GBRMPA's zoning.
+  - id: au-nhl-sydney
+    market: au
+    split: dev
+    where: {lon: 151.21, lat: -33.86, radius_km: 3}
+    ask: {concept: heritage-site, text: national heritage}
+    expect: "climate change, energy, the environment and water|dcceew|department of the environment"
+    why: The National Heritage List is DCCEEW's.
+  - id: au-nsw-heritage-parramatta
+    market: au
+    split: held
+    where: {lon: 151.00, lat: -33.81, radius_km: 3}
+    ask: {concept: heritage-site, text: state heritage}
+    expect: "heritage nsw|nsw department of planning|environment and heritage|nsw government"
+    why: The NSW State Heritage Register is Heritage NSW's.
+  - id: au-vic-heritage-ballarat
+    market: au
+    split: dev
+    where: {lon: 143.85, lat: -37.56, radius_km: 3}
+    ask: {concept: heritage-site, text: heritage register}
+    expect: "heritage victoria|transport and planning|environment, land, water|energy, environment and climate action|victorian government"
+    why: The Victorian Heritage Register is Heritage Victoria's (Victorian government departments).
+  - id: au-geology-kalgoorlie
+    market: au
+    split: dev
+    where: {lon: 121.47, lat: -30.75, radius_km: 20}
+    ask: {concept: geology}
+    expect: "geoscience australia|geological survey of western australia|mines, industry regulation|department of energy, mines"
+    why: Geology maps are Geoscience Australia's nationally and GSWA's in Western Australia.
+  - id: au-npi-newcastle
+    market: au
+    split: held
+    where: {lon: 151.78, lat: -32.93, radius_km: 10}
+    ask: {concept: pollution-source}
+    expect: "climate change, energy, the environment and water|dcceew|department of the environment|nsw environment protection|nsw epa"
+    why: The National Pollutant Inventory is DCCEEW's; NSW licensed premises are the NSW EPA's.
+  - id: au-epl-wollongong
+    market: au
+    split: dev
+    where: {lon: 150.89, lat: -34.42, radius_km: 10}
+    ask: {concept: pollution-source, text: licence}
+    expect: "nsw environment protection|nsw epa|environment protection authority"
+    why: Environment protection licences in NSW are the NSW EPA's.
+  - id: au-ea-gladstone
+    market: au
+    split: held
+    where: {lon: 151.26, lat: -23.84, radius_km: 10}
+    ask: {concept: pollution-source, text: environmental authority}
+    expect: "queensland|department of environment, tourism, science"
+    why: Environmental authorities in Queensland are the Queensland environment department's.
+  - id: au-flood-brisbane
+    market: au
+    split: dev
+    where: {lon: 153.03, lat: -27.47, radius_km: 5}
+    ask: {concept: flood-risk}
+    expect: "brisbane city council|queensland reconstruction|queensland government"
+    why: Flood overlays in Brisbane are Brisbane City Council's; statewide, the Queensland Reconstruction Authority's.
+  - id: au-flood-shepparton
+    market: au
+    split: dev
+    where: {lon: 145.40, lat: -36.38, radius_km: 10}
+    ask: {concept: flood-risk}
+    expect: "energy, environment and climate action|deeca|environment, land, water|goulburn broken|victorian government"
+    why: Victorian flood extents (VicFlood) are DEECA's; the catchment authority is Goulburn Broken CMA.
+  - id: au-marine-parks-townsville
+    market: au
+    split: held
+    where: {lon: 146.82, lat: -19.26, radius_km: 30}
+    ask: {concept: protected-area, text: marine park}
+    expect: "great barrier reef marine park|gbrmpa"
+    why: Zoning of the Great Barrier Reef Marine Park is GBRMPA's.
+  - id: au-native-title-broome
+    market: au
+    split: dev
+    where: {lon: 122.24, lat: -17.96, radius_km: 20}
+    ask: {concept: indigenous-land}
+    expect: "national native title tribunal|\\bnntt\\b"
+    why: Native title determinations and applications are the National Native Title Tribunal's.
+  - id: au-acid-sulfate-port-macquarie
+    market: au
+    split: held
+    where: {lon: 152.91, lat: -31.43, radius_km: 10}
+    ask: {concept: soil, text: acid sulfate}
+    expect: "\\bcsiro\\b|nsw department|environment and heritage|nsw government|climate change, energy, the environment and water"
+    why: Acid sulfate soil risk maps are NSW's (and CSIRO's ASRIS nationally).
+  - id: au-land-use-mildura
+    market: au
+    split: dev
+    where: {lon: 142.16, lat: -34.19, radius_km: 20}
+    ask: {concept: land-cover}
+    expect: "abares|agricultural and resource economics|geoscience australia"
+    why: Land use of Australia is ABARES's; national land cover is Geoscience Australia's.
+  - id: au-elevation-hobart
+    market: au
+    split: dev
+    where: {lon: 147.33, lat: -42.88, radius_km: 10}
+    ask: {concept: elevation}
+    expect: "geoscience australia"
+    why: National elevation (the 1 second DEM, ELVIS) is Geoscience Australia's.
+  - id: au-waste-adelaide
+    market: au
+    split: held
+    where: {lon: 138.60, lat: -34.93, radius_km: 10}
+    ask: {concept: waste}
+    expect: "geoscience australia"
+    why: The national waste management facilities dataset is Geoscience Australia's.
+  - id: au-mines-port-hedland
+    market: au
+    split: dev
+    where: {lon: 118.60, lat: -20.31, radius_km: 50}
+    ask: {concept: mineral-extraction}
+    expect: "geoscience australia|mines, industry regulation|department of energy, mines|geological survey of western australia"
+    why: Operating mines are Geoscience Australia's nationally, and WA's mines department's in the state.
+  - id: au-wetlands-darwin
+    market: au
+    split: held
+    where: {lon: 130.84, lat: -12.46, radius_km: 20}
+    ask: {concept: wetland}
+    expect: "climate change, energy, the environment and water|dcceew|department of the environment|northern territory"
+    why: Nationally important wetlands (DIWA) are DCCEEW's; the NT government maps its own.
+
+  # ---------------- NL ----------------
+  - id: nl-natura2000-nijkerk
+    market: nl
+    split: dev
+    where: {lon: 5.49, lat: 52.22, radius_km: 10}
+    ask: {concept: protected-area, text: natura 2000}
+    expect: "landbouw, natuur|\\blnv\\b|landbouw, visserij|rijkswaterstaat|\\bpdok\\b|bij12"
+    why: Natura 2000 boundaries are the agriculture and nature ministry's (LNV), published through PDOK.
+    noted: Natura 2000 NL was 18th near Nijkerk (30 Nov).
+  - id: nl-nnn-arnhem
+    market: nl
+    split: dev
+    where: {lon: 5.91, lat: 51.98, radius_km: 10}
+    ask: {concept: protected-area, text: natuurnetwerk}
+    expect: "provincie|\\bipo\\b|bij12|\\bpdok\\b"
+    why: The Natuurnetwerk Nederland is set by the provinces (national map through IPO/PDOK).
+  - id: nl-flood-dordrecht
+    market: nl
+    split: held
+    where: {lon: 4.67, lat: 51.81, radius_km: 10}
+    ask: {concept: flood-risk}
+    expect: "rijkswaterstaat|informatiehuis water|infrastructuur en waterstaat|\\bpdok\\b|waterschap"
+    why: Flood risk maps (ROR) are Rijkswaterstaat's and the water boards', through Informatiehuis Water.
+  - id: nl-soil-wageningen
+    market: nl
+    split: dev
+    where: {lon: 5.67, lat: 51.97, radius_km: 10}
+    ask: {concept: soil}
+    expect: "\\bbro\\b|basisregistratie ondergrond|\\btno\\b|wageningen|\\bpdok\\b"
+    why: The soil map is part of the BRO (Wageningen Environmental Research for the ministry).
+  - id: nl-geology-utrecht
+    market: nl
+    split: held
+    where: {lon: 5.12, lat: 52.09, radius_km: 10}
+    ask: {concept: geology}
+    expect: "\\btno\\b|geologische dienst|\\bbro\\b|basisregistratie ondergrond"
+    why: Subsurface models (DGM, REGIS) are TNO Geological Survey of the Netherlands's, through the BRO.
+  - id: nl-buildings-amsterdam
+    market: nl
+    split: dev
+    where: {lon: 4.90, lat: 52.37, radius_km: 2}
+    ask: {concept: building}
+    expect: "kadaster|\\bpdok\\b"
+    why: Buildings (BAG) are the Kadaster's, through PDOK.
+  - id: nl-parcels-zwolle
+    market: nl
+    split: dev
+    where: {lon: 6.09, lat: 52.51, radius_km: 3}
+    ask: {concept: land-ownership}
+    expect: "kadaster|\\bpdok\\b"
+    why: Cadastral parcels are the Kadaster's.
+  - id: nl-monuments-delft
+    market: nl
+    split: held
+    where: {lon: 4.36, lat: 52.01, radius_km: 3}
+    ask: {concept: heritage-site, text: monument}
+    expect: "cultureel erfgoed|\\brce\\b"
+    why: Rijksmonumenten are the Rijksdienst voor het Cultureel Erfgoed's.
+  - id: nl-groundwater-enschede
+    market: nl
+    split: dev
+    where: {lon: 6.89, lat: 52.22, radius_km: 10}
+    ask: {concept: groundwater-protection}
+    expect: "provincie|\\bipo\\b|\\bpdok\\b"
+    why: Groundwater protection areas are set by the provinces.
+  - id: nl-elevation-rotterdam
+    market: nl
+    split: held
+    where: {lon: 4.48, lat: 51.92, radius_km: 5}
+    ask: {concept: elevation}
+    expect: "\\bahn\\b|actueel hoogtebestand|rijkswaterstaat|waterschapshuis|\\bpdok\\b"
+    why: The national elevation model (AHN) is Rijkswaterstaat's and the water boards'.
+  - id: nl-municipalities-eindhoven
+    market: nl
+    split: dev
+    where: {lon: 5.48, lat: 51.44, radius_km: 5}
+    ask: {concept: admin-boundary}
+    expect: "kadaster|centraal bureau voor de statistiek|\\bcbs\\b|\\bpdok\\b"
+    why: Municipal boundaries are the Kadaster's (and CBS's).
+  - id: nl-cbs-groningen
+    market: nl
+    split: dev
+    where: {lon: 6.57, lat: 53.22, radius_km: 5}
+    ask: {concept: statistical-area}
+    expect: "centraal bureau voor de statistiek|\\bcbs\\b|\\bpdok\\b"
+    why: Neighbourhood and district statistics (wijken en buurten) are CBS's.
+  - id: nl-wind-north-sea
+    market: nl
+    split: held
+    where: {lon: 4.0, lat: 52.8, radius_km: 30}
+    ask: {concept: offshore-wind-site}
+    expect: "rijkswaterstaat|rijksdienst voor ondernemend|\\brvo\\b|noordzeeloket|infrastructuur en waterstaat"
+    why: Offshore wind areas are designated by the state (Rijkswaterstaat, RVO, Noordzeeloket).
+  - id: nl-contaminated-utrecht
+    market: nl
+    split: dev
+    where: {lon: 5.12, lat: 52.09, radius_km: 5}
+    ask: {concept: contaminated-land}
+    expect: "kadaster|bodemloket|provincie|gemeente|\\bpdok\\b"
+    why: Soil Protection Act decisions are registered with the Kadaster; provinces and municipalities hold the cases.
+  - id: nl-roads-amersfoort
+    market: nl
+    split: dev
+    where: {lon: 5.39, lat: 52.16, radius_km: 5}
+    ask: {concept: road}
+    expect: "rijkswaterstaat|nationaal wegenbestand|\\bnwb\\b|kadaster|\\bpdok\\b|openstreetmap"
+    why: The national road database (NWB) is Rijkswaterstaat's; TOP10NL is the Kadaster's; Tobler reads the OSM copy.
+  - id: nl-rail-utrecht
+    market: nl
+    split: held
+    where: {lon: 5.11, lat: 52.09, radius_km: 5}
+    ask: {concept: rail}
+    expect: "prorail|kadaster|\\bpdok\\b"
+    why: The rail network is ProRail's (TOP10NL from the Kadaster too).
+  - id: nl-external-safety-rotterdam
+    market: nl
+    split: dev
+    where: {lon: 4.20, lat: 51.90, radius_km: 10}
+    ask: {concept: pollution-source}
+    expect: "rivm|volksgezondheid en milieu|risicokaart|\\bipo\\b|provincie"
+    why: Hazardous installations (Register externe veiligheid, the risk map) are RIVM's and the provinces'.
+  - id: nl-landscape-maastricht
+    market: nl
+    split: dev
+    where: {lon: 5.69, lat: 50.85, radius_km: 10}
+    ask: {concept: land-use-plan}
+    expect: "provincie|ruimtelijkeplannen|\\bpdok\\b|gemeente"
+    why: Provincial landscape policy is the province's; zoning plans are the municipality's.
+  - id: nl-bathymetry-north-sea
+    market: nl
+    split: held
+    where: {lon: 4.5, lat: 53.3, radius_km: 30}
+    ask: {concept: bathymetry}
+    expect: "rijkswaterstaat|dienst der hydrografie|hydrographic|emodnet"
+    why: Survey depths in Dutch waters are Rijkswaterstaat's and the Hydrographic Service's; EMODnet compiles them.
+  - id: nl-archaeology-nijmegen
+    market: nl
+    split: held
+    where: {lon: 5.86, lat: 51.84, radius_km: 5}
+    ask: {concept: heritage-site, text: archeolog}
+    expect: "cultureel erfgoed|\\brce\\b"
+    why: The archaeological expectation map (IKAW) and AMK monuments are the RCE's.

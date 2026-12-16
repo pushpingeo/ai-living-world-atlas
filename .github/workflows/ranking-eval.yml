@@ -1,0 +1,79 @@
+# Runs the ranking reference set (tests/ranking/searches.yaml) against the live MCP server's find_datasets and scores
+# it (tests/ranking/score.py). Results go to results/ranking under <date>-<label>/: the raw answers, the score, and the
+# failing set used. Held-back searches are scored in the aggregate only. By hand (standing step 2 onwards).
+name: ranking-eval
+on:
+  workflow_dispatch:
+    inputs:
+      label: { description: "a word for this run, e.g. baseline", default: "baseline" }
+      extra: { description: "extra find_datasets arguments as JSON, e.g. {\"rank\":\"standing\"}", default: "{}" }
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      ATLAS_MCP_KEY: ${{ secrets.ATLAS_MCP_KEY }}
+      LABEL: ${{ inputs.label }}
+      EXTRA: ${{ inputs.extra }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyyaml pandas pyarrow
+      - name: Ask find_datasets for each search
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, yaml
+          EP = "https://atlas-mcp.robdunfey.workers.dev/mcp"
+          extra = json.loads(os.environ.get("EXTRA") or "{}")
+          out = {}
+          for s in yaml.safe_load(open("tests/ranking/searches.yaml"))["searches"]:
+              if s.get("retired"):
+                  continue
+              args = {**s["where"], **s["ask"], "limit": 20, **extra}
+              body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "find_datasets", "arguments": args}}).encode()
+              req = urllib.request.Request(EP, body, {"Authorization": f"Bearer {os.environ['ATLAS_MCP_KEY']}", "content-type": "application/json",
+                                                      "User-Agent": "atlas-ranking-eval (+https://github.com/pushpingeo/ai-living-world-atlas)"})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          d = json.loads(r.read())
+                      res = d.get("result", {})
+                      out[s["id"]] = res.get("structuredContent") or json.loads(res["content"][0]["text"]) if "result" in d else {"error": str(d.get("error"))}
+                      break
+                  except Exception as e:
+                      out[s["id"]] = {"error": f"{type(e).__name__}: {e}"}
+                      time.sleep(5)
+              time.sleep(0.5)
+          json.dump(out, open("/tmp/answers.json", "w"))
+          print(f"{len(out)} searches asked; errors: {sum(1 for v in out.values() if 'error' in v)}")
+          PY
+      - name: Failing today (liveness state)
+        run: |
+          git fetch -q --depth 1 origin results/liveness && git show FETCH_HEAD:state.parquet > /tmp/state.parquet
+          python3 - <<'PY'
+          import pandas as pd
+          s = pd.read_parquet("/tmp/state.parquet", columns=["dataset_id", "protocol", "status", "retired"])
+          s = s[s.protocol != "landing"]
+          ok = s[(s.status == "ok") & ~s.retired.fillna(False)].dataset_id.unique()
+          failing = sorted(set(s.dataset_id) - set(ok))
+          open("/tmp/failing.txt", "w").write("\n".join(failing))
+          print(f"{len(failing)} datasets with no data endpoint answering today")
+          PY
+      - name: Score
+        run: |
+          python3 tests/ranking/score.py --answers /tmp/answers.json --failing /tmp/failing.txt --out /tmp/score.json | tee /tmp/score.md
+          { echo "## Ranking reference set: $LABEL"; echo; cat /tmp/score.md; } >> $GITHUB_STEP_SUMMARY
+      - name: Keep the results (results/ranking)
+        if: always()
+        run: |
+          set -e
+          D="$(date -u +%F)-${LABEL}-${GITHUB_RUN_ID}"
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          if git fetch -q --depth 1 origin results/ranking 2>/dev/null; then git worktree add -q /tmp/rb FETCH_HEAD
+          else git worktree add -q --detach /tmp/rb && git -C /tmp/rb checkout -q --orphan results/ranking && git -C /tmp/rb rm -rfq . ; fi
+          mkdir -p "/tmp/rb/$D"
+          for f in answers.json score.json score.md failing.txt; do [ -s "/tmp/$f" ] && cp "/tmp/$f" "/tmp/rb/$D/"; done
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} extra ${EXTRA} $(date -u +%FT%TZ)" > "/tmp/rb/$D/RUN.txt"
+          cd /tmp/rb && git add -A && git commit -qm "ranking: $D" && git push -q origin HEAD:refs/heads/results/ranking
