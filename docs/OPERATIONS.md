@@ -29,6 +29,7 @@ the sweep's 21:23 backup slot. To change a schedule, edit schedule.js (deploy-cr
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
 | `deploy-cron` | automatic, on a push to `cron/` | Deploys `atlas-cron`, the Cloudflare Worker that runs the schedules, with the `ATLAS_DISPATCH_TOKEN` secret (a fine-grained GitHub token: this repo, Actions read and write). Fails on purpose without it. Logs: Workers Logs for atlas-cron |
 | `voice` | `runs/voice.env` | Copies Tobler's voice model (Kokoro-82M ONNX, two voices) from Hugging Face to `atlas-data/voice/<version>/` with a manifest; never overwrites a version's files; reads back with both Tobler origins. Report on `results/voice`. Added 2 Dec |
+| `voice-retire` | `runs/voice-retire.env` | Deletes one voice version folder from `atlas-data` (lists first; stops over 20 objects; `DELETE=yes` to delete). Used once, 16 Dec, for `voice/kokoro-82m-v1.0/` |
 
 **Workspace notes**
 - **Push-triggered workflows can start late** (2 Dec evening: mcp-ask and probe started 17 minutes after the push).

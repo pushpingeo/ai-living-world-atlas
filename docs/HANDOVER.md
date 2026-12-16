@@ -238,7 +238,7 @@ night; contract notes in mcp-tools.md). Left, in this order:
 - **74 curated Hub landing pages by `owner::slug`**: repoint to `/datasets/<item id>` (a Hub lookup finds each id),
   before an owner change breaks them as it did Ramsar's. One curated run.
 - **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected hosted copies (item 5).
-- Don't delete `voice/kokoro-82m-v1.0/` until Rob says Tobler's preview and release read its own copy.
+- ~~Don't delete `voice/kokoro-82m-v1.0/`~~ Deleted 16 Dec ~20:30 on Rob's go (`voice-retire.yml`; decisions.md).
 
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
 night (decisions.md). Next: build the views backfill as planned there (`views.yml`, 3,000 searches a night), then step

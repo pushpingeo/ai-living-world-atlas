@@ -2461,3 +2461,14 @@ then standing steps 1-2.
   #1 on an ONS layer that isn't council boundaries; and `nl-landscape-maastricht` doesn't accept IPO, which publishes
   Provinciaal Landschapsbeleid for the provinces (it came top). Fixing either after seeing results risks fitting the
   set to the ranking, so it needs a rule written first (e.g. an optional title pattern for every search).
+
+## 16 Dec 2026, 20:30: the atlas's copy of the voice deleted
+
+Rob, 20:28: "you can delete the voice files". Tobler's v2 (cut 19:30) and its preview serve the voice from Tobler's own
+bucket `tobler-assets` through `/hosted/voice/` (checked: asktobler.com answers 200 for the manifest there). Deleted
+`atlas-data/voice/kokoro-82m-v1.0/` (six model files and the manifest) with a new run-file workflow, `voice-retire.yml`,
+which lists first, refuses a folder that isn't a voice version or holds over 20 objects, and checks the listing is
+empty afterwards. Still pointing at the old address: github.io's `?stay=1` page (everything else there redirects to
+tobler-web) and Tobler's Node voice scripts (`scripts/browser-voice.mjs`, `voice-samples.mjs`, a test in
+`test/config.test.mjs` that only compares strings). Told Rob, for the Tobler chat. To bring the copy back: `voice.yml`
+at the revision in mcp-tools.md. `voice.yml` itself stays.

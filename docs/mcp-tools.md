@@ -145,8 +145,10 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
   (fields in the table above). Back-filled for the four live releases by `osm-pin.yml`; new builds write theirs
   (`osm.yml`) before the market manifest moves, and the market manifest then carries the same hashes. Additive: no
   field changes meaning, the market manifests' shape is unchanged until their next build. The 200-day lifecycle on
-  release folders stays. **The voice:** `voice/kokoro-82m-v1.0/` stays until Rob says the preview and the release read
-  Tobler's copy.
+  release folders stays. **The voice:** `voice/kokoro-82m-v1.0/` stayed until Rob said the preview and the release
+  read Tobler's copy. **Retired 16 Dec, 20:30** (Rob's go 20:28; Tobler's v2, cut 19:30, reads `tobler-assets`):
+  deleted from `atlas-data` by `voice-retire.yml`. Only github.io with `?stay=1` and Tobler's Node voice scripts still
+  named the old address.
 
 - (16 Dec, ~09:30, Tobler's ask in its atlas-requests.md: **a page that fails no longer clears "may be more"**; done
   16 Dec evening.) `fetch_features` on ArcGIS, when a layer's pages are read in parallel: a further page that errors,
