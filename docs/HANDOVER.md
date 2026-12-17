@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (16 Dec 2026)
+# AI Living World Atlas: handover (17 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -68,7 +68,13 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (16 Dec)
+## Current state (17 Dec)
+
+- **16 Dec, late night: Tobler's open asks closed but P3c** (decisions.md 16 Dec late night; mcp-tools.md entry).
+  `fetch_features`: `layer_count` / `layer_count_error` on an empty ArcGIS answer; an 8 MB page budget and 9 MB answer
+  cap (SNES's 503s were the Worker's 128 MB memory, not DCCEEW); repeated features across overlapping pages left out
+  (`pages_repeated`; SNES's server overlaps). OSM release manifests get `base: "../"` from the next osm build (the four
+  back-filled stay `""`). Deployed and checked live with mcp-ask. Left of Tobler's list: P3c (source coordinates).
 
 - **16 Dec, night: Tobler's phase 3 asks, paging, AU landing pages, standing steps 1-2** (decisions.md 16 Dec night).
   Worker: a failed ArcGIS page keeps `may_be_more` and says `pages_note` (deployed). OSM: `osm/<market>/<release>.json`
@@ -230,11 +236,7 @@ through `lookup_layer`); Rob passes the go. Rob's decisions 1 and 4 in the plan 
 
 **Tobler's asks passed on by Rob, 16 Dec 19:10** (tobler `docs/atlas-requests.md`). Done 16 Dec night: paging fix,
 phase 3 items 1-4 (dated hosted snapshots, per-release OSM manifests), the two AU landing pages (decisions.md 16 Dec
-night; contract notes in mcp-tools.md). Left, in this order:
-- **SNES `b22a06982f5260d2` 503** (ask 15 Dec ~21:10, Tobler's A10): read without geometry as its description says, or
-  name the timeout in the error.
-- **`layer_count`** on an empty ArcGIS answer (ask 14 Dec ~17:30, Tobler's A8): one `returnCountOnly` call, no
-  geometry filter, without Tobler's `where`; `layer_count_error` if it fails. Contract addition first.
+night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two manifest notes done 16 Dec late night. Left, in this order:
 - **74 curated Hub landing pages by `owner::slug`**: repoint to `/datasets/<item id>` (a Hub lookup finds each id),
   before an owner change breaks them as it did Ramsar's. One curated run.
 - **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected hosted copies (item 5).

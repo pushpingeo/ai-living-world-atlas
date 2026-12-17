@@ -2472,3 +2472,30 @@ empty afterwards. Still pointing at the old address: github.io's `?stay=1` page 
 tobler-web) and Tobler's Node voice scripts (`scripts/browser-voice.mjs`, `voice-samples.mjs`, a test in
 `test/config.test.mjs` that only compares strings). Told Rob, for the Tobler chat. To bring the copy back: `voice.yml`
 at the revision in mcp-tools.md. `voice.yml` itself stays.
+
+## 16 Dec 2026, late night: Tobler's open asks (layer_count, SNES, manifest base)
+
+Rob passed on Tobler's open list (23:38). Already done before this session: the failed-page fix (16 Dec night,
+`mergePages`, `pages_note`), the contract rule for the live release (15 Dec; the nightly-check load answered then:
+no need to spread it), and the 13 Dec empty `dz` hardening (pages fails on an empty file, R2's copy refuses one, the
+Worker reads R2 first and re-reads a bad Pages copy past the cache). Built tonight (mcp-tools.md 16 Dec late night):
+- **SNES 503s were the Worker's memory, not DCCEEW.** The layer sends 7 species a page, ~8 MB a page with geometry at
+  the tolerance a small box gets (box width / 1000). Reading two more pages in parallel and building the MCP reply
+  peaked at ~134 MB of heap in Node (Workers have 128 MB; Cloudflare answers a bare 503). Now further ArcGIS pages are
+  read only while the publisher's bytes stay under 8 MB (`PAGE_BUDGET`), and a single answer over 9 MB (`ANSWER_CAP`)
+  isn't parsed. Both say so (`pages_note`, or an error naming the size and `include_geometry: false`). Measured: 8.1 MB
+  answer peaks at ~81 MB, 10.4 MB at ~102 MB, hence the caps. General, not a rule for SNES. Live: the Latrobe box with
+  geometry now returns 7 and the note (7.6 s); without geometry it reads to the limit.
+- **Overlapping pages.** Checking SNES without geometry live gave 14 of 20 across 3 pages: DCCEEW's server repeats
+  records between offsets (offset 7 repeats three of page one's seven). Further pages now leave out features already
+  in the answer by object id (`id`, else OBJECTID/FID/OID); `pages_repeated` counts them and `may_be_more` stays true.
+- **`layer_count`** (Tobler's F101): an empty ArcGIS answer with no error asks `where=1=1&returnCountOnly=true` once,
+  uncached, 15 s, without Tobler's `where` or the box; `layer_count` or `layer_count_error`. Live: England's SAC layer
+  in Edinburgh and with `where: 1=0` at the Wash both say 1,919; a box with features carries none.
+- **OSM release manifests' base:** `osm/release_manifest.py` writes the release manifest with `base` moved up a folder
+  (`""` -> `"../"`) and, with `--market-out`, the market manifest with its own base; osm.yml uses both. The four
+  back-filled release manifests stay as they are (Tobler pins their SHA-256). The carried-extract age is noted in
+  mcp-tools.md beside `carried`.
+- Tests: `tests/test_fetch_answer.py` runs the Worker's whole `readEndpoints` against a fake publisher
+  (`tests/fetch_driver.mjs`); paging and release-manifest tests extended. Still open from Tobler's list: P3c, source
+  coordinates for projected hosted copies (its own step).

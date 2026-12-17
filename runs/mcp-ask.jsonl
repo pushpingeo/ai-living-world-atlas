@@ -1,6 +1,6 @@
-{"label":"16 Dec late: SNES Latrobe box with geometry (was a 503; expect 7, may_be_more, pages_note)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20}}
-{"label":"16 Dec late: SNES Latrobe box, include_geometry false (expect 20)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20,"include_geometry":false}}
-{"label":"16 Dec late: SNES Blue Mountains box, include_geometry false","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[150.5,-34.0,150.8,-33.7],"limit":100,"include_geometry":false}}
-{"label":"16 Dec late: England SAC in Edinburgh (empty: expect layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[-3.25,55.9,-3.1,56.0],"limit":20}}
-{"label":"16 Dec late: England SAC, where matching nothing near the Wash (empty: layer_count counts without the where)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"where":"1=0","include_geometry":false}}
-{"label":"16 Dec late: England SAC near the Wash (features: no layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"include_geometry":false}}
+{"label":"17 Dec: SNES Latrobe box with geometry (was a 503; expect 7, may_be_more, pages_note)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20}}
+{"label":"17 Dec: SNES Latrobe box, include_geometry false (expect 20)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20,"include_geometry":false}}
+{"label":"17 Dec: SNES Blue Mountains box, include_geometry false","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[150.5,-34.0,150.8,-33.7],"limit":100,"include_geometry":false}}
+{"label":"17 Dec: England SAC in Edinburgh (empty: expect layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[-3.25,55.9,-3.1,56.0],"limit":20}}
+{"label":"17 Dec: England SAC, where matching nothing near the Wash (empty: layer_count counts without the where)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"where":"1=0","include_geometry":false}}
+{"label":"17 Dec: England SAC near the Wash (features: no layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"include_geometry":false}}
