@@ -78,7 +78,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
   11:23 from atlas-cron, adding a line to `history.csv` on results/mcp-check. Checked live: tests 355 passed;
   deploy-cron green; pages (push) green incl. live-check; deploy-mcp smoke `r2`, identity incremental 0 rows (0 new,
   80 marked moved); mcp-check started by the deploy, green twice, history.csv written. Not yet seen: a night with the
-  new rules (Due, 19 Dec). The sweep failed the 95% floor 16-18 Dec (95.6, 95.1, 95.0%): Rob's call 12.
+  new rules (Due, 19 Dec). **Floor changed (Rob's call 12, option a; commit after 79aaeb6):** the 97% floor and
+  1-point drop rule now read the resolving rate without wholly-down hosts (50%+ of 20+ endpoints failing); outages are
+  a note. Back-tested 28 Nov-18 Dec: lowest 97.8%, would never have failed. 18 Dec: 98.7% (overall 95.0%, 91 hosts
+  down). decisions.md 18 Dec.
 
 - **16 Dec, late night: Tobler's open asks closed but P3c** (decisions.md 16 Dec late night; mcp-tools.md entry).
   `fetch_features`: `layer_count` / `layer_count_error` on an empty ArcGIS answer; an 8 MB page budget and 9 MB answer
@@ -221,7 +224,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | When | Check |
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
-| 19 Dec | First night with the 18 Dec fixes: history.csv on results/liveness shows a `cloudflare 03:23` trigger (or a GitHub backup that started before midnight); pages and deploy-mcp ran after the sweep; results/mcp-check history.csv has a deploy line and an 11:23 line, both success |
+| 19 Dec | First night with the 18 Dec fixes: history.csv on results/liveness shows a `cloudflare 03:23` trigger (or a GitHub backup that started before midnight); pages and deploy-mcp ran after the sweep; results/mcp-check history.csv has a deploy line and an 11:23 line, both success. The sweep passes: REPORT.md has the "Resolving without wholly-down hosts" line near 98.7% and no floor failure; history.csv has the four new columns |
 | 18-31 Dec | Phase 0 gate, restarted 18 Dec (mcp-check never ran 17 Dec): 14 days of success only in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -346,11 +349,6 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 11. **Ranking reference set, two flaws** (decisions.md 16 Dec night): matching is on the publisher only (so a wrong
    layer from the right body counts), and `nl-landscape-maastricht` leaves out IPO. Add an optional title pattern to
    every search and correct that one, written before the next score? Or leave the set as written?
-
-12. **The sweep's 95% resolving floor** fails every night (95.0% on 18 Dec). 81% of the not-resolving endpoints sit
-   on 78 hosts that are wholly down (EEA discomap, Cabo Verde, dados.gov.pt and others); without them the rate is
-   99.0%. Options in decisions.md 18 Dec: measure the floor without wholly-down hosts (97%, recommended), keep only
-   the half-point drop rule, or lower the floor again.
 
 ## Ideas (not in the queue yet)
 

@@ -59,6 +59,9 @@ RETIRE_CHECKS, RETIRE_DAYS, RETIRE_DAYS_HOST = 3, 14, 30
 # one run once someone has looked.
 RETIRE_CAP = 3000
 HOST_DOWN_MIN, HOST_DOWN_SHARE = 20, 0.8   # a host is "down" when 80%+ of 20+ services checked on it failed
+HOST_OUTAGE_SHARE = 0.5                     # standing picture (hosts_wholly_down): 50%+ of 20+ endpoints failing. Lower
+                                            # than today's 80% because a host's endpoints are rechecked over several
+                                            # nights; at 80% an outage only left the measure halfway through (18 Dec)
 # second look at the end of a run: up to 3,000 failed services (40 per host), one at a time per host, 90 s timeout,
 # with the last 20 minutes of the run kept for it
 SECOND_LOOK_MAX, SECOND_LOOK_PER_HOST, SECOND_LOOK_TIMEOUT, SECOND_LOOK_RESERVE = 3000, 40, 90, 20
@@ -533,6 +536,32 @@ async def look_at(urls: list[str]) -> dict[str, str]:
     return {u: body_snippet(r.status, r.body, r.error) for u, r in zip(urls, rs)}
 
 
+def hosts_wholly_down(live: pd.DataFrame) -> set[str]:
+    """Hosts whose published endpoints are mostly failing at their last check (HOST_OUTAGE_SHARE of HOST_DOWN_MIN+
+    checked, unretired endpoints). Unlike `down` in check() (today's services only), this is the standing picture, so
+    a host checked on different nights still counts. Robots refusals and unmatched layers are not failures.
+    Used to split the resolving rate into "their outage" and "the rest" (18 Dec, Rob's call 12)."""
+    if not len(live):
+        return set()
+    hosts = live["service_url"].map(host_key)
+    g = live["status"].isin(FAILING).groupby(hosts).agg(["size", "mean"])
+    return set(g[(g["size"] >= HOST_DOWN_MIN) & (g["mean"] >= HOST_OUTAGE_SHARE)].index)
+
+
+def outage_split(live: pd.DataFrame, curated: pd.Series | None = None) -> dict:
+    """The resolving rate without wholly-down hosts, and what those hosts hold. `curated`: a boolean Series on live's
+    index (True for a curated endpoint), or None."""
+    down = hosts_wholly_down(live)
+    on_down = live["service_url"].map(host_key).isin(down) if len(live) else pd.Series(dtype=bool)
+    rest = live[~on_down]
+    cur_hosts = set(live.loc[on_down & curated, "service_url"].map(host_key)) if curated is not None and len(live) else set()
+    return {
+        "resolving_rate_up": round(rest["status"].isin(RESOLVING).mean(), 4) if len(rest) else None,
+        "hosts_down": len(down), "hosts_down_endpoints": int(on_down.sum()), "hosts_down_curated": len(cur_hosts),
+        "_down": down, "_down_curated": cur_hosts,
+    }
+
+
 def look_targets(results: dict, down: set, cur_urls: list[str], cap: int = LOOK_MAX) -> tuple[dict, list[str]]:
     """Which URLs to look at: one failing service per down host, then each curated service not answering.
     Returns ({host: url}, [urls in order])."""
@@ -571,6 +600,9 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
     cur = st[(st["match_key"] != st["uid"]) & st["status"].isin(FAILING | {"unmatched"})] if "match_key" in st.columns \
         else st.iloc[0:0]
     h["curated_not_ok"] = len(cur)
+    osp = outage_split(live, (live["match_key"] != live["uid"]) if "match_key" in live.columns else None)
+    h.update({k: v for k, v in osp.items() if not k.startswith("_")})
+    down_by_ep = live["service_url"].map(host_key).loc[lambda x: x.isin(osp["_down"])].value_counts()
     top = fails["service_url"].map(lambda u: urlsplit(u).netloc).value_counts().head(15)
     lines = [
         f"# Liveness sweep {today.isoformat()}", "",
@@ -591,6 +623,12 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
           if len(cur) else ["- Curated endpoints: all answering", ""]),
         f"- Published endpoints: {len(st):,}; checked at least once: {len(checked):,} ({len(checked) / max(len(st), 1):.0%})",
         f"- **Resolving at last check: {h['resolving_rate']:.1%}** of checked endpoints that aren't retired (target 98%)" if h["resolving_rate"] is not None else "- Resolving: nothing checked yet",
+        *([f"- **Resolving without wholly-down hosts: {h['resolving_rate_up']:.1%}** (floor 97%; atlas/watch.py). "
+           f"Wholly down (50%+ of 20+ endpoints failing at last check): {h['hosts_down']:,} hosts holding "
+           f"{h['hosts_down_endpoints']:,} endpoints, {h['hosts_down_curated']} of them with curated records"
+           + (f" ({', '.join(sorted(osp['_down_curated']))})" if osp["_down_curated"] else "") + ". Largest: "
+           + ", ".join(f"{k} {v:,}" for k, v in down_by_ep.head(8).items())]
+          if h.get("resolving_rate_up") is not None else []),
         f"- By protocol: " + ", ".join(f"{k} {v:.1%}" for k, v in sorted(by_proto.items())),
         f"- Data checks on record (one sampled layer per service per visit): " + ", ".join(f"{k} {v:,}" for k, v in dc.items()),
         f"- Retired: {h['retired_total']:,} endpoints ({newly:,} today); revived today: {revived:,}",

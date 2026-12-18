@@ -129,3 +129,27 @@ def test_curated_refresh_age(tmp_path):
     assert watch.refresh_rules(h, date(2027, 2, 20)) == ([], [])
     fails, _ = watch.refresh_rules(h, date(2027, 3, 15))
     assert fails and "over 100 days" in fails[0]
+
+
+def test_floor_reads_the_rate_without_wholly_down_hosts():
+    # 18 Dec as it was: 95.0% overall (under the old 95% floor) but 98.7% without the 91 hosts that are wholly down
+    h = hist({"date": "2026-12-17", "resolving_rate": 0.9512, "resolving_rate_up": 0.9878, "hosts_down": 90,
+              "hosts_down_endpoints": 22087},
+             {"date": "2026-12-18", "resolving_rate": 0.9499, "resolving_rate_up": 0.9868, "hosts_down": 91,
+              "hosts_down_endpoints": 21872})
+    fails, notes = watch.sweep_rules(h, date(2026, 12, 18))
+    assert not any("Resolving" in f for f in fails)
+    assert any("Hosts wholly down: 91 holding 21,872 endpoints (-215 since 2026-12-17); overall resolving 95.0%" in n
+               for n in notes)
+
+
+def test_floor_and_drop_on_the_rate_without_down_hosts():
+    base = {"date": "2026-12-17", "resolving_rate_up": 0.9878}
+    fails, _ = watch.sweep_rules(hist(base, {"date": "2026-12-18", "resolving_rate_up": 0.969}), date(2026, 12, 18))
+    assert any("without wholly-down hosts 96.9%, under the 97% floor" in f for f in fails)
+    # 10 Dec's 0.64-point fall as outages began: under the one-point drop rule
+    fails, _ = watch.sweep_rules(hist({"date": "2026-12-09", "resolving_rate_up": 0.9880},
+                                      {"date": "2026-12-10", "resolving_rate_up": 0.9816}), date(2026, 12, 10))
+    assert fails == []
+    fails, _ = watch.sweep_rules(hist(base, {"date": "2026-12-18", "resolving_rate_up": 0.9770}), date(2026, 12, 18))
+    assert any("fell from 98.8% to 97.7%" in f for f in fails)

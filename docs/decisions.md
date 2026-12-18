@@ -2525,3 +2525,20 @@ Worker reads R2 first and re-reads a bad Pages copy past the cache). Built tonig
   Options: (a) floor measured without wholly-down hosts, at 97%, with down hosts reported and alerted separately
   (new down host holding curated records or over N endpoints); (b) drop the floor, keep the half-point drop rule;
   (c) lower it again. Recommended (a).
+
+## 18 Dec 2026, morning: the resolving floor reads the rate without wholly-down hosts (Rob's call 12: option a)
+
+- **Rule.** atlas/watch.py's floor (97%) and drop (1 point a night) now read `resolving_rate_up`: the resolving rate
+  over checked, unretired endpoints on hosts that are not wholly down. Wholly down = 50%+ of a host's 20+ endpoints
+  failing at their last check (`hosts_wholly_down`, `HOST_OUTAGE_SHARE` in atlas/sweep.py; today's 80%-of-services
+  `down` list is unchanged). Outages become a note ("Hosts wholly down: N holding M endpoints (+/- since ...)"); a
+  curated record on a down host still fails the night through the curated rule. The overall rate stays in REPORT.md.
+  Rows before 18 Dec keep the old rule (95% and half a point on the overall rate). New history.csv columns:
+  `resolving_rate_up`, `hosts_down`, `hosts_down_endpoints`, `hosts_down_curated`.
+- **Why 50%, not 80%.** Back-tested on the 21 states in the liveness-backup release (28 Nov-18 Dec). At 80% the
+  measure fell to 96.8-97.2% on 11-14 Dec: Cabo Verde, Rutgers and the NWT test hosts were 60-70% failing while their
+  endpoints were rechecked over several nights, so an outage only left the measure halfway through. At 50%: lowest
+  97.8% (11 Dec), largest one-night fall 0.64 points (10 Dec, as new outages began). Neither rule would have failed a
+  night in the window. 18 Dec: overall 95.0%, without down hosts 98.7%; 91 hosts down, 21,872 endpoints, none curated.
+- **Not covered.** A slow fault of ours below a point a night and above 97% won't fail a night; the weekly look at the
+  report is what catches that. Robots refusals still count as not resolving, as before.

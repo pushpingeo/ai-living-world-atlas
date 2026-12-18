@@ -28,9 +28,14 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-RESOLVING_FLOOR = 0.95      # was 97% (24 Nov 99.4%, 28 Nov 97.9%); 11-15 Dec sat at 95.4-96.2% with EEA and other hosts
-                            # down, failing every night. Lowered 15 Dec (Rob); the half-point drop rule catches sudden faults
-RESOLVING_DROP = 0.005      # half a point in one night is a host or a bug, not normal churn (~0.1 a night)
+# The resolving rules read `resolving_rate_up`: the rate without hosts that are wholly down (atlas/sweep.py
+# hosts_wholly_down), so a publisher's outage doesn't fail the night but a fault of ours does (Rob's call 12, 18 Dec).
+# Back-tested on the 21 nightly states 28 Nov-18 Dec: lowest 97.8%, largest one-night fall 0.64 points (10 Dec, as
+# new outages began). The overall rate stays in REPORT.md; it fell to 95.0% with 91 hosts down.
+RESOLVING_FLOOR = 0.97      # on resolving_rate_up. Before 18 Dec: 95% on the overall rate (97% until 15 Dec)
+RESOLVING_DROP = 0.01       # one point in a night on resolving_rate_up: a bug or a broad network fault
+OLD_FLOOR = 0.95            # rows from before 18 Dec have no resolving_rate_up: the old rule on the overall rate
+OLD_DROP = 0.005
 BIG_RETIRE_NIGHT = 1000     # under the 3,000 cap but worth a look (9-13 Dec projected at 1,000-2,100)
 FILES_MAX_AGE_DAYS = 38     # monthly refresh on the 3rd: a copy older than this means a refresh was missed
 REFRESH_MAX_AGE_DAYS = 100  # curated refresh on the 15th of every third month (92 days), plus GitHub's late starts
@@ -64,15 +69,24 @@ def sweep_rules(hist: pd.DataFrame, today: date) -> tuple[list[str], list[str]]:
             fails.append(f"No sweep ran on {', '.join(gap)} (last before this one: {last}). GitHub may have dropped "
                          "the scheduled runs; check the Actions tab")
 
-    # 2. resolving rate: under the floor, or a sharp drop since the last real run
-    rate = _num(cur.get("resolving_rate"))
+    # 2. resolving rate without wholly-down hosts: under the floor, or a sharp drop since the last real run
+    up = _num(cur.get("resolving_rate_up"))
+    col, floor, drop = ("resolving_rate_up", RESOLVING_FLOOR, RESOLVING_DROP) if up is not None else \
+        ("resolving_rate", OLD_FLOOR, OLD_DROP)
+    what = "Resolving rate without wholly-down hosts" if up is not None else "Resolving rate"
+    rate = _num(cur.get(col))
     if rate is not None:
-        if rate < RESOLVING_FLOOR:
-            fails.append(f"Resolving rate {rate:.1%}, under the {RESOLVING_FLOOR:.0%} floor")
-        pr = _num(prev.get("resolving_rate")) if prev is not None else None
-        if pr is not None and pr - rate >= RESOLVING_DROP:
-            fails.append(f"Resolving rate fell from {pr:.1%} to {rate:.1%} since {prev['date']}: look at 'Hosts with "
+        if rate < floor:
+            fails.append(f"{what} {rate:.1%}, under the {floor:.0%} floor")
+        pr = _num(prev.get(col)) if prev is not None else None
+        if pr is not None and pr - rate >= drop:
+            fails.append(f"{what} fell from {pr:.1%} to {rate:.1%} since {prev['date']}: look at 'Hosts with "
                          "most failing endpoints' for a new host")
+    if up is not None:
+        hd, pe = _num(cur.get("hosts_down_endpoints")), _num(prev.get("hosts_down_endpoints")) if prev is not None else None
+        notes.append(f"Hosts wholly down: {int(_num(cur.get('hosts_down')) or 0)} holding {int(hd or 0):,} endpoints"
+                     + (f" ({int(hd - pe):+,} since {prev['date']})" if hd is not None and pe is not None else "")
+                     + f"; overall resolving {(_num(cur.get('resolving_rate')) or 0):.1%}")
 
     # 3. curated endpoints: a new one not answering, or a new one due to retire (the sweep never retires them)
     for col, what in (("curated_not_ok", "Curated endpoints not answering"),
