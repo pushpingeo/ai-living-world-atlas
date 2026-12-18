@@ -1,18 +1,32 @@
 name: mcp-check
 # Live check of the MCP tools Tobler relies on (docs/mcp-tools.md): find_datasets, get_dataset, fetch_features.
 # Edit runs/mcp-check.env and push to run it. Results (never the key) go to results/mcp-check.
+# Since 18 Dec it also runs after every deploy-mcp that succeeded, and once a day from atlas-cron (11:23 UTC), so the
+# robustness plan's phase 0 gate (14 nights green) can be counted: each run adds a line to history.csv on that branch.
 on:
   push:
     branches: [main]
     paths: ['runs/mcp-check.env']
+  workflow_run:
+    workflows: [deploy-mcp]
+    types: [completed]
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: set by atlas-cron (cron/), the Cloudflare Worker that runs the schedules; leave empty by hand
+        default: ""
 permissions:
   contents: write
+concurrency:
+  group: mcp-check
+  cancel-in-progress: false
 env:
   # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
   PIP_CONSTRAINT: constraints.txt
 jobs:
   check:
+    # after a deploy only when it deployed (a skipped or failed deploy-mcp has nothing new to check)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       ATLAS_MCP_KEY: ${{ secrets.ATLAS_MCP_KEY }}
@@ -20,6 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q pyproj rasterio lerc
       - name: Call the tools
+        id: call
         run: |
           set -o pipefail  # the script's exit code (checks that fail the run) must survive the pipe to tee
           python3 - <<'PY' | tee /tmp/check.txt
@@ -290,6 +305,11 @@ jobs:
         run: |
           mkdir -p /tmp/r && cp /tmp/check.txt /tmp/r/ 2>/dev/null || echo "check did not run" > /tmp/r/check.txt
           echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > /tmp/r/RUN.txt
+          # history.csv keeps every run (the branch itself holds only the last): date,time,result,trigger,run
+          git fetch -q origin results/mcp-check 2>/dev/null && git show FETCH_HEAD:history.csv > /tmp/r/history.csv 2>/dev/null || true
+          [ -s /tmp/r/history.csv ] || echo "date,time,result,trigger,run" > /tmp/r/history.csv
+          trigger="${{ github.event_name }}"; [ -n "${{ inputs.scheduled }}" ] && trigger="${{ inputs.scheduled }}"
+          echo "$(date -u +%F),$(date -u +%H:%M),${{ steps.call.outcome }},${trigger},${GITHUB_RUN_ID}" >> /tmp/r/history.csv
           git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
           git checkout -q --orphan tmp && git rm -rfq . && git clean -fdxq
           cp /tmp/r/* . && git add -A && git commit -qm "MCP check" && git push -qf origin HEAD:refs/heads/results/mcp-check

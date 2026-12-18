@@ -7,7 +7,7 @@ name: sweep
 on:
   # Since 15 Dec the slots come from Cloudflare (cron/, atlas-cron: 03:23, 09:23, 15:23 UTC, as workflow_dispatch with
   # `scheduled` set): GitHub runs its own schedules on a best-effort basis (17 Nov's 03:23 started at 12:07; 18 Nov's
-  # never started). GitHub's 21:23 slot stays as the backup. A scheduled run that finds today's sweep already in
+  # never started). GitHub's 21:23 slot stays as the backup, for that day only (a late start after midnight stands down). A scheduled run that finds today's sweep already in
   # history.csv stops straight away, whichever started it.
   schedule:
     - cron: '23 21 * * *'
@@ -46,7 +46,13 @@ jobs:
           if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "$SCHEDULED" ]; } && git fetch -q origin results/liveness 2>/dev/null; then
             git show FETCH_HEAD:history.csv 2>/dev/null | cut -d, -f1 | grep -qx "$today" && done_today=yes
           fi
+          # GitHub's 21:23 backup is for a day whose Cloudflare slots all missed. When GitHub starts it after midnight
+          # UTC (17 and 18 Dec: 00:50 and 01:50) it would take the new day's sweep from Cloudflare's 03:23 slot, and the
+          # 03:23 run, queued behind it, then cancelled the night's pages build (18 Dec). A late backup stands down.
+          late_backup=no
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -lt 21 ]; then late_backup=yes; fi
           if [ "$done_today" = yes ]; then echo "run=false" >> $GITHUB_OUTPUT; echo "Today's sweep already ran: skipping this slot."
+          elif [ "$late_backup" = yes ]; then echo "run=false" >> $GITHUB_OUTPUT; echo "GitHub's 21:23 backup started after midnight UTC ($(date -u +%H:%M)): leaving the day to Cloudflare's 03:23 slot."
           else echo "run=true" >> $GITHUB_OUTPUT; fi
       # A skipped slot used to finish as "success", which set off pages, backup and a Worker deploy three extra times
       # a day (4 Dec). Cancelling the run makes it finish as "cancelled", which those workflows ignore.

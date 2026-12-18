@@ -28,6 +28,12 @@ def test_sweep_three_slots_a_day():
     assert due("2026-12-16T21:23:00Z") == []  # GitHub's backup slot
 
 
+def test_mcp_check_once_a_day():
+    assert due("2026-12-18T11:23:00Z") == [["mcp-check.yml", {"scheduled": "cloudflare 11:23"}]]
+    hits = [h for h in range(24) if any(w == "mcp-check.yml" for w, _ in due(f"2026-12-18T{h:02d}:23:00Z"))]
+    assert hits == [11]
+
+
 def test_monthly_quarterly_weekly():
     assert due("2027-01-03T04:23:00Z") == [["files.yml", {"scheduled": "monthly"}]]
     assert due("2027-02-15T06:23:00Z") == [["curated-refresh.yml", {}]]

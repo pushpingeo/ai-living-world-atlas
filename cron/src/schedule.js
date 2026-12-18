@@ -10,6 +10,8 @@ export const SCHEDULE = [
   { hour: 3, workflow: "sweep.yml", inputs: { scheduled: "cloudflare 03:23" } },
   { hour: 9, workflow: "sweep.yml", inputs: { scheduled: "cloudflare 09:23" } },
   { hour: 15, workflow: "sweep.yml", inputs: { scheduled: "cloudflare 15:23" } },
+  // the live MCP check once a day, after the night's publish (it also runs after every deploy-mcp): phase 0's gate
+  { hour: 11, workflow: "mcp-check.yml", inputs: { scheduled: "cloudflare 11:23" } },
   { hour: 4, day: 3, workflow: "files.yml", inputs: { scheduled: "monthly" } },
   { hour: 6, day: 15, months: [2, 5, 8, 11], workflow: "curated-refresh.yml", inputs: {} },
   { hour: 10, weekday: 1, workflow: "publishers.yml", inputs: {} },

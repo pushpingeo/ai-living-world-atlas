@@ -12,7 +12,10 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  # A run set off by a cancelled or skipped upstream run does nothing (the job's `if`), but in the shared group it used
+  # to cancel the real run in progress (18 Dec: the 03:23 sweep slot standing down cancelled the night's pages build).
+  # Those runs get a group of their own.
+  group: pages-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'skipped') && github.run_id || 'live' }}
   cancel-in-progress: true
 env:
   # every pip install in this workflow gets the exact versions in constraints.txt (all run from the repo root)
