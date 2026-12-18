@@ -2499,3 +2499,29 @@ Worker reads R2 first and re-reads a bad Pages copy past the cache). Built tonig
 - Tests: `tests/test_fetch_answer.py` runs the Worker's whole `readEndpoints` against a fake publisher
   (`tests/fetch_driver.mjs`); paging and release-manifest tests extended. Still open from Tobler's list: P3c, source
   coordinates for projected hosted copies (its own step).
+
+## 18 Dec 2026, morning: the nightly publish race, mcp-check for the phase 0 gate
+
+- **What happened.** No publish on 17 or 18 Dec. GitHub's 21:23 backup sweep started at 00:50 and 01:50 UTC, so it
+  counted as the new day's sweep. Cloudflare's 03:23 dispatch queued behind it (sweep's group doesn't cancel), found
+  the day done and cancelled itself. Its `workflow_run` started a pages run that does nothing, but pages has
+  `cancel-in-progress: true` in one shared group, so it cancelled the real build (run 50225605555, 04:34). deploy-mcp
+  then had nothing to deploy. deploy-mcp carried the same risk.
+- **Fix (Rob's go 07:15).** sweep.yml's `due` step: a `schedule` run that starts before 21:00 UTC (i.e. GitHub started
+  the 21:23 backup after midnight) stands down; the backup only covers its own day. pages and deploy-mcp: runs set off
+  by a cancelled or skipped upstream get their own concurrency group (`<name>-<run_id>`), real runs share `<name>-live`.
+- **mcp-check now runs by itself.** The phase 0 gate (14 nights green) couldn't be counted: mcp-check only ran on a
+  push or by hand, last on 16 Dec. Now after every deploy-mcp that succeeded (`workflow_run`), and daily at 11:23 from
+  atlas-cron (`schedule.js`, test in tests/test_cron.py). Each run appends `date,time,result,trigger,run` to
+  `history.csv` on results/mcp-check (the branch is still force-pushed; history is carried forward). Gate restarted
+  from 18 Dec.
+- **Checked:** tests 355 passed; deploy-cron green; pages (push) green incl. live-check; deploy-mcp smoke `r2`,
+  identity incremental 0 rows; mcp-check started by deploy-mcp twice, both green, history.csv written. Not seen yet: a
+  full night under the new rules.
+- **The resolving floor (not changed; Rob's call 12).** 95.0% on 18 Dec against a 95% floor (96.2, 95.6, 95.1, 95.0
+  over four nights). Of 28,698 checked, unretired endpoints not resolving, 23,389 (81%) are on 78 hosts that are
+  wholly down (80%+ of 20+ endpoints failing). Without those hosts the rate is 99.0%. EEA alone is 1,748 endpoints.
+  Retirement takes such hosts out of the figure, but slower than new outages arrive this week (243, 268, 381 retired).
+  Options: (a) floor measured without wholly-down hosts, at 97%, with down hosts reported and alerted separately
+  (new down host holding curated records or over N endpoints); (b) drop the floor, keep the half-point drop rule;
+  (c) lower it again. Recommended (a).
