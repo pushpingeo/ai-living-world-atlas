@@ -1,0 +1,5 @@
+date,rebuild_peak_mb,runner_mb,rebuild_min,check_min,job_min,job_limit_min,trigger
+2026-12-16,4962.9,15983.0,3.0,206.9,213.3,350,cloudflare
+2026-12-17,4909.0,15982.0,3.8,235.4,245.7,350,github-schedule
+2026-12-18,5398.8,15983.0,2.5,215.3,223.2,350,github-schedule
+2026-12-19,5131.6,15700.7,3.1,197.8,207.4,350,cloudflare
