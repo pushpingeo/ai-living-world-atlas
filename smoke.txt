@@ -1,0 +1,10 @@
+MCP endpoint: https://atlas-mcp.robdunfey.workers.dev/mcp
+matches 6799
+ - Polling Places 2024
+ - Scheduled Ancient Monuments
+ - Listed Buildings
+get_dataset endpoints 4
+get_dataset details from: r2
+no-key request: 401
+lookup_layer current ['a9cad137cd6e2466']
+D1 size: 822 MB

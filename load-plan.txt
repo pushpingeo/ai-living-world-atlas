@@ -1,0 +1,5 @@
+cell keys: 1866341 for 262944 datasets
+geometry types known for 133417 datasets; home country set for 248622
+identity incremental: 19,007 services and 61,230 endpoints to write, 0 to delete
+incremental: 262944 datasets, 151 to write, 197 to delete, 277521 tags; 17.02 MB of SQL
+identity: 578,131 endpoints in the register (572,550 published: 0 new, 0 back; 5,581 gone, 395 of them this time; 124 marked moved); 265,209 datasets keyed; 0 keys merged
