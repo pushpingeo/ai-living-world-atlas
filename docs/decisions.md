@@ -2542,3 +2542,12 @@ Worker reads R2 first and re-reads a bad Pages copy past the cache). Built tonig
   night in the window. 18 Dec: overall 95.0%, without down hosts 98.7%; 91 hosts down, 21,872 endpoints, none curated.
 - **Not covered.** A slow fault of ours below a point a night and above 97% won't fail a night; the weekly look at the
   report is what catches that. Robots refusals still count as not resolving, as before.
+
+## 21 Dec 2026: Tobler's note after cutting v3 (recorded, nothing decided)
+
+Rob passed on the Tobler chat's note. Tobler v3 is tagged and live on asktobler.com. Its pages call only
+`find_datasets` and `get_dataset`; its scripts still call `lookup_layer` and `fetch_features`; nothing of Tobler's
+calls `vocabulary`. Its runs now read pinned, hash-checked files on `atlas-data`, so published snapshots and releases
+are add-only. Recorded in mcp-tools.md (who calls each tool; the 21 Dec entry) and HANDOVER.md. No code, workflow or
+bucket change. One gap found while writing it down: the 200-day lifecycle rule on `osm/20*` deletes OSM release
+folders that Tobler may have pinned. Left as it is; it's Rob's call 12 in HANDOVER.md.

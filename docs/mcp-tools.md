@@ -25,9 +25,15 @@ asktobler.com (v1, v2…, cut by hand) and main on beta.asktobler.com. The relea
 the fallback (decisions.md, 15 Dec evening). `get_dataset` and `fetch_features` answer exactly as before. Hosted file
 URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its own note here.
 
+**21 Dec 2026: who calls what, after Tobler's v3** (Tobler's note of 21 Dec, entry under "Requests and changes").
+asktobler.com serves v3; v1 and v2 pages are no longer served. Tobler's pages call only `find_datasets` and
+`get_dataset`. Its scripts call `lookup_layer` and `fetch_features` directly. Nothing of Tobler's calls `vocabulary`.
+Each tool below says who calls it. A tool with no page caller is still under the rule above: no retiring without a
+**Retiring:** entry first.
+
 ## Tools and fields Tobler uses
 
-**`find_datasets`**
+**`find_datasets`** (called by Tobler's pages, through its Worker)
 - Inputs: `lon`, `lat`, `radius_km` or `bbox` [w, s, e, n]; `concept` (vocabulary id); `capability: "query"`;
   `geometry` (`point` | `line` | `polygon`; datasets with unknown geometry are kept); `limit` (Tobler asks for 100).
 - Behaviour: national publishers' datasets are left out when their country doesn't touch the area
@@ -35,7 +41,8 @@ URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its o
 - Outputs read per result: `id`, `title`, `publisher`, `publisher_type`, `coverage`, `licence`,
   `extent_may_be_overstated`, `geometry` (list), `country`. Top level: `matches`, `results`.
 
-**`fetch_features`**
+**`fetch_features`** (from 21 Dec: no v3 page calls it; Tobler's shadow scripts do, comparing the two read routes.
+v3's API on asktobler.com would still pass a call on until Tobler's next release; the preview's Worker already refuses it)
 - Inputs: `id`; `lon`, `lat`, `radius_km` or `bbox`; `limit` (50–100); `text` (name-like fields, server-side on
   ArcGIS, filtered after fetching on others).
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
@@ -50,7 +57,7 @@ URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its o
   `native_tolerance` (simplify on an ArcGIS server, in the stored CRS's units). ArcGIS answers also carry
   `source_spatial_reference` and `layer_spatial_reference`. Details under 12 Dec evening.
 
-**`get_dataset`** (Tobler's data pack, 29 Nov)
+**`get_dataset`** (Tobler's data pack, 29 Nov; called by Tobler's pages, through its Worker)
 - Inputs: `id`.
 - Outputs read: `catalogue_page`; per endpoint `protocol`, `url`, `layer`, `details.type_name` (WFS) and
   `details.native_crs`.
@@ -59,7 +66,11 @@ URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its o
   vector tiles, files and landing pages: a WMS lists every CRS it will serve, not the one it stores. Web Mercator's
   Esri ids (102100, 102113) are given as `EPSG:3857`.
 
-**`vocabulary`**: used by diagnostics only.
+**`lookup_layer`** (called by Tobler's scripts, to refresh its kept records; not by its pages)
+- Inputs: `url`, `layer?`, `title?`. Outputs and meanings: the 15 Dec night entry under "Requests and changes".
+
+**`vocabulary`**: no longer called by anything of Tobler's (21 Dec; it was diagnostics only). The concept ids below
+still matter: Tobler sends them to `find_datasets`.
 
 Concept ids Tobler maps to (in `js/atlasfeatures.js`): power-plant, mineral-extraction, oil-gas, port-airport,
 settlement, school, health-facility, greenspace, tourism-recreation, road, rail, river, pipeline, power-line,
@@ -130,6 +141,24 @@ its details. Rewritten after every published build.
 ## Requests and changes
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
+
+- (21 Dec, ~15:30, **Tobler's note after cutting v3; nothing asked, nothing changed here.** Passed on by Rob.) Tag
+  `v3` on pushpingeo/tobler, cut 21 Dec; asktobler.com serves it. Tobler's nightly contract check runs against v3 and
+  against its main.
+  - **Callers:** as in the 21 Dec paragraph at the top of this page. `lookup_layer` and `fetch_features` have script
+    callers only, so they stay until a **Retiring:** entry and a Tobler release after it. `vocabulary` has no Tobler
+    caller; nothing here plans to retire it.
+  - **Pinned files matter more than tools now.** Tobler's runs read the hosted copies and the OSM releases from
+    pinned, hash-checked files on `atlas-data` (Tobler's `catalogue/pins.json`). A pinned file that is deleted or
+    rewritten reads "not checked" in every run until Tobler re-pins. Tobler asks: keep published releases and
+    snapshots in place, and only add. **Where the atlas stands:** hosted-copy snapshots (`files/<id>/<date>/`) are
+    never overwritten and have no lifecycle rule, so they meet this. Per-release OSM manifests are never overwritten.
+    **Not met as asked:** OSM release folders (`osm/20*`) are still deleted 200 days after upload by the bucket's
+    lifecycle rule (16 Dec entry: "the 200-day lifecycle on release folders stays"), so an OSM pin lasts 200 days from
+    its oldest folder, not for good. Going by the release dates, the first could go from about June 2027 (not
+    checked against the bucket).
+    Whether to drop that rule is Rob's call (HANDOVER.md, call 12): it adds storage cost.
+  - **Open asks:** Tobler's `docs/atlas-requests.md` stands as it is; no new ones.
 
 - (16 Dec, late night: **`layer_count`, a size budget for `fetch_features`, and two OSM manifest notes**; Tobler's
   asks in its atlas-requests.md of 14 Dec ~17:30 (F101), 15 Dec ~21:10 (SNES) and 16 Dec ~20:45. Noted here in the

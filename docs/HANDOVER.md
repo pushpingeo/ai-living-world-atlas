@@ -68,7 +68,15 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (18 Dec)
+## Current state (18 Dec; Tobler's note added 21 Dec)
+
+- **21 Dec: Tobler cut v3; two standing constraints, no new work** (Tobler's note, passed on by Rob; mcp-tools.md 21
+  Dec entry). Docs only, nothing deployed. (1) Tobler's pages call only `find_datasets` and `get_dataset`; its scripts
+  still call `lookup_layer` (refreshing kept records) and `fetch_features` (shadow comparisons). Neither is retired
+  without a **Retiring:** entry first. `vocabulary` has no Tobler caller. (2) Tobler's runs read pinned, hash-checked
+  files on `atlas-data` (its `catalogue/pins.json`): **published releases and snapshots are add-only**. Never delete
+  or rewrite anything under `files/<id>/<date>/` or an OSM release folder or manifest; a new build goes beside, not
+  over. The one thing that does delete is the 200-day lifecycle rule on `osm/20*` (Rob's call 12).
 
 - **18 Dec, morning: no publish on 17 or 18 Dec, fixed; mcp-check now runs by itself** (decisions.md 18 Dec;
   commit 4d59bde). GitHub's 21:23 backup sweep started after midnight (00:50, 01:50) and took the day; the 03:23
@@ -349,6 +357,13 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 11. **Ranking reference set, two flaws** (decisions.md 16 Dec night): matching is on the publisher only (so a wrong
    layer from the right body counts), and `nl-landscape-maastricht` leaves out IPO. Add an optional title pattern to
    every search and correct that one, written before the next score? Or leave the set as written?
+
+12. **OSM release folders: keep for good?** Tobler (21 Dec) asks that published releases stay in place because its
+   runs pin them by hash. Hosted-copy snapshots already stay. OSM release folders are deleted after 200 days by the
+   `osm-old-releases` lifecycle rule, so the first pins would go "not checked" from about June 2027 (by release dates; not checked against the bucket) unless Tobler
+   re-pins each quarter. Options: (a) leave the rule and tell Tobler a pin lasts 200 days; (b) drop the rule and keep
+   every release (cost: each quarterly build adds its size to R2 for good; measure the bucket first); (c) keep only
+   releases Tobler has pinned. Not urgent before spring.
 
 ## Ideas (not in the queue yet)
 
