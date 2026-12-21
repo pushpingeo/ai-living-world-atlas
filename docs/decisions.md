@@ -2550,4 +2550,4 @@ Rob passed on the Tobler chat's note. Tobler v3 is tagged and live on asktobler.
 calls `vocabulary`. Its runs now read pinned, hash-checked files on `atlas-data`, so published snapshots and releases
 are add-only. Recorded in mcp-tools.md (who calls each tool; the 21 Dec entry) and HANDOVER.md. No code, workflow or
 bucket change. One gap found while writing it down: the 200-day lifecycle rule on `osm/20*` deletes OSM release
-folders that Tobler may have pinned. Left as it is; it's Rob's call 12 in HANDOVER.md.
+folders that Tobler may have pinned. Left as it is; it's Rob's call 13 in HANDOVER.md.

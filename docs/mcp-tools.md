@@ -157,7 +157,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     lifecycle rule (16 Dec entry: "the 200-day lifecycle on release folders stays"), so an OSM pin lasts 200 days from
     its oldest folder, not for good. Going by the release dates, the first could go from about June 2027 (not
     checked against the bucket).
-    Whether to drop that rule is Rob's call (HANDOVER.md, call 12): it adds storage cost.
+    Whether to drop that rule is Rob's call (HANDOVER.md, call 13): it adds storage cost.
   - **Open asks:** Tobler's `docs/atlas-requests.md` stands as it is; no new ones.
 
 - (16 Dec, late night: **`layer_count`, a size budget for `fetch_features`, and two OSM manifest notes**; Tobler's
