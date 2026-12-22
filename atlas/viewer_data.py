@@ -43,6 +43,20 @@ def lst(v):
     return [] if v is None or (isinstance(v, float) and pd.isna(v)) else list(v)
 
 
+def standing(r: dict) -> dict:
+    """The standing fields of a dataset (atlas/combine.py STANDING) as they go in its detail record: one object, blank
+    ones left out. Neither the viewer nor the MCP Worker reads it yet (the Worker names every field it returns)."""
+    from .combine import STANDING
+
+    out = {}
+    for k in STANDING:
+        v = r.get(k)
+        if v is None or (isinstance(v, float) and v != v) or v is pd.NaT or (k == "empty_data" and not v):
+            continue
+        out[k] = bool(v) if k == "empty_data" else int(v) if k == "health_checks" else float(v) if k == "health_ok_share" else str(v)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", required=True)
@@ -109,6 +123,7 @@ def main():
             "match_rules": lst(r.get("match_rules")),
             "extent_source": r.get("extent_source") or "declared", "extent_flags": lst(r.get("extent_flags")),
             "endpoints": [{k: e.get(k) for k in ("protocol", "url", "service_url", "layer_name", "capabilities", "check", "cors", "info", "plan", "status")} for e in eps],
+            **({"standing": sd} if (sd := standing(r)) else {}),
         }
 
     inv = lambda t: [k for k, _ in sorted(t.items(), key=lambda kv: kv[1])]

@@ -43,6 +43,7 @@ import pandas as pd
 
 from . import crawl_arcgis, crawl_ogc
 from .datasets import CURATED_LAYER
+from .health import add_check
 from .net import Client
 from .record import norm_url
 
@@ -76,7 +77,7 @@ FAILING = {"fail", "missing", "host-down"}
 STATE_COLS = ["uid", "dataset_id", "service_url", "protocol", "status", "detail", "last_checked", "last_ok",
               "fails_in_row", "first_fail", "retired", "retired_at", "data_check", "data_checked",
               "data_detail", "cur_title", "cur_abstract", "text_changed", "text_seen", "title_from_service",
-              "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since"]
+              "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent"]  # recent: 30 days of checks (atlas/health.py)
 
 
 # ArcGIS Online's shared hosts (services2.arcgis.com, tiles.arcgis.com, ...) serve thousands of organisations, each under
@@ -346,7 +347,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         st.drop(columns=["dataset_id", "service_url", "protocol"]), on="uid", how="left")
     for col in ("status", "detail", "last_checked", "last_ok", "first_fail", "retired_at", "data_check", "data_detail",
                 "data_checked", "cur_title", "cur_abstract", "text_changed", "orig_title", "orig_abstract", "text_seen",
-                "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since"):
+                "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent"):
         st[col] = st[col].astype(object).where(st[col].notna(), None)  # NaN from the merge -> None
     st["retired"] = st["retired"].fillna(False).astype(bool)
     st["fails_in_row"] = st["fails_in_row"].fillna(0).astype(int)
@@ -470,6 +471,10 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
     if not held:
         for r in to_retire:
             r["retired"], r["retired_at"] = True, t
+    said = dict(outcomes)
+    for r in rec:
+        if r["uid"] in said:
+            r["recent"] = add_check(r.get("recent"), t, said[r["uid"]])
     st = pd.DataFrame(rec)
     retiring = {"due": len(to_retire), "cap": retire_cap, "held": held, "curated": curated_due}
     return st, outcomes, retag, down, retiring

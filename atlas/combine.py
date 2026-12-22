@@ -271,6 +271,40 @@ def add_identity(ds, pre, a, out: Path):
                      first_seen_basis=ds["dataset_id"].map(f["first_seen_basis"]))
 
 
+# What standing adds to a dataset (step 4 of claude/atlas-standing-design-2026-12-16.md, 22 Dec 2026). New columns only:
+# nothing ranks on them until step 5, and D1 and the MCP tools don't carry them until step 6.
+STANDING = ["trust", "best_in_class", "authority", "edition", "licence_class", "health", "health_checks", "health_ok_share",
+            "failing_since", "empty_data"]
+
+
+def add_standing(ds, a):
+    """Trust, authority level, edition, licence class and health for each dataset, as the STANDING columns. Trust and
+    authority are judged on the corrected publisher names (vocab/publisher_corrections.yaml), but the published
+    `publisher` and `publisher_type` stay as they were: they move today's ranking, so they wait for step 5."""
+    import contextlib
+    import io
+    from datetime import datetime, timezone
+
+    from . import authority, health, licences, trust
+
+    with contextlib.redirect_stdout(io.StringIO()):  # its line says names were put right, which isn't so here
+        judged = authority.correct_publishers(ds[["dataset_id", "publisher", "publisher_type", "country", "endpoints"]])
+    au = authority.assess(judged).set_index("dataset_id")
+    tr = trust.assess(judged).set_index("dataset_id")
+    new = pd.DataFrame({"trust": ds["dataset_id"].map(tr["trust"]), "best_in_class": ds["dataset_id"].map(tr["best_in_class"]),
+                        "authority": ds["dataset_id"].map(au["authority"]), "edition": ds["dataset_id"].map(au["edition"]),
+                        "licence_class": licences.classify(ds)["licence_class"]}, index=ds.index)
+    p = Path(a.liveness) / "state.parquet" if a.liveness else None
+    today = a.today or datetime.now(timezone.utc).date().isoformat()
+    state = pd.read_parquet(p) if p is not None and p.exists() else pd.DataFrame(columns=["uid", "status"])
+    new = new.join(health.assess(ds, state, today))
+    for c in ("best_in_class", "edition"):  # None, not NaN, where there is none
+        new[c] = pd.Series([v if isinstance(v, str) else None for v in new[c]], index=new.index, dtype=object)
+    for c in ("trust", "authority", "licence_class", "health"):
+        print(f"standing: {c}: " + ", ".join(f"{k} {n:,}" for k, n in new[c].value_counts().items()), flush=True)
+    return ds.assign(**{c: new[c] for c in STANDING})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("datasets", nargs="+")
@@ -315,6 +349,11 @@ def main():
         ds = add_native_crs(ds, a.layers)  # each endpoint's stored CRS, for clients that must declare it (QGIS)
     if a.identity is not None:
         ds = add_identity(ds, pre, a, out)  # dataset_key, first_seen; the endpoint register for lookup_layer
+    try:  # trust, authority, edition, licence class and health: new columns, read by nothing yet
+        ds = add_standing(ds, a)
+    except Exception as e:  # so a fault in them never costs a publish; make this fail the run when something reads them (step 6)
+        print(f"::error::standing fields left blank: {type(e).__name__}: {e}", flush=True)
+        ds = ds.assign(**{c: None for c in STANDING})
     ds.to_parquet(out / "datasets.parquet", write_covering_bbox=True, compression="zstd")
     if a.layers:
         cols = ["uid", "dataset_id", "fields", "title", "abstract", "geometry_type"]  # title/abstract: the liveness sweep compares against them; geometry_type: the MCP search

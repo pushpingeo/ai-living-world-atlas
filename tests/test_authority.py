@@ -131,10 +131,13 @@ def test_corrections_need_the_server_and_the_wrong_name():
     assert list(au.assess(d, model={}).authority) == ["regional", "local", "regional", "local"]
 
 
-def test_nothing_live_reads_it_yet():
-    """The names, types and levels ship with the ranking change, behind its opt-in (Rob, 22 Dec)."""
-    for f in ("combine.py", "api_data.py", "viewer_data.py", "hand_fixes.py", "quality.py"):
-        assert "authority import" not in (au.ROOT / "atlas" / f).read_text() and "import authority" not in (au.ROOT / "atlas" / f).read_text()
+def test_the_publish_carries_levels_but_not_the_corrected_names():
+    """Levels go out as a new column (step 4, 22 Dec); names and types move today's ranking, so they wait for step 5's
+    opt-in. tests/test_standing_publish.py checks the published names; nothing that loads D1 may read either yet."""
+    src = lambda f: (au.ROOT / "atlas" / f).read_text()
+    for f in ("api_data.py", "hand_fixes.py", "quality.py"):
+        assert not any(w in src(f) for w in ("import authority", "authority import", '"authority"')), f
+    assert src("combine.py").count("correct_publishers") == 1  # inside add_standing, on a copy
 
 
 def _res(cid, level, kind="succeeded"):
