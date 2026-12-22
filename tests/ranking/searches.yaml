@@ -641,7 +641,7 @@ searches:
     where: {lon: 4.20, lat: 51.90, radius_km: 10}
     ask: {concept: pollution-source}
     expect: "rivm|volksgezondheid en milieu|risicokaart|\\bipo\\b|provincie"
-    title: "externe veiligheid|external safety|risico|\\brev\\b|\\bbevi\\b|\\bbrzo\\b|seveso|hazard"
+    title: "externe veiligheid|external safety|risico ?(contour|kaart|bron|inrichting)|gevaarlijke stoffen|\\brev\\b|\\bbevi\\b|\\bbrzo\\b|seveso|hazard"
     why: Hazardous installations (Register externe veiligheid, the risk map) are RIVM's and the provinces'.
   - id: nl-landscape-maastricht
     market: nl
