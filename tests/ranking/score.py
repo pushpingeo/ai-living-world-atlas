@@ -5,8 +5,10 @@
 answers.json: {search id: find_datasets result (its `results` list, or the whole answer)}, as ranking-eval.yml
 writes it. failing.txt: dataset ids whose data endpoints all fail today (from the liveness state), one per line.
 
-Per search: `rank` of the first result whose publisher matches `expect` (1-based; a match folded under a better
-result, in `also_available_from`, counts at that result's rank and is marked `folded`), or None if not in the top 20.
+Per search: `rank` of the first result whose publisher matches `expect` and whose title matches `title` where the search
+has one (1-based; a match folded under a better result, in `also_available_from`, counts at that result's rank and is
+marked `folded`), or None if not in the top 20. `wrong_layer`: the right body came up above that (or came up alone)
+with a layer that isn't the one asked for.
 Measured, per split and market:
   top3      the expected body in the top 3
   missed    not in the top 20 (the costly failure for Tobler: it never sees the source)
@@ -45,17 +47,22 @@ def score_one(search, answer, failing=frozenset()):
     if res is None:
         return {"id": search["id"], "error": (answer or {}).get("error", "no answer") if isinstance(answer, dict) else "no answer"}
     rx = re.compile(search["expect"], re.I)
-    rank, folded, copy_above = None, False, False
+    tx = re.compile(search["title"], re.I) if search.get("title") else None
+    body = lambda r: bool(rx.search(r.get("publisher") or ""))
+    layer = lambda t: tx is None or bool(tx.search((t or "").replace("_", " ")))
+    rank, folded, copy_above, wrong = None, False, False, False
     for i, r in enumerate(res[:TOP], 1):
-        if rx.search(r.get("publisher") or ""):
+        if body(r) and layer(r.get("title")):
             rank = i; break
-        if any(rx.search(a.get("publisher") or "") for a in r.get("also_available_from") or []):
+        # a folded entry has its parent's title unless it carries its own
+        if any(body(a) and layer(a.get("title") or r.get("title")) for a in r.get("also_available_from") or []):
             rank, folded = i, True; break
+        wrong = wrong or body(r)
         if r.get("publisher_type") == "curated-collection":
             copy_above = True
     return {"id": search["id"], "market": search["market"], "split": search["split"], "rank": rank, "folded": folded,
             "top3": rank is not None and rank <= 3, "missed": rank is None,
-            "copy_above": bool(copy_above and rank is not None),
+            "copy_above": bool(copy_above and rank is not None), "wrong_layer": wrong,
             "failing_top5": any(r.get("id") in failing for r in res[:5]),
             "first": [f"{r.get('publisher', '')[:40]} | {r.get('title', '')[:50]}" for r in res[:3]]}
 
@@ -68,6 +75,7 @@ def aggregate(rows):
     return {"n": n, "errors": len(rows) - n,
             "top3": sum(r["top3"] for r in ok), "missed": sum(r["missed"] for r in ok),
             "copy_above": sum(r["copy_above"] for r in ok), "failing_top5": sum(r["failing_top5"] for r in ok),
+            "wrong_layer": sum(r["wrong_layer"] for r in ok),
             "mrr": round(sum(1 / r["rank"] for r in ok if r["rank"]) / n, 3)}
 
 
@@ -90,11 +98,11 @@ def main(argv=None):
     answers = json.load(open(a.answers))
     failing = frozenset(open(a.failing).read().split()) if a.failing else frozenset()
     rows, agg = score(load_searches(), answers, failing)
-    print("| group | n | top 3 | missed (not in top 20) | Esri copy above | failing in top 5 | MRR |")
-    print("|---|---|---|---|---|---|---|")
+    print("| group | n | top 3 | missed (not in top 20) | Esri copy above | failing in top 5 | wrong layer first | MRR |")
+    print("|---|---|---|---|---|---|---|---|")
     for k, v in agg.items():
         if v["n"]:
-            print(f"| {k} | {v['n']} | {v['top3']} | {v['missed']} | {v['copy_above']} | {v['failing_top5']} | {v['mrr']} |"
+            print(f"| {k} | {v['n']} | {v['top3']} | {v['missed']} | {v['copy_above']} | {v['failing_top5']} | {v['wrong_layer']} | {v['mrr']} |"
                   + (f" ({v['errors']} errors)" if v["errors"] else ""))
     print()
     for r in rows:
@@ -104,6 +112,7 @@ def main(argv=None):
             print(f"- {r['id']}: ERROR {r['error']}"); continue
         where = "missed" if r["missed"] else f"#{r['rank']}" + (" (folded)" if r["folded"] else "")
         print(f"- {r['id']}: {where}" + ("; Esri copy above" if r["copy_above"] else "") + ("; failing in top 5" if r["failing_top5"] else "")
+              + ("; right body, wrong layer above" if r["wrong_layer"] else "")
               + f"  [top: {' / '.join(r['first'])}]")
     if a.out:
         Path(a.out).write_text(json.dumps({"aggregate": agg, "searches": rows}, indent=1))
