@@ -211,3 +211,14 @@ or the sweep's same-title match (`moved_hint_url` in the liveness state, shown o
 **Search for Tobler.** `find_datasets` returns `geometry` (point/line/polygon where known) and filters by it (unknowns
 kept). A new D1 column forces a full reload (`__schema__` in rows.json). `parts get` streams part by part with a column
 list.
+
+**Licence class** (`atlas/licences.py` `licence_class`, `tests/test_licence_class.py`; 22 Dec). First rule wins: Esri's
+terms, then open (named, or `open_licence` set), then restricted, then open licences the older rule misses, then blank and
+placeholders, then any wording about terms (`stated`); credits and bare copyright lines are `unknown`.
+`python -m atlas.licences DATASETS.parquet` prints counts by market and rule, and the commonest wording left in `stated`:
+read that after a big crawl.
+
+**Dataset health** (`atlas/health.py`, `tests/test_health.py`; 22 Dec). Labels from the sweep's state: failing, empty,
+flaky, ok, unknown, with the share of check days answered in 30 days. The checks are kept in the state's `recent` column
+once branch `standing-step4-publish` is merged; `python -m atlas.health backfill` rebuilds it from the liveness backups.
+`python -m atlas.health report DATASETS.parquet --state state.parquet` prints the counts.

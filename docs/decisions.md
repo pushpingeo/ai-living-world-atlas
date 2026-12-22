@@ -2633,3 +2633,65 @@ Nothing reads the result until ranking (step 5); no contract change. Trial from 
   Council only so far: 737 superseded, 13 draft, of 904.
 - **A guest rule:** a council's or charity's layer in a listed body's ArcGIS organisation keeps its own level.
 - Unknown is now 2,603 of 265,083, and 19 in the four markets. No model call, so no cost.
+
+## 22 Dec 2026, late: standing step 4: ranking set corrected, licence class, health, and the publish that waits for Rob
+
+**(a) Ranking set (Rob's call 11, closed).** Every search now has a `title` pattern the result's own title must match as
+well as the publisher (underscores read as spaces), and `nl-landscape-maastricht` accepts IPO. Written from the atlas's
+seeds and what the bodies call their data, committed before any score (the two commits before this entry), then checked
+for existence against the index, not against any search's answer. That check changed one pattern: `risico` alone also
+matches a province's soil compaction risk. The saved 16 December answers, scored again:
+
+| | top 3 | missed | right body, wrong layer first | MRR |
+|---|---|---|---|---|
+| development (48), as first scored | 26 | 12 | not counted | 0.488 |
+| development, corrected set | 20 | 17 | 11 | 0.416 |
+| held back (32), as first scored | 17 | 3 | not counted | 0.444 |
+| held back, corrected set | 13 | 9 | 12 | 0.343 |
+
+**The corrected rows are the "before" for step 5.** Three development searches can't be won by ranking, because the index
+has no such layer from that body: Defra's AQMAs, CAL FIRE's hazard zones, Victoria's flood extents. They stay in the set
+(a miss is a miss for Tobler) and are named so nobody tunes for them. Scored on results/ranking,
+`2026-12-16-baseline-rescored-2026-12-22` (no per-search lines for the held-back set).
+
+**(b) Licence class** (`atlas/licences.py` `classify`, `python -m atlas.licences DATASETS.parquet`). By rule, from the
+published `licence`, `open_licence` and `licence_note`; it changes none of them.
+
+| | UK | US | AU | NL | other | all |
+|---|---|---|---|---|---|---|
+| open | 4,483 | 78 | 9,455 | 2,179 | 47,861 | 64,056 |
+| open-inferred | 0 | 3,406 | 0 | 0 | 0 | 3,406 |
+| esri-mla | 6 | 3 | 16 | 0 | 1,498 | 1,523 |
+| restricted | 537 | 140 | 244 | 3 | 4,512 | 5,436 |
+| stated | 2,687 | 1,377 | 411 | 1 | 36,154 | 40,630 |
+| unknown | 3,118 | 62,795 | 7,257 | 4,804 | 72,058 | 150,032 |
+
+- **A credit isn't a licence.** The design says `stated` is any licence text we can't place. Most of what sits in the
+  licence field is a credit ("King County": 78,545 datasets) or a bare copyright line (5,430), which say who made or owns
+  the data and nothing about use. Those are `unknown`, not `stated`. Placeholders ("License Not Specified", INSPIRE's
+  "conditions unknown") are `unknown` too.
+- Text naming Esri's agreement is `esri-mla` even where it also names an open licence (33 datasets).
+- **Open licences the old rule misses:** 5,299 datasets are `open` here while `open_licence` says false, because
+  `OPEN_LICENCES` in quality.py doesn't read the Open Government Licence's own address (hyphens), Canada's or Ontario's,
+  opendata.swiss's codes or Germany's GeoNutzV. `open_licence` is a field Tobler reads, so it isn't touched here.
+- An old fault seen on the way: "Raleigh, NC 27603" reads as non-commercial in quality.py (64 datasets, one of which had
+  been crawled as open). `licence_class` doesn't repeat it.
+
+**(c) Health** (`atlas/health.py`). The state holds only each endpoint's latest check, so on its own it can't give a share.
+The nightly backups can: 25 of them (28 Nov-22 Dec, none missing) hold every check since 28 Nov and the last one before
+that, 2.6 million in all. A full 30 days from 27 Dec. A dataset gets about four checks in 30 days (a curated one, one a
+night), so the share moves in quarters: "missed some", not an uptime. Downloading 400 MB of backups each publish is no
+way to run it, so the sweep will keep the last 30 days in a new state column, `recent`, back-filled once from the backups
+(+0.3 MB on 16.8 MB). Today: ok 238,034, failing 18,143, flaky 6,054, empty 943, unknown 1,909.
+Flaky is two or more missed days and over a tenth of them; the first try, two misses flat, called curated records flaky
+for 2 in 25.
+
+**(d) The publish, built and waiting for Rob** (branch `standing-step4-publish`: combine.py, viewer_data.py, sweep.py,
+sweep.yml). New columns in datasets.parquet and one new object, `standing`, in each detail record. Publisher names and
+types stay as they are. A fault in the new fields leaves them blank with an error in the log; it can't stop a publish.
+**Before and after, on the full index** (same waves, tags and sweep state): 265,083 rows and all 32 existing columns equal;
+the D1 load byte for byte the same (344 MB of SQL and the row hashes); 828 viewer files byte-identical; all 4,096 detail
+shards equal once `standing` is taken out. The Worker names every field it returns, so its answers don't change either.
+Shards grow from 130 to 133 MB. add_standing takes about a minute here and doesn't raise the peak memory (5 GB).
+A share changes for about 14,700 datasets a night, so nearly every shard is uploaded nightly; in D1 (step 6) load the
+label and `failing_since`, not the share or the count.

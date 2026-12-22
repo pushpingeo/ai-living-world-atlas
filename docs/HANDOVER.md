@@ -70,6 +70,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (22 Dec)
 
+- **22 Dec, night: standing step 4 built; the publish waits for Rob's go** (decisions.md 22 Dec, late). On main, read by
+  nothing yet: the corrected ranking set (call 11 closed; the "before" for step 5 is development MRR 0.416, held back
+  0.343), `licence_class` (`atlas/licences.py`) and health (`atlas/health.py`). **On branch `standing-step4-publish`:**
+  combine.py adds trust, authority, edition, licence class and health as new fields, and the sweep keeps 30 days of checks
+  (`recent`). Merging it to main starts a publish. Proved on the full index: nothing Tobler reads changes. Licence edge
+  cases are Rob's call 15.
 - **22 Dec, late evening: standing step 3 built, not live** (decisions.md 22 Dec late evening). Authority levels for every
   dataset (`atlas/authority.py`), 101 national bodies in the four markets with evidence links, wrong
   publisher names put right by server (66 corrections, 5,973 datasets), and the model pass ($0.27). Unknown is down to 2,603
@@ -276,10 +282,10 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
-cases are applied. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
-heritage and land titles; and use the new `edition` field (superseded, draft). **Next: step 4**: licence
-class, a health summary from the sweep history, wire `trust.py` and `authority.py` into combine.py (new columns only; corrected
-names and types move today's ranking, so they wait for step 5's opt-in). Rob's call 11 on the reference set's two flaws.
+cases are applied. **Step 4 built 22 Dec, its publish waiting for Rob's go** (branch
+`standing-step4-publish`). For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
+heritage and land titles; and use the new `edition` field (superseded, draft). **Next: step 5**, the ranking behind `rank: "standing"`, with the
+corrected publisher names and types. Step 6 loads D1 once: `health` and `failing_since`, not the nightly-moving share.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -368,9 +374,7 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 10. **Probably moot (15 Dec):** the live check no longer fails on 429s alone and the Worker reads R2 first. **Pages `live-check` failing:** rerun `pages` automatically once (a `workflow_dispatch` from the job), or leave it
    to the failed-run email as now? Automatic is faster for Tobler but could loop on a GitHub-side fault (13 Dec).
 
-11. **Ranking reference set, two flaws** (decisions.md 16 Dec night): matching is on the publisher only (so a wrong
-   layer from the right body counts), and `nl-landscape-maastricht` leaves out IPO. Add an optional title pattern to
-   every search and correct that one, written before the next score? Or leave the set as written?
+11. ~~Ranking reference set, two flaws~~ Title patterns on all 80 and IPO added, before any new score (Rob, 22 Dec).
 
 13. **OSM release folders: keep for good?** Tobler (21 Dec) asks that published releases stay in place because its
    runs pin them by hash. Hosted-copy snapshots already stay. OSM release folders are deleted after 200 days by the
@@ -380,6 +384,14 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    releases Tobler has pinned. Not urgent before spring.
 
 14. ~~Authority edge cases~~ All recommendations taken (Rob, 22 Dec; `docs/authority-edge-cases-2026-12-22.md`).
+
+15. **Licence class edge cases** (decisions.md 22 Dec, late; nothing live reads the class). Silence keeps "now":
+   (a) credits and bare copyright lines: now `unknown`; keep. (b) INSPIRE's "no conditions apply" (21,527, nearly all
+   outside the four markets): now `stated`; keep. (c) ONS boundaries that only link to ONS's licence page (1,430): now
+   `stated`; make `open` (the page says OGL v3). (d) `open_licence` false on 5,299 datasets under a named open licence
+   (259 UK): put it right in step 6, with a contract note, since Tobler reads the field. (e) Living Atlas copies with no terms
+   in their text (4,300): now `unknown`; keep. (f) Canadian cities' own "Open Data Licence" (about 2,400): now
+   `stated`; keep until each is read.
 
 ## Ideas (not in the queue yet)
 
