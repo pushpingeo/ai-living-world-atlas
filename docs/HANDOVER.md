@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (18 Dec 2026)
+# AI Living World Atlas: handover (22 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -68,7 +68,14 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (18 Dec; Tobler's note added 21 Dec)
+## Current state (22 Dec)
+
+- **22 Dec, evening: Hub landing pages done, views backfill running** (decisions.md 22 Dec, two entries). 43 curated
+  records (the "74" counted mentions) now use item-id Hub addresses; curated run 10: 284 present, 281 passing, no id
+  changed; live on R2. `views.yml` (atlas/views.py) searches ArcGIS Online daily at 13:23 UTC, 3,000 requests at most;
+  state on results/views. mcp-check retries the EA's surface water line once. The 18 Dec publish fixes held every night
+  since. US gaps reviewed for Rob; **he kept the queue order** (5b stays where it is). Found for item 3: about 700
+  published datasets of US state agencies are credited to a made-up city ("City of Ny, New York"), see step 3.
 
 - **21 Dec: Tobler cut v3; two standing constraints, no new work** (Tobler's note, passed on by Rob; mcp-tools.md 21
   Dec entry). Docs only, nothing deployed. (1) Tobler's pages call only `find_datasets` and `get_dataset`; its scripts
@@ -232,8 +239,9 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | When | Check |
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
-| 19 Dec | First night with the 18 Dec fixes: history.csv on results/liveness shows a `cloudflare 03:23` trigger (or a GitHub backup that started before midnight); pages and deploy-mcp ran after the sweep; results/mcp-check history.csv has a deploy line and an 11:23 line, both success. The sweep passes: REPORT.md has the "Resolving without wholly-down hosts" line near 98.7% and no floor failure; history.csv has the four new columns |
-| 18-31 Dec | Phase 0 gate, restarted 18 Dec (mcp-check never ran 17 Dec): 14 days of success only in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
+| 23 Dec-5 Jan | Phase 0 gate: 14 days of success only in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. Restarted 23 Dec, by the letter: 22 Dec 08:01 failed on the EA's WMS timing out (not on us; `r2` and shards clean on all six deploys since 18 Dec), so Rob may waive it back to 31 Dec (call 14). Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
+| 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0, failures near 0 |
+| 23 Dec | Sweep: 22 Dec failed on a 1.2-point fall (98.9 to 97.7%) and new curated pages and services not answering (BGS Detailed Geology and its page, PDOK's Natura 2000 page, RIVM's Netkaart page). All of those answered again at 20:00 on 22 Dec. Largest failing host is inspire.govconnect.de (3,001). The sweep should pass |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
 | Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |
@@ -257,14 +265,19 @@ through `lookup_layer`); Rob passes the go. Rob's decisions 1 and 4 in the plan 
 **Tobler's asks passed on by Rob, 16 Dec 19:10** (tobler `docs/atlas-requests.md`). Done 16 Dec night: paging fix,
 phase 3 items 1-4 (dated hosted snapshots, per-release OSM manifests), the two AU landing pages (decisions.md 16 Dec
 night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two manifest notes done 16 Dec late night. Left, in this order:
-- **74 curated Hub landing pages by `owner::slug`**: repoint to `/datasets/<item id>` (a Hub lookup finds each id),
-  before an owner change breaks them as it did Ramsar's. One curated run.
+- ~~Curated Hub landing pages by `owner::slug`~~ Done 22 Dec (43 records).
 - **P3c, later, its own step:** source coordinates (with CRS) beside WGS 84 for projected hosted copies (item 5).
 - ~~Don't delete `voice/kokoro-82m-v1.0/`~~ Deleted 16 Dec ~20:30 on Rob's go (`voice-retire.yml`; decisions.md).
 
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
-night (decisions.md). Next: build the views backfill as planned there (`views.yml`, 3,000 searches a night), then step
-3 (authority levels; the model pass needs a cost estimate to Rob first). Rob's call 11 on the reference set's two flaws.
+night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Next: step 3**, authority levels:
+(a) rules and the pre-filled national list for the four markets; (b) fix publishers misnamed from a state domain, by host,
+names as well as types (vocab/publisher_overrides.yaml sets types only, so this needs code): gis.cnra.ca.gov,
+ferix.water.ca.gov, gis.water.ca.gov, services.gis.ca.gov, gisservices.dec.ny.gov, fwp-gis.mt.gov, gis.dnrc.mt.gov,
+gis.transportation.wv.gov, datcpgis.wi.gov, feat.gisdata.mn.gov, gis-ext-aqi.pca.mn.gov, maps.deq.nc.gov, gfgis1.nd.gov
+(real local bodies with a wrong name: gis.toledo.oh.gov, gis.dublin.ca.gov, gis.co.ym.mn.gov, gis.pcmn.us, gis.kcmn.us).
+It moves rankings, so it ships with the ranking change; (c) the model pass over publisher names the rules can't place:
+7,163 distinct names at most, about $0.15 on Haiku at batch rates, under $1 with retries (Rob to say yes). Rob's call 11 on the reference set's two flaws.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -364,6 +377,9 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    re-pins each quarter. Options: (a) leave the rule and tell Tobler a pin lasts 200 days; (b) drop the rule and keep
    every release (cost: each quarterly build adds its size to R2 for good; measure the bucket first); (c) keep only
    releases Tobler has pinned. Not urgent before spring.
+
+14. **Phase 0 gate:** count 22 Dec as passed (the one failure was the EA's server) and keep 31 Dec, or restart to 5 Jan?
+   Recommended: keep 31 Dec; the gate is about our shards, and those were clean.
 
 ## Ideas (not in the queue yet)
 
