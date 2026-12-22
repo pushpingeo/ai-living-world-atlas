@@ -1,0 +1,107 @@
+name: grids
+# Builds the world grids in atlas/grids.py (mobile coverage, travel time) as cloud-optimised GeoTIFFs and puts them on
+# R2 at data.asktobler.com/<prefix>/, files first and manifest.json last. A prefix that already has a manifest is left
+# alone: releases are add-only (Tobler pins what it reads). Then reads values back through the public address, the way a
+# page would. Report on results/grids. Edit runs/grids.env and push to run.
+on:
+  push:
+    branches: [main]
+    paths: ['runs/grids.env']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: grids, cancel-in-progress: false }
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        what: [coverage, travel]
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BUCKET: atlas-data
+      BASE: https://data.asktobler.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q requests rasterio numpy
+      - name: Read the run file; stop if this folder is already published
+        id: go
+        env: { WHAT: '${{ matrix.what }}' }
+        run: |
+          set -euo pipefail
+          grep -E '^[A-Z_]+=' runs/grids.env > /tmp/run.txt
+          if [ "$WHAT" = coverage ]; then P=$(sed -n 's/^COVERAGE_PREFIX=//p' /tmp/run.txt); else P=$(sed -n 's/^TRAVEL_PREFIX=//p' /tmp/run.txt); fi
+          echo "PREFIX=$P" >> "$GITHUB_ENV"
+          echo "YEAR=$(sed -n 's/^COVERAGE_YEAR=//p' /tmp/run.txt)" >> "$GITHUB_ENV"
+          echo "LAYERS=$(sed -n 's/^TRAVEL_LAYERS=//p' /tmp/run.txt)" >> "$GITHUB_ENV"
+          mkdir -p /tmp/r /tmp/g
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$P/manifest.json")
+          echo "$P/manifest.json: HTTP $code" | tee /tmp/r/report.txt
+          if [ "$code" = 200 ]; then echo "already published; nothing built" | tee -a /tmp/r/report.txt; echo "build=no" >> "$GITHUB_OUTPUT"
+          elif [ "$code" = 404 ]; then echo "build=yes" >> "$GITHUB_OUTPUT"
+          else echo "::error::can't tell whether $P is published (HTTP $code)"; exit 1; fi
+      - name: Build and check against the source
+        if: steps.go.outputs.build == 'yes'
+        env: { WHAT: '${{ matrix.what }}' }
+        run: |
+          set -euo pipefail
+          if [ "$WHAT" = coverage ]; then python -m atlas.grids coverage /tmp/g --year "$YEAR"; else python -m atlas.grids travel /tmp/g $LAYERS; fi | tee -a /tmp/r/report.txt
+          cp /tmp/g/manifest.json /tmp/r/; [ -f /tmp/g/margins.json ] && cp /tmp/g/margins.json /tmp/r/ || true
+          ls -la /tmp/g
+      - name: Upload (files first, manifest last)
+        if: steps.go.outputs.build == 'yes'
+        run: |
+          set -euo pipefail
+          S3ENV=$(osm/r2-s3-env.sh); eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          for f in /tmp/g/*.tif /tmp/g/margins.json; do
+            [ -f "$f" ] || continue
+            ct=image/tiff; case "$f" in *.json) ct=application/json;; esac
+            aws s3 cp "$f" "s3://$BUCKET/$PREFIX/$(basename "$f")" --endpoint-url "$R2_ENDPOINT" --content-type "$ct" \
+              --cache-control "public, max-age=31536000, immutable" --only-show-errors
+          done
+          aws s3 cp /tmp/g/manifest.json "s3://$BUCKET/$PREFIX/manifest.json" --endpoint-url "$R2_ENDPOINT" \
+            --content-type application/json --cache-control "public, max-age=31536000, immutable" --only-show-errors
+      - name: Read values back through the public address
+        run: |
+          set -euo pipefail
+          python - <<'PY' | tee -a /tmp/r/report.txt
+          import json, os, sys, urllib.request
+          import rasterio
+          from atlas.peek import POINTS
+          base = f"{os.environ['BASE']}/{os.environ['PREFIX']}/"
+          UA = {"User-Agent": "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)"}
+          man = json.load(urllib.request.urlopen(urllib.request.Request(base + "manifest.json", headers=UA)))
+          bad = 0
+          for f in man["files"]:
+              u = base + f["path"]
+              h = urllib.request.urlopen(urllib.request.Request(u, headers={**UA, "Range": "bytes=0-1023", "Origin": "https://asktobler.com"}))
+              size, cors = int(h.headers["Content-Range"].split("/")[1]), h.headers.get("Access-Control-Allow-Origin")
+              ok = h.status == 206 and size == f["bytes"] and bool(cors)
+              vals = ""
+              if f["path"].endswith(".tif"):
+                  with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open("/vsicurl/" + u) as d:
+                      vals = {n: (None if v[0] == d.nodata else int(v[0])) for (n, _, _), v in zip(POINTS, d.sample([(x, y) for _, x, y in POINTS]))}
+                  ok = ok and ("minutes_at" not in f or vals == f["minutes_at"])
+              bad += not ok
+              print("ok " if ok else "BAD", f["path"], f"{size:,} bytes, CORS {cors}", vals)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Publish the report
+        if: always()
+        env: { WHAT: '${{ matrix.what }}' }
+        run: |
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > /tmp/r/RUN.txt
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          for i in 1 2 3; do
+            if git fetch -q --depth 1 origin results/grids 2>/dev/null; then git checkout -qf -B tmp FETCH_HEAD; else git checkout -q --orphan tmp && git rm -rfq . && git clean -fdxq; fi
+            mkdir -p "$WHAT" && cp /tmp/r/* "$WHAT/" && git add "$WHAT" && git commit -qm "grids: $WHAT" && git push -q origin HEAD:refs/heads/results/grids && break
+            sleep 5
+          done
