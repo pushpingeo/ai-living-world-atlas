@@ -2590,3 +2590,31 @@ Nothing reads the result until ranking (step 5); no contract change. Trial from 
 - **MHCLG planning data consultation** (closes 30 Dec): no response.
 - First full views run (51148855118): 3,000 requests, 0 failed, 30 minutes; 58,089 addresses searched, 203,962 to go;
   17,375 of 265,083 datasets have a count (12,249 by landing page, 4,894 by layer, 232 by service).
+
+## 22 Dec 2026, late evening: authority levels built (standing step 3), nothing live
+
+- **What.** `atlas/authority.py` gives every dataset a level (national or international authority, national, regional,
+  local, academic, other, unknown) and says on what basis. Order of evidence: the server, ArcGIS organisation or address
+  path of a listed body (`vocab/national_bodies.yaml`: 101 bodies in the four markets and 9 international, each with an
+  evidence link); the credit, only on a government, shared, curated or Esri-copy server; words in the name; the crawl's
+  publisher type, except `public-body`, `unknown` and `curated-collection`, which say nothing; then the model.
+- **Why servers before credits.** PDOK credits everything to "PDOK" but its addresses name the owner (19 of them), and
+  councils, states and ministries all carry the type `public-body`. A credit alone never gives the top level on a
+  reuser's server; it's kept in `authority_claim`.
+- **Devolved bodies are `regional`,** as the design says; Rob is asked whether they should be the authority for their nation.
+- **Misnamed publishers** (`vocab/publisher_corrections.yaml`): the 18 servers in the handover, plus 8 more with the same
+  fault (MassGIS, Utah Geological Survey, Wyoming DEQ, Maryland SHA, Utah Wildlife, Illinois DNR, Ohio PUC, Sandy City):
+  1,365 datasets. Each was looked at; dwrmapserv.utah.gov is Wildlife, not Water. A correction needs both the server and
+  the wrong name, so a good credit on the same server is left alone.
+- **The model pass** (authority run 51172328125, Haiku 5.5, batch): 2,902 names and 178 controls. **Cost $0.27**, over
+  the $0.15 estimate (1,230 input tokens a name, not 770: the tool's description and non-Latin names), under the $1
+  Rob allowed. Controls: 174 of 178 agree, 153 of 154 where the model was sure, but controls are easy names. By hand: 60
+  random "sure" answers, none wrong; the unsure ones were mostly right, except 828 "im Auftrag von <village>" names it
+  split between regional and local, now a rule (local: the plan is the municipality's). Answers in `vocab/authority_model.csv`; 338
+  foreign bodies it calls the national authority count as `national`, since nothing is top on its word alone.
+- **Result.** Unknown: 3,557 of 265,083 (85,785 on the first pass, before the model). Four markets: 973, of which 904 are Logan City Council's
+  planning scheme on WSP's server.
+- **Edge cases** for Rob: `docs/authority-edge-cases-2026-12-22.md`.
+- **Not live.** Nothing in the publish or the Worker imports it (a test checks). Names and types ship with the ranking
+  change, behind `rank: "standing"`. Tobler's v4 is out (the publish already reads its bound ids), so the 15 Dec rule's
+  "after Tobler's next release" is met for step 5; it still needs its contract note first.

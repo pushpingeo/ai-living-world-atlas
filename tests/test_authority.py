@@ -74,8 +74,10 @@ def test_councils_typed_public_body_are_local():
                   ("King County", "regional-gov", "US", "https://gis.kingcounty.gov/a/MapServer/0"),
                   ("Horizons Regional Council", "regional-gov", "NZ", "https://maps.horizons.govt.nz/a/MapServer/0"),
                   ("geoservices.noord-holland.nl", "public-body", "NL", "https://geoservices.noord-holland.nl/a/wms"),
-                  ("Umweltbundesamt GmbH", "public-body", "AT", "https://gis.umweltbundesamt.at/a/wms")])
-    assert [g[0] for g in got] == ["local", "local", "regional", "regional", "unknown"]
+                  ("Umweltbundesamt GmbH", "public-body", "AT", "https://gis.umweltbundesamt.at/a/wms"),
+                  ("Sunshine Coast Council Public Access Hub", "public-body", "AU", "https://geopublic.scc.qld.gov.au/a/MapServer/0"),
+                  ("LVermGeo im Auftrag von Erbach", "public-body", "DE", "https://www.geoportal.rlp.de/a/wms")])
+    assert [g[0] for g in got] == ["local", "local", "regional", "regional", "unknown", "local", "local"]
 
 
 def test_the_model_only_fills_gaps_and_never_gives_the_top():
@@ -83,6 +85,10 @@ def test_the_model_only_fills_gaps_and_never_gives_the_top():
             ("Wigan Council", "public-body", "GB", "https://maps.wigan.gov.uk/a/wms")]
     model = {au.name_key("Bundesamt für Naturschutz", "DE"): "national-authority", au.name_key("Wigan Council", "GB"): "other"}
     assert [g[:2] for g in levels(rows, model)] == [("national", "model"), ("local", "name")]
+    model[au.name_key("Bundesamt für Naturschutz", "DE")] = ("regional", False)
+    assert levels(rows, model)[0][:2] == ("regional", "model-unsure")
+    got = au.load_model()
+    assert len(got) > 2000 and {(v[0] if isinstance(v, tuple) else v) for v in got.values()} <= set(au.RANK)
 
 
 def test_an_undecided_edge_case_stays_unknown():

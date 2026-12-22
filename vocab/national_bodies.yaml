@@ -18,7 +18,8 @@ platforms:
 # `default` is used when the credit names nobody on the list.
 - {key: "host:pdok.nl", name: PDOK, country: NL, default: national, evidence: "https://www.pdok.nl/over-pdok"}
 - {key: "agol:JJzESW51TqeY9uat", name: Defra group ArcGIS Online organisation, country: GB, default: national,
-   evidence: "https://www.arcgis.com/sharing/rest/portals/JJzESW51TqeY9uat?f=json"}
+   evidence: "https://www.arcgis.com/sharing/rest/portals/JJzESW51TqeY9uat?f=json",
+   ask: {recommend: national-authority, why: "uncredited layers here are Natural England's, the EA's, the MMO's: each the authority for its subject"}}
 - {key: "agol:KB6uNVj5ZcJr7jUP", name: Defra Group Open, country: GB, default: national,
    evidence: "https://www.arcgis.com/sharing/rest/portals/KB6uNVj5ZcJr7jUP?f=json"}
 - {key: "host:environment.data.gov.uk", name: Defra Data Services Platform, country: GB, default: national,
@@ -26,6 +27,8 @@ platforms:
 - {key: "agol:qHLhLQrcvEnxjtPr", name: Esri UK, country: GB, default: other,
    evidence: "https://www.arcgis.com/sharing/rest/portals/qHLhLQrcvEnxjtPr?f=json"}
 - {key: "agol:ypkPEy1AmwPKGNNv", name: Digital Atlas of Australia, country: AU, default: national,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/ypkPEy1AmwPKGNNv?f=json"}
+- {key: "host:di-daa.img.arcgis.com", name: Digital Atlas of Australia (imagery), country: AU, default: national,
    evidence: "https://www.arcgis.com/sharing/rest/portals/ypkPEy1AmwPKGNNv?f=json"}
 - {key: "agol:FiaPA4ga0iQKduv3", name: Esri U.S. Federal Datasets, country: US, default: other,
    evidence: "https://www.arcgis.com/sharing/rest/portals/FiaPA4ga0iQKduv3?f=json"}

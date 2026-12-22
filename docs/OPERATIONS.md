@@ -28,6 +28,7 @@ the sweep's 21:23 backup slot. To change a schedule, edit schedule.js (deploy-cr
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
 | `views` | dispatched daily at 13:23 UTC by atlas-cron; input `searches` (3000) | ArcGIS Online view counts per dataset (`atlas/views.py`), a capped number of searches a run; state and results on `results/views`, copied to R2. Added 22 Dec |
+| `authority` | dispatch by hand only (it spends money, about $0.30); input `batch_id` to resume | The model pass for publisher levels (`atlas/authority_batch.py`): reads `runs/authority-names.jsonl` (made by `python -m atlas.authority names`), answers, score and cost on `results/authority`. Look at the answers, then write them to `vocab/authority_model.csv` by hand. Added 22 Dec |
 | `deploy-cron` | automatic, on a push to `cron/` | Deploys `atlas-cron`, the Cloudflare Worker that runs the schedules, with the `ATLAS_DISPATCH_TOKEN` secret (a fine-grained GitHub token: this repo, Actions read and write). Fails on purpose without it. Logs: Workers Logs for atlas-cron |
 | `voice` | `runs/voice.env` | Copies Tobler's voice model (Kokoro-82M ONNX, two voices) from Hugging Face to `atlas-data/voice/<version>/` with a manifest; never overwrites a version's files; reads back with both Tobler origins. Report on `results/voice`. Added 2 Dec |
 | `voice-retire` | `runs/voice-retire.env` | Deletes one voice version folder from `atlas-data` (lists first; stops over 20 objects; `DELETE=yes` to delete). Used once, 16 Dec, for `voice/kokoro-82m-v1.0/` |
@@ -201,6 +202,11 @@ read by `lookup_layer`. Address parsing is written twice (`parse_address`, the W
 `tests/test_identity.py` runs both on `tests/fixtures/addresses.json`; `tests/test_lookup.py` runs the Worker's lookup
 against SQLite (node). "Moved" evidence: a new layer in the same dataset and service, a hand-repointed curated record,
 or the sweep's same-title match (`moved_hint_url` in the liveness state, shown on REPORT.md's curated lines).
+
+**Authority levels** (`atlas/authority.py`, `tests/test_authority.py`; 22 Dec; not live). `python -m atlas.authority report
+/tmp/pub/datasets.parquet` prints the counts. Bodies in `vocab/national_bodies.yaml` (every one needs an evidence link; an
+`ask:` is an open edge case), wrong names by server in `vocab/publisher_corrections.yaml`, the model's answers in
+`vocab/authority_model.csv`, keyed by country and lower-case name.
 
 **Search for Tobler.** `find_datasets` returns `geometry` (point/line/polygon where known) and filters by it (unknowns
 kept). A new D1 column forces a full reload (`__schema__` in rows.json). `parts get` streams part by part with a column

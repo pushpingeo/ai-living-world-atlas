@@ -22,6 +22,7 @@ Per dataset, the first of these that applies (`authority_basis` says which):
               ministries all carry it. Nor do `unknown` and `curated-collection`
   model       the one-off model pass (vocab/authority_model.csv), for what is left. It can't give a top level: a name
               it calls the national authority gets `national`
+  model-unsure  the same, where the model said it was choosing between two levels
   none        nothing says: unknown
 
 A credit naming a listed body on some other server (a reuser's organisation) is not the body: it goes on to the later
@@ -70,6 +71,7 @@ NAME_RULES = [
               r"\bgemeente\b|\bgemeinde\b|\bstadt\b|\blandkreis\b|\bkreis\b|\blandeshauptstadt\b|\bcommune de\b|\bville de\b|"
               r"\bcomune di\b|\bayuntamiento\b|\bajuntament\b|\bconcello\b|\bmunicipio\b|\bmunicipalidad\b|\bmunicípio\b|"
               r"\bcâmara municipal\b|\bkommune\b|\bkommun\b|\bmunicipality\b|\bδήμος\b|\bborough of\b|\bshire of\b|\btownship\b|"
+              r"\bim auftrag (von|der)\b|"  # a German state office serving a municipality's plans: the plan is the municipality's
               r"\b(city|district|borough) council\b|\bcommunauté d['’]agglomération\b|\bmétropole\b"),
     ("regional", r"\bstate of (" + _US_STATES + r")\b|\b(" + _US_STATES + r") (state )?(department|division|bureau|office|geological survey)\b|"
                  r"\bprovincie\b|\bprovince (of|de)\b|\bwaterschap\b|\bhoogheemraadschap\b|\bregione\b|\bcomunidad autónoma\b|\bjunta de\b|"
@@ -96,8 +98,8 @@ def level_from_name(name: str, country: str = "") -> str | None:
     n = re.sub(r"\s+", " ", name or "").strip()
     if country == "NZ" and re.search(r"\bregional council\b", n, re.I):
         return "regional"  # New Zealand's sit above the districts; Queensland's are councils
-    if country == "GB" and re.search(r"\b(council|national park authority)\b", n, re.I):
-        return "local"  # county, district, borough, unitary; no UK council is anything else
+    if country in ("GB", "AU") and re.search(r"\b(council|national park authority)\b", n, re.I):
+        return "local"  # county, district, borough, unitary, shire, city: in these two a council is always local
     for lvl, rx in NAME_RULES:
         if rx.search(n):
             return lvl
@@ -186,10 +188,11 @@ def correct_publishers(ds: pd.DataFrame, rules: dict | None = None) -> pd.DataFr
 
 
 def load_model(path: Path = MODEL) -> dict:
+    """key -> level, or (level, False) where the model said it was choosing between two."""
     if not path.exists():
         return {}
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    return dict(zip(df["key"], df["level"]))
+    return {k: (lvl if s == "yes" else (lvl, False)) for k, lvl, s in zip(df["key"], df["level"], df["sure"])}
 
 
 def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = None) -> pd.DataFrame:
@@ -207,7 +210,7 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
         name = r.publisher if isinstance(r.publisher, str) else ""
         typ = r.publisher_type if isinstance(r.publisher_type, str) else ""
         curated = bool(eps) and all(CURATED_LAYER.match(str(x.get("layer_name", ""))) for x in eps)
-        plat = bodies.platforms.get(host_key(url))
+        plat = bodies.platforms.get(host_key(url)) or bodies.platforms.get("host:" + host)
         lvl = basis = body = claim = None
         b = bodies.by_place(url)
         if b:
@@ -231,7 +234,8 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
         if not lvl:
             m = model.get(name_key(name, country))
             if m:
-                lvl, basis = ("national" if m in TOP else m), "model"
+                m, basis = (m[0], "model-unsure") if isinstance(m, tuple) else (m, "model")
+                lvl = "national" if m in TOP else m
         rows.append((r.dataset_id, lvl or "unknown", basis or "none", body, claim))
     out = pd.DataFrame(rows, columns=["dataset_id", "authority", "authority_basis", "authority_body", "authority_claim"])
     for c in ("authority_body", "authority_claim"):  # None, not NaN, where there is none
@@ -242,7 +246,7 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
 def names_for_model(ds: pd.DataFrame, a: pd.DataFrame) -> pd.DataFrame:
     """The distinct publisher names the rules can't place, with what the model may use: country, servers, a few titles."""
     j = ds.merge(a, on="dataset_id")
-    j = j[j["authority_basis"].isin(["none", "model"]) & j["publisher"].fillna("").str.strip().ne("")]
+    j = j[j["authority_basis"].isin(["none", "model", "model-unsure"]) & j["publisher"].fillna("").str.strip().ne("")]
     if j.empty:
         return pd.DataFrame(columns=["key", "publisher", "country", "type", "n", "hosts", "titles", "claim"])
     j = j.assign(key=[name_key(p, c if isinstance(c, str) else "") for p, c in zip(j["publisher"], j["country"])],
