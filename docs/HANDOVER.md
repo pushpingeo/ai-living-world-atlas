@@ -70,12 +70,11 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (22 Dec)
 
-- **22 Dec, night: standing step 4 built; the publish waits for Rob's go** (decisions.md 22 Dec, late). On main, read by
-  nothing yet: the corrected ranking set (call 11 closed; the "before" for step 5 is development MRR 0.416, held back
-  0.343), `licence_class` (`atlas/licences.py`) and health (`atlas/health.py`). **On branch `standing-step4-publish`:**
-  combine.py adds trust, authority, edition, licence class and health as new fields, and the sweep keeps 30 days of checks
-  (`recent`). Merging it to main starts a publish. Proved on the full index: nothing Tobler reads changes. Licence edge
-  cases are Rob's call 15.
+- **22 Dec, night: standing step 4 merged** on Rob's go (decisions.md 22 Dec, two late entries). The ranking set is
+  corrected (call 11 closed; the "before" for step 5 is development MRR 0.416, held back 0.343). combine.py adds trust,
+  authority, edition, licence class and health as new fields, in datasets.parquet and as `standing` in the detail files;
+  the sweep keeps 30 days of checks (`recent`). Proved on the full index: nothing Tobler reads changes. Not in D1 or the
+  tools until step 6.
 - **22 Dec, late evening: standing step 3 built, not live** (decisions.md 22 Dec late evening). Authority levels for every
   dataset (`atlas/authority.py`), 101 national bodies in the four markets with evidence links, wrong
   publisher names put right by server (66 corrections, 5,973 datasets), and the model pass ($0.27). Unknown is down to 2,603
@@ -251,6 +250,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
+| 23 Dec | First sweep with `recent`: its step "Recent checks from the backups" says about 2.6M checks on 578k endpoints, and state.parquet on results/liveness has the column. In the pages log, the `standing:` lines have no `::error::`, and health has few `unknown` (about 1,900). On 24 Dec the step should say "kept already" |
 | 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0 (203,962 after the first run on 22 Dec, about 58,000 a day), failures near 0 |
 | 23 Dec | Sweep: 22 Dec failed on a 1.2-point fall (98.9 to 97.7%) and new curated pages and services not answering (BGS Detailed Geology and its page, PDOK's Natura 2000 page, RIVM's Netkaart page). All of those answered again at 20:00 on 22 Dec. Largest failing host is inspire.govconnect.de (3,001). The sweep should pass. Not run yet when looked for at 20:48 on 22 Dec; a scheduled check in the chat reads it on 23 Dec at 08:20 |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
@@ -282,8 +282,7 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
-cases are applied. **Step 4 built 22 Dec, its publish waiting for Rob's go** (branch
-`standing-step4-publish`). For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
+cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
 heritage and land titles; and use the new `edition` field (superseded, draft). **Next: step 5**, the ranking behind `rank: "standing"`, with the
 corrected publisher names and types. Step 6 loads D1 once: `health` and `failing_since`, not the nightly-moving share.
 
@@ -385,13 +384,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 
 14. ~~Authority edge cases~~ All recommendations taken (Rob, 22 Dec; `docs/authority-edge-cases-2026-12-22.md`).
 
-15. **Licence class edge cases** (decisions.md 22 Dec, late; nothing live reads the class). Silence keeps "now":
-   (a) credits and bare copyright lines: now `unknown`; keep. (b) INSPIRE's "no conditions apply" (21,527, nearly all
-   outside the four markets): now `stated`; keep. (c) ONS boundaries that only link to ONS's licence page (1,430): now
-   `stated`; make `open` (the page says OGL v3). (d) `open_licence` false on 5,299 datasets under a named open licence
-   (259 UK): put it right in step 6, with a contract note, since Tobler reads the field. (e) Living Atlas copies with no terms
-   in their text (4,300): now `unknown`; keep. (f) Canadian cities' own "Open Data Licence" (about 2,400): now
-   `stated`; keep until each is read.
+15. ~~Licence class edge cases~~ All recommendations taken (Rob, 22 Dec, late; decisions.md). Left for step 6:
+   `open_licence` put right on 6,729 datasets that name an open licence, with a contract note first.
 
 ## Ideas (not in the queue yet)
 

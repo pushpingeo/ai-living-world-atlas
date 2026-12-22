@@ -2695,3 +2695,14 @@ shards equal once `standing` is taken out. The Worker names every field it retur
 Shards grow from 130 to 133 MB. add_standing takes about a minute here and doesn't raise the peak memory (5 GB).
 A share changes for about 14,700 datasets a night, so nearly every shard is uploaded nightly; in D1 (step 6) load the
 label and `failing_since`, not the share or the count.
+
+## 22 Dec 2026, 23:20: Rob's answers on step 4: merge now, and the licence cases
+
+- **Merge and publish now:** yes. Branch `standing-step4-publish` into main.
+- **ONS's licence page link** (1,430 datasets): `open`. ONS's page puts boundaries, maps and lookups under OGL v3; Northern
+  Ireland postcodes need a separate licence for commercial use. UK is now 5,913 open, 1,257 stated; all 65,486 and 39,200.
+- **Kept as built:** credits and bare copyright lines `unknown`; "no conditions apply" `stated`; Living Atlas copies with no
+  terms `unknown`; Canadian cities' own licences `stated`. Defra's UK-AIR link (49) stays `stated` too: its page mixes OGL
+  with Ordnance Survey terms that need a licence for commercial use.
+- **`open_licence`** is put right in step 6 on the datasets that name an open licence (5,299, and ONS's 1,430), with a
+  contract note first.

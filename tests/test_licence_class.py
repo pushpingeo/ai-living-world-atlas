@@ -11,6 +11,7 @@ from atlas import licences as L
     ("© State of Queensland 2023", True, "", "open"),  # the layer's own text said CC BY; the flag carries it
     ("https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", False, "", "open"),
     ("http://dcat-ap.ch/vocabulary/licenses/terms_open", False, "", "open"),
+    ("https://www.ons.gov.uk/methodology/geography/licences", False, "", "open"),
     ("http://dcat-ap.ch/vocabulary/licenses/terms_by_ask", False, "", "restricted"),
     ("unknown", True, L.US_FEDERAL + ". Credits: USGS", "open-inferred"),
     ("There are no usage constraints", True, "Read as public domain (US federal work).", "open-inferred"),

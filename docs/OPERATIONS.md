@@ -203,7 +203,7 @@ read by `lookup_layer`. Address parsing is written twice (`parse_address`, the W
 against SQLite (node). "Moved" evidence: a new layer in the same dataset and service, a hand-repointed curated record,
 or the sweep's same-title match (`moved_hint_url` in the liveness state, shown on REPORT.md's curated lines).
 
-**Authority levels** (`atlas/authority.py`, `tests/test_authority.py`; 22 Dec; not live). `python -m atlas.authority report
+**Authority levels** (`atlas/authority.py`, `tests/test_authority.py`; 22 Dec; published as a new field since step 4, not ranked on). `python -m atlas.authority report
 /tmp/pub/datasets.parquet` prints the counts. Bodies in `vocab/national_bodies.yaml` (every one needs an evidence link; an
 `ask:` is an open edge case), wrong names by server in `vocab/publisher_corrections.yaml`, the model's answers in
 `vocab/authority_model.csv`, keyed by country and lower-case name.
@@ -220,5 +220,10 @@ read that after a big crawl.
 
 **Dataset health** (`atlas/health.py`, `tests/test_health.py`; 22 Dec). Labels from the sweep's state: failing, empty,
 flaky, ok, unknown, with the share of check days answered in 30 days. The checks are kept in the state's `recent` column
-once branch `standing-step4-publish` is merged; `python -m atlas.health backfill` rebuilds it from the liveness backups.
+since 23 Dec; `python -m atlas.health backfill` rebuilds it from the liveness backups.
 `python -m atlas.health report DATASETS.parquet --state state.parquet` prints the counts.
+
+**Standing fields in the publish** (`add_standing` in combine.py, `tests/test_standing_publish.py`; 22 Dec). Trust,
+best_in_class, authority, edition, licence_class and the health fields, as new columns and as `standing` in each detail
+record. A fault leaves them blank and prints `::error::standing fields left blank` in the pages and deploy-mcp logs, without
+failing the publish: make it fail once something reads them (step 6).

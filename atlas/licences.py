@@ -129,6 +129,7 @@ OPEN_MORE = re.compile(
     r"open[- ]government[- ]licen[cs]e|\bOGL ?v?\d|licence-du-gouvernement-ouvert|licence du gouvernement ouvert|"
     r"dcat-ap\.ch/vocabulary/licenses/terms_(?:open|by)\b(?!_ask)|"  # opendata.swiss: free use, with or without the source named
     r"\bgeonutzv\b|nutzungsbestimmungen für die bereitstellung von geodaten des bundes|"  # GeoNutzV: any use, source named
+    r"ons\.gov\.uk/methodology/geography/licences|"  # ONS's page: boundaries under OGL v3 (read 22 Dec 2026; Rob's yes the same night)
     r"CC-?BY-?4\.?0(?![\w-])|\bby-sa\b", re.I)
 # Not licence words: the state in a North Carolina address or a chart number (", NC 27603" is not CC BY-NC 2...), and
 # "freely distributable without permission", which grants
