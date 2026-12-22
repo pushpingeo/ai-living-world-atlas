@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+RESULT: 200 0.311537s 473B https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+HEADERS: access-control-allow-origin: *;Content-Length: 473;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc","data_until":"2026-12-21T21:18:58Z","page":1,"rp":20,"total":2,"data":[{"other_key":"emergency","other_value":"","together_count":622,"to_fraction":0.5103,"from_fraction":0.03},{"other_key":"emergency","other_value":"yes","together_count":406,"to_fraction":0.3331,"from_fraction":0.2508}]}

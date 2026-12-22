@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=emergency&value=ambulance_station
+RESULT: 200 0.380498s 364B https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=emergency&value=ambulance_station
+HEADERS: access-control-allow-origin: *;Content-Length: 364;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=emergency&value=ambulance_station","data_until":"2026-12-21T21:22:09Z","total":4,"data":[{"type":"all","count":301,"count_fraction":0.0},{"type":"nodes","count":232,"count_fraction":0.0},{"type":"ways","count":69,"count_fraction":0.0},{"type":"relations","count":0,"count_fraction":0.0}]}

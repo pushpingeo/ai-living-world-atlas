@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+RESULT: 200 0.309080s 265B https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+HEADERS: access-control-allow-origin: *;Content-Length: 265;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/europe:ireland-and-northern-ireland/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc","data_until":"2026-12-21T21:09:34Z","page":1,"rp":20,"total":0,"data":[]}

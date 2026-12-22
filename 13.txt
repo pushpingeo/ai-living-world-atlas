@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=aeroway&value=helipad
+RESULT: 200 0.308458s 367B https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=aeroway&value=helipad
+HEADERS: access-control-allow-origin: *;Content-Length: 367;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/australia-oceania:australia/api/4/tag/stats?key=aeroway&value=helipad","data_until":"2026-12-21T21:18:58Z","total":4,"data":[{"type":"all","count":1346,"count_fraction":0.0},{"type":"nodes","count":247,"count_fraction":0.0},{"type":"ways","count":1093,"count_fraction":0.0001},{"type":"relations","count":6,"count_fraction":0.0}]}

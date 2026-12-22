@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/north-america:us/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+RESULT: 200 0.311994s 466B https://taginfo.geofabrik.de/north-america:us/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+HEADERS: access-control-allow-origin: *;Content-Length: 466;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/north-america:us/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc","data_until":"2026-12-21T21:22:35Z","page":1,"rp":20,"total":2,"data":[{"other_key":"emergency","other_value":"","together_count":5899,"to_fraction":0.7865,"from_fraction":0.0165},{"other_key":"emergency","other_value":"yes","together_count":4884,"to_fraction":0.6512,"from_fraction":0.3955}]}

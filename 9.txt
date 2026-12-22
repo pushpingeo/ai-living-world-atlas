@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=aeroway&value=helipad
+RESULT: 200 0.312037s 352B https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=aeroway&value=helipad
+HEADERS: access-control-allow-origin: *;Content-Length: 352;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/europe:netherlands/api/4/tag/stats?key=aeroway&value=helipad","data_until":"2026-12-21T21:22:09Z","total":4,"data":[{"type":"all","count":180,"count_fraction":0.0},{"type":"nodes","count":26,"count_fraction":0.0},{"type":"ways","count":154,"count_fraction":0.0},{"type":"relations","count":0,"count_fraction":0.0}]}

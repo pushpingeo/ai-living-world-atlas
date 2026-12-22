@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+RESULT: 200 0.309625s 250B https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc
+HEADERS: access-control-allow-origin: *;Content-Length: 250;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/europe:great-britain/api/4/tag/combinations?key=amenity&value=hospital&query=emergency&page=1&rp=20&sortname=together_count&sortorder=desc","data_until":"2026-12-21T21:22:30Z","page":1,"rp":20,"total":0,"data":[]}

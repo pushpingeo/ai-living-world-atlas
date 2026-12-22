@@ -1,0 +1,4 @@
+URL: https://taginfo.geofabrik.de/north-america:us/api/4/tag/stats?key=aeroway&value=helipad
+RESULT: 200 0.310382s 360B https://taginfo.geofabrik.de/north-america:us/api/4/tag/stats?key=aeroway&value=helipad
+HEADERS: access-control-allow-origin: *;Content-Length: 360;Content-Type: application/json;charset=UTF-8;
+{"url":"https://taginfo.geofabrik.de/north-america:us/api/4/tag/stats?key=aeroway&value=helipad","data_until":"2026-12-21T21:22:35Z","total":4,"data":[{"type":"all","count":12765,"count_fraction":0.0},{"type":"nodes","count":2247,"count_fraction":0.0},{"type":"ways","count":10500,"count_fraction":0.0001},{"type":"relations","count":18,"count_fraction":0.0}]}
