@@ -2706,3 +2706,11 @@ label and `failing_since`, not the share or the count.
   with Ordnance Survey terms that need a licence for commercial use.
 - **`open_licence`** is put right in step 6 on the datasets that name an open licence (5,299, and ONS's 1,430), with a
   contract note first.
+
+## 22 Dec 2026, 23:50: step 4's publish checked live
+
+Pages 51195694373 (live-check green), deploy-mcp 51197728990, mcp-check 51199293467, all green. Every one of the 4,096 live
+detail files on R2 was compared with the build before it: 262,812 records, all with `standing`, none different once it is
+taken out. The D1 load had 0 rows to write. The viewer opens a dataset's details with the new files at desktop and phone
+size, no script errors (run locally on the full build, not on the live page). Health has no share or `flaky` until the
+first sweep with `recent` (23 Dec, 03:23).
