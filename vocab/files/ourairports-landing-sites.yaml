@@ -1,0 +1,32 @@
+# Written 22 Dec 2026. Tobler's request of 12 Dec, item 1: heliports and small airfields as well as airports, because a
+# helicopter or light aircraft is how an injured person leaves a remote site.
+id: ourairports-landing-sites
+title: Airports, airfields and heliports, world (OurAirports)
+publisher: OurAirports
+publisher_type: civil-society
+licence: Public domain (ourairports.com/data, "All data is released to the Public Domain"; the repository carries the Unlicense)
+landing_page: https://ourairports.com/data/
+source: ourairports-landing-sites.csv
+source_url: https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+attribution: OurAirports (ourairports.com), public domain.
+citation: OurAirports, airports.csv
+release: monthly download
+lat_column: latitude_deg
+lon_column: longitude_deg
+data_date: download
+columns: [name, type, scheduled_service, ident, iata_code, icao_code, iso_country, iso_region, municipality, elevation_ft]
+exclude: {type: '^(?:closed|balloonport|seaplane_base)$'}
+exclude_reason: closed, balloon ports and seaplane bases
+tile_deg: 10
+endpoint_info:
+  name_field: name
+  code_field: ident
+  class_field: type
+  completeness: partial
+  completeness_note: Kept up by volunteers; coverage varies by country (24,000 in the US, 1,200 in the UK, 240 in the Netherlands). Being listed doesn't mean a site is open to you, lit at night or fit for a given aircraft. Many hospital helipads are listed as heliports.
+concepts_hint: [port-airport, airport, heliport, world-list]
+abstract: >-
+  Airports, small airfields and heliports across the world, about 71,000, with type, whether there are scheduled
+  flights, codes and elevation. For finding where a helicopter or light aircraft could land near a site. Closed sites are
+  left out. It says a landing site exists, not that it can be used: runway, lighting, permission and opening hours need
+  checking with the operator.

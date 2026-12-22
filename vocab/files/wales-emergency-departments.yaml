@@ -1,0 +1,30 @@
+# Written 22 Dec 2026 (Tobler's request of 12 Dec, item 2: hospitals that can treat an emergency). The Welsh Government
+# listed Wales's 12 major A&E departments in an information release (a PDF, no positions); typed out in
+# vocab/tables/, with each hospital's postcode from NHS England's site register for Wales (ODS report wlhbsite, 22 Dec).
+id: wales-emergency-departments
+title: Major emergency departments, Wales (24-hour A&E)
+publisher: Welsh Government
+publisher_type: regional-gov
+country: GB
+licence: Open Government Licence v3.0 (gov.wales content unless stated otherwise)
+landing_page: https://www.gov.wales/node/77900
+source: wales-major-emergency-departments.csv
+source_url: https://raw.githubusercontent.com/pushpingeo/ai-living-world-atlas/main/vocab/tables/wales-major-emergency-departments.csv
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Welsh Government (ATISN 27235, 28 July 2026); NHS England (Organisation Data Service).
+citation: Welsh Government, ATISN 27235, Accident and Emergency Departments, 28 July 2026
+release: list of 28 July 2026
+geocode: {service: postcodes.io, postcode: postcode}
+columns: [name, health_board, postcode, department_type, open_24h, ods_site_code, source, source_date]
+endpoint_info:
+  name_field: name
+  code_field: ods_site_code
+  data_date: '2026-07-28'
+  nation: Wales
+  completeness: complete
+  completeness_note: All 12 major departments the Welsh Government named on 28 July 2026. Minor injury units and urgent care centres are not in it.
+  position_note: The centre of the hospital's own postcode, usually within 100 to 200 m of the building; not the entrance.
+concepts_hint: [health-facility, emergency-department, uk-screening-pack]
+abstract: >-
+  The 12 hospitals in Wales with a major accident and emergency department, open 24 hours a day with consultant-led
+  care and resuscitation, as listed by the Welsh Government in July 2026. For working out how far a site is from
+  emergency care. The government published names only; the atlas adds each hospital's postcode and position.

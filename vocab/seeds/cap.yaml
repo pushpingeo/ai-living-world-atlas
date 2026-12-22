@@ -1,0 +1,321 @@
+# World grids and records for Tobler's CAP skill (communication, access, proximity), 22 Dec 2026. Rob's yes, 2 Dec, to
+# hosting the two grids; built by atlas/grids.py (workflow grids), folders never written over. The country records answer
+# Tobler's request of 12 Dec: emergency care and ambulance stations. The other lists are hosted files (vocab/files/:
+# ourairports-*, *-emergency-departments).
+# Each grid endpoint's url is the folder's manifest (sizes and hashes), which is what the checks fetch;
+# `sample.file_url` is the file to read.
+sources:
+- kind: record
+  id: world-mobile-coverage-2024
+  title: "Mobile coverage, world, 2024: probability of 2G, 3G and 4G at about 1 km (modelled)"
+  publisher: Koebe and others (Zenodo)
+  publisher_type: academic
+  abstract: >-
+    The modelled probability that a place had 2G, 3G or 4G mobile coverage in 2024, on a grid of about 1 km for 214
+    countries. Read one value at a site from a cloud-optimised GeoTIFF: whole percent, 255 where there is no estimate
+    (the sea, mostly). An estimate, not a signal reading: it doesn't know which operator, 5G, signal indoors, or a
+    valley smaller than a cell. By design coverage never falls over time, so it can't show a network that has been
+    switched off: the UK's 3G reads high. The authors' own 90% range is wide and fixed for each country and technology
+    (in the UK, 4G is good to about plus or minus 40 to 50 points); margins.json beside the grids gives it. Hosted by
+    the atlas: the authors' country files placed on one world grid without resampling.
+  licence: CC BY 4.0
+  landing_page: https://doi.org/10.5281/zenodo.21594337
+  bbox: [-180, -60, 180, 84]
+  detail_m: 1000
+  geometry_type: raster
+  concepts_hint: [telecoms, mobile coverage, 4G, cap-pack]
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json#4G
+    check_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/mobile-4g-2024.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: probability
+        units: percent chance of 4G coverage in 2024 (modelled)
+        technology: 4G
+        nodata: 255
+        margins_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/margins.json
+        how: "Read the pixel at (lon, lat). 255 means no estimate (sea, or outside the 214 countries): not checked, not no signal. Over a site, give the range of the cells it touches."
+        note: "The UK has no published 4G figure behind the model, so the UK estimate rests on other countries' data."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json#3G
+    check_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/mobile-3g-2024.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: probability
+        units: percent chance of 3G coverage in 2024 (modelled)
+        technology: 3G
+        nodata: 255
+        margins_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/margins.json
+        how: "Read the pixel at (lon, lat). 255 means no estimate (sea, or outside the 214 countries): not checked, not no signal. Over a site, give the range of the cells it touches."
+        note: "Switched-off networks still read as covered: 3G is off in the UK, Australia and the US. Check the country's 3G switch-off before using this."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json#2G
+    check_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/mobile-2g-2024.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: probability
+        units: percent chance of 2G coverage in 2024 (modelled)
+        technology: 2G
+        nodata: 255
+        margins_url: https://data.asktobler.com/grids/mobile-coverage-2024-v1/margins.json
+        how: "Read the pixel at (lon, lat). 255 means no estimate (sea, or outside the 214 countries): not checked, not no signal. Over a site, give the range of the cells it touches."
+        note: "Switched-off networks still read as covered: 2G closed in Australia by 2018 and on the last big US network on 3 August 2026. Check the country's 2G switch-off before using this."
+- kind: record
+  id: world-travel-time-ports-2015
+  title: "Travel time to the nearest port, world, 2015, in minutes at about 1 km (modelled)"
+  publisher: University of Twente (Nelson, figshare)
+  publisher_type: academic
+  abstract: >-
+    Modelled travel time over land to the nearest sea port in 2015: to any port, and to the nearest large, medium, small
+    or very small one, by the World Port Index's size classes. For judging how heavy equipment could reach a site.
+    One value a cell, in minutes, 65535 where there is none (the sea). It assumes the fastest land route and 2015 roads:
+    the author found it about 14 minutes quicker than Google's times at the median. It says roughly how long, not which
+    way. Hosted by the atlas as cloud-optimised GeoTIFFs with the author's values unchanged.
+  licence: CC BY 4.0
+  landing_page: https://doi.org/10.6084/m9.figshare.7638134.v4
+  bbox: [-180, -60, 180, 85]
+  detail_m: 1000
+  geometry_type: raster
+  concepts_hint: [port-airport, accessibility, travel time, cap-pack]
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#ports-5
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-ports-5-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: any port
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#ports-1
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-ports-1-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: large port (160 worldwide)
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#ports-2
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-ports-2-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: medium port (361 worldwide)
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#ports-3
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-ports-3-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: small port (990 worldwide)
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#ports-4
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-ports-4-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: very small port (2,153 worldwide)
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+- kind: record
+  id: world-travel-time-cities-2015
+  title: "Travel time to the nearest city or town, world, 2015, in minutes at about 1 km (modelled)"
+  publisher: University of Twente (Nelson, figshare)
+  publisher_type: academic
+  abstract: >-
+    Modelled travel time over land to the nearest urban area in 2015: one of 50,000 people or more, or one of 5,000 or
+    more. For judging how remote a site is.
+    One value a cell, in minutes, 65535 where there is none (the sea). It assumes the fastest land route and 2015 roads:
+    the author found it about 14 minutes quicker than Google's times at the median. It says roughly how long, not which
+    way. Hosted by the atlas as cloud-optimised GeoTIFFs with the author's values unchanged.
+  licence: CC BY 4.0
+  landing_page: https://doi.org/10.6084/m9.figshare.7638134.v4
+  bbox: [-180, -60, 180, 85]
+  detail_m: 1000
+  geometry_type: raster
+  concepts_hint: [settlement, accessibility, travel time, cap-pack]
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#cities-11
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-cities-11-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: city of 50,000 people or more
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+  - protocol: cloud
+    url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json#cities-12
+    check_url: https://data.asktobler.com/grids/travel-time-2015-v4/manifest.json
+    format: COG
+    capabilities: [download, cloud, sample]
+    info:
+      bands: 1
+      data_type: scientific
+      sample:
+        method: cog
+        file_url: https://data.asktobler.com/grids/travel-time-2015-v4/travel-time-cities-12-2015.tif
+        crs: EPSG:4326
+        cell_deg: 0.008333333333333333
+        browser: true
+        value: travel-time
+        units: minutes
+        target: town or city of 5,000 people or more
+        nodata: 65535
+        how: "Read the pixel at (lon, lat). 65535 means no value: not checked. Over a site, give the range of the cells it touches."
+- kind: record
+  id: us-hifld-hospitals-fema
+  title: Hospitals, United States, with trauma level and helipad (HIFLD, FEMA's copy)
+  publisher: Federal Emergency Management Agency (FEMA), from HIFLD (Oak Ridge National Laboratory, DHS)
+  publisher_type: central-gov
+  country: US
+  abstract: >-
+    About 8,500 hospitals in the United States and its territories, with type, status, beds, trauma level and whether
+    there is a helipad. For working out how far a site is from emergency care. HIFLD Open, where this came from, has
+    closed; this is the copy FEMA took on 22 July 2025 and serves for its planning tool, so it will age. It has no field for an
+    emergency department: a trauma level is good evidence of one, but "NOT AVAILABLE" (most rows) says nothing either way.
+    Leave out rows where STATUS is CLOSED.
+  licence: "None (Public Use). Users are advised to read the data set's metadata thoroughly to understand appropriate use and data limitations."
+  landing_page: https://www.arcgis.com/home/item.html?id=c4b621eb03ca4f78a05d9063629e98bf
+  bbox: [-176.64, -14.29, 145.72, 71.29]
+  geometry_type: point
+  concepts_hint: [health-facility, emergency-department, us-pack, cap-pack]
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hospitals_RAPT/FeatureServer/6
+    service_url: https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hospitals_RAPT/FeatureServer
+    check_url: https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hospitals_RAPT/FeatureServer/6/query?where=1%3D1&returnCountOnly=true&f=json
+    capabilities: [query, download]
+    info:
+      max_record_count: 2000
+      paging: true
+      name_field: NAME
+      class_field: TRAUMA
+      status_field: STATUS
+      helipad_field: HELIPAD
+      data_date: '2025-07-22'
+      completeness: partial
+      completeness_note: Trauma level is NOT AVAILABLE on 6,145 of 8,514 rows; state trauma schemes differ, and the wording is as each state gave it (LEVEL I, Level II Trauma Center, TRH...). 374 rows are closed hospitals
+- kind: record
+  id: au-ga-ambulance-stations
+  title: Ambulance stations, Australia
+  publisher: Geoscience Australia
+  publisher_type: central-gov
+  country: AU
+  abstract: >-
+    Ambulance stations across Australia, 1,170 of them, from Geoscience Australia's Emergency Management Facilities
+    service, with name, address, operational status and how sure the position is. For judging how quickly help could
+    reach a site. It doesn't say whether a station is crewed all day.
+  licence: Creative Commons Attribution 4.0 International Licence (stated on the service; positions use G-NAF under its own open licence)
+  landing_page: https://services.ga.gov.au/gis/rest/services/Emergency_Management_Facilities/MapServer
+  bbox: [105.684, -43.315, 153.579, -9.899]
+  geometry_type: point
+  concepts_hint: [crime-safety, ambulance-station, au-pack, cap-pack]
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://services.ga.gov.au/gis/rest/services/Emergency_Management_Facilities/MapServer/0
+    service_url: https://services.ga.gov.au/gis/rest/services/Emergency_Management_Facilities/MapServer
+    capabilities: [query, render]
+    native_crs: '4283'
+    manual_check: "read by hand on 22 Dec 2026: 1,170 stations, CC BY 4.0"
+    info:
+      max_record_count: 2000
+      paging: true
+      name_field: facility_name
+      status_field: facility_operationalstatus
+      completeness: complete
+      completeness_note: All known ambulance stations nationally, by the publisher's own description

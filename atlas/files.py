@@ -12,6 +12,13 @@ Spec keys: id, title, publisher, publisher_type, licence, citation, release, lan
   sheets        list of sheet names (spreadsheets); rows from all are combined, with a "sheet" property if several
   wkt_column    outline/route column in WKT (used when valid lon/lat near the row's point)
   coords_column one "lat, lon" text column, when there are no separate latitude/longitude columns
+  lat_column, lon_column   when those columns aren't called latitude/longitude (or lat/lon)
+  header_row    spreadsheets: rows above the column headings (default 0)
+  rename        {source column: name}: applied before anything else reads the columns (a column can also be named by
+                its position, "#7", when the publisher's heading is a whole question)
+  geocode       for lists that give an address and no position: {service: postcodes.io (Great Britain) | pdok (the
+                Netherlands), postcode: column, address: column, town: column}. Every row must be placed, or the
+                conversion stops: a hospital left out would read as "none near here"
   exclude       {column: regex}: rows to leave out (e.g. third-party rows under a non-commercial licence)
   lookup        list of {from, into, values}: a new column `into` from `from` by a table of values (Planning Data gives
                 a council's id, not its name); a value not in the table leaves `into` empty
@@ -233,6 +240,87 @@ def add_lonlat(df: pd.DataFrame, spec: dict, stats: dict) -> pd.DataFrame:
     return df
 
 
+def _get_json(url: str, data: dict | None = None):
+    import time
+    import urllib.error
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={"User-Agent": "ai-living-world-atlas (+https://github.com/pushpingeo/ai-living-world-atlas)",
+                                               "Content-Type": "application/json"},
+                                 data=json.dumps(data).encode() if data is not None else None)
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if i == 2:
+                raise
+        except OSError:
+            if i == 2:
+                raise
+        time.sleep(3 * (i + 1))
+
+
+def geocode(df: pd.DataFrame, g: dict, stats: dict, get=_get_json) -> pd.DataFrame:
+    """Adds lon/lat columns from each row's postcode (GB: ONS's postcode list through postcodes.io) or address (NL: the
+    national address register through PDOK). Raises, naming the rows, if any row can't be placed."""
+    from urllib.parse import quote
+
+    pc = df[g["postcode"]].astype(str).str.strip().str.upper()
+    lon, lat, missed = [], [], []
+    if g["service"] == "postcodes.io":
+        found = {}
+        todo = sorted(set(pc))
+        for i in range(0, len(todo), 100):
+            r = get("https://api.postcodes.io/postcodes", {"postcodes": todo[i:i + 100]})
+            found.update({x["query"]: x["result"] for x in r["result"] if x["result"]})
+        for c in todo:
+            if c not in found:  # a postcode Royal Mail has since withdrawn keeps its last position
+                r = get(f"https://api.postcodes.io/terminated_postcodes/{quote(c)}")
+                if r and r.get("result"):
+                    found[c] = r["result"]
+        for c in pc:
+            f = found.get(c)
+            ok = f and f.get("longitude") is not None
+            lon.append(f["longitude"] if ok else None)
+            lat.append(f["latitude"] if ok else None)
+            if not ok:
+                missed.append(c)
+        stats["conversion"] = "none (WGS 84 position of the postcode, from ONS's postcode list through postcodes.io)"
+    elif g["service"] == "pdok":
+        for a, c, t in zip(df[g["address"]], pc, df[g["town"]]):
+            c = c.replace(" ", "")
+            r = get("https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fq=type:adres&fl=postcode,weergavenaam,centroide_ll&q="
+                    + quote(f"{a} {c} {t}"))
+            d = ((r or {}).get("response") or {}).get("docs") or [{}]
+            m = re.match(r"POINT\(([-\d.]+) ([-\d.]+)\)", d[0].get("centroide_ll") or "")
+            # the register must agree on the postcode, or the first hit is some other street of that name
+            ok = m and d[0].get("postcode") == c
+            lon.append(float(m.group(1)) if ok else None)
+            lat.append(float(m.group(2)) if ok else None)
+            if not ok:
+                missed.append(f"{a}, {c} {t} (got {d[0].get('weergavenaam')})")
+        stats["conversion"] = "none (WGS 84 position of the address, from the national address register through PDOK)"
+    else:
+        raise ValueError(f"unknown geocode service {g['service']}")
+    if missed:
+        raise ValueError(f"{len(missed)} rows not placed: {'; '.join(missed)}")
+    return df.assign(longitude=lon, latitude=lat)
+
+
+def renamed(df: pd.DataFrame, spec: dict) -> pd.DataFrame:
+    df = df.copy()
+    df.columns = [str(c).strip() for c in df.columns]
+    names = {}
+    for k, v in (spec.get("rename") or {}).items():
+        i = int(k[1:]) if re.fullmatch(r"#\d+", k) else df.columns.get_loc(k)
+        names[i] = v
+    df.columns = [names.get(i, c) for i, c in enumerate(df.columns)]
+    return df
+
+
 def apply_lookups(df, spec: dict):
     for lk in spec.get("lookup") or []:
         if lk["from"] in df.columns:
@@ -248,12 +336,12 @@ def rows_to_features(df: pd.DataFrame, spec: dict, stats: dict) -> list:
 
     cols = [str(c).strip() for c in df.columns]
     df.columns = cols
-    lat = next((c for c in cols if LAT.match(c)), None)
-    lon = next((c for c in cols if LON.match(c)), None)
+    lat = spec.get("lat_column") or next((c for c in cols if LAT.match(c)), None)
+    lon = spec.get("lon_column") or next((c for c in cols if LON.match(c)), None)
     cc = spec.get("coords_column")
     wcol = spec.get("wkt_column") or ""
     tol = float(spec.get("simplify_deg", 0.0005))
-    if not spec.get("easting"):
+    if not spec.get("easting") and not spec.get("geocode"):
         stats["conversion"] = "none (the source gave lon/lat; its datum isn't stated)"
     if wcol:
         stats["simplify_deg"] = tol
@@ -367,8 +455,10 @@ def convert(spec: dict, src_dir: Path) -> tuple[list, dict, str]:
         sheets = spec.get("sheets") or [spec["sheet"]]
         feats = []
         for s in sheets:
-            df = xl.parse(s)
+            df = renamed(xl.parse(s, header=int(spec.get("header_row", 0))), spec)
             stats["rows"] += len(df)
+            if spec.get("geocode"):
+                df = geocode(df, spec["geocode"], stats)
             fs = rows_to_features(df, spec, stats)
             if len(sheets) > 1:
                 for x in fs:
@@ -378,6 +468,17 @@ def convert(spec: dict, src_dir: Path) -> tuple[list, dict, str]:
             if re.search(r"about|read ?me|licen", s, re.I):
                 about = " ".join(str(x) for x in xl.parse(s, header=None).fillna("").values.ravel() if str(x).strip())[:4000]
                 break
+    elif re.search(r"\.csv$", name, re.I):
+        # everything as text, and only an empty cell is missing: "NA" is Namibia
+        df = renamed(pd.read_csv(f, dtype=str, keep_default_na=False, na_values=[""], encoding="utf-8-sig"), spec)
+        stats["rows"] = len(df)
+        for col, rx in (spec.get("exclude") or {}).items():  # before placing them; rows_to_features finds none left
+            m = df[col].astype(str).str.contains(rx, regex=True, na=False)
+            stats["excluded"] += int(m.sum())
+            df = df[~m]
+        if spec.get("geocode"):
+            df = geocode(df, spec["geocode"], stats)
+        feats = rows_to_features(df, spec, stats)
     else:
         feats = vector_to_features(f, spec, stats)
         stats["rows"] = len(feats) + stats["no_location"] + stats["excluded"]

@@ -1,0 +1,32 @@
+# Written 22 Dec 2026. Rob's yes of 2 Dec (world lists for Tobler's CAP skill). OurAirports is rebuilt daily by its
+# contributors; refreshed here monthly. Kept as its own small file so that "the nearest, however far" can be answered by
+# reading it whole: four tiles for the world.
+id: ourairports-scheduled
+title: Airports with scheduled flights, world (OurAirports)
+publisher: OurAirports
+publisher_type: civil-society
+licence: Public domain (ourairports.com/data, "All data is released to the Public Domain"; the repository carries the Unlicense)
+landing_page: https://ourairports.com/data/
+source: ourairports-scheduled.csv
+source_url: https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv
+attribution: OurAirports (ourairports.com), public domain.
+citation: OurAirports, airports.csv
+release: monthly download
+lat_column: latitude_deg
+lon_column: longitude_deg
+data_date: download
+columns: [name, type, scheduled_service, ident, iata_code, icao_code, iso_country, iso_region, municipality, elevation_ft]
+exclude: {scheduled_service: '^(?!yes$)', type: '^closed$'}
+exclude_reason: no scheduled service, or closed
+tile_deg: 360
+endpoint_info:
+  name_field: name
+  code_field: ident
+  class_field: type
+  completeness: partial
+  completeness_note: Kept up by volunteers, so the scheduled flag is as current as its editors. Includes heliports and seaplane bases with scheduled flights (see type).
+concepts_hint: [port-airport, airport, world-list]
+abstract: >-
+  Every airport in the world that OurAirports marks as having scheduled flights, about 4,300, with its size class and
+  IATA and ICAO codes. Small enough to read whole, so the nearest one can be found however far away it is. For airfields
+  and heliports without scheduled flights, use the landing sites dataset from the same source.

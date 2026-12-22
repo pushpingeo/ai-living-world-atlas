@@ -1,0 +1,46 @@
+# Written 22 Dec 2026 (Tobler's request of 12 Dec, item 2). RIVM's yearly survey of every Dutch hospital with an emergency
+# department. Its metadata record gives the Public Domain Mark 1.0. The answers are one wide sheet whose headings are whole
+# questions, so columns are named by position: check them when the 2027 file comes out (new address each year, July).
+id: nl-rivm-emergency-departments
+title: Hospital emergency departments, Netherlands (SEH, with opening hours and trauma level)
+publisher: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+publisher_type: central-gov
+country: NL
+licence: Public Domain Mark 1.0 (RIVM metadata record)
+landing_page: https://data.rivm.nl/meta/srv/dut/catalog.search#/metadata/afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c
+source: rivm-seh-2026.zip!Antwoorden vragenlijst 2026 tbv data.rivm.nl.xlsx
+source_url: https://data.rivm.nl/meta/srv/api/records/afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c/attachments/Antwoorden%20vragenlijst%202026%20tbv%20data.rivm.nl.zip
+attribution: RIVM, Vragenlijst aanbod SEH's en Acute Verloskunde 2026.
+citation: RIVM, Vragenlijst aanbod SEH's en Acute Verloskunde 2026 (7 July 2026)
+release: '2026'
+sheets: [Reguliere vragenlijst]
+header_row: 2
+rename: {'#0': name, '#1': town, '#2': address, '#3': postcode, '#4': offer, '#7': opening, '#94': trauma}
+geocode: {service: pdok, postcode: postcode, address: address, town: town}
+lookup:
+- from: opening
+  into: open_24h
+  values:
+    De SEH is 24 uur per dag 7 dagen per week (24/7) geopend: 'yes'
+    'De SEH is niet 24/7 geopend maar heeft beperkte openingstijden:': 'no'
+- from: trauma
+  into: trauma_level
+  values:
+    'Level 1 (traumacentrum: kan alle (soorten) ernstig gewonde patiënten 24/7 opvangen en behandelen)': 'Level 1'
+    'Level 2 (met een belangrijke rol in de opvang en (chirurgische) behandeling van stabiele ongevalsslachtoffers; speelt soms een rol in de opvang en initiële (chirurgische) behandeling van instabiele slachtoffers waarna desgewenst overplaatsing volgt naar een level 1 ziekenhuis)': 'Level 2'
+    'Level 3 (alleen algemene faciliteiten: speelt geen rol in primaire opvang en behandeling van traumapatiënten na een hoogenergetisch ongeval)': 'Level 3'
+columns: [name, town, address, postcode, open_24h, trauma_level]
+endpoint_info:
+  name_field: name
+  class_field: trauma_level
+  class_values: {Level 1: 'trauma centre: takes every kind of seriously injured patient, 24 hours a day', Level 2: treats stable injured patients and sometimes stabilises others before transfer, Level 3: general facilities only; no role for patients with high-energy injuries}
+  data_date: '2026-07-07'
+  completeness: complete
+  completeness_note: All 79 hospital sites with an emergency department in 2026, 76 of them open 24 hours a day. The other three have open_24h = no.
+  position_note: The hospital's address in the national address register.
+concepts_hint: [health-facility, emergency-department, nl-pack]
+abstract: >-
+  Every hospital site in the Netherlands with an emergency department (spoedeisende hulp), whether it is open 24 hours
+  a day, and the level of trauma care it gives, from RIVM's yearly survey of hospitals in 2026. For working out how far
+  a site is from emergency care. The publisher gives addresses; the atlas adds positions from the national address
+  register.

@@ -2180,3 +2180,76 @@ rules:
     open: true
     attribution: © Government of Western Australia, Department of Fire and Emergency Services
     source: DataWA record, read 30 Nov 2026 (probe round 71)
+  # --- data for Tobler's CAP skill (22 Dec 2026: vocab/seeds/cap.yaml and the ourairports-* and *-emergency-departments files)
+  - host: data.asktobler.com
+    url: /grids/mobile-coverage-2024-v1/
+    licence: CC BY 4.0
+    licence_note: >-
+      Stated on the Zenodo record and in its README, which adds "with source attribution per the GSMA MCE terms; released
+      rasters are model output". The model was trained on the GSMA's Mobile Coverage Explorer, sold under its own terms (its
+      academic licence bars commercial use), which the authors say they don't redistribute. We rely on the authors' CC BY 4.0
+      and credit the GSMA data; they haven't been asked to confirm the wording. Changes made: countries placed on one world
+      grid, probability rounded to whole percent.
+    open: true
+    attribution: >-
+      Koebe, T., Aidoo, T., El Chami, A., Kanso, A., Maurya, A., Sharma, P., Weber, I. and Kashyap, R. (2026), A global mobile
+      network coverage raster product at 1km resolution, 1999-2030, Zenodo, https://doi.org/10.5281/zenodo.21594337, CC BY 4.0.
+      Modelled from coverage data © Collins Bartholomew and GSMA. Rounded to whole percent.
+    source: Zenodo record 21594337 and its README, read 22 Dec 2026; GSMA acknowledgement from the ITU's catalogue record for Mobile Coverage Explorer 2021
+  - host: data.asktobler.com
+    url: /grids/travel-time-2015-v4/
+    licence: CC BY 4.0
+    licence_note: Stated in the dataset's README on figshare ("Licence CC BY 4.0"). Values unchanged; retiled by the atlas.
+    open: true
+    attribution: Nelson, A. (2019), Travel time to cities and ports in the year 2015, figshare, https://doi.org/10.6084/m9.figshare.7638134.v4, CC BY 4.0.
+    source: figshare article 7638134 README.txt, read 22 Dec 2026
+  - host: services.arcgis.com
+    url: /XG15cJAlne2vxtgt/arcgis/rest/services/Hospitals_RAPT/
+    licence: "None (Public Use). Users are advised to read the data set's metadata thoroughly to understand appropriate use and data limitations."
+    licence_note: The ArcGIS Online item's own words. A US federal dataset (HIFLD Open), which other copies' metadata calls public domain.
+    open: true
+    attribution: Oak Ridge National Laboratory and US Department of Homeland Security (HIFLD); copy served by FEMA.
+    source: ArcGIS Online item c4b621eb03ca4f78a05d9063629e98bf (licence and credits fields), read 22 Dec 2026
+  - host: services.ga.gov.au
+    url: /Emergency_Management_Facilities/
+    licence: "This material is released under the Creative Commons Attribution 4.0 International Licence."
+    open: true
+    attribution: >-
+      © Commonwealth of Australia (Geoscience Australia) 2024. Incorporates or developed using G-NAF © Geoscape Australia licensed
+      by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement.
+    source: service item information, read 22 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/ourairports-scheduled/
+    licence: "All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use."
+    licence_note: The publisher's terms; its data repository also carries the Unlicense. No credit is required; one is given.
+    open: true
+    attribution: OurAirports (ourairports.com), public domain.
+    source: https://ourairports.com/data/ read 22 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/ourairports-landing-sites/
+    licence: "All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use."
+    licence_note: The publisher's terms; its data repository also carries the Unlicense. No credit is required; one is given.
+    open: true
+    attribution: OurAirports (ourairports.com), public domain.
+    source: https://ourairports.com/data/ read 22 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/scot-emergency-departments/
+    licence: UK Open Government Licence (OGL)
+    licence_note: As stated on the dataset's page. Positions added by the atlas from ONS's postcode list (OGL v3.0).
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Public Health Scotland, NHS Scotland Accident & Emergency Sites. Positions contain OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026 and National Statistics data.
+    source: opendata.nhs.scot/dataset/nhs-scotland-accident-emergency-sites, read 22 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/wales-emergency-departments/
+    licence: Open Government Licence v3.0
+    licence_note: gov.wales content is under the OGL unless it says otherwise; the PDF itself carries no licence line. Names typed out by the atlas; postcodes from NHS England's site register, positions from ONS's postcode list.
+    open: true
+    attribution: Contains public sector information licensed under the Open Government Licence v3.0. Welsh Government (ATISN 27235, 28 July 2026); NHS England (Organisation Data Service). Positions contain OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026 and National Statistics data.
+    source: https://www.gov.wales/node/77900, read 22 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/nl-rivm-emergency-departments/
+    licence: Public Domain Mark 1.0
+    licence_note: The licence link in RIVM's metadata record. Positions added by the atlas from the national address register (PDOK, BAG).
+    open: true
+    attribution: RIVM, Vragenlijst aanbod SEH's en Acute Verloskunde 2026.
+    source: data.rivm.nl metadata record afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c, read 22 Dec 2026

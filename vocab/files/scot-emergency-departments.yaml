@@ -1,0 +1,38 @@
+# Written 22 Dec 2026 (Tobler's request of 12 Dec, item 2). Public Health Scotland's reference list of every site in the
+# A&E data mart; its open data page states the UK Open Government Licence. Downloaded from the CKAN datastore, whose
+# address doesn't change when the file's name does. Closed sites are left out.
+id: scot-emergency-departments
+title: Emergency departments and minor injury units, Scotland
+publisher: Public Health Scotland
+publisher_type: public-body
+country: GB
+licence: Open Government Licence (UK Open Government Licence, as stated on the dataset's page)
+landing_page: https://www.opendata.nhs.scot/dataset/nhs-scotland-accident-emergency-sites
+source: phs-ae-sites.csv
+source_url: https://www.opendata.nhs.scot/datastore/dump/1a4e3f48-3d9b-4769-80e9-3ef6d27852fe
+attribution: Contains public sector information licensed under the Open Government Licence v3.0. Public Health Scotland, NHS Scotland Accident & Emergency Sites.
+citation: Public Health Scotland, NHS Scotland Accident & Emergency Sites
+release: monthly download
+exclude: {Status: '^Closed'}
+exclude_reason: closed sites
+geocode: {service: postcodes.io, postcode: TreatmentLocationPostcode}
+lookup:
+- from: CurrentDepartmentType
+  into: department
+  values: {Type 1: Emergency department, Type 3: Minor injury unit or other small site}
+data_date: download
+columns: [TreatmentLocationName, department, CurrentDepartmentType, TreatmentLocationPostcode, TreatmentLocationCode, HB, Status]
+endpoint_info:
+  name_field: TreatmentLocationName
+  code_field: TreatmentLocationCode
+  class_field: CurrentDepartmentType
+  class_values: {Type 1: 'emergency department, typically 24-hour and consultant led', Type 3: 'minor injury unit, small hospital or health centre, GP or nurse led; may not be open 24 hours'}
+  nation: Scotland
+  completeness: complete
+  completeness_note: Every open site in Public Health Scotland's A&E data mart. For emergency care use CurrentDepartmentType = Type 1 only; the publisher says these typically give a 24-hour consultant-led service.
+  position_note: The centre of the site's own postcode, usually within 100 to 200 m of the building; not the entrance.
+concepts_hint: [health-facility, emergency-department, uk-screening-pack]
+abstract: >-
+  Every open accident and emergency site in Scotland, with emergency departments (Type 1) told apart from minor injury
+  units and small rural sites (Type 3). For working out how far a site is from emergency care: only Type 1 sites
+  typically give a 24-hour, consultant-led service. The publisher gives postcodes; the atlas adds the positions.

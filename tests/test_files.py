@@ -155,3 +155,44 @@ def test_a_copy_records_how_it_was_brought_to_wgs84(tmp_path):
     _, stats, _ = files.convert({**spec, "source": "wgs.gpkg"}, tmp_path)
     assert stats["conversion"] == "none (the source was in WGS 84)"
     json.dumps(dict(stats))  # goes into index.json as it is
+
+
+# --- CSV sources and lists without positions (22 Dec: OurAirports, emergency departments) -------------------------
+
+def test_csv_keeps_na_as_a_country_and_excludes_before_counting(tmp_path):
+    (tmp_path / "a.csv").write_text("name,type,scheduled_service,iso_country,latitude_deg,longitude_deg\n"
+                                    "Eros,small_airport,yes,NA,-22.6,17.1\nOld,closed,yes,GB,56,-3\nStrip,small_airport,no,GB,56,-3\n")
+    spec = {"id": "t", "source": "a.csv", "lat_column": "latitude_deg", "lon_column": "longitude_deg",
+            "exclude": {"scheduled_service": "^(?!yes$)", "type": "^closed$"}, "columns": ["name", "iso_country"]}
+    feats, stats, _ = files.convert(spec, tmp_path)
+    assert [f["properties"] for f in feats] == [{"name": "Eros", "iso_country": "NA", "geometry_source": "point"}]
+    assert feats[0]["geometry"]["coordinates"] == [17.1, -22.6] and stats["excluded"] == 2
+
+
+def test_geocode_stops_when_a_row_cannot_be_placed():
+    df = pd.DataFrame({"pc": ["EH1 1AA", "ZZ9 9ZZ"]})
+
+    def get(url, data=None):
+        if data:
+            return {"result": [{"query": q, "result": {"longitude": -3.1, "latitude": 55.9} if q == "EH1 1AA" else None}
+                               for q in data["postcodes"]]}
+        return None
+    g = {"service": "postcodes.io", "postcode": "pc"}
+    out = files.geocode(df[:1], g, {}, get)
+    assert (out["longitude"].iloc[0], out["latitude"].iloc[0]) == (-3.1, 55.9)
+    with pytest.raises(ValueError, match="ZZ9 9ZZ"):
+        files.geocode(df, g, {}, get)
+
+
+def test_geocode_nl_needs_the_register_to_agree_on_the_postcode():
+    df = pd.DataFrame({"a": ["Dorpsstraat 1"], "p": ["1234 AB"], "t": ["Ergens"]})
+    g = {"service": "pdok", "postcode": "p", "address": "a", "town": "t"}
+    hit = {"postcode": "1234AB", "weergavenaam": "x", "centroide_ll": "POINT(5.1 52.1)"}
+    assert files.geocode(df, g, {}, lambda u, d=None: {"response": {"docs": [hit]}})["latitude"].iloc[0] == 52.1
+    with pytest.raises(ValueError):
+        files.geocode(df, g, {}, lambda u, d=None: {"response": {"docs": [{**hit, "postcode": "9999ZZ"}]}})
+
+
+def test_columns_can_be_renamed_by_position():
+    df = files.renamed(pd.DataFrame([[1, 2]], columns=["Long question? ", "b"]), {"rename": {"#0": "q", "b": "c"}})
+    assert list(df.columns) == ["q", "c"]
