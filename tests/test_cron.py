@@ -34,6 +34,11 @@ def test_mcp_check_once_a_day():
     assert hits == [11]
 
 
+def test_views_once_a_day():
+    assert due("2026-12-23T13:23:00Z") == [["views.yml", {"scheduled": "cloudflare 13:23"}]]
+    assert [h for h in range(24) if any(w == "views.yml" for w, _ in due(f"2026-12-23T{h:02d}:23:00Z"))] == [13]
+
+
 def test_monthly_quarterly_weekly():
     assert due("2027-01-03T04:23:00Z") == [["files.yml", {"scheduled": "monthly"}]]
     assert due("2027-02-15T06:23:00Z") == [["curated-refresh.yml", {}]]

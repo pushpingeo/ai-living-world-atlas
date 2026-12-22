@@ -2566,3 +2566,17 @@ folders that Tobler may have pinned. Left as it is; it's Rob's call 13 in HANDOV
   (earliest pass 5 Jan). Every deploy's smoke test and every empty-shard check stayed clean, so Rob may waive it.
 - **The 18 Dec fixes work:** on 21 and 22 Dec GitHub's late backup sweep stood down after midnight, and the 03:23 run,
   pages and deploy-mcp all completed.
+
+## 22 Dec 2026, night: ArcGIS Online views, the backfill job (standing step 1)
+
+`atlas/views.py`, `views.yml`, daily at 13:23 UTC from atlas-cron; results on results/views and R2 `atlas-backup/views/`.
+Two changes from the 16 Dec plan, both from measuring first:
+- **20 addresses a search, not one.** 120 random services: the same items in batches of 10 and 20 as one at a time, none
+  missing or added; 40 made the address too long. A night's cap stays 3,000 requests, two a second.
+- **Layers are searched as well as services, and a layer match wins.** The `url:` search matches a whole address
+  exactly. CAPAD: the department's own item is on `/FeatureServer/0` with 71,651 views; the items on `/FeatureServer` are
+  three people's copies with 133-182. Searching services only, as planned, would have recorded the copies.
+Of several items on one address the most viewed is kept. No item found means no row (not zero views). Items are refreshed
+by id after 28 days, addresses searched again after 180. Ten failures in a row stop a run; over 20% failing turns it red.
+Nothing reads the result until ranking (step 5); no contract change. Trial from the workspace: 489 datasets, 45 requests,
+0 failed, 224 with views (46%; curated and US only, so not the index's share).

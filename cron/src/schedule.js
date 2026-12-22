@@ -12,6 +12,8 @@ export const SCHEDULE = [
   { hour: 15, workflow: "sweep.yml", inputs: { scheduled: "cloudflare 15:23" } },
   // the live MCP check once a day, after the night's publish (it also runs after every deploy-mcp): phase 0's gate
   { hour: 11, workflow: "mcp-check.yml", inputs: { scheduled: "cloudflare 11:23" } },
+  // ArcGIS Online views (standing step 1): a capped number of searches a day, clear of the night's sweep and publish
+  { hour: 13, workflow: "views.yml", inputs: { scheduled: "cloudflare 13:23" } },
   { hour: 4, day: 3, workflow: "files.yml", inputs: { scheduled: "monthly" } },
   { hour: 6, day: 15, months: [2, 5, 8, 11], workflow: "curated-refresh.yml", inputs: {} },
   { hour: 10, weekday: 1, workflow: "publishers.yml", inputs: {} },

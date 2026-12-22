@@ -1,0 +1,62 @@
+name: views
+# View counts of the ArcGIS Online items behind published datasets (atlas/views.py; standing step 1). Daily at 13:23 UTC
+# from atlas-cron, at most SEARCHES requests to ArcGIS Online a run, two a second. The first pass takes several days; then
+# it refreshes by item id. Results on results/views (items, searched, views .parquet; REPORT.md), copied to R2
+# atlas-backup/views/. Nothing reads them yet: ranking does from standing step 5.
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled: { description: "set by atlas-cron", default: "" }
+      searches: { description: "requests to ArcGIS Online, at most", default: "3000" }
+permissions:
+  contents: write
+concurrency:
+  group: views
+  cancel-in-progress: false
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SEARCHES: ${{ inputs.searches || '3000' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Published datasets
+        run: bash .github/actions-fetch.sh
+      - name: State so far
+        run: |
+          # no branch yet: start from nothing. A branch that can't be read stops the run (days of searching are in it).
+          mkdir -p /tmp/views
+          if git ls-remote --exit-code --heads origin results/views >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin results/views
+            for f in items searched; do git show "FETCH_HEAD:$f.parquet" > "/tmp/views/$f.parquet"; done
+          fi
+          ls -la /tmp/views
+      - name: Search
+        run: python -m atlas.views --datasets /tmp/pub/datasets.parquet --state /tmp/views --out out --searches "$SEARCHES"
+      - name: Publish results/views
+        run: |
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > out/RUN.txt
+          cat out/REPORT.md >> $GITHUB_STEP_SUMMARY
+          cp -r out /tmp/results
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan tmp-results && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/results/. . && git add -A && git commit -qm "ArcGIS Online views (run ${GITHUB_RUN_ID})"
+          git push -qf origin HEAD:refs/heads/results/views
+      - name: Copy to Cloudflare R2
+        continue-on-error: true
+        run: |
+          for f in items searched; do
+            npx --yes wrangler@4.169.0 r2 object put "atlas-backup/views/$f.parquet" --file "/tmp/results/$f.parquet" --remote
+          done
+      - name: Fail if too many searches failed
+        run: if [ -s /tmp/results/ALERTS ]; then echo "::error::views - $(cat /tmp/results/ALERTS)"; exit 1; fi
