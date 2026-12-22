@@ -1,0 +1,38 @@
+# The one-off model pass for publisher levels (atlas/authority_batch.py; standing step 3c). By hand only, because it
+# spends money (about $0.15). Reads runs/authority-names.jsonl; results on results/authority. Changes nothing published.
+name: authority
+on:
+  workflow_dispatch:
+    inputs:
+      batch_id: { description: "resume a batch that outlived the job", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: authority
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  pass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Ask Haiku (Batch API)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BATCH: ${{ inputs.batch_id }}
+        run: python -m atlas.authority_batch --names runs/authority-names.jsonl --out out ${BATCH:+--batch-id "$BATCH"}
+      - name: Keep the results (results/authority)
+        if: always()
+        run: |
+          mkdir -p out
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > out/RUN.txt
+          [ -f out/COST.md ] && cat out/COST.md out/SCORE.md >> $GITHUB_STEP_SUMMARY || true
+          cp -r out /tmp/results
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan tmp && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/results/. . && git add -A && git commit -qm "Publisher levels, model pass (run ${GITHUB_RUN_ID})"
+          git push -qf origin HEAD:refs/heads/results/authority

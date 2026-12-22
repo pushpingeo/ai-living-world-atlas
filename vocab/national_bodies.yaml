@@ -1,0 +1,379 @@
+# National bodies in the four markets, and international ones, with the authority level of each (standing step 3,
+# 22 Dec 2026; design: claude/atlas-standing-design-2026-12-16.md in the claude.ai project). Read by atlas/authority.py.
+# NOT live: nothing in the publish or the Worker reads it until the ranking change ships behind its opt-in.
+#
+# level     national-authority       the body that holds the job by law or by government's decision, for its subject
+#           international-authority  the same, between countries
+#           national                 other central government and national public bodies
+#           regional, local, academic, other   as in atlas/authority.py
+# subject   what it is the authority for. A body is not an authority for everything it publishes.
+# match     hosts (subdomains included), agol_orgs, paths (a URL prefix): the body's own servers. names: a regular
+#           expression on the credit line, used on shared servers and on copies; on its own it never makes a service
+#           top level on a server we can't tie to a government (atlas/authority.py).
+# evidence  a page on the body's own or its government's site that says what it is responsible for.
+# ask       an edge case for Rob: `recommend` is the level proposed, `why` in a line. `level` holds until he answers.
+
+platforms:
+# Servers and ArcGIS Online organisations that carry several bodies' data: the credit (or the path) decides who.
+# `default` is used when the credit names nobody on the list.
+- {key: "host:pdok.nl", name: PDOK, country: NL, default: national, evidence: "https://www.pdok.nl/over-pdok"}
+- {key: "agol:JJzESW51TqeY9uat", name: Defra group ArcGIS Online organisation, country: GB, default: national,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/JJzESW51TqeY9uat?f=json"}
+- {key: "agol:KB6uNVj5ZcJr7jUP", name: Defra Group Open, country: GB, default: national,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/KB6uNVj5ZcJr7jUP?f=json"}
+- {key: "host:environment.data.gov.uk", name: Defra Data Services Platform, country: GB, default: national,
+   evidence: "https://environment.data.gov.uk/"}
+- {key: "agol:qHLhLQrcvEnxjtPr", name: Esri UK, country: GB, default: other,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/qHLhLQrcvEnxjtPr?f=json"}
+- {key: "agol:ypkPEy1AmwPKGNNv", name: Digital Atlas of Australia, country: AU, default: national,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/ypkPEy1AmwPKGNNv?f=json"}
+- {key: "agol:FiaPA4ga0iQKduv3", name: Esri U.S. Federal Datasets, country: US, default: other,
+   evidence: "https://www.arcgis.com/sharing/rest/portals/FiaPA4ga0iQKduv3?f=json"}
+- {key: "host:imagery.geoplatform.gov", name: GeoPlatform.gov imagery, country: US, default: national,
+   evidence: "https://www.geoplatform.gov/"}
+
+uk:
+- {id: gb-os, name: Ordnance Survey, level: national-authority, subject: mapping (Great Britain),
+   match: {hosts: [os.uk, ordnancesurvey.co.uk], names: "^(contains )?(os data|ordnance survey)"},
+   evidence: "https://www.gov.uk/government/organisations/ordnance-survey"}
+- {id: gb-bgs, name: British Geological Survey, level: national-authority, subject: geology,
+   match: {hosts: [bgs.ac.uk], agol_orgs: [7bJVHfju2RXdGZa4], names: "british geological survey"},
+   evidence: "https://www.bgs.ac.uk/about-bgs/"}
+- {id: gb-ukho, name: UK Hydrographic Office, level: national-authority, subject: hydrography and charts,
+   match: {hosts: [admiralty.co.uk, ukho.gov.uk], names: "hydrographic office|\\bukho\\b"},
+   evidence: "https://www.gov.uk/government/organisations/uk-hydrographic-office"}
+- {id: gb-metoffice, name: Met Office, level: national-authority, subject: weather and climate,
+   match: {hosts: [metoffice.gov.uk], agol_orgs: [Lq3V5RFuTBC9I7kv], names: "met office"},
+   evidence: "https://www.gov.uk/government/organisations/met-office"}
+- {id: gb-ons, name: Office for National Statistics, level: national-authority,
+   subject: statistics and statistical boundaries,
+   match: {hosts: [ons.gov.uk], agol_orgs: [ESMARspQHYMw9BZ9, 6BsumkdKnml1ntNV], names: "office for national statistics"},
+   evidence: "https://www.gov.uk/government/organisations/office-for-national-statistics"}
+- {id: gb-nsta, name: North Sea Transition Authority, level: national-authority,
+   subject: oil, gas and carbon storage licensing,
+   match: {hosts: [nstauthority.co.uk], agol_orgs: [OZMfUznmLTnWccBc], names: "north sea transition authority|\\bnsta\\b"},
+   evidence: "https://www.gov.uk/government/organisations/north-sea-transition-authority"}
+- {id: gb-ea, name: Environment Agency, level: national-authority,
+   subject: "flood risk, water and permits (England)",
+   match: {agol_orgs: [JZM7qJpmv7vJ0Hzx], names: "^environment agency"},
+   evidence: "https://www.gov.uk/government/organisations/environment-agency"}
+- {id: gb-ne, name: Natural England, level: national-authority, subject: nature and landscape designations (England),
+   match: {names: "natural england"}, evidence: "https://www.gov.uk/government/organisations/natural-england"}
+- {id: gb-jncc, name: Joint Nature Conservation Committee, level: national-authority,
+   subject: "UK-wide and offshore nature conservation",
+   match: {hosts: [jncc.gov.uk], names: "joint nature conservation|\\bjncc\\b"},
+   evidence: "https://www.gov.uk/government/organisations/joint-nature-conservation-committee"}
+- {id: gb-he, name: Historic England, level: national-authority, subject: heritage list (England),
+   match: {agol_orgs: [ZOdPfBS3aqqDYPUQ], names: "historic england"},
+   evidence: "https://www.gov.uk/government/organisations/historic-england"}
+- {id: gb-fc, name: Forestry Commission, level: national-authority, subject: forestry (England),
+   match: {agol_orgs: [mHXjwgl3OARRqqD4], names: "forestry commission"},
+   evidence: "https://www.gov.uk/government/organisations/forestry-commission"}
+- {id: gb-mmo, name: Marine Management Organisation, level: national-authority,
+   subject: marine planning and licensing (England),
+   match: {names: "marine management organi[sz]ation"},
+   evidence: "https://www.gov.uk/government/organisations/marine-management-organisation"}
+- {id: gb-mra, name: Mining Remediation Authority, level: national-authority,
+   subject: coal mining legacy (Great Britain),
+   match: {agol_orgs: [Qn4lKcPDVHNivEyr], names: "mining remediation authority|coal authority"},
+   evidence: "https://www.gov.uk/government/organisations/mining-remediation-authority"}
+- {id: gb-hmlr, name: HM Land Registry, level: national-authority, subject: land registration (England and Wales),
+   match: {hosts: [landregistry.gov.uk], names: "land registry"},
+   evidence: "https://www.gov.uk/government/organisations/land-registry"}
+- {id: gb-pins, name: Planning Inspectorate, level: national-authority,
+   subject: nationally significant infrastructure applications (England and Wales),
+   match: {names: "planning inspectorate"},
+   evidence: "https://www.gov.uk/government/organisations/planning-inspectorate"}
+- {id: gb-crown-estate, name: The Crown Estate, level: national, subject: "seabed leases (England, Wales and NI)",
+   match: {agol_orgs: [PZklK9Q45mfMFuZs], names: "^the crown estate"},
+   evidence: "https://www.legislation.gov.uk/ukpga/Eliz2/9-10/55/contents",
+   ask: {recommend: national-authority, why: "it grants the offshore wind and seabed leases, so its register is the source"}}
+- {id: gb-mhclg, name: "Ministry of Housing, Communities and Local Government", level: national,
+   subject: planning policy (England),
+   match: {hosts: [communities.gov.uk, planning.data.gov.uk], names: "housing, communities and local gov|\\bmhclg\\b"},
+   evidence: "https://www.gov.uk/government/organisations/ministry-of-housing-communities-local-government"}
+- {id: gb-defra, name: "Department for Environment, Food and Rural Affairs", level: national, subject: environment (England),
+   match: {names: "environment, food and rural af|\\bdefra\\b"},
+   evidence: "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs"}
+- {id: gb-rpa, name: Rural Payments Agency, level: national, subject: farm payments (England),
+   match: {names: "rural payments agency"}, evidence: "https://www.gov.uk/government/organisations/rural-payments-agency"}
+- {id: gb-dft, name: Department for Transport, level: national, subject: transport,
+   match: {agol_orgs: [qUwnXV5uf1zyW6Y2], names: "^department for transport"},
+   evidence: "https://www.gov.uk/government/organisations/department-for-transport"}
+- {id: gb-national-highways, name: National Highways, level: national, subject: strategic road network (England),
+   match: {agol_orgs: [mZXeBXkkZpekxjXT], names: "national highways|highways england"},
+   evidence: "https://www.gov.uk/government/organisations/national-highways"}
+- {id: gb-ukair, name: "UK-AIR (Defra), hosted by Ricardo", level: unknown, subject: air quality,
+   match: {hosts: [ukair.maps.rcdo.co.uk]}, evidence: "https://uk-air.defra.gov.uk/data/wms-services",
+   ask: {recommend: national, why: "Defra's UK-AIR maps on its contractor's server; no credit on the service itself"}}
+- {id: gb-ukogl, name: UK Onshore Geophysical Library, level: other, subject: onshore seismic and wells archive,
+   match: {hosts: [ukogl.org.uk]}, evidence: "https://ukogl.org.uk/",
+   ask: {recommend: other, why: "credited to the Oil & Gas Authority (now NSTA), but it's UKOGL's own server; NSTA has its own"}}
+- {id: gb-crt, name: Canal & River Trust, level: other, subject: canals and navigations (England and Wales),
+   match: {agol_orgs: [DknzyjEEie5tEW0u], names: "canal (&|and) river trust"},
+   evidence: "https://canalrivertrust.org.uk/about-us",
+   ask: {recommend: national, why: "a charity, but the statutory navigation authority for 2,000 miles of waterway"}}
+# Devolved bodies: `regional` by the design's rule; each is the authority for its nation.
+- {id: gb-sct-sepa, name: Scottish Environment Protection Agency, level: regional, nation: Scotland,
+   subject: "flood risk, water and permits", match: {hosts: [sepa.org.uk], names: "scottish environment protection"},
+   evidence: "https://www.sepa.org.uk/about-sepa/", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-naturescot, name: NatureScot, level: regional, nation: Scotland, subject: nature and landscape designations,
+   match: {hosts: [nature.scot], agol_orgs: [LM9GyVFsughzHdbO], names: "naturescot|scottish natural heritage"},
+   evidence: "https://www.nature.scot/about-naturescot", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-hes, name: Historic Environment Scotland, level: regional, nation: Scotland, subject: heritage designations,
+   match: {hosts: [hes.scot, historicenvironment.scot], names: "historic environment scotland"},
+   evidence: "https://www.historicenvironment.scot/about-us/", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-forestry, name: Scottish Forestry, level: regional, nation: Scotland, subject: forestry,
+   match: {agol_orgs: [RCPJF8Z8BrfjscvL], names: "scottish forestry"},
+   evidence: "https://www.forestry.gov.scot/about", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-marine, name: "Scottish Government, Marine Directorate", level: regional, nation: Scotland,
+   subject: marine planning and licensing, match: {hosts: [msmap1.atkinsgeospatial.com], names: "marine (directorate|scotland)"},
+   evidence: "https://www.gov.scot/about/how-government-is-run/directorates/marine-scotland/",
+   ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-ces, name: Crown Estate Scotland, level: regional, nation: Scotland, subject: seabed leases,
+   match: {agol_orgs: [nGV4jiurzcahJ9LV], names: "crown estate scotland"},
+   evidence: "https://www.crownestatescotland.com/about", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-sct-nrs, name: National Records of Scotland, level: regional, nation: Scotland, subject: statistics,
+   match: {hosts: [nrscotland.gov.uk], names: "national records of scotland"},
+   evidence: "https://www.nrscotland.gov.uk/about-us/", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-wls-nrw, name: Natural Resources Wales, level: regional, nation: Wales,
+   subject: "nature, flood risk, water and permits",
+   match: {agol_orgs: [hQoYDJEEJMaPw8Sy], names: "natural resources wales"},
+   evidence: "https://naturalresources.wales/about-us/?lang=en", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-wls-cadw, name: Cadw, level: regional, nation: Wales, subject: heritage designations, match: {names: "\\bcadw\\b"},
+   evidence: "https://cadw.gov.wales/about-us", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-wls-rcahmw, name: Royal Commission on the Ancient and Historical Monuments of Wales, level: regional, nation: Wales,
+   subject: national monuments record, match: {agol_orgs: [YFaBqL5jL3y8fq7s], names: "rcahmw|royal commission on the ancient"},
+   evidence: "https://rcahmw.gov.uk/about-us/", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-nir-daera, name: "DAERA and the Northern Ireland Environment Agency", level: regional, nation: Northern Ireland,
+   subject: "environment, nature and marine",
+   match: {hosts: [daera-ni.gov.uk], agol_orgs: [kswen6BYexuc1SUk], names: "\\bdaera\\b|\\bniea\\b|northern ireland environment agency"},
+   evidence: "https://www.daera-ni.gov.uk/articles/about-daera", ask: {group: devolved, recommend: national-authority}}
+- {id: gb-nir-dfc, name: "Department for Communities (Historic Environment Division)", level: regional,
+   nation: Northern Ireland, subject: heritage designations,
+   match: {agol_orgs: [BdBkthNLO9mzGAMO], names: "department for communities"},
+   evidence: "https://www.communities-ni.gov.uk/topics/historic-environment",
+   ask: {group: devolved, recommend: national-authority}}
+
+us:
+- {id: us-usgs, name: U.S. Geological Survey, level: national-authority,
+   subject: "geology, topographic mapping, hydrography and earthquakes",
+   match: {hosts: [usgs.gov, nationalmap.gov], agol_orgs: [v01gqwM5QqNysAAi],
+     names: "u\\.?s\\.? geological survey|united states geological survey|^(source: )?usgs\\b"},
+   evidence: "https://www.usgs.gov/about"}
+- {id: us-noaa, name: National Oceanic and Atmospheric Administration, level: national-authority,
+   subject: "weather, climate, nautical charts and fisheries",
+   match: {hosts: [noaa.gov], agol_orgs: [C8EMgrsFcRFL6LrL], names: "national oceanic and atmospheric|national weather service|^noaa\\b"},
+   evidence: "https://www.noaa.gov/about-our-agency"}
+- {id: us-epa, name: U.S. Environmental Protection Agency, level: national-authority, subject: pollution and permits,
+   match: {hosts: [epa.gov], agol_orgs: [cJ9YHowT8TU7DUyn],
+     names: "(u\\.?s\\.?|united states) environmental protection agency|\\bu\\.?s\\.? epa\\b|this epa geospatial"},
+   evidence: "https://www.epa.gov/aboutepa/our-mission-and-what-we-do"}
+- {id: us-census, name: U.S. Census Bureau, level: national-authority, subject: statistics and statistical boundaries,
+   match: {hosts: [census.gov], names: "u\\.?s\\.? census|united states census"},
+   evidence: "https://www.census.gov/about/what.html"}
+- {id: us-blm, name: Bureau of Land Management, level: national-authority, subject: federal land and the public land survey,
+   match: {hosts: [blm.gov], names: "bureau of land management"}, evidence: "https://www.blm.gov/about/our-mission"}
+- {id: us-boem, name: Bureau of Ocean Energy Management, level: national-authority, subject: offshore energy leasing,
+   match: {hosts: [boem.gov], agol_orgs: [G5Ma95RzqJRPKsWL], names: "bureau of ocean energy management|\\bboem\\b"},
+   evidence: "https://www.boem.gov/about-boem"}
+- {id: us-usfws, name: U.S. Fish & Wildlife Service, level: national-authority,
+   subject: "wetlands inventory, endangered species and refuges",
+   match: {hosts: [fws.gov, fwspublicservices.wim.usgs.gov], agol_orgs: [QVENGdaPbd4LUkLV], names: "fish (&|and) wildlife service"},
+   evidence: "https://www.fws.gov/about-us"}
+- {id: us-fema, name: Federal Emergency Management Agency, level: national-authority, subject: flood hazard maps,
+   match: {hosts: [fema.gov], agol_orgs: [XG15cJAlne2vxtgt], names: "federal emergency management|\\bfema\\b"},
+   evidence: "https://www.usa.gov/agencies/federal-emergency-management-agency"}
+- {id: us-nrcs, name: USDA Natural Resources Conservation Service, level: national-authority, subject: soil survey,
+   match: {hosts: [sdmdataaccess.sc.egov.usda.gov, nrcs.usda.gov], agol_orgs: [SXbDpmb7xQkk44JV], names: "\\bnrcs\\b|natural resources conservation service"},
+   evidence: "https://www.usa.gov/agencies/natural-resources-conservation-service"}
+- {id: us-usfs, name: USDA Forest Service, level: national-authority, subject: national forests and forest inventory,
+   match: {hosts: [apps.fs.usda.gov, fs.usda.gov, itreetools.org], names: "forest service|^usfs$"},
+   evidence: "https://www.fs.usda.gov/about-agency"}
+- {id: us-nps, name: National Park Service, level: national-authority, subject: national parks and the National Register,
+   match: {hosts: [nps.gov], agol_orgs: [fBc8EJBxQRMcHlei], names: "national park service"},
+   evidence: "https://www.nps.gov/aboutus/index.htm"}
+- {id: us-usace, name: U.S. Army Corps of Engineers, level: national-authority, subject: "waterways, dams and levees",
+   match: {hosts: [usace.army.mil], agol_orgs: [n1YM8pTrFmm7L4hs], names: "army corps? of engineers|\\busace\\b"},
+   evidence: "https://www.usa.gov/agencies/u-s-army-corps-of-engineers"}
+- {id: us-eia, name: U.S. Energy Information Administration, level: national-authority, subject: energy statistics,
+   match: {hosts: [eia.gov], names: "energy information administration"}, evidence: "https://www.usa.gov/agencies/energy-information-administration"}
+- {id: us-faa, name: Federal Aviation Administration, level: national-authority, subject: airspace and airports,
+   match: {hosts: [faa.gov], agol_orgs: [ssFJjBXIUyZDrSYZ], names: "federal aviation administration"},
+   evidence: "https://www.faa.gov/about/mission"}
+- {id: us-nasa, name: National Aeronautics and Space Administration, level: international-authority,
+   subject: global earth observation, match: {hosts: [nasa.gov], agol_orgs: [WSiUmUhlFx4CtMBB], names: "\\bnasa\\b"},
+   evidence: "https://science.nasa.gov/earth-science/"}
+- {id: us-dot, name: U.S. Department of Transportation, level: national, subject: transport,
+   match: {hosts: [dot.gov], agol_orgs: [xOi1kZaI0eWDREZv],
+     names: "(u\\.?s\\.?|united states) department of transportation|bureau of transportation statistics|federal (highway|railroad) administration"},
+   evidence: "https://www.usa.gov/agencies/u-s-department-of-transportation"}
+- {id: us-hud, name: U.S. Department of Housing and Urban Development, level: national, subject: housing,
+   match: {hosts: [hud.gov], agol_orgs: [VTyQ9soqVukalItT], names: "department of housing and urban development"},
+   evidence: "https://www.hud.gov/aboutus"}
+- {id: us-nces, name: National Center for Education Statistics, level: national, subject: education statistics,
+   match: {hosts: [nces.ed.gov], agol_orgs: [Ua5sjt3LWTPigjyD], names: "national center for education statistics"},
+   evidence: "https://nces.ed.gov/about/"}
+- {id: us-cdc, name: Centers for Disease Control and Prevention, level: national, subject: public health,
+   match: {hosts: [cdc.gov], agol_orgs: [ZvidGQkLaDJxRSJ2], names: "centers for disease control|^cdc$"},
+   evidence: "https://www.usa.gov/agencies/centers-for-disease-control-and-prevention"}
+- {id: us-nwcg, name: National Wildfire Coordinating Group, level: national, subject: wildfire,
+   match: {hosts: [nwcg.gov], names: "national wildfire coordinating group"}, evidence: "https://www.nwcg.gov/about-us"}
+- {id: us-army, name: "Arlington National Cemetery (U.S. Army)", level: national, subject: its own grounds,
+   match: {hosts: [ancexplorer.army.mil], names: "^united states army$"}, evidence: "https://www.arlingtoncemetery.mil/"}
+- {id: us-dcgis, name: "District of Columbia (DCGIS)", level: local, subject: the District's own mapping,
+   match: {hosts: [dcgis.dc.gov]}, evidence: "https://octo.dc.gov/service/dc-gis-services",
+   ask: {recommend: regional, why: "the District does a state's job as well as a city's"}}
+- {id: us-srbc, name: Susquehanna River Basin Commission, level: national, subject: river basin water management,
+   match: {hosts: [srbc.gov]}, evidence: "https://www.srbc.gov/about/",
+   ask: {recommend: regional, why: "a federal-interstate compact for one basin (NY, PA, MD), typed as a national body"}}
+- {id: us-gulfcouncil, name: Gulf of Mexico Fishery Management Council, level: national, subject: federal fishery areas in the Gulf,
+   match: {hosts: [gulfcouncil.org]}, evidence: "https://gulfcouncil.org/about/",
+   ask: {recommend: regional, why: "one of eight regional councils; it advises, NOAA Fisheries makes the rules"}}
+
+au:
+- {id: au-ga, name: Geoscience Australia, level: national-authority, subject: "geology, topographic mapping and bathymetry",
+   match: {hosts: [ga.gov.au], agol_orgs: [wfNKYeHsOyaFyPw3], names: "geoscience australia|digital earth australia"},
+   evidence: "https://www.ga.gov.au/about"}
+- {id: au-bom, name: Bureau of Meteorology, level: national-authority, subject: "weather, climate and water information",
+   match: {hosts: [bom.gov.au], names: "bureau of meteorology"}, evidence: "https://www.bom.gov.au/about-the-bureau"}
+- {id: au-abs, name: Australian Bureau of Statistics, level: national-authority, subject: statistics and statistical boundaries,
+   match: {hosts: [abs.gov.au], names: "australian bureau of statistics"}, evidence: "https://www.abs.gov.au/about"}
+- {id: au-dcceew, name: "Department of Climate Change, Energy, the Environment and Water", level: national-authority,
+   subject: "national environmental law (EPBC), protected areas and heritage",
+   match: {hosts: [dcceew.gov.au, gis.environment.gov.au], agol_orgs: [gtRkYQyUQLMTM1uS],
+     names: "^(australian government )?dep(artmen)?t of climate change, energy,? the environment (and|&) water"},
+   evidence: "https://www.legislation.gov.au/C2004A00485/latest/text"}
+- {id: au-aho, name: Australian Hydrographic Office, level: national-authority, subject: hydrography and charts,
+   match: {hosts: [hydro.gov.au], names: "australian hydrographic"}, evidence: "https://www.legislation.gov.au/C2012A00128/latest/text"}
+- {id: au-nntt, name: National Native Title Tribunal, level: national-authority, subject: native title registers,
+   match: {hosts: [nntt.gov.au], agol_orgs: [rzk7fNEt0xoEp3cX], names: "national native title tribunal"},
+   evidence: "https://www.legislation.gov.au/C2004A04665/latest/text"}
+- {id: au-gbrmpa, name: Great Barrier Reef Marine Park Authority, level: national-authority, subject: the marine park and its zoning,
+   match: {hosts: [gbrmpa.gov.au], agol_orgs: [8gXWSCxaJlFIfiTr], names: "great barrier reef marine park"},
+   evidence: "https://www.legislation.gov.au/C2004A01395/latest/text"}
+- {id: au-nopta, name: National Offshore Petroleum Titles Administrator, level: national-authority,
+   subject: offshore petroleum and storage titles, match: {hosts: [nopta.gov.au], names: "offshore petroleum titles|\\bnopta\\b|\\bnopims\\b"},
+   evidence: "https://www.legislation.gov.au/C2006A00014/latest/text"}
+- {id: au-mdba, name: Murray-Darling Basin Authority, level: national-authority, subject: basin water planning,
+   match: {hosts: [mdba.gov.au], names: "murray.darling basin authority"}, evidence: "https://www.mdba.gov.au/about-us"}
+- {id: au-abares, name: ABARES, level: national-authority, subject: national land use and farm statistics,
+   match: {hosts: [agriculture.gov.au], names: "bureau of agricultural and resource economics"},
+   evidence: "https://www.agriculture.gov.au/abares/about/workplan"}
+- {id: au-csiro, name: CSIRO, level: academic, subject: science, match: {hosts: [csiro.au, easi-eo.solutions], names: "\\bcsiro\\b"},
+   evidence: "https://www.legislation.gov.au/C1949A00013/latest/text",
+   ask: {group: science, recommend: national, why: "the national science agency, but not the authority for what it maps"}}
+- {id: au-aims, name: Australian Institute of Marine Science, level: academic, subject: marine science,
+   match: {hosts: [aims.gov.au], names: "australian institute of marine science"}, evidence: "https://www.aims.gov.au/about/corporate-profile",
+   ask: {group: science, recommend: national, why: "a Commonwealth agency for marine science, not a regulator"}}
+- {id: au-ditrdca, name: "Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+   level: national, subject: "transport, and mobile and airport maps",
+   match: {hosts: [infrastructure.gov.au], names: "department of infrastructure, transport, regional"},
+   evidence: "https://www.pmc.gov.au/resources/aao-13-may-2025"}
+- {id: au-niaa, name: National Indigenous Australians Agency, level: national, subject: Indigenous affairs,
+   match: {hosts: [niaa.gov.au], agol_orgs: [EPcAWuPcSWtfB9jL], names: "national indigenous australians agency"},
+   evidence: "https://www.niaa.gov.au/about-niaa"}
+- {id: au-health, name: "Department of Health, Disability and Ageing", level: national, subject: health,
+   match: {hosts: [health.gov.au], agol_orgs: [OvOcYIrJnM97ABBA], names: "department of health, disability"},
+   evidence: "https://www.pmc.gov.au/resources/aao-13-may-2025"}
+- {id: au-ato, name: Australian Taxation Office, level: national, subject: tax statistics, match: {names: "australian taxation office"},
+   evidence: "https://www.ato.gov.au/media-centre/2023-24-taxation-statistics-released"}
+- {id: au-nhvr, name: National Heavy Vehicle Regulator, level: national, subject: heavy vehicle routes,
+   match: {hosts: [nhvr.gov.au], names: "national heavy vehicle regulator"}, evidence: "https://www.nhvr.gov.au/about-us",
+   ask: {recommend: national-authority, why: "it decides and publishes the approved heavy vehicle routes (not WA or NT)"}}
+- {id: au-logan-wsp, name: "Logan City Council, hosted by WSP", level: unknown, subject: planning scheme,
+   match: {hosts: [arcgis.lcc.wspdigital.com]}, evidence: "https://www.logan.qld.gov.au/planning-and-building/planning-and-development/logan-planning-scheme/previous-planning-schemes-superseded-and-historic",
+   ask: {recommend: local, why: "904 layers named after the server; they are Logan's planning scheme, several superseded or draft"}}
+- {id: au-northwestatlas, name: "North West Atlas (AIMS and partners)", level: national, subject: marine science in WA,
+   match: {hosts: [northwestatlas.org]}, evidence: "https://northwestatlas.org/",
+   ask: {recommend: academic, why: "a research programme's data portal, typed as a public body"}}
+
+nl:
+- {id: nl-kadaster, name: Kadaster, level: national-authority, subject: "topographic mapping, land registration and addresses",
+   match: {hosts: [kadaster.nl], paths: ["https://service.pdok.nl/kadaster/", "https://api.pdok.nl/kadaster/"],
+     names: "^kadaster"}, evidence: "https://www.kadaster.nl/over-ons"}
+- {id: nl-cbs, name: Centraal Bureau voor de Statistiek, level: national-authority, subject: statistics and statistical boundaries,
+   match: {hosts: [cbs.nl], paths: ["https://service.pdok.nl/cbs/", "https://api.pdok.nl/cbs/"], names: "centraal bureau voor de statistiek|^cbs$"},
+   evidence: "https://www.cbs.nl/nl-nl/over-ons"}
+- {id: nl-rws, name: Rijkswaterstaat, level: national-authority, subject: "main waterways, main roads and water safety",
+   match: {hosts: [rijkswaterstaat.nl], paths: ["https://service.pdok.nl/rws/", "https://api.pdok.nl/rws/"], names: "rijkswaterstaat"},
+   evidence: "https://www.rijkswaterstaat.nl/over-ons"}
+- {id: nl-tno, name: "Geological Survey of the Netherlands (TNO)", level: national-authority, subject: geology and the subsurface,
+   match: {hosts: [gdngeoservices.nl, nlog.nl, tno.nl, dinoloket.nl], paths: ["https://service.pdok.nl/tno/", "https://api.pdok.nl/tno/"],
+     names: "geologische dienst|^tno\\b"}, evidence: "https://www.geologischedienst.nl/over-gdn/"}
+- {id: nl-hydro, name: Dienst der Hydrografie, level: national-authority, subject: hydrography and charts,
+   match: {hosts: [bathy.online], paths: ["https://service.pdok.nl/dienst-der-hydrografie/", "https://api.pdok.nl/dienst-der-hydrografie/"],
+     names: "dienst der hydrografie"},
+   evidence: "https://www.rijksoverheid.nl/service/contact/contactgids/d/dienst-der-hydrografie"}
+- {id: nl-knmi, name: KNMI, level: national-authority, subject: weather, match: {hosts: [knmi.nl], names: "\\bknmi\\b"},
+   evidence: "https://www.knmi.nl/over-het-knmi/about"}
+- {id: nl-rivm, name: RIVM, level: national-authority, subject: "public health, air quality and nitrogen",
+   match: {hosts: [rivm.nl, aerius.nl], names: "\\brivm\\b|rijksinstituut voor volksgezondheid"}, evidence: "https://www.rivm.nl/over-het-rivm"}
+- {id: nl-rce, name: Rijksdienst voor het Cultureel Erfgoed, level: national-authority, subject: heritage,
+   match: {hosts: [cultureelerfgoed.nl, data.geo.cultureelerfgoed.nl, services.rce.geovoorziening.nl],
+     paths: ["https://service.pdok.nl/rce/", "https://api.pdok.nl/rce/"], names: "cultureel ?erfgoed"},
+   evidence: "https://www.cultureelerfgoed.nl/over-ons"}
+- {id: nl-rvo, name: Rijksdienst voor Ondernemend Nederland, level: national, subject: "Natura 2000, farm parcels and offshore wind sites",
+   match: {hosts: [rvo.nl, warmteatlas.nl], paths: ["https://service.pdok.nl/rvo/", "https://api.pdok.nl/rvo/"], names: "\\brvo\\b|ondernemend nederland"},
+   evidence: "https://www.rvo.nl/over-ons",
+   ask: {recommend: national-authority, why: "it publishes the legal Natura 2000 boundaries and wind farm sites for the ministries"}}
+- {id: nl-ienw, name: Ministerie van Infrastructuur en Waterstaat, level: national, subject: transport and water,
+   match: {paths: ["https://service.pdok.nl/ienw/", "https://api.pdok.nl/ienw/"], names: "infrastructuur en waterstaat"},
+   evidence: "https://www.rijksoverheid.nl/ministeries/ministerie-van-infrastructuur-en-waterstaat"}
+- {id: nl-ez, name: Ministerie van Economische Zaken, level: national, subject: economy and energy,
+   match: {paths: ["https://service.pdok.nl/ez/", "https://api.pdok.nl/ez/"], names: "economische zaken|ministry of economic"},
+   evidence: "https://www.rijksoverheid.nl/ministeries/ministerie-van-economische-zaken-en-klimaat"}
+- {id: nl-bzk, name: Ministerie van Binnenlandse Zaken en Koninkrijksrelaties, level: national, subject: spatial planning policy,
+   match: {paths: ["https://service.pdok.nl/bzk/", "https://api.pdok.nl/bzk/"], names: "binnenlandse zaken"},
+   evidence: "https://www.rijksoverheid.nl/ministeries/ministerie-van-binnenlandse-zaken-en-koninkrijksrelaties"}
+- {id: nl-defensie, name: Ministerie van Defensie, level: national, subject: defence,
+   match: {paths: ["https://service.pdok.nl/defensie/", "https://api.pdok.nl/defensie/"]}, evidence: "https://www.defensie.nl/"}
+- {id: nl-kvk, name: Kamer van Koophandel, level: national, subject: business register,
+   match: {paths: ["https://service.pdok.nl/kvk/", "https://api.pdok.nl/kvk/"]}, evidence: "https://www.kvk.nl/over-kvk/"}
+- {id: nl-rdw, name: RDW, level: national, subject: vehicles, match: {hosts: [rdw.nl], names: "^rdw\\b"}, evidence: "https://www.rdw.nl/over-rdw"}
+- {id: nl-prorail, name: ProRail, level: other, subject: railway network,
+   match: {hosts: [prorail.nl], paths: ["https://service.pdok.nl/prorail/", "https://api.pdok.nl/prorail/"], names: "prorail"},
+   evidence: "https://www.prorail.nl/over-ons",
+   ask: {recommend: national, why: "a state-owned company that runs the national rail network under concession"}}
+- {id: nl-hwh, name: Het Waterschapshuis (the water boards together), level: regional, subject: elevation (AHN) and water board data,
+   match: {paths: ["https://service.pdok.nl/hwh/", "https://api.pdok.nl/hwh/"], names: "waterschapshuis"},
+   evidence: "https://www.hetwaterschapshuis.nl/over-ons",
+   ask: {recommend: national-authority, why: "the 21 water boards' joint body; its layers are national, among them the AHN height model"}}
+- {id: nl-ihw, name: Informatiehuis Water, level: regional, subject: water quality reporting,
+   match: {paths: ["https://service.pdok.nl/ihw/", "https://api.pdok.nl/ihw/"], names: "informatiehuis water"},
+   evidence: "https://www.ihw.nl/",
+   ask: {recommend: national, why: "Rijkswaterstaat, provinces and water boards together; national reporting data"}}
+- {id: nl-provincies, name: The twelve provinces (IPO), level: regional, subject: nature network and provincial plans,
+   match: {paths: ["https://service.pdok.nl/provincies/", "https://api.pdok.nl/provincies/"], names: "interprovinciaal overleg"},
+   evidence: "https://www.ipo.nl/over-het-ipo/",
+   ask: {recommend: national-authority, why: "by law the provinces designate the nature network; this is their one national set"}}
+- {id: nl-rioned, name: Stichting RIONED, level: other, subject: urban drainage,
+   match: {paths: ["https://service.pdok.nl/rioned/", "https://api.pdok.nl/rioned/"]}, evidence: "https://www.riool.net/over-rioned"}
+- {id: nl-fietsplatform, name: Fietsplatform, level: other, subject: cycle routes,
+   match: {paths: ["https://service.pdok.nl/fietsplatform/", "https://api.pdok.nl/fietsplatform/"]}, evidence: "https://www.fietsplatform.nl/"}
+- {id: nl-wandelnet, name: Wandelnet, level: other, subject: walking routes,
+   match: {paths: ["https://service.pdok.nl/wandelnet/", "https://api.pdok.nl/wandelnet/"]}, evidence: "https://www.wandelnet.nl/over-ons"}
+
+international:
+- {id: int-eea, name: European Environment Agency, level: international-authority, subject: Europe's environment,
+   match: {hosts: [eea.europa.eu], names: "european environment agency|\\beea\\b"}, evidence: "https://www.eea.europa.eu/en/about"}
+- {id: int-jrc, name: European Commission Joint Research Centre, level: international-authority, subject: European science data,
+   match: {hosts: [jrc.ec.europa.eu, efas.eu, globalfloods.eu], names: "joint research cent"},
+   evidence: "https://commission.europa.eu/about/departments-and-executive-agencies/joint-research-centre_en"}
+- {id: int-copernicus, name: Copernicus and ESA, level: international-authority, subject: satellite earth observation,
+   match: {hosts: [copernicus.eu, esa.int], names: "european space agency"}, evidence: "https://www.copernicus.eu/en/about-copernicus"}
+- {id: int-emodnet, name: EMODnet, level: international-authority, subject: Europe's marine data,
+   match: {hosts: [emodnet.eu, emodnet.ec.europa.eu, emodnet-humanactivities.eu, emodnet-seabedhabitats.eu, emodnet-physics.eu,
+     emodnet-bathymetry.eu, emodnet-geology.eu, emodnet-chemistry.eu, emodnet-biology.eu], names: "\\bemodnet\\b"},
+   evidence: "https://emodnet.ec.europa.eu/en/about_emodnet"}
+- {id: int-gebco, name: GEBCO, level: international-authority, subject: global bathymetry, match: {hosts: [gebco.net], names: "\\bgebco\\b"},
+   evidence: "https://www.gebco.net/about-us"}
+- {id: int-wcmc, name: UNEP-WCMC, level: international-authority, subject: "protected areas of the world (WDPA)",
+   match: {hosts: [unep-wcmc.org, protectedplanet.net], names: "conservation monitoring cent|unep-wcmc"},
+   evidence: "https://www.unep-wcmc.org/en/about"}
+- {id: int-fao, name: Food and Agriculture Organization, level: international-authority, subject: "food, farming and fisheries",
+   match: {hosts: [fao.org, faoswalim.org], names: "\\bfao\\b|food and agriculture organi"}, evidence: "https://www.fao.org/about/en/"}
+- {id: int-eumetsat, name: EUMETSAT, level: international-authority, subject: weather satellites, match: {hosts: [eumetsat.int], names: "eumetsat"},
+   evidence: "https://www.eumetsat.int/about-us/who-we-are"}
+- {id: int-worldbank, name: World Bank, level: international-authority, subject: development data,
+   match: {hosts: [worldbank.org], names: "^(the )?world bank"}, evidence: "https://www.worldbank.org/en/who-we-are"}

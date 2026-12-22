@@ -1,0 +1,35 @@
+# Publisher names and types put right by server (standing step 3b, 22 Dec 2026). The US seed list named a publisher
+# after the wrong part of a government address: gisservices.dec.ny.gov became "City of Ny, New York". Each server here
+# was looked at (its folders, credits and extents, 22 Dec); `basis` says what shows whose it is.
+# Read by atlas/authority.py. NOT live: names and types move the ranking, so this ships with the ranking change.
+# `was` is a guard: a dataset is only changed while it still has the wrong name, so a dataset with a good credit keeps it.
+servers:
+# State agencies credited to a made-up city
+- {host: gis.cnra.ca.gov, was: "City of Ca, California", publisher: California Natural Resources Agency, type: regional-gov, basis: host name; ocean and tribal heritage folders}
+- {host: ferix.water.ca.gov, was: "City of Ca, California", publisher: California Department of Water Resources, type: regional-gov, basis: water.ca.gov is the department's domain}
+- {host: gis.water.ca.gov, was: "City of Ca, California", publisher: California Department of Water Resources, type: regional-gov, basis: water.ca.gov is the department's domain}
+- {host: services.gis.ca.gov, was: "City of Ca, California", publisher: "State of California (shared GIS server)", type: regional-gov, basis: "credits several state departments (Education, Water Resources)"}
+- {host: gisservices.dec.ny.gov, was: "City of Ny, New York", publisher: New York State Department of Environmental Conservation, type: regional-gov, basis: host name}
+- {host: fwp-gis.mt.gov, was: "City of Mt, Montana", publisher: "Montana Fish, Wildlife & Parks", type: regional-gov, basis: host name}
+- {host: gis.dnrc.mt.gov, was: "City of Mt, Montana", publisher: Montana Department of Natural Resources and Conservation, type: regional-gov, basis: host name}
+- {host: gis.transportation.wv.gov, was: "City of Wv, West Virginia", publisher: West Virginia Department of Transportation, type: regional-gov, basis: host name}
+- {host: datcpgis.wi.gov, was: "City of Wi, Wisconsin", publisher: "Wisconsin Department of Agriculture, Trade and Consumer Protection", type: regional-gov, basis: host name}
+- {host: feat.gisdata.mn.gov, was: "City of Mn, Minnesota", publisher: Minnesota Geospatial Commons, type: regional-gov, basis: "gisdata.mn.gov is the Commons; holds the state's electric utility service areas"}
+- {host: gis-ext-aqi.pca.mn.gov, was: "City of Mn, Minnesota", publisher: Minnesota Pollution Control Agency, type: regional-gov, basis: host name}
+- {host: maps.deq.nc.gov, was: "City of Nc, North Carolina", publisher: North Carolina Department of Environmental Quality, type: regional-gov, basis: host name}
+- {host: gfgis1.nd.gov, was: "City of Nd, North Dakota", publisher: North Dakota Game and Fish Department, type: regional-gov, basis: "host name; only Esri's sample world map is indexed"}
+# The same fault on eight more servers, found 22 Dec by looking for city names on state domains
+- {host: arcgisserver.digital.mass.gov, was: City of Mass, publisher: MassGIS (Massachusetts Bureau of Geographic Information), type: regional-gov, basis: "statewide layers; MassGIS runs the state's GIS server"}
+- {host: webmaps.geology.utah.gov, was: City of Utah, publisher: Utah Geological Survey, type: regional-gov, basis: geology.utah.gov is the survey's domain}
+- {host: gis.deq.wyo.gov, was: City of Wyo, publisher: Wyoming Department of Environmental Quality, type: regional-gov, basis: host name}
+- {host: maps.roads.maryland.gov, was: City of Maryland, publisher: Maryland State Highway Administration, type: regional-gov, basis: "service names end in MDOTSHA"}
+- {host: dwrmapserv.utah.gov, was: City of Utah, publisher: Utah Division of Wildlife Resources, type: regional-gov, basis: "folders for hunting, sage grouse and aquatics: wildlife, not water"}
+- {host: geoservices3.dnr.illinois.gov, was: City of Illinois, publisher: Illinois Department of Natural Resources, type: regional-gov, basis: host name}
+- {host: maps.puco.ohio.gov, was: City of Ohio, publisher: Public Utilities Commission of Ohio, type: regional-gov, basis: host name}
+# Real local bodies with a wrong name
+- {host: gis.sandy.utah.gov, was: City of Utah, publisher: "Sandy City, Utah", type: local-gov, basis: host name; city services}
+- {host: gis.toledo.oh.gov, was: "City of Oh, Ohio", publisher: "City of Toledo, Ohio", type: local-gov, basis: host name}
+- {host: gis.dublin.ca.gov, was: "City of Ca, California", publisher: "City of Dublin, California", type: local-gov, basis: host name}
+- {host: gis.co.ym.mn.gov, was: "City of Mn, Minnesota", publisher: "Yellow Medicine County, Minnesota", type: local-gov, basis: host name and extent}
+- {host: gis.pcmn.us, was: "City of Pc, Minnesota", publisher: "Pipestone County, Minnesota", type: local-gov, basis: "extent 96.45 to 96.06 W, 43.85 to 44.20 N"}
+- {host: gis.kcmn.us, was: "City of Kc, Minnesota", publisher: "Kandiyohi County, Minnesota", type: local-gov, basis: a Kandiyohi folder and Willmar's wards}
