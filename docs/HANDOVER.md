@@ -239,8 +239,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | When | Check |
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
-| 23 Dec-5 Jan | Phase 0 gate: 14 days of success only in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. Restarted 23 Dec, by the letter: 22 Dec 08:01 failed on the EA's WMS timing out (not on us; `r2` and shards clean on all six deploys since 18 Dec), so Rob may waive it back to 31 Dec (call 14). Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
-| 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0, failures near 0 |
+| 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
+| 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0 (203,962 after the first run on 22 Dec, about 58,000 a day), failures near 0 |
 | 23 Dec | Sweep: 22 Dec failed on a 1.2-point fall (98.9 to 97.7%) and new curated pages and services not answering (BGS Detailed Geology and its page, PDOK's Natura 2000 page, RIVM's Netkaart page). All of those answered again at 20:00 on 22 Dec. Largest failing host is inspire.govconnect.de (3,001). The sweep should pass |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -277,7 +277,8 @@ ferix.water.ca.gov, gis.water.ca.gov, services.gis.ca.gov, gisservices.dec.ny.go
 gis.transportation.wv.gov, datcpgis.wi.gov, feat.gisdata.mn.gov, gis-ext-aqi.pca.mn.gov, maps.deq.nc.gov, gfgis1.nd.gov
 (real local bodies with a wrong name: gis.toledo.oh.gov, gis.dublin.ca.gov, gis.co.ym.mn.gov, gis.pcmn.us, gis.kcmn.us).
 It moves rankings, so it ships with the ranking change; (c) the model pass over publisher names the rules can't place:
-7,163 distinct names at most, about $0.15 on Haiku at batch rates, under $1 with retries (Rob to say yes). Rob's call 11 on the reference set's two flaws.
+7,163 distinct names at most, about $0.15 on Haiku at batch rates, under $1 with retries. **Rob's yes, 22 Dec**; run it
+after (a) and (b), so only what the rules can't place is sent, and report the cost. Rob's call 11 on the reference set's two flaws.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -354,8 +355,7 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 2. **UK planning applications, step 1:** host REPD, curate the council layers, publish an LPA coverage file?
 3. **UK planning applications, step 2:** send licence emails to PlanIt, the GLA (London Datahub) and the Improvement
    Service (Scotland's premium fields; was call 3)? Drafts on request.
-4. **MHCLG consultation** on a mandatory planning application data standard closes 30 Dec 2026: respond, asking for
-   site boundaries in the open subset?
+4. ~~MHCLG consultation on planning data~~ Not responding (Rob, 22 Dec).
 5. **Split `docs/mcp-tools.md`** into the current contract (~100 lines) and a change log. Needs the Tobler chat to
    agree (5 Dec plan review).
 6. **South Ayrshire's green belt**: ask the council to release it under OGL (it's non-commercial only, so the atlas
@@ -377,9 +377,6 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    re-pins each quarter. Options: (a) leave the rule and tell Tobler a pin lasts 200 days; (b) drop the rule and keep
    every release (cost: each quarterly build adds its size to R2 for good; measure the bucket first); (c) keep only
    releases Tobler has pinned. Not urgent before spring.
-
-14. **Phase 0 gate:** count 22 Dec as passed (the one failure was the EA's server) and keep 31 Dec, or restart to 5 Jan?
-   Recommended: keep 31 Dec; the gate is about our shards, and those were clean.
 
 ## Ideas (not in the queue yet)
 

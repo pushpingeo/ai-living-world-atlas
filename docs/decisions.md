@@ -2580,3 +2580,13 @@ Of several items on one address the most viewed is kept. No item found means no 
 by id after 28 days, addresses searched again after 180. Ten failures in a row stop a run; over 20% failing turns it red.
 Nothing reads the result until ranking (step 5); no contract change. Trial from the workspace: 489 datasets, 45 requests,
 0 failed, 224 with views (46%; curated and US only, so not the index's share).
+
+## 22 Dec 2026, 20:37: Rob's answers
+
+- **Authority levels, the model pass:** yes (about $0.15 on Haiku at batch rates, under $1 with retries). After the rules
+  and the national list, so it only sees names they can't place. Nothing is marked top level on the model's word alone.
+- **Phase 0 gate:** 22 Dec 08:01's mcp-check failure doesn't restart it. The fault was the EA's server; `r2` answered
+  every smoke test. Earliest pass stays 31 Dec.
+- **MHCLG planning data consultation** (closes 30 Dec): no response.
+- First full views run (51148855118): 3,000 requests, 0 failed, 30 minutes; 58,089 addresses searched, 203,962 to go;
+  17,375 of 265,083 datasets have a count (12,249 by landing page, 4,894 by layer, 232 by service).
