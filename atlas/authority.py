@@ -13,7 +13,8 @@ Levels, highest first (`RANK`):
   unknown       can't tell
 
 Per dataset, the first of these that applies (`authority_basis` says which):
-  list        its server, ArcGIS Online organisation or address path belongs to a listed body
+  list        its server, ArcGIS Online organisation or address path belongs to a listed body (in an organisation, a
+              credit that plainly names a council, university or charity goes by `name` instead)
   list-name   the credit names a listed body, on a server we can tie to a government, on a shared platform, on one of
               our hosted or curated records, or on an Esri copy (atlas/trust.py's `copy` signal lowers copies, not this)
   platform    a shared platform whose credit names nobody on the list: the platform's default
@@ -98,6 +99,8 @@ def level_from_name(name: str, country: str = "") -> str | None:
     n = re.sub(r"\s+", " ", name or "").strip()
     if country == "NZ" and re.search(r"\bregional council\b", n, re.I):
         return "regional"  # New Zealand's sit above the districts; Queensland's are councils
+    if country == "US" and re.search(r"\btribes?\b", n, re.I):
+        return "regional"  # sovereign governments; the scale has no level of its own for them (Rob, 22 Dec)
     if country in ("GB", "AU") and re.search(r"\b(council|national park authority)\b", n, re.I):
         return "local"  # county, district, borough, unitary, shire, city: in these two a council is always local
     for lvl, rx in NAME_RULES:
@@ -187,6 +190,11 @@ def correct_publishers(ds: pd.DataFrame, rules: dict | None = None) -> pd.DataFr
     return ds.assign(publisher=pub, publisher_type=typ)
 
 
+def load_editions(path: Path = CORRECTIONS) -> dict:
+    doc = yaml.safe_load(path.read_text()) if path.exists() else {}
+    return {s["host"].lower(): [(w, re.compile(s[w])) for w in ("draft", "superseded") if s.get(w)] for s in (doc or {}).get("editions") or []}
+
+
 def load_model(path: Path = MODEL) -> dict:
     """key -> level, or (level, False) where the model said it was choosing between two."""
     if not path.exists():
@@ -196,9 +204,11 @@ def load_model(path: Path = MODEL) -> dict:
 
 
 def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = None) -> pd.DataFrame:
-    """One row per dataset: dataset_id, authority, authority_basis, authority_body, authority_claim."""
+    """One row per dataset: dataset_id, authority, authority_basis, authority_body, authority_claim,
+    and edition (superseded or draft, on the few servers that keep old versions)."""
     bodies = bodies or Bodies()
     model = load_model() if model is None else model
+    editions = load_editions()
     rows = []
     for r in ds[["dataset_id", "publisher", "publisher_type", "country", "endpoints"]].itertuples(index=False):
         eps = _endpoints(r.endpoints)
@@ -213,7 +223,10 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
         plat = bodies.platforms.get(host_key(url)) or bodies.platforms.get("host:" + host)
         lvl = basis = body = claim = None
         b = bodies.by_place(url)
-        if b:
+        guest = level_from_name(name, country) if b and kind == "agol" else None
+        if guest and RANK[guest] > RANK[b["level"]] and not bodies.by_name(name, country):
+            lvl, basis = guest, "name"  # a council's or a charity's layer in a listed body's ArcGIS Online organisation
+        elif b:
             lvl, basis, body = b["level"], "list", b["id"]
             if lvl == "unknown":  # an edge case still waiting for Rob: found, not placed
                 basis = "list-undecided"
@@ -224,8 +237,8 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
                 lvl, basis, body = b["level"], "list-name", b["id"]
             else:
                 claim = b["id"] if b else None
-                if plat:
-                    lvl, basis = plat["default"], "platform"
+                if plat and plat.get("default"):
+                    lvl, basis = level_from_name(name, country) or plat["default"], "platform"
         if not lvl:
             lvl = level_from_name(name, country) or level_from_host(host)
             basis = "name" if lvl else None
@@ -236,9 +249,10 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
             if m:
                 m, basis = (m[0], "model-unsure") if isinstance(m, tuple) else (m, "model")
                 lvl = "national" if m in TOP else m
-        rows.append((r.dataset_id, lvl or "unknown", basis or "none", body, claim))
-    out = pd.DataFrame(rows, columns=["dataset_id", "authority", "authority_basis", "authority_body", "authority_claim"])
-    for c in ("authority_body", "authority_claim"):  # None, not NaN, where there is none
+        rows.append((r.dataset_id, lvl or "unknown", basis or "none", body, claim,
+                     next((w for w, rx in editions.get(host, []) if rx.search(url)), None)))
+    out = pd.DataFrame(rows, columns=["dataset_id", "authority", "authority_basis", "authority_body", "authority_claim", "edition"])
+    for c in ("authority_body", "authority_claim", "edition"):  # None, not NaN, where there is none
         out[c] = pd.Series([v if isinstance(v, str) else None for v in out[c]], index=out.index, dtype=object)
     return out
 

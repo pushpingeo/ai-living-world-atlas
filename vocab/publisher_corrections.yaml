@@ -33,3 +33,52 @@ servers:
 - {host: gis.co.ym.mn.gov, was: "City of Mn, Minnesota", publisher: "Yellow Medicine County, Minnesota", type: local-gov, basis: host name and extent}
 - {host: gis.pcmn.us, was: "City of Pc, Minnesota", publisher: "Pipestone County, Minnesota", type: local-gov, basis: "extent 96.45 to 96.06 W, 43.85 to 44.20 N"}
 - {host: gis.kcmn.us, was: "City of Kc, Minnesota", publisher: "Kandiyohi County, Minnesota", type: local-gov, basis: a Kandiyohi folder and Willmar's wards}
+# From the edge cases Rob approved on 22 Dec. Scotland's marine plan maps: Atkins only hosts them
+- {host: msmap1.atkinsgeospatial.com, was: Atkins Geospatial, publisher: "Scottish Government, Marine Directorate", type: regional-gov, basis: "workspace nmp: National Marine Plan interactive"}
+- {host: msmap1.atkinsgeospatial.com, was: Scottish Government SpatialData.gov.scot, publisher: "Scottish Government, Marine Directorate", type: regional-gov, basis: "workspace nmp: National Marine Plan interactive"}
+- {host: arcgis.lcc.wspdigital.com, was: arcgis.lcc.wspdigital.com, publisher: Logan City Council, type: local-gov, basis: "LoganHub folder: Logan Planning Scheme; WSP hosts it"}
+# State services run at a university: the name was right, the type wasn't
+- {host: nhgeodata.unh.edu, was: New Hampshire GRANIT GIS Clearinghouse, publisher: New Hampshire GRANIT GIS Clearinghouse, type: regional-gov, basis: "the state's GIS clearinghouse"}
+- {host: gismaps.isws.illinois.edu, was: Illinois State Water Survey, publisher: Illinois State Water Survey, type: regional-gov, basis: "a state survey"}
+- {host: gis.cnhp.colostate.edu, was: Colorado Natural Heritage Program, publisher: Colorado Natural Heritage Program, type: regional-gov, basis: "the state's natural heritage program"}
+# Public bodies on .org and .com servers that the seed list called businesses or charities
+- {host: ags.myokaloosa.com, was: Myokaloosa, publisher: "Okaloosa County, Florida", type: local-gov, basis: website title and extent}
+- {host: gis.baltometro.org, was: Baltometro, publisher: Baltimore Metropolitan Council, type: regional-gov, basis: "domain; publishes the MPO boundary"}
+- {host: gis-services.capecodcommission.org, was: Capecodcommission, publisher: "Cape Cod Commission, Massachusetts", type: regional-gov, basis: website title}
+- {host: gis.h-gac.com, was: H Gac, publisher: "Houston-Galveston Area Council, Texas", type: regional-gov, basis: "domain; Houston transit layers"}
+- {host: services.sfmta.com, was: Services, publisher: San Francisco Municipal Transportation Agency, type: local-gov, basis: "domain; street parking layers"}
+- {host: pubaccess.lcfpd.org, was: Pubaccess, publisher: "Lake County Forest Preserve District, Illinois", type: local-gov, basis: domain and extent}
+- {host: geodata.sarpy.com, was: Geosarpy, publisher: "Sarpy County, Nebraska", type: local-gov, basis: domain and extent}
+- {host: gis.ecfrpc.org, was: Ecfrpc, publisher: East Central Florida Regional Planning Council, type: regional-gov, basis: domain and extent}
+- {host: egis.stpete.org, was: Stpete, publisher: "City of St. Petersburg, Florida", type: local-gov, basis: "domain; zoning and fire service areas"}
+- {host: gis.harnett.org, was: Harnett, publisher: "Harnett County, North Carolina", type: local-gov, basis: website title and extent}
+- {host: gis.lansdale.org, was: Lansdale, publisher: "Borough of Lansdale, Pennsylvania", type: local-gov, basis: website title and extent}
+- {host: gis.wirapids.org, was: Wirapids, publisher: "City of Wisconsin Rapids, Wisconsin", type: local-gov, basis: website title}
+- {host: gis.ncboc.com, was: Ncboc, publisher: "Newton County, Georgia", type: local-gov, basis: "extent 84.06 to 83.67 W, 33.37 to 33.74 N; county sheriff and water folders"}
+- {host: extranet2.derrynh.org, was: Extranet2, publisher: "Town of Derry, New Hampshire", type: local-gov, basis: domain and extent}
+- {host: gisweb.charlottesville.org, was: Charlottesville, publisher: "City of Charlottesville, Virginia", type: local-gov, basis: "domain; city conservation districts"}
+- {host: gis.sccwrp.org, was: Sccwrp, publisher: Southern California Coastal Water Research Project, type: regional-gov, basis: "website: a public agency"}
+# State agencies with clipped names
+- {host: ca.dep.state.fl.us, was: Florida Dep, publisher: Florida Department of Environmental Protection, type: regional-gov, basis: host name}
+- {host: gis.srwmd.state.fl.us, was: Florida Srwmd, publisher: "Suwannee River Water Management District, Florida", type: regional-gov, basis: host name and extent}
+- {host: nrimp.dfw.state.or.us, was: Oregon Dfw, publisher: Oregon Department of Fish and Wildlife, type: regional-gov, basis: host name}
+- {host: gis.odot.state.or.us, was: Oregon O, publisher: Oregon Department of Transportation, type: regional-gov, basis: host name}
+- {host: maps.dsl.state.or.us, was: Oregon Dsl, publisher: Oregon Department of State Lands, type: regional-gov, basis: host name}
+- {host: gis.prd.state.or.us, was: Oregon Prd, publisher: Oregon Parks and Recreation Department, type: regional-gov, basis: host name}
+- {host: maps.prd.state.or.us, was: Oregon Prd, publisher: Oregon Parks and Recreation Department, type: regional-gov, basis: host name}
+- {host: map.gsa.state.al.us, was: Alabama Gsa, publisher: Geological Survey of Alabama, type: regional-gov, basis: "website title; groundwater and coastal folders"}
+- {host: pca-gis02.pca.state.mn.us, was: Minnesota Pca, publisher: Minnesota Pollution Control Agency, type: regional-gov, basis: host name}
+- {host: gis.bah.state.mn.us, was: Minnesota Bah, publisher: Minnesota Board of Animal Health, type: regional-gov, basis: host name}
+- {host: gis.mda.state.mn.us, was: Minnesota Mda, publisher: Minnesota Department of Agriculture, type: regional-gov, basis: host name; noxious weeds}
+- {host: gisago-qa.mcgi.state.mi.us, was: Michigan Mcgi, publisher: Michigan Center for Geographic Information, type: regional-gov, basis: "host name; carries several state departments"}
+- {host: gisuat.mcgi.state.mi.us, was: Michigan Mcgi, publisher: Michigan Center for Geographic Information, type: regional-gov, basis: "host name; carries several state departments"}
+- {host: www.mcgi.state.mi.us, was: Michigan Mcgi, publisher: Michigan Center for Geographic Information, type: regional-gov, basis: "host name; carries several state departments"}
+- {host: gisagoegle.state.mi.us, was: Michigan Gisagoegle, publisher: "Michigan Department of Environment, Great Lakes, and Energy", type: regional-gov, basis: EGLE folder}
+- {host: gisagomdot.state.mi.us, was: Michigan Gisagom, publisher: Michigan Department of Transportation, type: regional-gov, basis: MDOT folder}
+- {host: gisstg.massdot.state.ma.us, was: Massachusetts Mass, publisher: Massachusetts Department of Transportation, type: regional-gov, basis: host name}
+- {host: mdpgis.mdp.state.md.us, was: Maryland Mdp, publisher: Maryland Department of Planning, type: regional-gov, basis: host name}
+
+editions:
+# Servers that keep old versions and drafts beside the current one, told apart by the service name. Gives `edition`.
+- {host: arcgis.lcc.wspdigital.com, superseded: "_v(6|8)_|_v9_[01]_|_v9_(TLPI|2024)", draft: "_DRAFT_", current: "9.2, from 1 July 2025",
+   evidence: "https://www.logan.qld.gov.au/planning-and-building/planning-and-development/logan-planning-scheme/previous-planning-schemes-superseded-and-historic"}

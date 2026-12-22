@@ -71,9 +71,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 ## Current state (22 Dec)
 
 - **22 Dec, late evening: standing step 3 built, not live** (decisions.md 22 Dec late evening). Authority levels for every
-  dataset (`atlas/authority.py`), 101 national bodies in the four markets with evidence links, 26 servers' wrong
-  publisher names put right (1,365 datasets), and the model pass ($0.27). Unknown is down to 3,557 of 265,083. Nothing
-  published changes until the ranking ships behind its opt-in. Edge cases with Rob: call 14. Tobler v4 is released.
+  dataset (`atlas/authority.py`), 101 national bodies in the four markets with evidence links, wrong
+  publisher names put right by server (66 corrections, 5,973 datasets), and the model pass ($0.27). Unknown is down to 2,603
+  of 265,083. Rob took every edge-case recommendation at 21:39 and they're applied. Nothing published changes until the
+  ranking ships behind its opt-in. Tobler v4 is released.
 - **22 Dec, evening: Hub landing pages done, views backfill running** (decisions.md 22 Dec, two entries). 43 curated
   records (the "74" counted mentions) now use item-id Hub addresses; curated run 10: 284 present, 281 passing, no id
   changed; live on R2. `views.yml` (atlas/views.py) searches ArcGIS Online daily at 13:23 UTC, 3,000 requests at most;
@@ -275,7 +276,8 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
-cases (call 14) are applied in `vocab/national_bodies.yaml` and `vocab/publisher_corrections.yaml`. **Next: step 4**: licence
+cases are applied. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
+heritage and land titles; and use the new `edition` field (superseded, draft). **Next: step 4**: licence
 class, a health summary from the sweep history, wire `trust.py` and `authority.py` into combine.py (new columns only; corrected
 names and types move today's ranking, so they wait for step 5's opt-in). Rob's call 11 on the reference set's two flaws.
 
@@ -377,9 +379,7 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    every release (cost: each quarterly build adds its size to R2 for good; measure the bucket first); (c) keep only
    releases Tobler has pinned. Not urgent before spring.
 
-14. **Authority edge cases** (`docs/authority-edge-cases-2026-12-22.md`): a short list per market with a recommendation on
-   each. Silence keeps the rule's answer. The biggest: should SEPA, NatureScot, NRW, DAERA and the other devolved bodies
-   count as the national authority for their nation (recommended: yes)?
+14. ~~Authority edge cases~~ All recommendations taken (Rob, 22 Dec; `docs/authority-edge-cases-2026-12-22.md`).
 
 ## Ideas (not in the queue yet)
 

@@ -1,8 +1,11 @@
 # Authority levels: edge cases for Rob (22 Dec 2026)
 
+**Answered 22 Dec 2026, 21:39: Rob took every recommendation; all applied the same evening** (decisions.md). The tables
+below are as he saw them. Two differences found while applying them: RVO has no offshore wind layers in the index, so only
+its Natura 2000 layers moved up; and centralilmaps.com (1 layer) was left alone, as its owner isn't clear.
+
 Standing step 3. Each has the level the rules give it now and the one recommended. Anything unanswered keeps "now".
-The ones held in `vocab/national_bodies.yaml` carry an `ask:` with the same recommendation; an answer is applied by
-changing `level` there and removing the `ask`. Counts are datasets in the 22 Dec index. Nothing here is live.
+Counts are datasets in the 22 Dec index. Nothing here is live.
 
 Levels, highest first: national or international authority, national, regional, local, academic, other, unknown.
 

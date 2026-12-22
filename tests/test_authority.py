@@ -32,7 +32,7 @@ def test_list_file_is_sound():
         for b in items:
             assert str(b.get("evidence", "")).startswith("http"), b
             if group == "platforms":
-                assert b["default"] in au.RANK
+                assert b.get("default", "unknown") in au.RANK
                 continue
             assert b.get("subject") and b.get("match"), b["id"]
             if b["match"].get("names"):
@@ -91,9 +91,32 @@ def test_the_model_only_fills_gaps_and_never_gives_the_top():
     assert len(got) > 2000 and {(v[0] if isinstance(v, tuple) else v) for v in got.values()} <= set(au.RANK)
 
 
-def test_an_undecided_edge_case_stays_unknown():
-    got = levels([("arcgis.lcc.wspdigital.com", "unknown", "AU", "https://arcgis.lcc.wspdigital.com/server/rest/services/a/MapServer/0")])
-    assert got == [("unknown", "list-undecided", "au-logan-wsp")]
+def test_robs_answers_to_the_edge_cases():
+    d = au.correct_publishers(ds([
+        ("Scottish Environment Protection Agency", "regional-gov", "GB", "https://map.sepa.org.uk/a/MapServer/0"),
+        ("Atkins Geospatial", "business", "GB", "https://msmap1.atkinsgeospatial.com/geoserver/nmp/wms#x"),
+        ("Defra group ArcGIS Online organisation", "central-gov", "GB", AGOL.format(org="JJzESW51TqeY9uat")),
+        ("The Rivers Trust", "civil-society", "GB", AGOL.format(org="KB6uNVj5ZcJr7jUP")),
+        ("Squaxin Island Tribe", "local-gov", "US", "https://maps.squaxin.us/a/MapServer/0"),
+        ("Illinois State Water Survey", "academic", "US", "https://gismaps.isws.illinois.edu/a/MapServer/0"),
+        ("PDOK", "public-body", "NL", "https://service.pdok.nl/rvo/natura2000/wms/v1_0#x"),
+        ("PDOK", "public-body", "NL", "https://service.pdok.nl/rvo/gewaspercelen/wms/v1_0#x"),
+        ("Rijkswaterstaat", "public-body", "NL", "https://haleconnect.com/ows/a#x"),
+        ("Somebody", "local-gov", "DE", "https://haleconnect.com/ows/b#x"),
+        ("arcgis.lcc.wspdigital.com", "unknown", "AU", "https://arcgis.lcc.wspdigital.com/server/rest/services/LoganHub/Logan_Planning_Scheme_v8_0_20240822/MapServer/0"),
+        ("arcgis.lcc.wspdigital.com", "unknown", "AU", "https://arcgis.lcc.wspdigital.com/server/rest/services/LoganHub/Logan_Planning_Scheme_v9_2_20250527/MapServer/0"),
+        ("arcgis.lcc.wspdigital.com", "unknown", "AU", "https://arcgis.lcc.wspdigital.com/server/rest/services/LoganHub/Logan_Base_Data_DRAFT_20250821/MapServer/0")]))
+    a = au.assess(d, model={})
+    top = "national-authority"
+    assert list(a.authority) == [top, top, top, "other", "regional", "regional", top, "national", top, "local", "local", "local", "local"]
+    assert d.publisher[1] == "Scottish Government, Marine Directorate" and d.publisher[10] == "Logan City Council"
+    assert list(a.edition[10:]) == ["superseded", None, "draft"]
+
+
+def test_a_guest_in_a_listed_bodys_organisation_keeps_its_own_level():
+    org = AGOL.format(org="LM9GyVFsughzHdbO")
+    assert [g[:2] for g in levels([("Stirling Council - insights by location", "local-gov", "GB", org), ("NatureScot", "regional-gov", "GB", org)])] == [
+        ("local", "name"), ("national-authority", "list")]
 
 
 def test_corrections_need_the_server_and_the_wrong_name():

@@ -2618,3 +2618,18 @@ Nothing reads the result until ranking (step 5); no contract change. Trial from 
 - **Not live.** Nothing in the publish or the Worker imports it (a test checks). Names and types ship with the ranking
   change, behind `rank: "standing"`. Tobler's v4 is out (the publish already reads its bound ids), so the 15 Dec rule's
   "after Tobler's next release" is met for step 5; it still needs its contract note first.
+
+## 22 Dec 2026, 21:39: Rob took all the authority recommendations; applied, still not live
+
+- **Levels** (`vocab/national_bodies.yaml`): the twelve devolved bodies are national authorities; so are the Crown Estate,
+  Defra group's two organisations (uncredited layers), the National Heavy Vehicle Regulator, Het Waterschapshuis, the twelve
+  provinces' joint set, and RVO for Natura 2000 only, by address. National: UK-AIR, Canal & River Trust, CSIRO, AIMS,
+  ProRail, Informatiehuis Water. Regional: DC, Susquehanna, the Gulf council, tribal governments. Academic: North West Atlas.
+  Australian state agencies stay regional; **step 5 should test ranking a state's own body first, inside its state, for
+  planning, mining, heritage and land titles.**
+- **Names** (`vocab/publisher_corrections.yaml`): 40 more server corrections, 66 in all, covering 5,973 datasets. Checked by
+  host name, folders, extent or website title. "Ncboc" is Newton County, Georgia, found by its extent.
+- **`edition`**: a new field, `superseded` or `draft`, for servers that keep old versions beside the current one. Logan City
+  Council only so far: 737 superseded, 13 draft, of 904.
+- **A guest rule:** a council's or charity's layer in a listed body's ArcGIS organisation keeps its own level.
+- Unknown is now 2,603 of 265,083, and 19 in the four markets. No model call, so no cost.
