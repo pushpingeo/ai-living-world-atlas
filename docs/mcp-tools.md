@@ -140,6 +140,12 @@ its details. Rewritten after every published build.
 
 ## Requests and changes
 
+- **22 Dec 2026, evening: 43 curated catalogue pages move to item-id addresses. No field, id or data service changes.**
+  `catalogue_page` (and the `landing` endpoint, where a record has one) for 43 curated records on ArcGIS Hub sites goes
+  from `/datasets/<owner>::<slug>` to `/datasets/<item id>` on the same site. The page is the same; the old address
+  breaks when an item changes owner, as Ramsar's (AU) did on 16 Dec. `lookup_layer` on an old landing address will
+  answer that it has moved or gone; nothing of Tobler's looks up landing pages that we know of. Live after curated run 10.
+
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
 - (21 Dec, ~15:30, **Tobler's note after cutting v3; nothing asked, nothing changed here.** Passed on by Rob.) Tag

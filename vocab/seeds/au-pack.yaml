@@ -33,7 +33,7 @@ sources:
     2026. A curated record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s
     runners to return lon/lat features for a box in the Latrobe Valley, Victoria (146.3-146.7 E, 38.10-38.35 S).'
   licence: Australian Government Department of Climate Change, Energy, the Environment and Water 2025
-  landing_page: https://digital.atlas.gov.au/datasets/digitalatlas::collaborative-australian-protected-areas-database-capad-terrestrial
+  landing_page: https://digital.atlas.gov.au/datasets/15655659a9294905a1c3016065a6193c
   bbox:
   - 60.8793
   - -72.95
@@ -80,7 +80,7 @@ sources:
       supports_statistics: true
     check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://digital.atlas.gov.au/datasets/digitalatlas::collaborative-australian-protected-areas-database-capad-terrestrial
+    url: https://digital.atlas.gov.au/datasets/15655659a9294905a1c3016065a6193c
 - kind: record
   id: au-capad-marine
   title: Marine protected areas (CAPAD, marine), Australia
@@ -99,7 +99,7 @@ sources:
     data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return lon/lat features for a
     box in the reef off Gladstone (151.2-152.2 E, 23.2-23.9 S).'
   licence: Australian Government Department of Climate Change, Energy, the Environment and Water 2025
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::collaborative-australian-protected-areas-database-capad-2024-marine
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/0b6e7b6c48a64a3a82c225fa48aee13d
   bbox:
   - 60.8793
   - -72.95
@@ -147,7 +147,7 @@ sources:
       supports_statistics: true
     check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::collaborative-australian-protected-areas-database-capad-2024-marine
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/0b6e7b6c48a64a3a82c225fa48aee13d
 - kind: record
   id: au-indigenous-protected-areas
   title: Indigenous Protected Areas (dedicated), Australia
@@ -168,7 +168,7 @@ sources:
   licence: When using this dataset for analysis or mapping you must always acknowledge the National Indigenous Australians
     Agency and the Department of Climate Change, Energy, the Environment and Water © Department of Climate Change, Energy,
     the Environment and Water and National Indigenous Australians Agency, 2025.
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::indigenous-protected-areas-dedicated
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/75c48afce3bb445f9ce58633467e21ed
   bbox:
   - 117.1633
   - -43.1134
@@ -217,7 +217,7 @@ sources:
       supports_statistics: true
     check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/Indigenous_Protected_Areas/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::indigenous-protected-areas-dedicated
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/75c48afce3bb445f9ce58633467e21ed
 - kind: record
   id: au-ramsar-wetlands
   title: Ramsar wetlands, Australia
@@ -351,7 +351,7 @@ sources:
     to return lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
   licence: 'World Heritage Areas: Australia are copyright (c) Commonwealth of Australia, Australian Government Department
     of Climate Change, Energy, the Environment and Water 2024.'
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australia-world-heritage-areas
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/bd46da1431cc4250b6be4017958fc1c6
   bbox:
   - 72.2462
   - -55.3228
@@ -447,7 +447,7 @@ sources:
       - EPSG:4283
       opaque: false
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australia-world-heritage-areas
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/bd46da1431cc4250b6be4017958fc1c6
 - kind: record
   id: au-national-heritage-list
   title: National Heritage List places, Australia
@@ -465,7 +465,7 @@ sources:
     record for the Australia data pack (30 Nov 2026): the publisher''s own service, checked from GitHub''s runners to return
     lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
   licence: Department of the Environment, 2016
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::national-heritage-list-spatial-database-nhl-public
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/66aa321b360b4cf29bef342c5766ba58
   bbox:
   - 72.2462
   - -67.0131
@@ -513,7 +513,7 @@ sources:
       supports_statistics: true
     check_url: https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/National_Heritage_List/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::national-heritage-list-spatial-database-nhl-public
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/66aa321b360b4cf29bef342c5766ba58
 - kind: record
   id: au-commonwealth-heritage-list
   title: Commonwealth Heritage List places, Australia
@@ -531,7 +531,7 @@ sources:
     GitHub''s runners to return lon/lat features for a box in Hobart, Tasmania (147.2-147.45 E, 42.75-42.95 S).'
   licence: Australia, Commonwealth Heritage List - Spatial Database is copyright (c) Commonwealth of Australia, Heritage Branch
     of the Australian Government Department of Climate Change, Energy, the Environment and Water, 2024. All rights reserved.
-  landing_page: https://digital.atlas.gov.au/datasets/digitalatlas::commonwealth-heritage-list-spatial-database-chl
+  landing_page: https://digital.atlas.gov.au/datasets/ec104e17c2544b039e41d3c81ec59da2
   bbox:
   - -77.0632
   - -67.6046
@@ -603,7 +603,7 @@ sources:
       - EPSG:4283
       opaque: false
   - protocol: landing
-    url: https://digital.atlas.gov.au/datasets/digitalatlas::commonwealth-heritage-list-spatial-database-chl
+    url: https://digital.atlas.gov.au/datasets/ec104e17c2544b039e41d3c81ec59da2
 - kind: record
   id: au-marine-parks
   title: Australian Marine Parks (Commonwealth waters), with zones
@@ -623,7 +623,7 @@ sources:
     Gladstone (151.2-152.2 E, 23.2-23.9 S).'
   licence: Australian Marine Parks © Commonwealth of Australia, Australian Government Department of Climate Change, Energy,
     the Environment and Water, 2025
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australian-marine-parks
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/2b3eb1d42b8d4319900cf4777f0a83b9
   bbox:
   - 67.0541
   - -58.4495
@@ -693,7 +693,7 @@ sources:
       - EPSG:4283
       opaque: false
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::australian-marine-parks
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/2b3eb1d42b8d4319900cf4777f0a83b9
 - kind: record
   id: au-epbc-referrals
   title: EPBC Act referrals (proposed developments), Australia
@@ -715,7 +715,7 @@ sources:
   licence: Where a derivative is generated or redistributed under Creative Commons license, the licensor must credit the Department
     of Climate Change, Energy, the Environment and Water and provide a link to the source (this will usually be to where the
     data was originally downloaded from).
-  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::epbc-referrals-public-dataset
+  landing_page: https://amsis-geoscience-au.hub.arcgis.com/datasets/ee02ed7773d44c6fa799bf558c70f81a
   bbox:
   - 62.7491
   - -68.6681
@@ -772,7 +772,7 @@ sources:
       - EPSG:4283
       opaque: false
   - protocol: landing
-    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/erin::epbc-referrals-public-dataset
+    url: https://amsis-geoscience-au.hub.arcgis.com/datasets/ee02ed7773d44c6fa799bf558c70f81a
 - kind: record
   id: au-snes-species
   title: 'Species of National Environmental Significance: modelled distributions, Australia'

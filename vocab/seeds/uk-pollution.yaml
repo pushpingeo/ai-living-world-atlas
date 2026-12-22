@@ -186,7 +186,7 @@ sources:
     (Tobler, 24 Nov 2026): the publisher''s own layer, checked to return features for a bounding box.'
   licence: 'Open Government Licence v3.0: "This public sector information is licensed under the terms of the Open Government
     Licence v3.0" (DAERA''s ArcGIS Online item).'
-  landing_page: https://opendata-daerani.hub.arcgis.com/datasets/DAERANI::pollution-incidents-2011-to-2024
+  landing_page: https://opendata-daerani.hub.arcgis.com/datasets/1d6a7d9fac7149829532a05941866c88
   bbox:
   - -8.1267
   - 54.0123
@@ -214,7 +214,7 @@ sources:
       data_date_source: layer editing info
     check_url: https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Pollution_Incidents_2011_to_2024/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata-daerani.hub.arcgis.com/datasets/DAERANI::pollution-incidents-2011-to-2024
+    url: https://opendata-daerani.hub.arcgis.com/datasets/1d6a7d9fac7149829532a05941866c88
 - kind: record
   id: uk-daera-trade-discharge-consents
   title: Trade discharge consents, Northern Ireland (DAERA)

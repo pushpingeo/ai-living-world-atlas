@@ -2551,3 +2551,18 @@ calls `vocabulary`. Its runs now read pinned, hash-checked files on `atlas-data`
 are add-only. Recorded in mcp-tools.md (who calls each tool; the 21 Dec entry) and HANDOVER.md. No code, workflow or
 bucket change. One gap found while writing it down: the 200-day lifecycle rule on `osm/20*` deletes OSM release
 folders that Tobler may have pinned. Left as it is; it's Rob's call 13 in HANDOVER.md.
+
+## 22 Dec 2026, evening: Hub landing pages by item id; the EA line gets its one retry
+
+- **Hub landing pages.** Every curated `owner::slug` Hub address now uses the item id on the same site
+  (`/datasets/<item id>`). It was 43 records, not 74: the 16 Dec figure counted mentions in the seeds (73, since most
+  records give the page twice). 30 of the 43 have a `landing` endpoint the sweep checks; 13 (tobler-sources) only a
+  `landing_page`. Each id came from the data service's own `serviceItemId` (35) or the Hub page (8, the AU ones), and was
+  accepted only if the item is public and its service address is the record's. Checked with the atlas's agent (Hub
+  serves bots a different page): all 43 new addresses answer 200 with the same page title as the old one.
+- **mcp-check's failure this morning (08:01)** was the EA's surface water WMS timing out at 25 s near Hull; the 11:23
+  run passed. One retry after 30 s now, only for a timeout or a 429, and the line says when it was used (queue item 1
+  allowed for this). **Phase 0 gate:** it asks for 14 days of success only, so by the letter it restarts on 23 Dec
+  (earliest pass 5 Jan). Every deploy's smoke test and every empty-shard check stayed clean, so Rob may waive it.
+- **The 18 Dec fixes work:** on 21 and 22 Dec GitHub's late backup sweep stood down after midnight, and the 03:23 run,
+  pages and deploy-mcp all completed.

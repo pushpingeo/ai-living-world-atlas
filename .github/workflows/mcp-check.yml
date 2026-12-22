@@ -268,7 +268,14 @@ jobs:
               need(f"curated WFS {label}", bool(r) and bool(n) and bool(r.get("licence")), f"{status}, {s:.1f}s, returned {n}, licence {str((r or {}).get('licence'))[:40]!r}")
           # England's surface water flood risk (curated run 6, read live from the EA's WMS by GetFeatureInfo): a small box in Hull
           time.sleep(1.2)
-          r, status, s = call("fetch_features", {"id": "41de546bf15fc7fa", "bbox": [-0.36, 53.74, -0.32, 53.76], "limit": 20, "include_geometry": False})
+          # One retry, only when the EA itself was slow or busy (22 Dec: timed out after 25 s; it answers 429 after a burst). The
+          # line says when the second try was needed.
+          HULL = {"id": "41de546bf15fc7fa", "bbox": [-0.36, 53.74, -0.32, 53.76], "limit": 20, "include_geometry": False}
+          r, status, s = call("fetch_features", HULL)
+          if r is None and ("timed out" in status or "429" in status):
+              print(f"retry [surface water flood risk, Hull] in 30 s: {status}, {s:.1f}s")
+              time.sleep(30)
+              r, status, s = call("fetch_features", HULL)
           bands = sorted({(f.get("properties") or {}).get("risk_band") for f in (r or {}).get("features", [])} - {None})
           need("surface water flood risk, Hull", bool(r) and bool(r.get("returned")) and bool(bands), f"{status}, {s:.1f}s, returned {r.get('returned') if r else None}, bands {bands}")
           # lookup_layer (robustness plan phase 1, 16 Dec): one line per status Tobler will meet first. The retired one is

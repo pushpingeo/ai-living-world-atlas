@@ -23,7 +23,7 @@ sources:
     bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::national-parks-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/d333c7529754444894e2d7f5044d1bbf
   bbox:
   - -4.4306
   - 50.3525
@@ -51,7 +51,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/National_Parks_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::national-parks-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/d333c7529754444894e2d7f5044d1bbf
 - kind: record
   id: uk-ne-national-landscapes
   title: National Landscapes (Areas of Outstanding Natural Beauty), England (Natural England)
@@ -64,7 +64,7 @@ sources:
     chosen as the designating or publishing body''s own layer and checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3//
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::areas-of-outstanding-natural-beauty-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/6f2ad07d91304ad79cdecd52489d5046
   bbox:
   - -7.094
   - 49.8523
@@ -92,7 +92,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Areas_of_Outstanding_Natural_Beauty_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::areas-of-outstanding-natural-beauty-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/6f2ad07d91304ad79cdecd52489d5046
 - kind: record
   id: uk-sg-cairngorms-national-park
   title: Cairngorms National Park, Scotland (Scottish Government)
@@ -217,7 +217,7 @@ sources:
     for UK screening (Tobler request, 23 Nov 2026): chosen as the designating or publishing body''s own layer and checked
     to return features for a bounding box.'
   licence: Available under the Open Government Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence)
-  landing_page: https://opendata.nature.scot/datasets/snh::wild-land-areas-2014
+  landing_page: https://opendata.nature.scot/datasets/6679cd5bc96c4c0ea41fde13ee89b9db
   bbox:
   - -7.8823
   - 54.9954
@@ -245,7 +245,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Wild_Land_Areas_2014/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::wild-land-areas-2014
+    url: https://opendata.nature.scot/datasets/6679cd5bc96c4c0ea41fde13ee89b9db
 - kind: record
   id: uk-nrw-national-parks
   title: National Parks, Wales (Natural Resources Wales)
@@ -1257,7 +1257,7 @@ sources:
     (Tobler request, 23 Nov 2026): chosen as the designating or publishing body''s own layer and checked to return features
     for a bounding box.'
   licence: Available under the UK Non-Commercial Government Licence - https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/
-  landing_page: https://opendata.nature.scot/datasets/snh::carbon-and-peatland-2016-map
+  landing_page: https://opendata.nature.scot/datasets/171df29c8c5b45a9b93438a3bc5700c6
   bbox:
   - -8.3417
   - 54.549
@@ -1286,7 +1286,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Carbon_And_Peatland_2016_map/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::carbon-and-peatland-2016-map
+    url: https://opendata.nature.scot/datasets/171df29c8c5b45a9b93438a3bc5700c6
 - kind: record
   id: uk-ne-alc-provisional
   title: Provisional Agricultural Land Classification, England (Natural England)
@@ -1300,7 +1300,7 @@ sources:
     for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::provisional-agricultural-land-classification-alc-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/5d2477d8d04b41d4bbc9a8742f858f4d
   bbox:
   - -6.9846
   - 49.8817
@@ -1328,7 +1328,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Provisional%20Agricultural%20Land%20Classification%20(ALC)%20(England)/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::provisional-agricultural-land-classification-alc-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/5d2477d8d04b41d4bbc9a8742f858f4d
 - kind: record
   id: uk-ne-alc-post1988
   title: Agricultural Land Classification, post-1988 surveys, England (Natural England)
@@ -1342,7 +1342,7 @@ sources:
     features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::agricultural-land-classification-alc-grades-post-1988-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/26d1ef630b9f46ea8fc4e96711d81376
   bbox:
   - -6.2041
   - 50.0039
@@ -1371,7 +1371,7 @@ sources:
       completeness_note: England, surveyed sites only (detailed surveys since 1988); elsewhere use the provisional map
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Agricultural_Land_Classification_Post_1988/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::agricultural-land-classification-alc-grades-post-1988-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/26d1ef630b9f46ea8fc4e96711d81376
 - kind: record
   id: uk-wg-predictive-alc
   title: Predictive Agricultural Land Classification Map 2, Wales (Welsh Government)
@@ -1818,7 +1818,7 @@ sources:
     or publishing body''s own layer and checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::sssi-impact-risk-zones-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/dd6ff0bd464e42fea19f289423a1d22a
   bbox:
   - -7.2233
   - 49.7671
@@ -1850,7 +1850,7 @@ sources:
       completeness_note: all of England; zones round every SSSI
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/SSSI_Impact_Risk_Zones_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::sssi-impact-risk-zones-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/dd6ff0bd464e42fea19f289423a1d22a
 # 9 Dec 2026 (Tobler's UK gaps message; Rob's yes 13:13): the current Risk of Flooding from Surface Water. The EA
 # publishes it as a WMS and a download by area only: no WFS, no national file. Its WMS answers GetFeatureInfo as
 # GeoJSON with every feature within a pixel buffer, so the atlas Worker reads an area with one request

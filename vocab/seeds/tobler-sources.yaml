@@ -27,7 +27,7 @@ sources:
     Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
     attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
     Estate Scotland”.'
-  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::cables-crown-estate-scotland
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/2a6c6dc188b943259e54cc9e8631a6f1
   bbox:
   - -7.42557
   - 54.43616
@@ -82,7 +82,7 @@ sources:
     Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
     attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
     Estate Scotland”.'
-  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::intog-application-areas-crown-estate-scotland
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/a3d4a2c31aec4758985b32815c956246
   bbox:
   - -7.12767
   - 55.33304
@@ -134,7 +134,7 @@ sources:
     Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
     attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
     Estate Scotland”.'
-  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::offshore-wind-crown-estate-scotland
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/b9c7d514362f40ceb3fe299b47aeb8b3
   bbox:
   - -6.97818
   - 54.7343
@@ -181,7 +181,7 @@ sources:
     Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
     attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
     Estate Scotland”.'
-  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::pipelines-crown-estate-scotland
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/5952e7c40525421893e5415987754dd2
   bbox:
   - -5.47365
   - 54.53108
@@ -234,7 +234,7 @@ sources:
     Licence. The terms of the Licence are move fully provide here . You must acknowledge the source by including the following
     attribution statement: “Contains public sector information, licensed under the Open Government Licence v3.0, from Crown
     Estate Scotland”.'
-  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/coregis::scotwind-offers-crown-estate-scotland
+  landing_page: https://crown-estate-scotland-spatial-hub-coregis.hub.arcgis.com/datasets/e26b96b461a84457a54994e754ce488c
   bbox:
   - -6.97818
   - 55.81263
@@ -1281,7 +1281,7 @@ sources:
     10. CONTACT US
 
     To contact us, please email enquiries@thecrownestate.co.uk'
-  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::natural-gas-storage-pipeline-agreements-england-wales-ni-the-crown-estate
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/7d97f93a217b4811a4e83e0101f26b6d
   bbox:
   - -5.75231
   - 53.65657
@@ -1434,7 +1434,7 @@ sources:
     10. CONTACT US
 
     To contact us, please email enquiries@thecrownestate.co.uk'
-  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::offshore-wind-leasing-round-5-project-development-areas-pdas
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/f14c2aa7ccdd40e9a7b3e443023a2197
   bbox:
   - -5.8304
   - 50.84034
@@ -1622,7 +1622,7 @@ sources:
     10. CONTACT US
 
     To contact us, please email enquiries@thecrownestate.co.uk'
-  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::wind-cable-agreements-england-wales-ni-the-crown-estate
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/1bb9eff6e93942e294fec2d80aad7a39
   bbox:
   - -5.63375
   - 50.20233
@@ -1810,7 +1810,7 @@ sources:
     10. CONTACT US
 
     To contact us, please email enquiries@thecrownestate.co.uk'
-  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/thecrownestate::wind-site-agreements-england-wales-ni-the-crown-estate
+  landing_page: https://opendata-thecrownestate.opendata.arcgis.com/datasets/22a1be6fb0c5416e9369f97743f387b1
   bbox:
   - -5.78242
   - 50.345
@@ -1959,7 +1959,7 @@ sources:
     in WGS84. One polygon per block, with the block reference (BLOCK_REF, e.g. 30/2), quadrant, block number, suffix and
     type. The publisher describes it only as "UKCS all blocks (reference dataset)".
   licence: ''
-  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/UKCS-transition::ukcs-blocks-wgs84
+  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/2507047acc8745a7a2cd032effb4047d
   bbox: [-25.13538, 47.4354, 3.39855, 63.887067]
   concepts_hint:
   - oil-gas
@@ -1996,7 +1996,7 @@ sources:
     facilities installed on the UKCS for licences, field operations and pipeline works authorisations. Updated every six
     months (April and October). Fields include name, infrastructure type, operator, status and start and end dates.
   licence: ''
-  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/UKCS-transition::ukcs-offshore-infrastructure-surface-points-wgs84
+  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/a97ed4fcd8b34ef2b4527957114cda46
   bbox: [-6.224347, 52.857019, 2.922453, 61.619616]
   concepts_hint:
   - oil-gas
@@ -2034,7 +2034,7 @@ sources:
     hydrocarbons (moveable or not), based solely on geological criteria. This dataset includes offshore fields within the
     UKCS areas in WGS84.
   licence: NSTA Open User Licence
-  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/UKCS-transition::ukcs-offshore-hydrocarbon-fields-wgs84
+  landing_page: https://open-data-ukcs-transition.hub.arcgis.com/datasets/ba711a4be08449329a871d37ae910735
   bbox: [-4.400404, 50.660222, 3.265268, 61.717971]
   concepts_hint:
   - oil-gas
@@ -2071,7 +2071,7 @@ sources:
     abstracted quantities don't include anything after 31 December 2022.
   licence: This Water Abstraction Licences, for the purposes of Water Rights Trading, dataset is available under Open
     Government Licence version 3
-  landing_page: https://data.catchmentbasedapproach.org/datasets/environment::environment-agency-water-abstraction-licences
+  landing_page: https://data.catchmentbasedapproach.org/datasets/a49161b5e30e45a9a78c29db2e5b7588
   bbox: [-6.197296, 50.026126, 2.025997, 55.760424]
   concepts_hint:
   - water-utility

@@ -24,7 +24,7 @@ sources:
     as the designating body''s own layer, checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-areas-of-conservation-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/e4142658906c498fa37f0a20d3fdfcff
   bbox:
   - -7.1322
   - 49.8229
@@ -52,7 +52,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-areas-of-conservation-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/e4142658906c498fa37f0a20d3fdfcff
 - kind: record
   id: uk-ne-spa
   title: Special Protection Areas (SPA), England (Natural England)
@@ -65,7 +65,7 @@ sources:
     as the designating body''s own layer, checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-protection-areas-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/e6ee43be14554663b0a80bb42aa4e671
   bbox:
   - -7.0923
   - 49.8533
@@ -93,7 +93,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Protection_Areas_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::special-protection-areas-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/e6ee43be14554663b0a80bb42aa4e671
 - kind: record
   id: uk-ne-ramsar
   title: Ramsar sites (wetlands of international importance), England (Natural England)
@@ -105,7 +105,7 @@ sources:
     designating body''s own layer, checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence.
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::ramsar-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/13b5f06edc88471db479b49b4ac04a43
   bbox:
   - -7.0464
   - 49.8626
@@ -133,7 +133,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Ramsar_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::ramsar-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/13b5f06edc88471db479b49b4ac04a43
 - kind: record
   id: uk-ne-sssi
   title: Sites of Special Scientific Interest (SSSI), England (Natural England)
@@ -145,7 +145,7 @@ sources:
     for UK screening: chosen as the designating body''s own layer, checked to return features for a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::sites-of-special-scientific-interest-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/f10cbb4425154bfda349ccf493487a80
   bbox:
   - -7.0538
   - 49.8626
@@ -173,7 +173,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/SSSI_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::sites-of-special-scientific-interest-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/f10cbb4425154bfda349ccf493487a80
 - kind: record
   id: uk-ne-mcz
   title: Marine Conservation Zones (MCZ), England (Natural England)
@@ -187,7 +187,7 @@ sources:
     box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::marine-conservation-zones-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/82bf811005484412a75c438738d51f82
   bbox:
   - -11.3932
   - 48.1495
@@ -215,7 +215,7 @@ sources:
       completeness_note: English inshore waters (to 12 nm); offshore sites are in jncc-offshore-mpas
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Marine_Conservation_Zones_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::marine-conservation-zones-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/82bf811005484412a75c438738d51f82
 - kind: record
   id: uk-ne-ancient-woodland
   title: Ancient Woodland, England (Natural England)
@@ -229,7 +229,7 @@ sources:
     a bounding box.'
   licence: There are no public access constraints to this data. Use of this data is subject to the Open Government Licence
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::ancient-woodland-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/a14064ca50e242c4a92d020764a6d9df
   bbox:
   - -6.0514
   - 50.0268
@@ -257,7 +257,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Ancient_Woodland_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::ancient-woodland-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/a14064ca50e242c4a92d020764a6d9df
 - kind: record
   id: uk-ne-priority-habitats
   title: Priority Habitats Inventory, England (Natural England)
@@ -273,7 +273,7 @@ sources:
     - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ . Contains data created and provided by Cumbria
     Biodiversity Data Centre on behalf of Cumbria Wildlife Trust. The data has been extracted from Cumbria Wildlife Trust’s
     Grassland Inventory and is used under additional licence terms ( Creative Commons CC-BY 4.0 )
-  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::priority-habitats-inventory-england
+  landing_page: https://naturalengland-defra.opendata.arcgis.com/datasets/39403df11c8044d998772db5b54ad86c
   bbox:
   - -7.0347
   - 49.8699
@@ -300,7 +300,7 @@ sources:
       completeness_note: all of England; the publisher's national dataset
     check_url: https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Priority_Habitats_Inventory_England/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://naturalengland-defra.opendata.arcgis.com/datasets/Defra::priority-habitats-inventory-england
+    url: https://naturalengland-defra.opendata.arcgis.com/datasets/39403df11c8044d998772db5b54ad86c
 - kind: record
   id: uk-ns-sac
   title: Special Areas of Conservation (SAC), Scotland (NatureScot)
@@ -312,7 +312,7 @@ sources:
     site can have several). Includes inshore marine SACs; offshore SACs are in JNCC''s record. A curated record for UK screening:
     chosen as the designating body''s own layer, checked to return features for a bounding box.'
   licence: Available under the Open Government Licence http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://opendata.nature.scot/datasets/snh::special-areas-of-conservation
+  landing_page: https://opendata.nature.scot/datasets/7e07a1bb1e294d109c40d2327e3c316d
   bbox:
   - -20.1941
   - 53.6585
@@ -340,7 +340,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Special_Areas_of_Conservation/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::special-areas-of-conservation
+    url: https://opendata.nature.scot/datasets/7e07a1bb1e294d109c40d2327e3c316d
 - kind: record
   id: uk-ns-spa
   title: Special Protection Areas (SPA), Scotland (NatureScot)
@@ -352,7 +352,7 @@ sources:
     marine SPAs in Scottish waters; offshore parts are in JNCC''s record. A curated record for UK screening: chosen as the
     designating body''s own layer, checked to return features for a bounding box.'
   licence: Available under the Open Government Licence http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://opendata.nature.scot/datasets/snh::special-protection-areas
+  landing_page: https://opendata.nature.scot/datasets/bc43e7d54a9a49c1a5e72d00a8b7c84e
   bbox:
   - -9.6071
   - 54.3774
@@ -380,7 +380,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Special_Protection_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::special-protection-areas
+    url: https://opendata.nature.scot/datasets/bc43e7d54a9a49c1a5e72d00a8b7c84e
 - kind: record
   id: uk-ns-ramsar
   title: Ramsar sites (wetlands of international importance), Scotland (NatureScot)
@@ -392,7 +392,7 @@ sources:
     screening: chosen as the designating body''s own layer, checked to return features for a bounding box.'
   licence: Available under the Open Government Licence https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
     © NatureScot (Scottish Natural Heritage), Contains Ordnance Survey data © Crown copyright and database right (2023)
-  landing_page: https://opendata.nature.scot/datasets/snh::ramsar-wetlands-of-international-importance
+  landing_page: https://opendata.nature.scot/datasets/d7c76ec074a04de69f7e917eab247822
   bbox:
   - -8.0317
   - 54.6948
@@ -420,7 +420,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/RAMSAR_Wetlands_of_International_Importance/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::ramsar-wetlands-of-international-importance
+    url: https://opendata.nature.scot/datasets/d7c76ec074a04de69f7e917eab247822
 - kind: record
   id: uk-ns-sssi
   title: Sites of Special Scientific Interest (SSSI), Scotland (NatureScot)
@@ -433,7 +433,7 @@ sources:
     box.'
   licence: Available under the Open Government Licence https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
     © NatureScot, Contains Ordnance Survey data © Crown copyright and database right (2023)
-  landing_page: https://opendata.nature.scot/datasets/snh::sites-of-special-scientific-interest
+  landing_page: https://opendata.nature.scot/datasets/b243da0bc2164849b80f9c8b347edd18
   bbox:
   - -14.6413
   - 54.1909
@@ -461,7 +461,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Sites_of_Special_Scientific_Interest/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::sites-of-special-scientific-interest
+    url: https://opendata.nature.scot/datasets/b243da0bc2164849b80f9c8b347edd18
 - kind: record
   id: uk-ns-ncmpa
   title: Nature Conservation Marine Protected Areas (NCMPA), inshore, Scotland (NatureScot)
@@ -474,7 +474,7 @@ sources:
     Scotland''s. A curated record for UK screening: chosen as the designating body''s own layer, checked to return features
     for a bounding box.'
   licence: Available under the Open Government Licence http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://opendata.nature.scot/datasets/snh::marine-protected-areas
+  landing_page: https://opendata.nature.scot/datasets/0fb8cf7077604d7fa7c9367559befd7b
   bbox:
   - -19.1476
   - 54.3007
@@ -502,7 +502,7 @@ sources:
       completeness_note: Scottish inshore waters (to 12 nm); offshore sites are in jncc-offshore-mpas
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Marine_Protected_Areas/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::marine-protected-areas
+    url: https://opendata.nature.scot/datasets/0fb8cf7077604d7fa7c9367559befd7b
 - kind: record
   id: uk-ns-ancient-woodland
   title: Ancient Woodland Inventory, Scotland (NatureScot)
@@ -514,7 +514,7 @@ sources:
     item updated 2024-02-07. ANTIQUITY says which category (ancient, long-established of plantation origin, other). A curated
     record for UK screening: chosen as the publisher''s own layer, checked to return features for a bounding box.'
   licence: Available under the Open Government Licence https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-  landing_page: https://opendata.nature.scot/datasets/snh::ancient-woodland-inventory
+  landing_page: https://opendata.nature.scot/datasets/f51238bf8c8f4f859831c9a6ebd2598b
   bbox:
   - -6.7942
   - 54.6378
@@ -542,7 +542,7 @@ sources:
       completeness_note: all of Scotland; the publisher's national dataset
     check_url: https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Ancient_Woodland_Inventory/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata.nature.scot/datasets/snh::ancient-woodland-inventory
+    url: https://opendata.nature.scot/datasets/f51238bf8c8f4f859831c9a6ebd2598b
 - kind: record
   id: uk-nrw-sac
   title: Special Areas of Conservation (SAC), Wales (Natural Resources Wales)
@@ -930,7 +930,7 @@ sources:
     own layer, checked to return features for a bounding box.'
   licence: 'Contains Ordnance Survey of Northern Ireland information licensed under the Open Government Licence v3.0. Per
     the National Archive guidance on OGL found at: Open Government Licence ( nationalarchives.gov.uk )'
-  landing_page: https://opendata-daerani.hub.arcgis.com/datasets/DAERANI::northern-ireland-marine-protected-areas-mpas
+  landing_page: https://opendata-daerani.hub.arcgis.com/datasets/9ede5d8bb1b540b4b75cf27a144ed465
   bbox:
   - -7.2615
   - 53.7408
@@ -958,4 +958,4 @@ sources:
       completeness_note: Northern Ireland inshore waters
     check_url: https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/All_MPAs_NI_Marine_Plan_Extent/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json
   - protocol: landing
-    url: https://opendata-daerani.hub.arcgis.com/datasets/DAERANI::northern-ireland-marine-protected-areas-mpas
+    url: https://opendata-daerani.hub.arcgis.com/datasets/9ede5d8bb1b540b4b75cf27a144ed465
