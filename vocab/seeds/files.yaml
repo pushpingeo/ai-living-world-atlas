@@ -922,6 +922,123 @@ sources:
   - protocol: landing
     url: https://www.nationaalgeoregister.nl/geonetwork/srv/dut/catalog.search#/metadata/60a2a7c2-d5b3-4ad5-b562-c448695357fb
 - kind: record
+  id: nl-rivm-emergency-departments
+  title: Hospital emergency departments, Netherlands (SEH, with opening hours and trauma level)
+  publisher: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+  publisher_type: central-gov
+  country: NL
+  abstract: 'Every hospital site in the Netherlands with an emergency department (spoedeisende hulp), whether it is open 24
+    hours a day, and the level of trauma care it gives, from RIVM''s yearly survey of hospitals in 2026. For working out how
+    far a site is from emergency care. The publisher gives addresses; the atlas adds positions from the national address register.
+    Release: 2026. 79 features. Hosted by the atlas as a copy of the publisher''s download; cite as: RIVM, Vragenlijst aanbod
+    SEH''s en Acute Verloskunde 2026 (7 July 2026).'
+  licence: Public Domain Mark 1.0 (RIVM metadata record)
+  landing_page: https://data.rivm.nl/meta/srv/dut/catalog.search#/metadata/afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c
+  bbox:
+  - 3.8614
+  - 50.8352
+  - 6.9594
+  - 53.221
+  geometry_type: point
+  concepts_hint:
+  - health-facility
+  - emergency-department
+  - nl-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/nl-rivm-emergency-departments/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: name
+      class_field: trauma_level
+      class_values:
+        Level 1: 'trauma centre: takes every kind of seriously injured patient, 24 hours a day'
+        Level 2: treats stable injured patients and sometimes stabilises others before transfer
+        Level 3: general facilities only; no role for patients with high-energy injuries
+      data_date: '2026-07-07'
+      completeness: complete
+      completeness_note: All 79 hospital sites with an emergency department in 2026, 76 of them open 24 hours a day. The other
+        three have open_24h = no.
+      position_note: The hospital's address in the national address register.
+  - protocol: landing
+    url: https://data.rivm.nl/meta/srv/dut/catalog.search#/metadata/afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c
+- kind: record
+  id: ourairports-landing-sites
+  title: Airports, airfields and heliports, world (OurAirports)
+  publisher: OurAirports
+  publisher_type: civil-society
+  abstract: 'Airports, small airfields and heliports across the world, about 71,000, with type, whether there are scheduled
+    flights, codes and elevation. For finding where a helicopter or light aircraft could land near a site. Closed sites are
+    left out. It says a landing site exists, not that it can be used: runway, lighting, permission and opening hours need
+    checking with the operator. Release: monthly download. 71,455 features; left out: 15,137 records excluded (closed, balloon
+    ports and seaplane bases). Hosted by the atlas as a copy of the publisher''s download; cite as: OurAirports, airports.csv.'
+  licence: Public domain (ourairports.com/data, "All data is released to the Public Domain"; the repository carries the Unlicense)
+  landing_page: https://ourairports.com/data/
+  bbox:
+  - -179.877
+  - -90.0
+  - 179.9757
+  - 83.091
+  geometry_type: point
+  concepts_hint:
+  - port-airport
+  - airport
+  - heliport
+  - world-list
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/ourairports-landing-sites/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: name
+      code_field: ident
+      class_field: type
+      completeness: partial
+      completeness_note: Kept up by volunteers; coverage varies by country (24,000 in the US, 1,200 in the UK, 240 in the
+        Netherlands). Being listed doesn't mean a site is open to you, lit at night or fit for a given aircraft. Many hospital
+        helipads are listed as heliports.
+      data_date: '2026-12-22'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://ourairports.com/data/
+- kind: record
+  id: ourairports-scheduled
+  title: Airports with scheduled flights, world (OurAirports)
+  publisher: OurAirports
+  publisher_type: civil-society
+  abstract: 'Every airport in the world that OurAirports marks as having scheduled flights, about 4,300, with its size class
+    and IATA and ICAO codes. Small enough to read whole, so the nearest one can be found however far away it is. For airfields
+    and heliports without scheduled flights, use the landing sites dataset from the same source. Release: monthly download.
+    4,332 features; left out: 82,260 records excluded (no scheduled service, or closed). Hosted by the atlas as a copy of
+    the publisher''s download; cite as: OurAirports, airports.csv.'
+  licence: Public domain (ourairports.com/data, "All data is released to the Public Domain"; the repository carries the Unlicense)
+  landing_page: https://ourairports.com/data/
+  bbox:
+  - -179.877
+  - -54.8433
+  - 179.951
+  - 78.2461
+  geometry_type: point
+  concepts_hint:
+  - port-airport
+  - airport
+  - world-list
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/ourairports-scheduled/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: name
+      code_field: ident
+      class_field: type
+      completeness: partial
+      completeness_note: Kept up by volunteers, so the scheduled flag is as current as its editors. Includes heliports and
+        seaplane bases with scheduled flights (see type).
+      data_date: '2026-12-22'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://ourairports.com/data/
+- kind: record
   id: pins-nsip-england
   title: Nationally Significant Infrastructure Projects, site boundaries (Planning Inspectorate, England and Wales)
   publisher: Planning Inspectorate (via planning.data.gov.uk)
@@ -1205,6 +1322,49 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/country_parks-is
+- kind: record
+  id: scot-emergency-departments
+  title: Emergency departments and minor injury units, Scotland
+  publisher: Public Health Scotland
+  publisher_type: public-body
+  country: GB
+  abstract: 'Every open accident and emergency site in Scotland, with emergency departments (Type 1) told apart from minor
+    injury units and small rural sites (Type 3). For working out how far a site is from emergency care: only Type 1 sites
+    typically give a 24-hour, consultant-led service. The publisher gives postcodes; the atlas adds the positions. Release:
+    monthly download. 61 features; left out: 41 records excluded (closed sites). Hosted by the atlas as a copy of the publisher''s
+    download; cite as: Public Health Scotland, NHS Scotland Accident & Emergency Sites.'
+  licence: Open Government Licence (UK Open Government Licence, as stated on the dataset's page)
+  landing_page: https://www.opendata.nhs.scot/dataset/nhs-scotland-accident-emergency-sites
+  bbox:
+  - -7.4973
+  - 54.8992
+  - -1.1557
+  - 60.1511
+  geometry_type: point
+  concepts_hint:
+  - health-facility
+  - emergency-department
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/scot-emergency-departments/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: TreatmentLocationName
+      code_field: TreatmentLocationCode
+      class_field: CurrentDepartmentType
+      class_values:
+        Type 1: emergency department, typically 24-hour and consultant led
+        Type 3: minor injury unit, small hospital or health centre, GP or nurse led; may not be open 24 hours
+      nation: Scotland
+      completeness: complete
+      completeness_note: Every open site in Public Health Scotland's A&E data mart. For emergency care use CurrentDepartmentType
+        = Type 1 only; the publisher says these typically give a 24-hour consultant-led service.
+      position_note: The centre of the site's own postcode, usually within 100 to 200 m of the building; not the entrance.
+      data_date: '2026-12-22'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.opendata.nhs.scot/dataset/nhs-scotland-accident-emergency-sites
 - kind: record
   id: scot-employment-land-supply
   title: Employment Land Supply, Scotland (councils' employment land audit sites, via the Spatial Hub)
@@ -1702,6 +1862,44 @@ sources:
       data_date_source: the day the atlas downloaded the publisher's file
   - protocol: landing
     url: https://data.spatialhub.scot/dataset/vacant_and_derelict_land-is
+- kind: record
+  id: wales-emergency-departments
+  title: Major emergency departments, Wales (24-hour A&E)
+  publisher: Welsh Government
+  publisher_type: regional-gov
+  country: GB
+  abstract: 'The 12 hospitals in Wales with a major accident and emergency department, open 24 hours a day with consultant-led
+    care and resuscitation, as listed by the Welsh Government in July 2026. For working out how far a site is from emergency
+    care. The government published names only; the atlas adds each hospital''s postcode and position. Release: list of 28
+    July 2026. 12 features. Hosted by the atlas as a copy of the publisher''s download; cite as: Welsh Government, ATISN 27235,
+    Accident and Emergency Departments, 28 July 2026.'
+  licence: Open Government Licence v3.0 (gov.wales content unless stated otherwise)
+  landing_page: https://www.gov.wales/node/77900
+  bbox:
+  - -4.9653
+  - 51.5072
+  - -2.9963
+  - 53.2718
+  geometry_type: point
+  concepts_hint:
+  - health-facility
+  - emergency-department
+  - uk-screening-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/wales-emergency-departments/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: name
+      code_field: ods_site_code
+      data_date: '2026-07-28'
+      nation: Wales
+      completeness: complete
+      completeness_note: All 12 major departments the Welsh Government named on 28 July 2026. Minor injury units and urgent
+        care centres are not in it.
+      position_note: The centre of the hospital's own postcode, usually within 100 to 200 m of the building; not the entrance.
+  - protocol: landing
+    url: https://www.gov.wales/node/77900
 - kind: record
   id: wales-nmrw-battle-sites
   title: Battle sites in Wales (National Monuments Record of Wales, RCAHMW) - recorded sites, not a register
