@@ -1,0 +1,103 @@
+# What each national body is the authority FOR, as the atlas's concept ids (standing step 5, 23 Dec 2026).
+#
+# vocab/national_bodies.yaml gives a body its level and says its subject in words; "a body is not an authority for
+# everything it publishes". This file is that subject in terms a search can use. Rank "standing" gives a body its top
+# level only for a concept listed here; for anything else it counts as one more national body (the US EPA publishes county
+# boundaries, but the Census Bureau is the authority for them).
+#
+# Written from the `subject` line of each body and what the law gives it, before any score was run with it, and for every
+# body at national-authority or international-authority level, not only the ones a test search needs. Rules for editing:
+# change an entry because the body's job says so, with the evidence link in national_bodies.yaml, never to move a score.
+# tests/test_standing_rank.py checks that every such body is here and every concept exists.
+
+bodies:
+  # UK
+  gb-os: [admin-boundary, road, building, address, place-name, settlement, basemap, elevation, river, rail, coastline, greenspace]
+  gb-bgs: [geology, soil, natural-hazard, mineral-extraction, seabed-habitat]
+  gb-ukho: [bathymetry, maritime-boundary, shipping, coastline]
+  gb-metoffice: [climate]
+  gb-ons: [statistical-area, admin-boundary, population, deprivation, settlement, health-indicator, business-economy, housing, address]
+  gb-nsta: [oil-gas, pipeline, maritime-boundary]
+  gb-ea: [flood-risk, river, water-quality, waste, pollution-source, groundwater-protection, elevation, coastline]
+  gb-ne: [protected-area, habitat, species-occurrence, woodland, wetland, greenspace, agriculture, active-travel]
+  gb-jncc: [protected-area, habitat, species-occurrence, seabed-habitat, marine-activity]
+  gb-he: [heritage-site]
+  gb-fc: [woodland, tree]
+  gb-mmo: [marine-activity, fishing, maritime-boundary]
+  gb-mra: [mining-legacy, natural-hazard, mineral-extraction]
+  gb-hmlr: [land-ownership]
+  gb-pins: [planning-application]
+  gb-crown-estate: [offshore-wind-site, marine-activity, maritime-boundary]
+  gb-sct-sepa: [flood-risk, river, water-quality, waste, pollution-source, groundwater-protection]
+  gb-sct-naturescot: [protected-area, habitat, species-occurrence, wetland, soil]
+  gb-sct-hes: [heritage-site]
+  gb-sct-forestry: [woodland, tree]
+  gb-sct-marine: [marine-activity, fishing, maritime-boundary, seabed-habitat]
+  gb-sct-ces: [offshore-wind-site, marine-activity, maritime-boundary]
+  gb-sct-nrs: [statistical-area, population, settlement, address]
+  gb-wls-nrw: [protected-area, habitat, species-occurrence, woodland, wetland, flood-risk, river, water-quality, waste, pollution-source, groundwater-protection]
+  gb-wls-cadw: [heritage-site]
+  gb-wls-rcahmw: [heritage-site]
+  gb-nir-daera: [protected-area, habitat, species-occurrence, woodland, wetland, river, water-quality, waste, pollution-source, air-quality, air-quality-area, agriculture, marine-activity, fishing]
+  gb-nir-dfc: [heritage-site]
+  # US
+  us-usgs: [geology, river, elevation, place-name, basemap, natural-hazard, mineral-extraction, land-cover, imagery]
+  us-noaa: [climate, bathymetry, shipping, coastline, fishing, maritime-boundary, marine-activity, seabed-habitat, natural-hazard]
+  us-epa: [pollution-source, contaminated-land, brownfield, water-quality, air-quality, air-quality-area, waste, groundwater-protection]
+  us-census: [statistical-area, admin-boundary, population, settlement, address, housing]
+  us-blm: [land-ownership, protected-area, mineral-extraction, oil-gas]
+  us-boem: [oil-gas, offshore-wind-site, maritime-boundary]
+  us-usfws: [wetland, species-occurrence, habitat, protected-area]
+  us-fema: [flood-risk]
+  us-nrcs: [soil, agriculture]
+  us-usfs: [woodland, tree, protected-area]
+  us-nps: [protected-area, heritage-site]
+  us-usace: [flood-risk, river, wetland, shipping]
+  us-eia: [power-plant, power-line, pipeline, oil-gas]
+  us-faa: [port-airport]
+  us-nasa: [imagery, climate, land-cover]
+  # Australia
+  au-ga: [geology, elevation, bathymetry, place-name, basemap, imagery, natural-hazard, mineral-extraction, maritime-boundary, land-cover]
+  au-bom: [climate, river]
+  au-abs: [statistical-area, population, deprivation, settlement, housing]
+  au-dcceew: [protected-area, heritage-site, species-occurrence, habitat, wetland]
+  au-aho: [bathymetry, shipping, maritime-boundary]
+  au-nntt: [indigenous-land]
+  au-gbrmpa: [protected-area, marine-activity]
+  au-nopta: [oil-gas]
+  au-mdba: [river, wetland]
+  au-abares: [land-cover, agriculture, fishing, woodland]
+  au-nhvr: [road]
+  # Netherlands
+  nl-kadaster: [land-ownership, address, building, basemap, admin-boundary, place-name, road, river, settlement]
+  nl-cbs: [statistical-area, population, land-cover, housing, business-economy]
+  nl-rws: [road, river, flood-risk, shipping, water-quality, bathymetry, coastline]
+  nl-tno: [geology, soil, oil-gas]
+  nl-hydro: [bathymetry, shipping, maritime-boundary]
+  nl-knmi: [climate, natural-hazard]
+  nl-rivm: [air-quality, health-indicator, noise, pollution-source]
+  nl-rce: [heritage-site]
+  nl-rvo-natura2000: [protected-area]
+  nl-hwh: [elevation, river, flood-risk]
+  nl-provincies: [protected-area, land-use-plan, groundwater-protection]
+  # International
+  int-eea: [protected-area, habitat, land-cover, air-quality, noise, water-quality, pollution-source]
+  int-jrc: [settlement, population, soil, natural-hazard]
+  int-copernicus: [imagery, land-cover, climate, elevation]
+  int-emodnet: [bathymetry, seabed-habitat, marine-activity, geology, shipping, coastline]
+  int-gebco: [bathymetry]
+  int-wcmc: [protected-area]
+  int-fao: [agriculture, soil, fishing]
+  int-eumetsat: [climate]
+  int-worldbank: [population]
+
+# Defra's two shared ArcGIS organisations count as national-authority where a layer credits nobody (Rob, 22 Dec): for
+# Defra group's subjects only.
+uncredited: [protected-area, habitat, species-occurrence, woodland, wetland, flood-risk, river, water-quality, waste, agriculture, marine-activity, fishing, coastline]
+
+# Where the constitution gives a subject to the states, their own bodies are the authority for it, beside the national
+# one (Rob, 22 Dec: test this for planning, mining, heritage and land titles). Fit then decides between them, and a
+# state's layer always fits a place in the state better than a national one. Geology is here as the state geological
+# surveys' job, bush fire (natural-hazard) and flood as state emergency and planning law.
+states:
+  AU: [land-use-plan, planning-application, land-ownership, mineral-extraction, mining-legacy, heritage-site, geology, natural-hazard, flood-risk, protected-area, pollution-source, contaminated-land, address, admin-boundary]
