@@ -59,7 +59,3 @@ def test_open_licence_follows_the_wider_rule():
                        "open_licence": [False, True, False, True, False, False, True]})
     out = L.recognise(ds)
     assert out.open_licence.tolist() == [True, True, True, False, False, False, True]
-
-
-def test_partly_open_is_not_open():
-    assert L.licence_class("https://www.ons.gov.uk/methodology/geography/licences", False, "Partly open: OGL v3, except ...")[0] == "stated"

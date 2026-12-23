@@ -14,7 +14,6 @@ import pandas as pd
 
 US_FEDERAL = ("US federal government work: public domain in the US "
               "(inferred, 17 U.S.C. §105; not stated by the publisher)")
-PARTLY_OPEN = "Partly open:"  # how a hand-written licence_note starts when the named open licence leaves part of the data out
 UNKNOWN = "unknown"  # `licence` is the publisher's statement or this; the atlas's own readings go in `licence_note`
 NON_FEDERAL = re.compile(
     r"universit|college|institut(?:e|o)\b|\binc\b|\bllc\b|\bltd\b|corporation|\bcorp\b|associates|consult|"
@@ -190,8 +189,6 @@ def licence_class(text, open_licence: bool = False, note="") -> tuple[str, str]:
     n = note if isinstance(note, str) else ""
     if ESRI_TERMS.search(t):
         return "esri-mla", "esri"
-    if n.startswith(PARTLY_OPEN):  # set by hand: an open licence that doesn't cover all of it
-        return "stated", "partly-open"
     if open_licence:
         if is_open_licence(t) or OPEN_MORE.search(t):
             return "open", "named"
