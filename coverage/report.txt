@@ -1,0 +1,19 @@
+grids/mobile-coverage-2024-v1/manifest.json: HTTP 404
+australia_and_new_zealand.zip: done, 2 countries so far
+caribbean.zip: done, 24 countries so far
+central_america.zip: done, 32 countries so far
+central_asia.zip: done, 37 countries so far
+eastern_africa.zip: done, 57 countries so far
+eastern_asia.zip: done, 65 countries so far
+eastern_europe.zip: done, 75 countries so far
+melanesia.zip: done, 79 countries so far
+micronesia.zip: done, 81 countries so far
+middle_africa.zip: done, 90 countries so far
+northern_africa.zip: done, 96 countries so far
+northern_america.zip: done, 101 countries so far
+northern_europe.zip: done, 113 countries so far
+polynesia.zip: done, 115 countries so far
+south_america.zip: done, 129 countries so far
+south_eastern_asia.zip: done, 140 countries so far
+southern_africa.zip: done, 145 countries so far
+southern_asia.zip: done, 154 countries so far
