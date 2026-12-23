@@ -136,6 +136,6 @@ def test_views_are_compared_within_a_country_and_missing_is_not_low():
     assert p[1] == 1.0 and p[0] == 0.5 and p[2] == 1.0 and p[3] != p[3]
 
 
-def test_the_load_is_not_switched_on_yet():
-    """--standing in deploy-mcp is step 6: a full reload of D1, on Rob's word."""
-    assert "--standing" not in (ROOT / ".github/workflows/deploy-mcp.yml").read_text()
+def test_the_deploy_loads_standing():
+    """Dropping --standing would reload D1 without the columns (step 6, 23 Dec 2026)."""
+    assert "atlas.api_data --standing --views" in (ROOT / ".github/workflows/deploy-mcp.yml").read_text()

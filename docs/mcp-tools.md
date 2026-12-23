@@ -148,17 +148,17 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (23 Dec 2026: **`rank: "standing"` on `find_datasets`; COMING, not for use yet.** Standing step 5. Additive, opt-in.)
+- (23 Dec 2026: **`rank: "standing"` on `find_datasets`.** Standing steps 5 and 6. Additive, opt-in. Loading into the live
+  database on the morning of 23 Dec; the line below says when it was checked live.)
   - **The default order doesn't change.** Without `rank`, or with `rank: "fit"`, the answer is what it was, field for field.
   - **`rank: "standing"`** (new optional input) orders the same matches by who publishes them as well as how they fit:
-    the body that holds the job for its subject first, its own service before a copy, a layer that has stopped answering
+    the body that holds the job for its subject first (a council for the subjects councils hold), its own service before a copy, a layer that has stopped answering
     or an old edition well down, an open licence and ArcGIS Online views as small nudges. `matches` and which datasets
     qualify stay the same; only the order moves, and with it which ones make the `limit`.
   - **New outputs, only when `rank` is given:** `rank_applied` (`"standing"` or `"fit"`), `rank_note` when what was asked
-    couldn't be done, and on each result a `standing` object: `score`, `authority`, `trust`, `health`, `licence_class`,
-    and `edition` where the publisher marks one (`superseded`, `draft`).
-  - **Until the database is loaded with the standing fields (step 6, not done), `rank: "standing"` answers in the usual
-    order and says so:** `rank_applied: "fit"` and a `rank_note`. Check `rank_applied`, don't assume it.
+    couldn't be done, and on each result a `standing` object: `score`, `authority`, `authority_for_it` (the publisher is the authority for the
+    concept you asked about), `trust`, `health`, `licence_class`, and `edition` where the publisher marks one (`superseded`, `draft`).
+  - **If the database ever lacks the standing fields, `rank: "standing"` answers in the usual order and says so:** `rank_applied: "fit"` and a `rank_note`. Check `rank_applied`, don't assume it.
   - Not for Tobler to use yet: Rob sees the before and after first, and a line here will say when it's ready.
   - It becomes the default only after a **Retiring:** note for the old order and Tobler's next release.
 

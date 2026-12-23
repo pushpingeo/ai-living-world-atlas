@@ -57,7 +57,9 @@ jobs:
           # previous load's row hashes, so only changed rows are written (D1 free tier: 100k row writes a day)
           PREV=""
           if git fetch -q origin results/mcp-deploy 2>/dev/null && git show FETCH_HEAD:rows.json > /tmp/prev_rows.json 2>/dev/null && [ -s /tmp/prev_rows.json ]; then PREV=/tmp/prev_rows.json; else rm -f /tmp/prev_rows.json; fi
-          python -m atlas.api_data --datasets /tmp/datasets.parquet ${TAGS:+--tags $TAGS} --layers /tmp/pub/layers.parquet --out /tmp/api.sql --only-passing \
+          # ArcGIS Online view counts, for rank: "standing" (a nudge of 5% at most). Without them every count reads "not known"
+          git fetch -q origin results/views && git show FETCH_HEAD:views.parquet > /tmp/views.parquet || { rm -f /tmp/views.parquet; echo "::warning::no view counts this time (results/views)"; }
+          python -m atlas.api_data --standing --views /tmp/views.parquet --datasets /tmp/datasets.parquet ${TAGS:+--tags $TAGS} --layers /tmp/pub/layers.parquet --out /tmp/api.sql --only-passing \
             --built "$(date -u +%F)" ${PREV:+--previous $PREV} --hashes-out /tmp/rows.json \
             --identity /tmp/pub/identity.parquet --liveness /tmp/liveness/state.parquet | tee /tmp/load-plan.txt
           cat /tmp/pub/IDENTITY.txt | tee -a /tmp/load-plan.txt
@@ -118,6 +120,10 @@ jobs:
           curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"lookup_layer","arguments":{"url":"https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1"}}}' \
             | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('lookup_layer', s['status'], [m['dataset_id'] for m in s.get('matches', [])]); assert s['status'] == 'current', s" | tee -a /tmp/smoke.txt
+          # rank: "standing" must really rank by standing (step 6): FEMA's flood layer comes first in Houston
+          curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+            -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"find_datasets","arguments":{"lon":-95.37,"lat":29.76,"radius_km":5,"concept":"flood-risk","limit":3,"rank":"standing"}}}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('rank', s['rank_applied'], [x['publisher'][:30] for x in s['results']]); assert s['rank_applied'] == 'standing', s.get('rank_note')" | tee -a /tmp/smoke.txt
       # How big the database is, and which tables hold it (Workers Paid allows 10 GB; the free plan 500 MB). A note,
       # never a failure: dbstat may not be offered.
       - name: Database size

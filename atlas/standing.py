@@ -1,8 +1,8 @@
 """What the search database needs to rank by standing (step 5, 23 Dec 2026; design claude/atlas-standing-design-2026-12-16.md
 in the claude.ai project). The ranking itself is in the Worker (worker/src/index.js, STANDING and standingScore).
 
-NOT loaded yet: atlas/api_data.py writes these columns only with --standing, which deploy-mcp doesn't pass. Passing it is
-step 6 (one full reload of D1, Rob's go first). Until then the Worker answers rank: "standing" in the usual order and says so.
+Loaded since step 6 (23 Dec 2026): deploy-mcp passes --standing to atlas/api_data.py. A database loaded without it has no
+meta.standing, and the Worker then answers rank: "standing" in the usual order and says so.
 
 Columns, one row per dataset:
   authority      the publisher's level (atlas/authority.py)

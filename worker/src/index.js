@@ -736,7 +736,7 @@ const SLIM_CAP = 20000;
    three markets of tests/ranking's development searches they did no better on the fourth (0.604 against 0.614, 23 Dec), and
    most can move a fifth either way without changing the score. Try a change with tests/ranking/local.py, on the
    development searches; the held-back ones are for the end.
-   The columns come with the step 6 load, which also sets meta.standing; until then the usual order is used, and said. */
+   The columns come with a load made with --standing, which also sets meta.standing; without it the usual order is used, and said. */
 const STANDING = {
   fit: 0.5,    // power on fit: 1 is today's strength, 0 ignores it
   words: 0.5,  // power on text relevance (0 to 1), when the search has text

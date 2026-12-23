@@ -307,8 +307,8 @@ def main():
     ap.add_argument("--hashes-out", default="", help="where to write rows.json for next time")
     ap.add_argument("--identity", default="", help="identity.parquet (the endpoint register) for lookup_layer's tables")
     ap.add_argument("--liveness", default="", help="the liveness state.parquet: the day each service was last checked")
-    ap.add_argument("--standing", action="store_true", help="also load what rank: \"standing\" reads (atlas/standing.py). A new "
-                    "table layout, so a full reload: not passed by deploy-mcp until standing step 6")
+    ap.add_argument("--standing", action="store_true", help="also load what rank: \"standing\" reads (atlas/standing.py). A "
+                    "different table layout, so adding or dropping it is a full reload. deploy-mcp passes it (step 6, 23 Dec 2026)")
     ap.add_argument("--views", default="", help="views.parquet (results/views), with --standing")
     args = ap.parse_args()
 
@@ -329,6 +329,11 @@ def main():
     if args.standing:
         from . import standing
 
+        # The Worker ranks on these since step 6: a publish that left them blank (combine.py add_standing prints ::error::
+        # and carries on) must not replace good ones in D1. Stopping here keeps the last load.
+        blank = 1.0 if "authority" not in ds.columns else 1 - ds["authority"].map(lambda x: isinstance(x, str) and bool(x)).mean()
+        if blank > 0.02:
+            raise SystemExit(f"::error::standing fields are blank on {blank:.0%} of datasets (see add_standing in the publish log): not loading")
         extra = standing.columns(ds, {k: [c for c in v[15].split(",") if c] for k, v in rows.items()},
                                  pd.read_parquet(args.views) if args.views and Path(args.views).exists() else None)
         for k, v in rows.items():
@@ -402,6 +407,8 @@ def main():
             f.write(line + "\n"); wrote += 1
         if wrote:
             f.write(f"INSERT OR REPLACE INTO meta VALUES ('built', {q(args.built)}), ('count', {q(str(len(rows)))}), ('tagged', {q(str(len(tags)))});\n")
+            if not args.standing and mode == "full":  # a table without the columns: the Worker must not ask for them
+                f.write("DELETE FROM meta WHERE k = 'standing';\n")
             if args.standing:  # the Worker ranks by standing only when a load says the columns are there
                 f.write(f"INSERT OR REPLACE INTO meta VALUES ('standing', {q(args.built or 'yes')});\n")
     if args.hashes_out:
