@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (22 Dec 2026)
+# AI Living World Atlas: handover (23 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -38,11 +38,11 @@ downloads), with metadata, standard tags, an honest quality score and rolling li
 through a key-protected MCP server, and a product in its own right. It now has three tiers with different upkeep:
 
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
-2. **Curated records**: 284 hand-picked records (281 passing; not the three EEA) on each body's own service, in one wave,
+2. **Curated records**: 289 hand-picked records (286 passing; not the three EEA) on each body's own service, in one wave,
    `spike-curated` (UK packs, US/NL/AU pollution, screening zones, values, Tobler's 26 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
 3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
-   policy, SA heritage places, Peatlands of Wales, Welsh battle sites) the atlas serves itself.
+   policy, SA heritage places, Peatlands of Wales, Welsh battle sites, OurAirports, emergency departments) and world grids (`grids/` on R2) the atlas serves itself.
 
 ## Where things live
 
@@ -68,8 +68,14 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (22 Dec)
+## Current state (23 Dec)
 
+- **23 Dec, early: data for Tobler's CAP skill is in** (decisions.md 23 Dec; reply `docs/cap-data-reply-2026-12-22.md`; contract
+  note in mcp-tools.md). Queue 2 (iii), (iv) and most of (v), plus most of Tobler's 12 Dec ask. World grids on R2 at
+  `grids/` (add-only; `atlas/grids.py`, workflow `grids`): mobile coverage 2024 (0.26 GB) and travel time 2015 (1.45 GB).
+  Hosted: OurAirports (two files), emergency departments for Scotland, Wales and the Netherlands. Curated run 11: 289
+  present, 286 passing. files.py reads CSVs and places addresses, and stops if any row can't be placed. Rob's calls 16
+  and 17 came out of it.
 - **22 Dec, night: standing step 4 merged** on Rob's go (decisions.md 22 Dec, two late entries). The ranking set is
   corrected (call 11 closed; the "before" for step 5 is development MRR 0.416, held back 0.343). combine.py adds trust,
   authority, edition, licence class and health as new fields, in datasets.parquet and as `standing` in the detail files;
@@ -263,6 +269,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | Each monthly files run (3rd) | `eng-conservation-areas-gaps`: if HE's layer has filled a council's gap (its "No data available" placeholder gone), take that council out of the spec's `exclude` and `lookup` |
 | Late Oct 2027 | MHCLG's Green Belt layer for 2026-27: repoint `uk-mhclg-green-belt-england` (type name, data_date, figures), pin its id in `vocab/record_ids.yaml` first |
 | 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines. New this run: files.yml makes a dated snapshot per converted copy in R2 (`files/<id>/2027-01-03/`; its step's log), and each index.json has `conversion` (BNG copies should say "OSGB36 to WGS 84 (6)") and `fetch_features` `native: true` on a hosted copy shows it instead of "not recorded" |
+| 3 Jan | Also in that refresh: three new files (OurAirports twice, Scotland's emergency departments). If a postcode can't be placed the Scottish one is skipped and named, by design |
+| July 2027 | RIVM's 2027 emergency department survey: new address and maybe new columns (`nl-rivm-emergency-departments`, named by position). Wales's list is of July 2026 |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
 ## The queue
@@ -296,13 +304,14 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    - (i) OSM kinds spec v2: AU 5 Dec; UK 9 Dec; NL complete 12 Dec. **Left:** AU again for ACT, NSW and Victoria
      (Rob's go 5 Dec); note it in mcp-tools.md.
    - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
-   - (iii) Mobile coverage, world, 2024, 2G/3G/4G `combined` (Zenodo 21594337, 4.27 GB): copy the
-     `combined/{2G,3G,4G}/{ISO3}_*_2024_v1.tif` members out of the zips by range (stored uncompressed; `atlas/peek.py` has
-     the reader) to `atlas-data/coverage/2024/`; one values record, `sample.method: cog`. Ask the authors for the GSMA
-     attribution wording. Notes: uncertainty bands are the mean shifted by a constant per technology; UK has no 4G label.
-   - (iv) Travel time (figshare 7638134): ports 1-5 and cities 11-12 to COGs (set nodata 65535), seven values records.
-     Layer 10 has a nodata cell on land at Linlithgow: leave it out.
-   - (v) OurAirports, scheduled only (4,337 rows). Then the World Port Index (3,809) once NGA's terms are read.
+   - (iii) ~~Mobile coverage~~, (iv) ~~travel time~~, (v) ~~OurAirports~~ **done 23 Dec** (`docs/cap-data-reply-2026-12-22.md`).
+     **Left:** the World Port Index (Rob's call 17).
+   - (vi) **Tobler's 12 Dec ask, what's left:** US emergency departments (place Medicare's 4,501 addresses with the Census
+     geocoder); Northern Ireland's; Australian states'; curate DfT's ten coastguard bases (`b6810671bd4221b3`,
+     licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). OSM kinds `helipad` and `ambulance station` once Tobler adds them to its spec:
+     build with AU's three missing states.
+   - (vii) **Tobler's 22 Dec ask, not started:** the best river layer per market (3DHP, Geofabric and Vicmap Hydro, TOP10NL,
+     OS Open Rivers), `ref` and `highway` kept in the OSM copy's tags (they are today).
 3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
    `claude/atlas-standing-design-2026-12-16.md`, which supersedes the details below where they differ). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
    behaviour change and ship it only after Tobler's next release (or behind an opt-in input first). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
@@ -386,6 +395,13 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 
 15. ~~Licence class edge cases~~ All recommendations taken (Rob, 22 Dec, late; decisions.md). Left for step 6:
    `open_licence` put right on 6,729 datasets that name an open licence, with a contract note first.
+
+16. **Mobile coverage in a paid product:** ask the authors (Koebe and others) to confirm that commercial use of the grid is
+   fine and how to word the GSMA credit? They release it as CC BY 4.0, but it was trained on GSMA data whose academic licence
+   bars commercial use. Suggested: yes, one email before Tobler charges for it; draft on request.
+17. **World Port Index:** host it as a US government work, with NGA's disclaimer, before NGA's site is back? Its 2009
+   edition says no copyright is claimed; the current terms can't be read (503 since 2 Dec). Suggested: wait until the end of
+   January, then host.
 
 ## Ideas (not in the queue yet)
 

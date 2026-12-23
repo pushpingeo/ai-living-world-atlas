@@ -2714,3 +2714,25 @@ detail files on R2 was compared with the build before it: 262,812 records, all w
 taken out. The D1 load had 0 rows to write. The viewer opens a dataset's details with the new files at desktop and phone
 size, no script errors (run locally on the full build, not on the live page). Health has no share or `flaky` until the
 first sweep with `recent` (23 Dec, 03:23).
+
+## 23 Dec 2026, early: data for Tobler's CAP skill built and published (queue 2 iii to v; Tobler, 12 Dec)
+
+Rob, 22 Dec 23:12: fill the gaps for communication, access and proximity. Hosting was his yes of 2 Dec. Reply for Tobler:
+`docs/cap-data-reply-2026-12-22.md`.
+
+- **One world file a technology, not 642 country files** (a change from the 2 Dec plan). All countries but Kosovo sit on one
+  grid, so nothing is resampled; a reader needs no country code and a border site reads properly. Whole percent in a byte:
+  the rounding (half a point) is nothing beside a margin of 40 to 50 points. 0.26 GB against 4.27.
+- **Kosovo** is 0.15 of a cell off the grid and goes on the nearest cells. 98 border cells are claimed by two countries;
+  the higher value stays. All 214 countries read back equal to the source (one cell each).
+- **Correction to 2 Dec:** the margin is constant within a country and technology, not across countries (4G below the
+  estimate: UK 0.515, Ghana 0.116, US 0.345). Published as `margins.json`.
+- **A failed run, and why.** The first coverage build stopped after 75 minutes at Kosovo: the grid check was right, and
+  ten files had been read before assuming all 214 matched. Reading every header first takes four minutes. Also:
+  `peek.RangeFile` now waits when Zenodo says 429, and three archives at once cut the build to 23 minutes.
+- **A list that can't place a row stops.** Emergency departments come as addresses; a hospital dropped would read as "none
+  near here". Postcodes through postcodes.io (ONS), Dutch addresses through PDOK, which must agree on the postcode.
+- **Small typed-out tables** (`vocab/tables/`) are allowed where a public body publishes only a PDF: Wales's 12, first.
+- **Not read:** NHS England's statistics pages (robots.txt) and the AIHW's API (blocks automated readers).
+- Runs: grids 51197500865 (travel) and 51214059154 (coverage); files 51198840965; curated run 11 51218064154. Tagging
+  under a cent.

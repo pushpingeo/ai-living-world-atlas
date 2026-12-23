@@ -148,6 +148,21 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026, **done: data for the CAP skill**, Tobler's requests of 1 and 12 Dec) Additive: ten new records and one new
+  template use; no field, tool or existing id changes. What to read for each CAP line, the caveats that change an answer,
+  and what isn't available: `docs/cap-data-reply-2026-12-22.md`.
+  - **World grids, `sample.method: cog`:** mobile coverage 2024 `1d79cc52bfa7d249` (4G, 3G, 2G), travel time to ports
+    `1feaefe1d255d99b` and to cities `1d831a71099feed5`. One endpoint a layer. **`use.file_url` is a whole file with no
+    placeholder**: read the pixel at (lon, lat) in EPSG:4326. The endpoint's `url` is the folder's `manifest.json#<layer>`
+    (sizes and SHA-256), not the grid. In `details.sample`: `nodata` (255 or 65535: "not checked", never "none"),
+    `units`, `technology` or `target`, `margins_url` (coverage), `how`, `note`.
+  - **Folders under `grids/` on `atlas-data` are add-only**, like `files/<id>/<date>/`: a new edition is a new folder.
+  - **Hosted lists:** airports with scheduled flights `5dcd88939c43f3d7`, all airfields and heliports `faad1a77bf005bc3`,
+    emergency departments for Scotland `e2ba3a91ebc8c716`, Wales `b9f086a5fa7a3683` and the Netherlands `b34e7d2854e3bfa9`.
+  - **Services:** US hospitals with trauma level `1ac487ceadf18126`, Australian ambulance stations `f88e6e8e5ceca690`.
+  - **A carried OSM extract can lack a newer group.** A region in a manifest that was carried from an earlier release has
+    only the groups that existed then: Australia's ACT, NSW and Victoria have no `minor-roads` file today. (Tobler, 22 Dec.)
+
 - (21 Dec, ~15:30, **Tobler's note after cutting v3; nothing asked, nothing changed here.** Passed on by Rob.) Tag
   `v3` on pushpingeo/tobler, cut 21 Dec; asktobler.com serves it. Tobler's nightly contract check runs against v3 and
   against its main.
