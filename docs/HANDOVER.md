@@ -75,7 +75,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
   `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
   `python -m atlas.worker_vocab`, and a test fails if it drifts. Default order unchanged after each change (482 calls).
   `open_licence` now true on 6,729 more datasets. Issues #2-#13 closed; `publishers.yml` and its Monday slot are gone; publishers.yaml is hand
-  overrides only. **Next: Tobler's river layers** (queue 2 vii; scoped in decisions.md, not started).
+  overrides only. **Next: Tobler's river layers** (queue 2 vii; scoped in decisions.md 23 Dec, read the 16:00 correction; not started).
 - **23 Dec, 09:10: standing steps 5 and 6 live** (decisions.md 23 Dec, two entries). `rank: "standing"` on find_datasets, opt-in; the
   default order is unchanged. Live scores: national and state subjects, held back, MRR 0.344 to 0.687; council subjects 0.686 to 0.691.
   Both held-back sets are used: a further ranking change needs new searches. The nightly load now carries the standing
@@ -309,8 +309,9 @@ night (decisions.md). Views backfill built and running 22 Dec (the rest of step 
 cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
 heritage and land titles; and use the new `edition` field (superseded, draft). **Step 5 built 23 Dec**, opt-in (the ranking judges by the corrected publisher
 names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** The filters and the fields on
-`get_dataset` and `lookup_layer` live 23 Dec, afternoon. `open_licence` and step 7 done the same day. **Standing is finished**
-but for becoming the default (Tobler's release, after a **Retiring:** note). **For the next ranking change** (new
+`get_dataset` and `lookup_layer` live 23 Dec, afternoon. `open_licence` and step 7 done the same day. **The design's steps are
+done, but Tobler won't switch to it yet** (its comparison of 23 Dec, ~14:30: better 12, worse 13; decisions.md 23 Dec 16:00). It asks for (a) authority only in the nation a
+body covers, by outline, and (b) the right body's best-matching layer first; Tobler then reruns its 151 searches. Also `wwfke-giscoe.wwfkenya.org`, filed under GB: a wrong country, not ranking. **For the next ranking change** (new
 searches first): give `listed` the weight of `auto`.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken

@@ -2873,3 +2873,15 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
   how useful each is, and isn't checked for any of them.
 - *Source coordinates* (their ask 5 of 16 Dec, P3c) is a separate step for hosted copies; a live service already gives them through `native: true`.
 - `ref`, `highway` are kept today, and the Australian `minor-roads` gap closed with the 23 Dec rebuild.
+
+## 23 Dec 2026, 16:00: correction on rivers, and Tobler's comparison of standing
+
+- **Correction to the entry above: the index does hold national river lines for two of the four markets.** The search looked for the products' names, not the
+  layers'. *Australia:* Geofabric whole, from the Bureau of Meteorology's data in the Digital Atlas of Australia's organisation: "AHGF Mapped Stream - All" `5655af5615c9c975`, "- Major, Named"
+  `1c895a807e8058b2`, "AHGF Hydro Line" `86f5c971523a4f15` and the network streams. *US:* the National Map's NHD, "Flowline - Large Scale" `2346515a73c436f0` and "- Small Scale"
+  `51985572b3a6cd5c` (`hydro.nationalmap.gov`); 3DHP's own service isn't in. All crawled, none curated, none read for names or flow permanence. *Netherlands:* PDOK
+  has 72 datasets that might hold water lines, not looked at. Still missing: Vicmap Hydro, TOP10NL's water, and OS Open Rivers except through Esri UK.
+- **Tobler compared `rank: "standing"` on 151 of its own searches and won't switch yet** (its atlas-requests.md, 23 Dec ~14:30; the project doc
+  `claude/atlas-standing-compare-2026-12-23.md`). Better 12, worse 13. It asks for authority only in the nation a body covers (the Environment Agency beats SEPA near Moffat), and
+  the right body's best-matching layer first (BGS's "Rare earth elements" for quarries). Both are ranking changes: new searches first.
+- **The Kenyan railways in Scotland, cause found, not fixed:** `wwfke-giscoe.wwfkenya.org`'s datasets carry the country GB, so the UK keeps them. `ebf396cf81dc8e22` is failing too.
