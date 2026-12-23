@@ -1,4 +1,5 @@
-{"label": "23 Dec: standing live, Glen Affric airports", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "port-airport", "capability": "query", "limit": 5, "rank": "standing"}}
-{"label": "23 Dec: standing live, Natura 2000 near Nijkerk", "tool": "find_datasets", "args": {"lon": 5.49, "lat": 52.22, "radius_km": 10, "concept": "protected-area", "text": "natura 2000", "limit": 5, "rank": "standing"}}
-{"label": "23 Dec: standing live, a big area (all of Great Britain, roads)", "tool": "find_datasets", "args": {"bbox": [-8, 50, 2, 59], "concept": "road", "limit": 5, "rank": "standing", "debug": true}}
-{"label": "23 Dec: the same in the usual order", "tool": "find_datasets", "args": {"bbox": [-8, 50, 2, 59], "concept": "road", "limit": 5, "debug": true}}
+{"label": "23 Dec pm: Hexham, usual order", "tool": "find_datasets", "args": {"lon": -2.1, "lat": 54.97, "concept": "protected-area", "limit": 2}}
+{"label": "23 Dec pm: Hexham National Parks, trusted_only (Natural England's organisation, trust: listed)", "tool": "find_datasets", "args": {"lon": -2.1, "lat": 54.97, "concept": "protected-area", "text": "national parks england", "limit": 2, "trusted_only": true, "rank": "standing"}}
+{"label": "23 Dec pm: licence classes left out, a big area", "tool": "find_datasets", "args": {"bbox": [-8, 50, 2, 59], "concept": "road", "limit": 1, "exclude_licence_class": ["unknown", "restricted", "stated"], "debug": true}}
+{"label": "23 Dec pm: a class that doesn't exist", "tool": "find_datasets", "args": {"lon": -2.1, "lat": 54.97, "exclude_licence_class": ["closed"]}}
+{"label": "23 Dec pm: standing on a lookup match", "tool": "lookup_layer", "args": {"url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer/1"}}
