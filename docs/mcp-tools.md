@@ -155,14 +155,15 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     - `curated`: a hand-picked record, on the body's own service or hosted by the atlas;
     - `registry`: on a server listed by hand in `vocab/publishers.yaml` and marked trusted there;
     - `auto`: a government, public or international body, on a server (or ArcGIS Online organisation) where at least 95% of
-      the datasets whose publisher type is known come from such bodies, and none is an Esri copy.
+      the datasets whose publisher type is known come from such bodies, and none is an Esri copy;
+    - `listed`: missed by the rule above, but on the own server or ArcGIS Online organisation of a body in
+      `vocab/national_bodies.yaml` (1,213 datasets). **A new value of `trust`:** these read `none` until now, among them Natural
+      England's uncurated layers, the Met Office's and CSIRO's. `rank: "standing"` weighs `listed` exactly as `none`, so no order moves.
 
     It leaves out `copy` (an Esri Living Atlas copy on Esri's servers) and `none` (everything else: businesses, charities,
     universities, unknown publishers, servers with a mix). **Trusted says whose server it is, nothing more:** not that the
     data is right, current, answering or openly licensed, nor that the body is the authority for the subject
-    (`authority_for` says that). **Known gap:** about 510 datasets on national bodies' own servers read `none` today, among
-    them the uncurated ones in Natural England's ArcGIS organisation and the Met Office's, so `trusted_only` misses them.
-    The curated records there are in. Which datasets are trusted can change from night to night; what the word means can't
+    (`authority_for` says that). Which datasets are trusted can change from night to night; what the word means can't
     without a **Retiring:** entry.
   - **`exclude_licence_class`** (new optional input, `find_datasets`): a list of classes to leave out, or one as a string:
     `open`, `open-inferred`, `esri-mla`, `restricted`, `stated`, `unknown`. A dataset with no class counts as `unknown`.
@@ -177,6 +178,9 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     `standing` is `null` if the index has no standing fields.
   - **Two healths on a `lookup_layer` match:** the match's own `health` is that one layer's address at its last check, as before;
     `standing.health` is the whole dataset's over 30 days. They can differ.
+  - **`vocabulary`** lists six concepts it was missing (`landfill`, `contaminated-land`, `groundwater-protection`, `pollution-source`,
+    `air-quality-area`, `mining-legacy`), today's wording for `brownfield`, `water-quality`, `air-quality` and `waste`, and the capability
+    `cloud`. The data has carried them all since November; only this list was behind. No concept id is renamed or removed.
 
 - (23 Dec 2026: **`rank: "standing"` on `find_datasets`.** Standing steps 5 and 6. Additive, opt-in. Live since 23 Dec 2026,
   08:45 UTC; checked on the deployed server.)
