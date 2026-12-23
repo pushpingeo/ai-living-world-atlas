@@ -289,8 +289,11 @@ def add_standing(ds, a):
 
     with contextlib.redirect_stdout(io.StringIO()):  # its line says names were put right, which isn't so here
         judged = authority.correct_publishers(ds[["dataset_id", "publisher", "publisher_type", "country", "endpoints"]])
-    au = authority.assess(judged).set_index("dataset_id")
+    a_all = authority.assess(judged)
+    own = pd.Series(authority.own_server(judged, a_all).to_numpy(), index=a_all["dataset_id"])
+    au = a_all.set_index("dataset_id")
     tr = trust.assess(judged).set_index("dataset_id")
+    tr.loc[tr["trust"].eq("none") & own.reindex(tr.index), "trust"] = "listed"
     new = pd.DataFrame({"trust": ds["dataset_id"].map(tr["trust"]), "best_in_class": ds["dataset_id"].map(tr["best_in_class"]),
                         "authority": ds["dataset_id"].map(au["authority"]), "edition": ds["dataset_id"].map(au["edition"]),
                         "licence_class": licences.classify(ds)["licence_class"]}, index=ds.index)

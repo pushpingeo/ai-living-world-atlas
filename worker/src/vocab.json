@@ -71,7 +71,15 @@
   },
   "brownfield": {
    "theme": "planningCadastre",
-   "definition": "Brownfield and contaminated land, derelict land registers"
+   "definition": "Brownfield land registers, vacant and derelict land, previously developed land for housing (known contamination is contaminated-land)"
+  },
+  "contaminated-land": {
+   "theme": "environment",
+   "definition": "Known or potentially contaminated land: Part 2A registers, potentially contaminated sites, cleanup and remediation sites (Superfund, state cleanup), polluted soil registers (Altlasten, BASOL)"
+  },
+  "landfill": {
+   "theme": "environment",
+   "definition": "Landfill sites, historic and authorised (permitted) landfills, waste tips"
   },
   "heritage-site": {
    "theme": "society",
@@ -155,7 +163,15 @@
   },
   "water-quality": {
    "theme": "environment",
-   "definition": "Water quality, bathing waters, pollution incidents, discharges"
+   "definition": "Water quality status and monitoring, bathing waters, water body classification"
+  },
+  "groundwater-protection": {
+   "theme": "inlandWaters",
+   "definition": "Protection of groundwater used for drinking water: source protection zones, groundwater drinking water protected areas, wellhead and well-field protection areas, groundwater vulnerability maps (not aquifer geology or rock units, and not subsurface storage reservoirs for CO2 or hydrogen: those are geology)"
+  },
+  "pollution-source": {
+   "theme": "environment",
+   "definition": "Pollution sources and events: permitted and industrial installations, pollutant release inventories (PRTR, TRI), discharge consents, pollution incidents"
   },
   "coastline": {
    "theme": "oceans",
@@ -191,7 +207,11 @@
   },
   "air-quality": {
    "theme": "environment",
-   "definition": "Air quality measurements, management areas, emissions"
+   "definition": "Air quality measurements, monitoring stations, modelled pollutant concentrations"
+  },
+  "air-quality-area": {
+   "theme": "environment",
+   "definition": "Air Quality Management Areas, low emission and clean air zones, smoke control areas"
   },
   "noise": {
    "theme": "environment",
@@ -233,6 +253,10 @@
    "theme": "economy",
    "definition": "Quarries, mines, mineral safeguarding areas"
   },
+  "mining-legacy": {
+   "theme": "geoscientificInformation",
+   "definition": "Former mining: mine entries, shallow workings, coal mining risk areas, abandoned mine lands, closed mining waste facilities"
+  },
   "renewable-potential": {
    "theme": "economy",
    "definition": "Wind, solar, heat or other renewable resource and opportunity areas"
@@ -243,7 +267,7 @@
   },
   "waste": {
    "theme": "utilitiesCommunication",
-   "definition": "Waste sites, recycling points, bin collection"
+   "definition": "Waste management facilities and permits, recycling points, bin collection (landfill is its own concept)"
   },
   "water-utility": {
    "theme": "utilitiesCommunication",
@@ -326,6 +350,7 @@
   "raster-functions",
   "time",
   "multidimensional",
-  "sample"
+  "sample",
+  "cloud"
  ]
 }

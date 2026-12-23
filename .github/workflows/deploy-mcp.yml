@@ -124,6 +124,13 @@ jobs:
           curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"find_datasets","arguments":{"lon":-95.37,"lat":29.76,"radius_km":5,"concept":"flood-risk","limit":3,"rank":"standing"}}}' \
             | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('rank', s['rank_applied'], [x['publisher'][:30] for x in s['results']]); assert s['rank_applied'] == 'standing', s.get('rank_note')" | tee -a /tmp/smoke.txt
+          # the filters must narrow, and get_dataset must carry standing (step 6's rest, 23 Dec 2026)
+          curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+            -d '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"find_datasets","arguments":{"lon":-2.1,"lat":54.97,"concept":"protected-area","limit":3,"trusted_only":true,"exclude_licence_class":["unknown","restricted"]}}}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']; print('filters', s['filters_applied'], s['matches']); assert s['matches'] > 0" | tee -a /tmp/smoke.txt
+          curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+            -d '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"get_dataset","arguments":{"id":"a9cad137cd6e2466"}}}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']['standing']; print('get_dataset standing', s); assert s and s['trusted'] is True, s" | tee -a /tmp/smoke.txt
       # How big the database is, and which tables hold it (Workers Paid allows 10 GB; the free plan 500 MB). A note,
       # never a failure: dbstat may not be offered.
       - name: Database size

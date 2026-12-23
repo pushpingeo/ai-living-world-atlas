@@ -257,6 +257,17 @@ def assess(ds: pd.DataFrame, bodies: Bodies | None = None, model: dict | None = 
     return out
 
 
+def own_server(ds: pd.DataFrame, a: pd.DataFrame) -> pd.Series:
+    """True where a dataset sits on a listed body's own server, ArcGIS Online organisation or address path, or on a platform
+    whose bodies are all national authorities (`default: national-authority`: Defra group's two organisations). A guest there
+    (a council, a charity) doesn't count, nor does a body only credited on somebody else's server."""
+    b = Bodies()
+    group = {k for k, p in b.platforms.items() if p.get("default") in TOP}
+    key = [host_key(primary(_endpoints(e)).get("url", "")) for e in ds["endpoints"]]
+    basis, lvl = a["authority_basis"].to_numpy(), a["authority"].to_numpy()
+    return pd.Series([bs == "list" or (k in group and lv in TOP) for k, bs, lv in zip(key, basis, lvl)], index=ds.index)
+
+
 def names_for_model(ds: pd.DataFrame, a: pd.DataFrame) -> pd.DataFrame:
     """The distinct publisher names the rules can't place, with what the model may use: country, servers, a few titles."""
     j = ds.merge(a, on="dataset_id")

@@ -76,3 +76,24 @@ def test_a_fault_in_them_leaves_blanks_not_a_failed_publish(tmp_path, monkeypatc
     combine.main()
     assert "::error::standing fields left blank: ValueError: bad vocab" in capsys.readouterr().out
     assert pd.read_parquet(tmp_path / "datasets.parquet")["authority"].isna().all()
+
+
+def test_listed_is_a_bodys_own_server_never_a_credit_or_a_guest():
+    from atlas import authority
+
+    fs = lambda org: f"https://services.arcgis.com/{org}/arcgis/rest/services/x/FeatureServer/0"
+    defra, met = "JJzESW51TqeY9uat", "Lq3V5RFuTBC9I7kv"
+    rows = [("Natural England", fs(defra), True), ("Leeds City Council", fs(defra), False), ("Met Office", fs(met), True),
+            ("Met Office", "https://maps.reuser.example.com/a/MapServer/0", False), ("Some Ltd", "https://gis.fema.gov/a/MapServer/0", True)]
+    d = pd.DataFrame([{"dataset_id": str(i), "publisher": p, "publisher_type": "unknown", "country": "GB" if "gov" not in u else "US",
+                       "endpoints": json.dumps([{"protocol": "arcgis-featureserver", "url": u}])} for i, (p, u, _) in enumerate(rows)])
+    assert authority.own_server(d, authority.assess(d)).tolist() == [w for *_, w in rows]
+
+
+def test_listed_ranks_as_none_does():
+    """Renaming none to listed was allowed because it moves no order. Raising it is a ranking change: new searches first."""
+    import re
+    w = (Path(__file__).resolve().parent.parent / "worker/src/index.js").read_text()
+    t = re.search(r"trust: \{(.*?)\}", w, re.S).group(1)
+    v = dict(re.findall(r'"(\w+)": ([\d.]+)', t))
+    assert v["listed"] == v["none"]

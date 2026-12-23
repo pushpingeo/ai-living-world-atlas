@@ -11,6 +11,9 @@ const ARCGIS_WAIT_MS = 25000; // and per ArcGIS request (as before: Natural Engl
 const MAX_PAGES = 25;         // pages read for layers with a small page size
 const FEATURE_PREF = ["arcgis-featureserver", "ogc-api-features", "wfs", "arcgis-mapserver", "geojson", "api"]; // api: only with info.feature_info
 
+// The classes atlas/licences.py gives (CLASSES there; tests/test_trusted_licence.py checks the two lists match).
+const LICENCE_CLASSES = ["open", "open-inferred", "esri-mla", "restricted", "stated", "unknown"];
+
 /* ---------------- tool definitions ---------------- */
 const TOOLS = [
   {
@@ -39,6 +42,8 @@ const TOOLS = [
         geometry: { type: "string", enum: ["point", "line", "polygon"], description: "Only datasets with layers of this geometry (datasets whose geometry isn't recorded, such as most WFS layers, are kept)" },
         include_other_countries: { type: "boolean", description: "Also return datasets from national publishers whose country doesn't touch the area. Off by default: such layers usually claim a wider extent than they hold." },
         rank: { type: "string", enum: ["fit", "standing"], description: "fit (default): by how well the extent matches the area. standing: also by who publishes it (the responsible body before others, its own service before a copy), health and licence. rank_applied in the answer says which was used." },
+        trusted_only: { type: "boolean", description: "Only datasets on a server we can tie to a responsible body: hand-picked records, listed bodies' own servers, and servers that carry only government or international bodies. Leaves out Esri copies, businesses, charities, universities and unknown or mixed servers. It says whose server it is, not that the data is right, current or openly licensed." },
+        exclude_licence_class: { type: ["array", "string"], items: { type: "string", enum: LICENCE_CLASSES }, description: "Licence classes to leave out: open, open-inferred (US federal works), esri-mla, restricted, stated (terms we can't place), unknown (nothing said about terms; over half the index)." },
         limit: { type: "integer", minimum: 1, maximum: 100, description: "Default 20" },
       },
     },
@@ -46,7 +51,7 @@ const TOOLS = [
   {
     name: "get_dataset",
     description: "Full record for one dataset: publisher description, licence, themes and concepts (with where they came from), " +
-      "detail and extent notes, attribution line and terms where recorded, and every endpoint with what it can do and a " +
+      "detail and extent notes, attribution line and terms where recorded, standing (who publishes it, trust, health, licence class), and every endpoint with what it can do and a " +
       "ready-to-use request URL. Endpoints with the 'sample' capability return a number at a point (a depth, a density): " +
       "details.sample says how (method, value, units) and use.sample_url is the request.",
     inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
@@ -79,8 +84,8 @@ const TOOLS = [
     description: "Look up a public map service or layer by its address (ArcGIS REST or OGC: WMS, WFS, WCS, WMTS, OGC API). " +
       "status is one of: current (in the index: matches), moved (it left, but the atlas has evidence of where it went: moved.to, moved.basis, " +
       "and matches for where it is now), gone (it left: gone.since, gone.reason), service_only (no layer given: matches for every layer on the service), " +
-      "or not_in_atlas (not indexed, which doesn't mean it doesn't exist). Each match has the dataset's id and dataset_key, licence, publisher " +
-      "and health; use get_dataset for the rest. 'moved' is only reported on the atlas's own evidence, never guessed from a similar title on another host.",
+      "or not_in_atlas (not indexed, which doesn't mean it doesn't exist). Each match has the dataset's id and dataset_key, licence, publisher, " +
+      "health and standing; use get_dataset for the rest. 'moved' is only reported on the atlas's own evidence, never guessed from a similar title on another host.",
     inputSchema: {
       type: "object",
       properties: {
@@ -539,12 +544,26 @@ async function skeyOf(service) {
 const titleKey = (t) => String(t || "").split(/\s+/).filter(Boolean).join(" ").toLowerCase();
 const bareName = (l) => String(l).toLowerCase().split(":").pop().split("__").pop();
 const isLive = (r) => !r.gone_since && !r.moved_skey;
+// What "trusted" means everywhere in the atlas (docs/mcp-tools.md, 23 Dec 2026): these values of `trust` (atlas/trust.py).
+const TRUSTED = ["curated", "registry", "auto", "listed"];
+// A datasets row's standing fields, as get_dataset and lookup_layer give them (atlas/standing.py COLUMNS), or null where
+// the table was loaded without them (every dataset loaded with them has an authority level).
+function standingFields(r) {
+  if (!r.authority) return null;
+  return {
+    authority: r.authority, authority_for: String(r.auth_for || "").split(",").filter(Boolean),
+    trust: r.trust || "none", trusted: TRUSTED.includes(r.trust), licence_class: r.lclass || "unknown",
+    health: r.health || "unknown", ...(r.failing_since ? { failing_since: r.failing_since } : {}),
+    ...(r.edition ? { edition: r.edition } : {}), views: r.views ?? null,
+  };
+}
 // Matches for endpoint rows: one per row, curated and healthy first, with the dataset's title, publisher and licence.
 async function matchesFor(env, rows, svcUrls) {
   const ids = [...new Set(rows.map((r) => r.dataset_id))].slice(0, 100);
   const ds = new Map();
   if (ids.length) {
-    const res = await env.DB.prepare(`SELECT id, title, publisher, licence, open_licence, dkey, first_seen, fs_basis FROM datasets WHERE id IN (${ids.map(() => "?").join(",")})`)
+    // SELECT *: naming the standing columns would be an SQL error on a table loaded without them
+    const res = await env.DB.prepare(`SELECT * FROM datasets WHERE id IN (${ids.map(() => "?").join(",")})`)
       .bind(...ids).all();
     for (const d of res.results) ds.set(d.id, d);
   }
@@ -562,6 +581,7 @@ async function matchesFor(env, rows, svcUrls) {
         first_seen_basis: d.fs_basis || r.first_seen_basis || null,
         health: r.failing_since ? `failing since ${r.failing_since}` : "ok",
         last_checked: svcUrls.get(r.skey)?.last_checked || null,
+        standing: standingFields(d),
       };
     });
 }
@@ -742,7 +762,8 @@ const STANDING = {
   words: 0.5,  // power on text relevance (0 to 1), when the search has text
   authority: { "authority-for-it": 1, "curated-for-it": 1, "national-authority": 0.8, "international-authority": 0.8, "national": 0.8, "regional": 0.7, "local": 0.6,
     "academic": 0.5, "other": 0.4, "unknown": 0.35 },
-  trust: { "curated": 1.15, "registry": 1, "auto": 1, "copy": 0.85, "none": 0.9 },
+  trust: { "curated": 1.15, "registry": 1, "auto": 1, "copy": 0.85, "none": 0.9,
+    "listed": 0.9 }, // none's weight, on purpose: 1,213 datasets renamed from none on 23 Dec 2026 without moving the order
   health: { "failing": 0.3, "empty": 0.3, "flaky": 0.95 },   // ok and unknown: 1 (not checked isn't a fault)
   edition: { "superseded": 0.2, "draft": 0.4 },
   licence: { "open": 1, "open-inferred": 1, "stated": 0.98, "esri-mla": 0.97, "restricted": 0.96, "unknown": 0.96 },
@@ -789,8 +810,16 @@ async function findDatasets(env, a) {
   const v = queryArea(a, 5);
   if (a.geometry && !["point", "line", "polygon"].includes(a.geometry)) throw new Error("geometry must be point, line or polygon");
   if (a.rank != null && !["fit", "standing"].includes(a.rank)) throw new Error("rank must be fit or standing");
+  if (a.trusted_only != null && typeof a.trusted_only !== "boolean") throw new Error("trusted_only must be true or false");
+  const noClasses = a.exclude_licence_class == null ? [] : [...new Set([a.exclude_licence_class].flat())];
+  const badClass = noClasses.find((c) => !LICENCE_CLASSES.includes(c));
+  if (badClass !== undefined) throw new Error(`exclude_licence_class: ${JSON.stringify(badClass)} isn't one of ${LICENCE_CLASSES.join(", ")}`);
+  const narrowed = a.trusted_only || noClasses.length > 0;
   // the standing columns are there only once a load has said so (meta.standing): naming a missing column is an SQL error
-  const standing = a.rank === "standing" && !!(await env.DB.prepare("SELECT v FROM meta WHERE k = 'standing'").first())?.v;
+  const loaded = (a.rank === "standing" || narrowed) && !!(await env.DB.prepare("SELECT v FROM meta WHERE k = 'standing'").first())?.v;
+  // an order can fall back and say so; a filter can't: an answer that looks filtered and isn't would be wrong
+  if (narrowed && !loaded) throw new Error("trusted_only and exclude_licence_class need the standing fields, which aren't loaded in this index: ask without them");
+  const standing = a.rank === "standing" && loaded;
   const slimCols = standing ? `${SLIM}, ${STANDING_COLS}` : SLIM;
   let mdm;
   if (a.min_detail) {
@@ -811,6 +840,9 @@ async function findDatasets(env, a) {
     if (a.theme) { where.push(`${P}themes LIKE ?`); params.push(`%,${a.theme},%`); }
     if (a.capability) { where.push(`${P}caps LIKE ?`); params.push(`%,${a.capability},%`); }
     if (a.geometry) { where.push(`(${P}gtypes LIKE ? OR ${P}gtypes = '' OR ${P}gtypes IS NULL)`); params.push(`%,${a.geometry},%`); }
+    // both lists are ours and checked above, so they go in as literals (D1 allows only 100 bound parameters)
+    if (a.trusted_only) where.push(`${P}trust IN (${TRUSTED.map((t) => `'${t}'`).join(",")})`);
+    if (noClasses.length) where.push(`COALESCE(${P}lclass, 'unknown') NOT IN (${noClasses.map((c) => `'${c}'`).join(",")})`);
     if (touched) where.push(`(${P}home = '' OR ${P}home IS NULL${touched.length ? ` OR ${P}home IN (${touched.map((c) => `'${c}'`).join(",")})` : ""})`);
     if (mdm !== undefined) { where.push(a.known_detail_only ? `${P}detail_m <= ?` : `(${P}detail_m <= ? OR ${P}detail_m IS NULL)`); params.push(mdm); }
     return [where.join(" AND "), params];
@@ -919,6 +951,7 @@ async function findDatasets(env, a) {
       ...(standing ? { standing: { score: +s.toFixed(3), authority: r.authority, authority_for_it: authorityFor(r, a.concept) === "authority-for-it", trust: r.trust, health: r.health,
         licence_class: r.lclass, ...(r.edition ? { edition: r.edition } : {}) } } : {}),
     })),
+    ...(narrowed ? { filters_applied: { ...(a.trusted_only ? { trusted_only: true } : {}), ...(noClasses.length ? { exclude_licence_class: noClasses } : {}) } } : {}),
     ...(a.rank != null ? { rank_applied: standing ? "standing" : "fit" } : {}),
     ...(a.rank === "standing" && !standing ? { rank_note: "standing isn't loaded in this index yet, so these are in the usual order (fit)." } : {}),
     ...(touched ? { countries_in_area: touched } : {}),
@@ -936,7 +969,7 @@ async function findDatasets(env, a) {
 async function getDataset(env, a) {
   const row = await env.DB.prepare("SELECT * FROM datasets WHERE id = ?").bind(a.id).first();
   if (!row) throw new Error(`No dataset with id ${a.id}`);
-  const d = (await details(env, a.id)) || {};
+  const d = (await details(env, a.id)) || {}, st = standingFields(row);
   return {
     id: row.id, dataset_key: row.dkey || row.id, first_seen: row.first_seen || null, first_seen_basis: row.fs_basis || null,
     title: row.title, publisher: row.publisher, publisher_type: row.ptype, role: row.role,
@@ -949,6 +982,7 @@ async function getDataset(env, a) {
     coverage: row.coverage, detail: row.detail || null, detail_m: row.detail_m, detail_source: d.detail_source || null,
     bbox: [row.xmin, row.ymin, row.xmax, row.ymax], extent_source: d.extent_source || "declared", extent_flags: d.extent_flags || [],
     quality_score: row.score, passes_quality_bar: !!row.pass,
+    standing: st && { ...st, ...(d.standing?.best_in_class ? { best_in_class: d.standing.best_in_class } : {}) },
     endpoints: (d.endpoints || []).map((e, i) => ({
       index: i, protocol: e.protocol, url: e.url.split("#")[0], layer: e.layer_name, capabilities: e.capabilities,
       ...(e.plan ? { plan: e.plan } : {}),

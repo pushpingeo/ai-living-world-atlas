@@ -1,21 +1,27 @@
 """Who a dataset can be trusted to come from, and whether it is a best-in-class source (30 Nov 2026).
 
-Computed at publish time from what we already hold (no recrawl). Not wired into the publish yet: it arrives with the
-ranking release (handover queue, "Ranking"), which adds the columns to D1 in one full reload, with a contract note first.
+Computed at publish time from what we already hold (no recrawl; combine.py add_standing). In D1 since 23 Dec 2026: the
+ranking (rank: "standing") and trusted_only read it, so a change to a rule here moves both.
 
 `trust` per dataset, first rule that applies:
   curated   a hand-picked record (layer named "<record id>:<n>"), on the body's own service or hosted by the atlas
   registry  vocab/publishers.yaml matched it by host, ArcGIS Online organisation or a registered hosting arrangement;
-            `trusted` is the entry's own flag (hosting_only platforms never are)
+            only where the entry is marked trusted: one marked `trusted: false` (a platform, or a server we've decided
+            against) gives `none`, so the published value alone says whether a dataset is trusted
   copy      an Esri Living Atlas item on Esri's servers (publisher_type curated-collection on an ArcGIS Online
             organisation). A Living Atlas item that points at the publisher's own server is not a copy
   auto      a government, public-body or international publisher on a host (or ArcGIS Online organisation) that serves
             only such publishers: 95%+ of the datasets on it whose publisher type we know, and no Esri copies. Shared
             government domains (hessen.de, bc.ca) count; mixed hosts (contractors, generic arcgis.com, cloud buckets)
             don't
+  listed    `none` by the rules above, but on the own server of a body in vocab/national_bodies.yaml (combine.py add_standing,
+            atlas/authority.py own_server; 23 Dec 2026). Their servers miss `auto` where the crawl read some publisher types
+            wrong: Natural England's layers in Defra group's organisation, the Met Office's. The ranking gives it `none`'s
+            weight, so it moves no order: raising that is a ranking change, which needs new test searches
   none      anything else: businesses, universities, NGOs, unknown publishers, mixed hosts
 
-`trusted` is true for curated, auto, and registry entries marked trusted. `best_in_class` is the body's name from
+`trusted` is true for curated, registry, auto and listed (the Worker's TRUSTED, behind find_datasets' trusted_only). It says whose
+server the data is on, not that the data is right or current. `best_in_class` is the body's name from
 vocab/best_in_class.yaml when any endpoint is on one of its hosts, organisations or paths; it never comes from the
 credit line.
 
@@ -38,6 +44,7 @@ BEST = ROOT / "vocab" / "best_in_class.yaml"
 AUTH_TYPES = {"central-gov", "public-body", "international", "regional-gov", "local-gov"}
 UNJUDGED_TYPES = {"curated-collection", "unknown"}  # left out of a host's share: they say nothing about who runs it
 AUTH_SHARE = 0.95
+TRUSTED = ("curated", "registry", "auto", "listed")
 
 
 def _endpoints(raw) -> list[dict]:
@@ -128,9 +135,11 @@ def assess(ds: pd.DataFrame, registry: list[dict] | None = None, best: BestInCla
     trust = pd.Series("none", index=t.index)
     trust[(t["auth"] | (cc & ~t["is_copy"])) & gov_host] = "auto"
     trust[t["is_copy"]] = "copy"
-    trust[reg_hit] = "registry"
+    reg_ok = reg_hit & reg.map(lambda x: bool(x and x.get("trusted")))
+    trust[reg_ok] = "registry"
+    trust[reg_hit & ~reg_ok] = "none"
     trust[t["curated"]] = "curated"
-    trusted = trust.isin(["curated", "auto"]) | (trust.eq("registry") & reg.map(lambda x: bool(x and x.get("trusted"))))
+    trusted = trust.isin(TRUSTED)
     return pd.DataFrame({
         "dataset_id": t["dataset_id"], "trust": trust, "trusted": trusted,
         "publisher_id": reg.map(lambda x: x["id"] if x else None),

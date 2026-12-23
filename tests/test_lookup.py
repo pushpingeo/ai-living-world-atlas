@@ -163,3 +163,27 @@ def test_a_lookup_is_a_few_key_reads(db):
 def test_a_service_indexed_as_itself_answers_for_itself(db):
     (v,) = look(db, {"url": TILED + "?f=json"})
     assert v["status"] == "gone" and v["gone"]["since"] == "2026-12-02" and v["gone"]["reason"] == I.REASON_RETIRED
+
+
+def test_standing_on_a_match(db, tmp_path):
+    """null where the table has no standing columns (the other tests' database), and the object where it has (23 Dec 2026)."""
+    from atlas import standing
+
+    (v,) = look(db, {"url": f"{ARC}/0"})
+    assert v["matches"][0]["standing"] is None
+    new = tmp_path / "standing.sqlite"
+    shutil.copy(db, new)
+    con = sqlite3.connect(new)
+    for c, t in standing.COLUMNS.items():
+        con.execute(f"ALTER TABLE datasets ADD COLUMN {c} {t}")
+    con.execute("UPDATE datasets SET authority = 'national-authority', auth_for = ',protected-area,', trust = 'curated', lclass = 'open', health = 'flaky', views = 7 WHERE id = 'A'")
+    con.execute("UPDATE datasets SET authority = 'local', auth_for = '', trust = 'none', lclass = 'unknown', health = 'failing', failing_since = '2026-12-10' WHERE id = 'D'")
+    con.commit(); con.close()
+    a, d, moved = look(str(new), {"url": f"{ARC}/0"}, {"url": f"{ARC}/6"}, {"url": f"{ARC}/4"})
+    assert a["matches"][0]["standing"] == {"authority": "national-authority", "authority_for": ["protected-area"], "trust": "curated", "trusted": True,
+                                           "licence_class": "open", "health": "flaky", "views": 7}
+    assert a["matches"][0]["health"] == "ok"  # the layer's own, at its last check: not the dataset's
+    assert d["matches"][0]["standing"]["trusted"] is False and d["matches"][0]["standing"]["failing_since"] == "2026-12-10"
+    assert moved["matches"][0]["standing"] == d["matches"][0]["standing"]
+    strip = lambda m: {k: x for k, x in m.items() if k != "standing"}
+    assert strip(a["matches"][0]) == strip(v["matches"][0])
