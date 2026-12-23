@@ -115,7 +115,7 @@ def test_every_top_level_body_has_subjects_and_every_concept_exists():
     assert set(subj["bodies"]) == top
     known = set(re.findall(r"^\s*(?:- id: |- \{id: )?([a-z][a-z0-9-]+):?\s*", (ROOT / "vocab/concepts.yaml").read_text(), re.M)) | \
         set(re.findall(r"id: ([a-z][a-z0-9-]+)", (ROOT / "vocab/concepts.yaml").read_text()))
-    used = set().union(*subj["bodies"].values(), subj["uncredited"], *subj["states"].values())
+    used = set().union(*subj["bodies"].values(), subj["uncredited"], *subj["states"].values(), *subj["local"].values())
     assert not used - known
 
 
@@ -127,6 +127,8 @@ def test_auth_for():
     assert f("national-authority", None, "GB", ["flood-risk", "road"]) == ["flood-risk"]  # Defra's uncredited layers
     assert f("regional", None, "AU", ["heritage-site"]) == ["heritage-site"]
     assert f("regional", None, "US", ["heritage-site"]) == [] and f("local", None, "AU", ["heritage-site"]) == []
+    assert f("local", None, "GB", ["parking", "flood-risk", "contaminated-land"]) == ["parking", "contaminated-land"]
+    assert f("local", None, "DE", ["parking", "contaminated-land"]) == ["parking"]  # everywhere, and Great Britain only
 
 
 def test_views_are_compared_within_a_country_and_missing_is_not_low():

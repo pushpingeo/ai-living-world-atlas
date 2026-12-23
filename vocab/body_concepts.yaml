@@ -101,3 +101,16 @@ uncredited: [protected-area, habitat, species-occurrence, woodland, wetland, flo
 # surveys' job, bush fire (natural-hazard) and flood as state emergency and planning law.
 states:
   AU: [land-use-plan, planning-application, land-ownership, mineral-extraction, mining-legacy, heritage-site, geology, natural-hazard, flood-risk, protected-area, pollution-source, contaminated-land, address, admin-boundary]
+
+# Subjects councils hold, by law or as their everyday duty: a council, county or city is the authority for these in its own
+# area (Rob, 23 Dec). `any` applies in every country; a country's own list adds to it. National bodies keep the subjects
+# they are listed for above, so for a shared one (greenspace in Great Britain) fit decides.
+# Left out on purpose: heritage-site (councils designate conservation areas, but the national lists carry most of the
+# concept), road, flood-risk and protected-area.
+local:
+  any: [land-use-plan, planning-application, parking, tree, waste, licensing, community-facility, greenspace]
+  # Part 2A of the Environmental Protection Act 1990 (contaminated land), the 2017 brownfield register regulations, and
+  # the definitive maps of rights of way
+  GB: [contaminated-land, brownfield, active-travel]
+  # county assessors and recorders keep parcels; cities and counties issue addresses; school districts run schools
+  US: [land-ownership, address, school]

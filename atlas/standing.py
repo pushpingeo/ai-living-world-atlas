@@ -7,7 +7,7 @@ step 6 (one full reload of D1, Rob's go first). Until then the Worker answers ra
 Columns, one row per dataset:
   authority      the publisher's level (atlas/authority.py)
   auth_for       of the dataset's own concepts, those its publisher is the authority for (vocab/body_concepts.yaml): a listed
-                 body's subjects, or a state body's where the subject is the states'. ",flood-risk," style, like `concepts`
+                 body's subjects, a state body's where the subject is the states', a council's where it is councils'. ",flood-risk," style, like `concepts`
   trust, edition, lclass, health, failing_since   as published (combine.py add_standing)
   views          ArcGIS Online views, where an item was found (atlas/views.py); NULL is not known, never zero
   views_pct      its place among the counted datasets of its country, 0 to 1 in steps of 0.1: a finer figure would rewrite
@@ -30,7 +30,7 @@ TOP = {"national-authority", "international-authority"}
 def subjects(path: Path = SUBJECTS) -> dict:
     d = yaml.safe_load(path.read_text())
     return {"bodies": {k: set(v) for k, v in d["bodies"].items()}, "uncredited": set(d["uncredited"]),
-            "states": {k: set(v) for k, v in d["states"].items()}}
+            "states": {k: set(v) for k, v in d["states"].items()}, "local": {k: set(v) for k, v in d["local"].items()}}
 
 
 def auth_for(level, body, country, concepts, subj: dict) -> list[str]:
@@ -39,6 +39,8 @@ def auth_for(level, body, country, concepts, subj: dict) -> list[str]:
         mine = subj["bodies"].get(body, set()) if isinstance(body, str) else subj["uncredited"]
     elif level == "regional":
         mine = subj["states"].get(country, set())
+    elif level == "local":
+        mine = subj["local"]["any"] | subj["local"].get(country, set())
     else:
         return []
     return [c for c in dict.fromkeys(concepts) if c in mine]
