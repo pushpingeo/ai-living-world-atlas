@@ -204,7 +204,7 @@ read by `lookup_layer`. Address parsing is written twice (`parse_address`, the W
 against SQLite (node). "Moved" evidence: a new layer in the same dataset and service, a hand-repointed curated record,
 or the sweep's same-title match (`moved_hint_url` in the liveness state, shown on REPORT.md's curated lines).
 
-**Authority levels** (`atlas/authority.py`, `tests/test_authority.py`; 22 Dec; published as a new field since step 4, not ranked on). `python -m atlas.authority report
+**Authority levels** (`atlas/authority.py`, `tests/test_authority.py`; 22 Dec; ranked on since 23 Dec by `rank: "standing"`). `python -m atlas.authority report
 /tmp/pub/datasets.parquet` prints the counts. Bodies in `vocab/national_bodies.yaml` (every one needs an evidence link; an
 `ask:` is an open edge case), wrong names by server in `vocab/publisher_corrections.yaml`, the model's answers in
 `vocab/authority_model.csv`, keyed by country and lower-case name.
@@ -212,6 +212,14 @@ or the sweep's same-title match (`moved_hint_url` in the liveness state, shown o
 **Search for Tobler.** `find_datasets` returns `geometry` (point/line/polygon where known) and filters by it (unknowns
 kept). A new D1 column forces a full reload (`__schema__` in rows.json). `parts get` streams part by part with a column
 list.
+
+**Trusted** (23 Dec). `trust` is `curated`, `registry`, `auto`, `listed`, `copy` or `none`; `trusted_only` keeps the first four (`TRUSTED` in
+atlas/trust.py and the Worker; a test checks they match). `listed` is set in combine.py from `authority.own_server`. The ranking reads
+`trust` too: a change to a trust rule moves `rank: "standing"`, so check it with `tests/ranking/local.py`.
+
+**The Worker's lists** (`worker/src/vocab.json`, `country_areas.json`). Made by `python -m atlas.worker_vocab`; never edit them. After a change to
+`vocab/concepts.yaml`, `themes.yaml` or `country_areas.geojson`, run it and commit both, or the tests fail and the publish stops. A new capability goes in
+`CAPABILITIES` there.
 
 **Licence class** (`atlas/licences.py` `licence_class`, `tests/test_licence_class.py`; 22 Dec). First rule wins: Esri's
 terms, then open (named, or `open_licence` set), then restricted, then open licences the older rule misses, then blank and

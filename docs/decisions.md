@@ -2827,3 +2827,29 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
 - **Left from the design's step 6:** `trusted_only` and `exclude_licence_class` (the columns are loaded, so no reload), the
   same fields on `get_dataset` and `lookup_layer`, and `open_licence` put right on 6,729 datasets (contract note first).
 - Seen: FEMA layers with no country recorded turn up in Glasgow.
+
+## 23 Dec 2026, afternoon: standing step 6, the rest: filters, fields, vocabulary
+
+- **"Trusted" is whose server it is, no more.** `trusted_only` keeps `trust` = `curated`, `registry`, `auto` or `listed`. It doesn't mean right,
+  current, answering, openly licensed or the authority for the subject. Contract note first, as pushed at each step.
+- **`listed` is new, and why.** Built on `trust` as it stood, the filter dropped England's National Parks, National Nature Reserves and Local Nature Reserves
+  near Hexham: Natural England's organisation, the Met Office's, CSIRO's and others miss `auto`'s 95% because the crawl read some publisher types
+  wrong. 1,213 datasets on a listed body's own server now say `listed` instead of `none`. Turned down: calling them `auto` (it would move the standing order,
+  and both held-back sets are used), and counting any national authority as trusted (446 are Esri-hosted items that only credit one).
+- **A filter never falls back.** `rank: "standing"` answers in the usual order when the columns aren't loaded, and says so; the filters give an error,
+  because an unfiltered answer that looks filtered is worse than none.
+- **A `trusted: false` entry in publishers.yaml now gives `none`,** so the published value alone says whether a dataset is trusted. No dataset changed.
+- **Why the vocabulary went stale:** `worker/src/vocab.json` was written by hand on 15 Nov, with nothing to say it was a copy; concepts.yaml changed on 24 Nov. It was
+  six concepts short (`landfill` too, not the five counted this morning), four definitions old, and lacked the capability `cloud`. The tags and searches
+  always had them. Now generated, with a test.
+- **Proved.** Against the full index: a local build matched live D1 row for row before the change (0 to write). After it, 1,212 rows
+  differ, in `trust` only. 482 calls (the 114 reference searches in the usual order, `fit`, `standing` and without a concept, plus 26 others), old Worker and table against
+  new: same results, same order; the only difference is `trust` inside `standing`. 463 tests.
+- **Live:** deploy-mcp 51346027833, incremental; mcp-check 51348102223 green; mcp-ask 51349986641 (both filters, a bad class, a lookup). The push's own deploy
+  (51343886713) was cancelled by the one pages set off, after its load had finished. A push touching `atlas/` and `worker/` together does this.
+- **`open_licence`: built, waiting for Rob** (branch `open-licence-fix`). 6,727 datasets to `true`, none the other way, none that Tobler binds. Two of the 6,729 are held back:
+  ONS's UK postcode directories, because Northern Ireland's postcodes need a separate licence for commercial use (ONS's licence page, read again
+  today). `is_open_licence` in quality.py is left alone: the crawl scores with it, and scores break ties in the usual order.
+- **Publisher issues:** closing one as Rob makes `publishers.yml` write its unticked bodies to a declined list, and once none is open Monday's
+  run opens a new batch. Retire the workflow before closing. #2 has three ticks (Geoscience Australia, ONS, Institut Cartogràfic Valencià): all
+  three are trusted today without the registry.

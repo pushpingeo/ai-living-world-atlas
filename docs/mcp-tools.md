@@ -149,7 +149,7 @@ its details. Rewritten after every published build.
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
 - (23 Dec 2026, afternoon: **filters on trust and licence, and the standing fields on `get_dataset` and `lookup_layer`.** The rest
-  of standing step 6. Additive and opt-in. **Coming, not live yet**; this line changes when it is.)
+  of standing step 6. Additive and opt-in. Live since 23 Dec 2026, 13:49 UTC; checked on the deployed server.)
   - **Nothing changes for a call that doesn't ask.** No default, order, count or existing field moves.
   - **`trusted_only: true`** (new optional input, `find_datasets`) keeps only datasets whose `trust` is one of:
     - `curated`: a hand-picked record, on the body's own service or hosted by the atlas;

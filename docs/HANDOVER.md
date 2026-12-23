@@ -70,6 +70,11 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
+- **23 Dec, afternoon: the rest of standing step 6 live, but `open_licence`** (decisions.md 23 Dec, last entry; contract note in
+  mcp-tools.md). `trusted_only` and `exclude_licence_class` on find_datasets; `standing` on get_dataset and lookup_layer; a new
+  `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
+  `python -m atlas.worker_vocab`, and a test fails if it drifts. Default order unchanged (482 calls). **Waiting on Rob:** the
+  `open_licence` fix (branch `open-licence-fix`, built and proved) and step 7 (calls 20 and 21).
 - **23 Dec, 09:10: standing steps 5 and 6 live** (decisions.md 23 Dec, two entries). `rank: "standing"` on find_datasets, opt-in; the
   default order is unchanged. Live scores: national and state subjects, held back, MRR 0.344 to 0.687; council subjects 0.686 to 0.691.
   Both held-back sets are used: a further ranking change needs new searches. The nightly load now carries the standing
@@ -262,7 +267,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
-| 24 Dec | First nightly load with standing: load-plan on results/mcp-deploy says "incremental" and a modest count (view counts and health move some rows nightly), smoke says `rank standing` |
+| 24 Dec | (Asked for on 23 Dec, before the sweep had run: still to do, with the three below.) First nightly load with standing: load-plan on results/mcp-deploy says "incremental" and a modest count (view counts and health move some rows nightly), smoke says `rank standing` |
 | 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
 | 24 Dec | Sweep margin: 23 Dec passed at 97.5% without wholly-down hosts, against a floor of 97%, after 98.9% (21 Dec) and 97.7% (22 Dec). BGS Detailed Geology, PDOK Natura 2000 and RIVM's Netkaart are off the not-answering list. ONS's ArcGIS organisation (`ESMARspQHYMw9BZ9`) was among the hosts down but answered on the second look: back? |
 | 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? |
@@ -302,8 +307,9 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
 cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
 heritage and land titles; and use the new `edition` field (superseded, draft). **Step 5 built 23 Dec**, opt-in (the ranking judges by the corrected publisher
-names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** Left of it: `trusted_only`, `exclude_licence_class`,
-the fields on `get_dataset` and `lookup_layer`, and `open_licence` on 6,729 datasets (contract note first). Then step 7: close issues #2-#13.
+names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** The filters and the fields on
+`get_dataset` and `lookup_layer` live 23 Dec, afternoon. Left: `open_licence` (Rob's call 20), then step 7 (call 21). **For the next ranking change** (new
+searches first): give `listed` the weight of `auto`.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -413,6 +419,10 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 
 18. ~~Standing step 6~~ Loaded 23 Dec, after the council fix (Rob, 23 Dec).
 19. ~~Councils' own subjects~~ Fixed first, as recommended (Rob, 23 Dec).
+
+20. **`open_licence` on 6,727 datasets:** merge the branch `open-licence-fix`? Recommended yes. ONS's two UK postcode directories stay false.
+21. **Publisher issues #2-#13:** close them all? **Retire `publishers.yml` first** (and its Monday slot in `cron/src/schedule.js`): it takes a close by Rob as
+   "record everything unticked as declined", and opens a fresh batch on the next Monday that finds none open.
 
 ## Ideas (not in the queue yet)
 
