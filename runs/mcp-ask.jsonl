@@ -1,7 +1,6 @@
-{"label": "VIC Avon", "tool": "fetch_features", "args": {"id": "fd569732fa9677d2", "lon": 147.0, "lat": -37.9, "radius_km": 1.5, "limit": 100, "include_geometry": false, "text": "AVON"}}
-{"label": "NL Hierden", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "lon": 5.7, "lat": 52.33, "radius_km": 0.6, "limit": 100, "include_geometry": false, "text": "Hierdensche"}}
-{"label": "NL Waal", "tool": "fetch_features", "args": {"id": "e2b9d01498d8099f", "lon": 5.86, "lat": 51.853, "radius_km": 0.3, "limit": 100, "include_geometry": false, "text": "Waal"}}
+{"label": "NL Hierden", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "lon": 5.699015367307698, "lat": 52.35349164360033, "radius_km": 0.2, "limit": 100, "text": "Hierdensche", "native": true}}
 {"label": "find GB", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "limit": 100}}
 {"label": "find GB standing", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "rank": "standing", "limit": 100}}
-{"label": "find US standing", "tool": "find_datasets", "args": {"lon": -77.56, "lat": 39.46, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "rank": "standing", "limit": 100}}
-{"label": "find US", "tool": "find_datasets", "args": {"lon": -77.56, "lat": 39.46, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "limit": 100}}
+{"label": "find VIC standing", "tool": "find_datasets", "args": {"lon": 144.1, "lat": -37.75, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "rank": "standing", "limit": 100}}
+{"label": "find VIC", "tool": "find_datasets", "args": {"lon": 144.1, "lat": -37.75, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "limit": 100}}
+{"label": "find NL standing", "tool": "find_datasets", "args": {"lon": 5.86, "lat": 51.85, "radius_km": 5, "concept": "river", "capability": "query", "rank": "standing", "limit": 100}}
