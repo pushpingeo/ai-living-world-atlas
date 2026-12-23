@@ -75,8 +75,9 @@ them. **Australia's ACT, NSW and Victoria** still have no `minor-roads` file; if
 
 - Tested: every travel-time layer compared with the author's file at about 130 points, and one cell in each of the 214
   coverage countries, all equal; both read back through the public address with a range request and Tobler's origin
-  allowed; the values at Linlithgow, Glen Affric and six other places. Each list and service fetched on the live MCP server, and
-  every new record found by its topic there. All 152 hospital sites placed.
+  allowed; the values at Linlithgow, Glen Affric and six other places. Each list and service fetched on the live MCP server;
+  coverage, ports, both airport lists and Scotland's emergency departments also found by topic search (the other five
+  weren't searched for). All 152 hospital sites placed.
 - Known: in a topic search near Glen Affric the two airport lists come 32nd and 38th of 38. Bind them by id; the ranking is
   the atlas's next piece of work.
 - Not tested: reading a grid from a browser or from Tobler's Worker; the positions of hospitals against a map, one by one;
