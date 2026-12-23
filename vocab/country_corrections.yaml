@@ -1,0 +1,7 @@
+# The country a server's datasets are filed under, put right by server (23 Dec 2026). Search leaves out a dataset whose
+# home country doesn't touch the area, so a wrong country both hides a layer where it belongs and shows it where it
+# doesn't. Applied at publish (atlas/hand_fixes.py countries), over what the crawl recorded.
+# `was` is a guard: a dataset is only changed while it still has the wrong country. `basis` says how we know.
+# A host on ArcGIS Online is written with its organisation, "services6.arcgis.com/<org id>".
+servers:
+- {host: wwfke-giscoe.wwfkenya.org, was: GB, country: KE, basis: "WWF Kenya's own domain; its layers are Kenya, the KAZA area and Africa (Tobler, 23 Dec: its world railways came first at Scottish sites)"}

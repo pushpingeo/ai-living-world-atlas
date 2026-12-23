@@ -13,7 +13,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from .hand_fixes import apply as fix_concepts
-from .hand_fixes import publisher_types
+from .hand_fixes import countries, publisher_types
 from .licences import infer as infer_licences
 from .licences import recognise as recognise_licences
 from .licences import overrides as licence_overrides
@@ -335,6 +335,7 @@ def main():
     if hold and a.only_passing:
         ds, report = add_held(ds, hold, a.datasets)
     ds = drop_covered(ds, hold)
+    ds = countries(ds)  # before anything that reads the country: licences, extents, authority, search's home
     pre = ds[["dataset_id", "endpoints"]].copy() if a.identity is not None else None  # retired endpoints included
     if a.liveness and (Path(a.liveness) / "state.parquet").exists():
         ds = apply_liveness(ds, Path(a.liveness), hold)
