@@ -2736,3 +2736,10 @@ Rob, 22 Dec 23:12: fill the gaps for communication, access and proximity. Hostin
 - **Not read:** NHS England's statistics pages (robots.txt) and the AIHW's API (blocks automated readers).
 - Runs: grids 51197500865 (travel) and 51214059154 (coverage); files 51198840965; curated run 11 51218064154. Tagging
   under a cent.
+
+## 23 Dec 2026, 07:10: Rob's three answers on the CAP data
+
+- **AU OSM rebuild (ACT, NSW, Victoria): yes, publish.** One build with helipads and ambulance stations, once Tobler's spec v3
+  adds them (still v2 today). Not started.
+- **Coverage authors: no email now;** usage is low. Ask when Tobler goes commercial, before anyone pays.
+- **World Port Index: yes,** host it if NGA's site is still down at the end of January.

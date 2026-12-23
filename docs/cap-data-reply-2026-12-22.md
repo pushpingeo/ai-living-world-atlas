@@ -37,12 +37,12 @@ A value costs the header (about 60 KB) and one tile. Folders are never written o
 
 **Coverage licence, for a commercial product.** The authors release the grid as CC BY 4.0. It was trained on the GSMA's
 coverage data, which is sold and whose academic licence bars commercial use. The authors say no GSMA values are passed
-on. The record says all this and credits the GSMA data; nobody has asked the authors to confirm. Rob's call 16.
+on. The record says all this and credits the GSMA data; nobody has asked the authors to confirm. Rob, 23 Dec: ask them when Tobler goes commercial, before anyone pays.
 
 ## Not ready
 
 - **Ports as a list.** NGA's site is still down (503 on 22 Dec), so its current terms can't be read. Its 2009
-  edition, and copies that quote the 2019 one, say no copyright is claimed, with a disclaimer that must go with any reuse. Rob's call 17.
+  edition, and copies that quote the 2019 one, say no copyright is claimed, with a disclaimer that must go with any reuse. Rob, 23 Dec: if the site is still down at the end of January, host it anyway.
   Until then: the travel times to a port above, and `port` from OpenStreetMap within reach.
 - **Emergency departments, England.** NHS England's statistics pages, where departments are listed by type, tell automated
   readers to keep out, so they weren't read. No other open list with department type was found. Read "not checked".
@@ -69,7 +69,8 @@ Counts from Geofabrik's taginfo, data to 21 Dec. Small enough to cost nothing; t
 | `emergency` = ambulance_station | 696 | 74 | 301 | 747 | 2,336 |
 
 `emergency` in `keep_tags`: yes. Tobler adds all three to `catalogue/osm-snapshot.json` (spec v3) and the next builds take
-them. **Australia's ACT, NSW and Victoria** still have no `minor-roads` file; if v3 comes first, one build does both.
+them. **Australia's ACT, NSW and Victoria** still have no `minor-roads` file; Rob has said yes to publishing that build (23 Dec). It waits for Tobler's
+spec v3, so one build does both.
 
 ## What was and wasn't tested
 

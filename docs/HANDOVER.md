@@ -270,6 +270,8 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | Late Oct 2027 | MHCLG's Green Belt layer for 2026-27: repoint `uk-mhclg-green-belt-england` (type name, data_date, figures), pin its id in `vocab/record_ids.yaml` first |
 | 3 Jan | Monthly files refresh: 27 files converted (Welsh battle sites added 9 Dec; check the EA copies' "names withheld" counts are near 3 and 251) (or the skipped ones named in the run's last step), counts near today's, no new personal fields in the "source fields" lines. New this run: files.yml makes a dated snapshot per converted copy in R2 (`files/<id>/2027-01-03/`; its step's log), and each index.json has `conversion` (BNG copies should say "OSGB36 to WGS 84 (6)") and `fetch_features` `native: true` on a hosted copy shows it instead of "not recorded" |
 | 3 Jan | Also in that refresh: three new files (OurAirports twice, Scotland's emergency departments). If a postcode can't be placed the Scottish one is skipped and named, by design |
+| 31 Jan | World Port Index: if NGA's site is back, read its terms and host under them; if it's still down, host it anyway (Rob's yes, 23 Dec) with NGA's disclaimer, saying which edition and that the current terms couldn't be read. A copy of the current list has to be found first: NGA's own download is down too |
+| Before Tobler charges | Email the mobile coverage authors (Koebe and others) about commercial use and the GSMA credit (Rob, 23 Dec). They release it as CC BY 4.0, but it was trained on GSMA data whose academic licence bars commercial use |
 | July 2027 | RIVM's 2027 emergency department survey: new address and maybe new columns (`nl-rivm-emergency-departments`, named by position). Wales's list is of July 2026 |
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
@@ -305,11 +307,12 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
      (Rob's go 5 Dec); note it in mcp-tools.md.
    - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
    - (iii) ~~Mobile coverage~~, (iv) ~~travel time~~, (v) ~~OurAirports~~ **done 23 Dec** (`docs/cap-data-reply-2026-12-22.md`).
-     **Left:** the World Port Index (Rob's call 17).
+     **Left:** the World Port Index (Due, 31 Jan).
    - (vi) **Tobler's 12 Dec ask, what's left:** US emergency departments (place Medicare's 4,501 addresses with the Census
      geocoder); Northern Ireland's; Australian states'; curate DfT's ten coastguard bases (`b6810671bd4221b3`,
      licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). OSM kinds `helipad` and `ambulance station` once Tobler adds them to its spec:
-     build with AU's three missing states.
+     build with AU's three missing states. **Rob's yes to that `PUBLISH=yes` run: 23 Dec.** It waits only on Tobler's spec v3
+     (`catalogue/osm-snapshot.json`, still v2 on 23 Dec 07:10); if that isn't in by the 1 Feb build, build AU without it.
    - (vii) **Tobler's 22 Dec ask, not started:** the best river layer per market (3DHP, Geofabric and Vicmap Hydro, TOP10NL,
      OS Open Rivers), `ref` and `highway` kept in the OSM copy's tags (they are today).
 3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
@@ -396,12 +399,10 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 15. ~~Licence class edge cases~~ All recommendations taken (Rob, 22 Dec, late; decisions.md). Left for step 6:
    `open_licence` put right on 6,729 datasets that name an open licence, with a contract note first.
 
-16. **Mobile coverage in a paid product:** ask the authors (Koebe and others) to confirm that commercial use of the grid is
-   fine and how to word the GSMA credit? They release it as CC BY 4.0, but it was trained on GSMA data whose academic licence
-   bars commercial use. Suggested: yes, one email before Tobler charges for it; draft on request.
-17. **World Port Index:** host it as a US government work, with NGA's disclaimer, before NGA's site is back? Its 2009
-   edition says no copyright is claimed; the current terms can't be read (503 since 2 Dec). Suggested: wait until the end of
-   January, then host.
+16. ~~Mobile coverage in a paid product~~ Not now: usage is low. **Email the authors when Tobler goes commercial** (Rob,
+   23 Dec), before anyone pays for it: is commercial use fine, and how should the GSMA data be credited? See Due.
+17. ~~World Port Index~~ If NGA's site is still down at the end of January, host it as a US government work with NGA's
+   disclaimer (Rob, 23 Dec). See Due.
 
 ## Ideas (not in the queue yet)
 
