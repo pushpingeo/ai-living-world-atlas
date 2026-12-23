@@ -5,3 +5,15 @@
 # A host on ArcGIS Online is written with its organisation, "services6.arcgis.com/<org id>".
 servers:
 - {host: wwfke-giscoe.wwfkenya.org, was: GB, country: KE, basis: "WWF Kenya's own domain; its layers are Kenya, the KAZA area and Africa (Tobler, 23 Dec: its world railways came first at Scottish sites)"}
+# Ten more (Rob's yes, 23 Dec 2026; found by comparing each server's address and its layers' extents with its country:
+# docs/spikes/rivers-probe-2026-12-23.md)
+- {host: mcgisportal.co.middlesex.nj.us, was: CA, country: US, basis: "Middlesex County, New Jersey: host name, publisher and extents"}
+- {host: services3.arcgis.com/SdyShniSh24zEgVJ, was: GB, country: KE, basis: "credited to Kent Wildlife Trust, but all 13 layers are in Kenya, most named for Narok"}
+- {host: services5.arcgis.com/OPWUcdDffev2U01p, was: GB, country: US, basis: "credited to Brentwood Borough Council, but its points are at 40.4 N 80.0 W, Pennsylvania"}
+- {host: mapsrefdev.brgm.fr, was: CZ, country: FR, basis: "BRGM, the French geological survey; Europe-wide mineral layers"}
+- {host: services1.arcgis.com/mSGV2hCLXHNsfQqK, was: GB, country: CA, basis: "MAP Norfolk is Norfolk County, Ontario: extents 42.5 to 43.0 N, 80.7 to 80.0 W"}
+- {host: services.arcgis.com/LGtNQDlIZBdntoA9, was: CA, country: US, basis: "New Mexico Community Data Collaborative; New Mexico extents"}
+- {host: services3.arcgis.com/tuNLpt6Wfhd22qmO, was: US, country: LB, basis: "American University of Beirut; a layer of Beirut buildings"}
+- {host: services.arcgis.com/XSeYKQzfXnEgju9o, was: RW, country: KE, basis: "Esri UK Education; amenities in Kibera, Nairobi"}
+- {host: services7.arcgis.com/jbdCPRrwkIrZb0KZ, was: RW, country: ZA, basis: "South African Environmental Observation Network; South African extent"}
+- {host: services9.arcgis.com/IkktFdUAcY3WrH25, was: RW, country: ZA, basis: "species richness for South Africa, by its title and extent"}
