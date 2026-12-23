@@ -38,6 +38,7 @@ const TOOLS = [
         browser_ready: { type: "boolean", description: "Only datasets a web page can load directly (CORS)" },
         geometry: { type: "string", enum: ["point", "line", "polygon"], description: "Only datasets with layers of this geometry (datasets whose geometry isn't recorded, such as most WFS layers, are kept)" },
         include_other_countries: { type: "boolean", description: "Also return datasets from national publishers whose country doesn't touch the area. Off by default: such layers usually claim a wider extent than they hold." },
+        rank: { type: "string", enum: ["fit", "standing"], description: "fit (default): by how well the extent matches the area. standing: also by who publishes it (the responsible body before others, its own service before a copy), health and licence. rank_applied in the answer says which was used." },
         limit: { type: "integer", minimum: 1, maximum: 100, description: "Default 20" },
       },
     },
@@ -730,6 +731,36 @@ const HUGE = 20000; // square degrees (an ocean, a few continents): always many 
 const SLIM = "d.id, d.title, d.publisher, d.ptype, d.score, d.xmin, d.ymin, d.xmax, d.ymax, d.xsus";
 const SLIM_CAP = 20000;
 
+/* Standing (rank: "standing"; step 5 of the standing design, 23 Dec 2026). One number per match: the product of the parts
+   below, each about 1 at best, so any one can be read on its own. The weights are round numbers, not fitted ones: tuned on
+   three markets of tests/ranking's development searches they did no better on the fourth (0.604 against 0.614, 23 Dec), and
+   most can move a fifth either way without changing the score. Try a change with tests/ranking/local.py, on the
+   development searches; the held-back ones are for the end.
+   The columns come with the step 6 load, which also sets meta.standing; until then the usual order is used, and said. */
+const STANDING = {
+  fit: 0.5,    // power on fit: 1 is today's strength, 0 ignores it
+  words: 0.5,  // power on text relevance (0 to 1), when the search has text
+  authority: { "authority-for-it": 1, "curated-for-it": 1, "national-authority": 0.8, "international-authority": 0.8, "national": 0.8, "regional": 0.7, "local": 0.6,
+    "academic": 0.5, "other": 0.4, "unknown": 0.35 },
+  trust: { "curated": 1.15, "registry": 1, "auto": 1, "copy": 0.85, "none": 0.9 },
+  health: { "failing": 0.3, "empty": 0.3, "flaky": 0.95 },   // ok and unknown: 1 (not checked isn't a fault)
+  edition: { "superseded": 0.2, "draft": 0.4 },
+  licence: { "open": 1, "open-inferred": 1, "stated": 0.98, "esri-mla": 0.97, "restricted": 0.96, "unknown": 0.96 },
+  views: 0.05, // at most this much more, by percentile within the country; no count is the middle, not the bottom
+};
+// "A body is not an authority for everything it publishes": the top mark is for the concept asked about (auth_for, from
+// vocab/body_concepts.yaml), or, with no concept in the search, for any of the dataset's own.
+// A curated record (one Tobler binds, or a pack needs) counts the same for its concepts, whoever publishes it: the
+// design's "bound records first for their concepts". World lists by volunteers (airports, power plants) rest on this.
+const authorityFor = (r, concept) => (r.auth_for && (!concept || r.auth_for.includes(`,${concept},`)) ? "authority-for-it"
+  : concept && r.trust === "curated" ? "curated-for-it" : r.authority);
+const STANDING_COLS = "d.authority, d.auth_for, d.trust, d.edition, d.lclass, d.health, d.views_pct";
+function standingScore(r, f, rel, concept, w = STANDING) {
+  return Math.pow(f, w.fit) * Math.pow(rel, w.words) * (w.authority[authorityFor(r, concept)] ?? w.authority.unknown) *
+    (w.trust[r.trust] ?? w.trust.none) * (w.health[r.health] ?? 1) * (w.edition[r.edition] ?? 1) *
+    (w.licence[r.lclass] ?? w.licence.unknown) * (1 + w.views * (r.views_pct ?? 0.5));
+}
+
 // User text -> FTS5 query: words ANDed, 4+ letter words as prefixes, "quoted phrases" kept. Never passes FTS syntax through.
 function ftsQuery(text) {
   const parts = [];
@@ -757,6 +788,10 @@ function overlapShare(a, b) {
 async function findDatasets(env, a) {
   const v = queryArea(a, 5);
   if (a.geometry && !["point", "line", "polygon"].includes(a.geometry)) throw new Error("geometry must be point, line or polygon");
+  if (a.rank != null && !["fit", "standing"].includes(a.rank)) throw new Error("rank must be fit or standing");
+  // the standing columns are there only once a load has said so (meta.standing): naming a missing column is an SQL error
+  const standing = a.rank === "standing" && !!(await env.DB.prepare("SELECT v FROM meta WHERE k = 'standing'").first())?.v;
+  const slimCols = standing ? `${SLIM}, ${STANDING_COLS}` : SLIM;
   let mdm;
   if (a.min_detail) {
     mdm = VOCAB.detail_levels[a.min_detail];
@@ -808,7 +843,7 @@ async function findDatasets(env, a) {
     // Spatial index: only datasets with a cell over the area (and of the concept, if given) are looked up, and every
     // match comes back as a slim row, so the count is exact and ranking sees them all (no SQL sort or count).
     const [pcond, pparams] = filters("+d.");
-    sql = `SELECT ${SLIM} FROM datasets d WHERE d.id IN (${cells}) AND ${pcond} LIMIT ${SLIM_CAP + 1}`;
+    sql = `SELECT ${slimCols} FROM datasets d WHERE d.id IN (${cells}) AND ${pcond} LIMIT ${SLIM_CAP + 1}`;
     binds = pparams; how = va > BIG_AREA ? "large-area" : "area"; index = "cells"; slim = true;
   } else if (va > BIG_AREA && cells) {
     // A large area holding many datasets: read the best-scored datasets world-wide (their extent and home come from
@@ -817,7 +852,7 @@ async function findDatasets(env, a) {
     const near = touched.length ? ` AND (home = '' OR home IS NULL OR home IN (${touched.map((c) => `'${c}'`).join(",")}))` : " AND (home = '' OR home IS NULL)";
     const top = `SELECT id FROM (SELECT id, xmin, xmax, ymin, ymax, home FROM datasets ORDER BY pass DESC, score DESC LIMIT ${SAMPLE}) ` +
       `WHERE xmin <= ? AND xmax >= ? AND ymin <= ? AND ymax >= ?${near} LIMIT ${2 * CAND}`;
-    sql = `SELECT ${SLIM} FROM (${top}) c CROSS JOIN datasets d ON d.id = c.id WHERE ${pcond}`;
+    sql = `SELECT ${slimCols} FROM (${top}) c CROSS JOIN datasets d ON d.id = c.id WHERE ${pcond}`;
     binds = [v[2], v[0], v[3], v[1], ...pparams]; how = "large-area"; index = "rank"; sampled = true; slim = true;
   } else if (va > BIG_AREA) {
     sql = `SELECT d.* FROM datasets d WHERE ${cond} ORDER BY d.pass DESC, d.score DESC LIMIT ${CAND}`;
@@ -842,6 +877,7 @@ async function findDatasets(env, a) {
       const f = fit([r.xmin, r.ymin, r.xmax, r.ymax], v) * (r.xsus ? 0.2 : 1);
       const auth = AUTH[r.ptype] ?? 0.5;
       const rel = q ? (best < 0 ? r.rel / best : 1) : 1; // 1 for the best match, smaller for weaker ones
+      if (standing) return { r, f, s: standingScore(r, f, rel, a.concept) };
       return { r, f, s: q ? rel * auth * (0.8 + 0.2 * Math.sqrt(f)) : f * auth };
     })
     .sort((x, y) => y.s - x.s || y.r.score - x.r.score);
@@ -869,7 +905,7 @@ async function findDatasets(env, a) {
     area: v.map((n) => +n.toFixed(5)),
     matches: n,
     ...(capped ? { matches_capped: true } : {}),
-    results: kept.map(({ r, f, also }) => ({
+    results: kept.map(({ r, f, s, also }) => ({
       id: r.id, dataset_key: r.dkey || r.id, first_seen: r.first_seen || null, first_seen_basis: r.fs_basis || null,
       title: r.title, publisher: r.publisher, publisher_type: r.ptype, role: r.role,
       fit: +f.toFixed(3), coverage: r.coverage, detail: r.detail || null,
@@ -880,7 +916,11 @@ async function findDatasets(env, a) {
       geometry: unwrap(r.gtypes), country: r.home || null,
       bbox: [r.xmin, r.ymin, r.xmax, r.ymax].map((n) => +n.toFixed(5)),
       ...(also && also.length ? { also_available_from: also.slice(0, 10) } : {}),
+      ...(standing ? { standing: { score: +s.toFixed(3), authority: r.authority, authority_for_it: authorityFor(r, a.concept) === "authority-for-it", trust: r.trust, health: r.health,
+        licence_class: r.lclass, ...(r.edition ? { edition: r.edition } : {}) } } : {}),
     })),
+    ...(a.rank != null ? { rank_applied: standing ? "standing" : "fit" } : {}),
+    ...(a.rank === "standing" && !standing ? { rank_note: "standing isn't loaded in this index yet, so these are in the usual order (fit)." } : {}),
     ...(touched ? { countries_in_area: touched } : {}),
     search: how,
     ...(a.debug ? { rows_read: (res.meta?.rows_read ?? 0) + (cntRes?.meta?.rows_read ?? 0) + probeRows + (fullRows?.meta?.rows_read ?? 0),

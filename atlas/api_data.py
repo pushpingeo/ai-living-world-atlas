@@ -307,6 +307,9 @@ def main():
     ap.add_argument("--hashes-out", default="", help="where to write rows.json for next time")
     ap.add_argument("--identity", default="", help="identity.parquet (the endpoint register) for lookup_layer's tables")
     ap.add_argument("--liveness", default="", help="the liveness state.parquet: the day each service was last checked")
+    ap.add_argument("--standing", action="store_true", help="also load what rank: \"standing\" reads (atlas/standing.py). A new "
+                    "table layout, so a full reload: not passed by deploy-mcp until standing step 6")
+    ap.add_argument("--views", default="", help="views.parquet (results/views), with --standing")
     args = ap.parse_args()
 
     ds = gpd.read_parquet(args.datasets)
@@ -322,6 +325,17 @@ def main():
     rows = build_rows(ds, tags, gt, home_of(), fts, cells)
     print(f"cell keys: {sum(map(len, cells.values()))} for {len(cells)} datasets")
     print(f"geometry types known for {sum(1 for v in rows.values() if v[GTYPES])} datasets; home country set for {sum(1 for v in rows.values() if v[HOME])}")
+    schema = SCHEMA
+    if args.standing:
+        from . import standing
+
+        extra = standing.columns(ds, {k: [c for c in v[15].split(",") if c] for k, v in rows.items()},
+                                 pd.read_parquet(args.views) if args.views and Path(args.views).exists() else None)
+        for k, v in rows.items():
+            v.extend(extra[k])
+        schema = SCHEMA.replace("fs_basis TEXT\n", "fs_basis TEXT,\n  " + ", ".join(f"{c} {t}" for c, t in standing.COLUMNS.items()) + "\n")
+        assert schema != SCHEMA
+        print(f"standing: {len(standing.COLUMNS)} columns; authority for one of its concepts: {sum(1 for v in extra.values() if v[1]):,} datasets; view counts: {sum(1 for v in extra.values() if v[7] is not None):,}")
     sql_vals = {k: "(" + ",".join(q(v) for v in vals) + ")" for k, vals in rows.items()}
     fts_vals = {k: "(" + ",".join(q(v) for v in vals) + ")" for k, vals in fts.items()}
     def box(k):
@@ -347,13 +361,13 @@ def main():
         except ValueError:
             print("previous row hashes unreadable (empty?): full reload")
     # A changed table layout (new columns, 17 Nov: gtypes, home) can't be loaded row by row: reload in full.
-    hashes["__schema__"] = hashlib.sha1((SCHEMA + CELLS_VERSION).encode()).hexdigest()[:12]
+    hashes["__schema__"] = hashlib.sha1((schema + CELLS_VERSION).encode()).hexdigest()[:12]
     if prev is not None and prev.get("__schema__") != hashes["__schema__"]:
         print("table layout changed: full reload")
         prev = None
     if prev is None:
         suffix = hashlib.sha1(f"{args.built}{len(rows)}".encode()).hexdigest()[:6]
-        lines = itertools.chain([SCHEMA_TEMPLATE.replace("{s}", suffix)], inserts(sql_vals.values(), table="datasets_next"),
+        lines = itertools.chain([schema.replace("{s}", suffix)], inserts(sql_vals.values(), table="datasets_next"),
                                 inserts(fts_vals.values(), table="ds_fts_next", cols=FTS_COLS),
                                 inserts(cell_vals(rows), "INSERT OR IGNORE", table="ds_cell_next", rows=500), [SWAP])
         mode, changed, removed = "full", len(rows), 0
@@ -388,6 +402,8 @@ def main():
             f.write(line + "\n"); wrote += 1
         if wrote:
             f.write(f"INSERT OR REPLACE INTO meta VALUES ('built', {q(args.built)}), ('count', {q(str(len(rows)))}), ('tagged', {q(str(len(tags)))});\n")
+            if args.standing:  # the Worker ranks by standing only when a load says the columns are there
+                f.write(f"INSERT OR REPLACE INTO meta VALUES ('standing', {q(args.built or 'yes')});\n")
     if args.hashes_out:
         Path(args.hashes_out).write_text(json.dumps(hashes, separators=(",", ":")))
     print(f"{mode}: {len(rows)} datasets, {changed} to write, {removed} to delete, {len(tags)} tags; "
