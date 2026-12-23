@@ -1,4 +1,18 @@
-{"label": "23 Dec: Kenya fix, railways near Moffat", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 10, "concept": "rail", "limit": 4}}
-{"label": "23 Dec: Kenya fix, the same by standing", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 10, "concept": "rail", "rank": "standing", "limit": 4}}
-{"label": "23 Dec: Kenya fix, the railways' own record", "tool": "get_dataset", "args": {"id": "ebf396cf81dc8e22"}}
-{"label": "23 Dec: rivers, Geofabric mapped streams at Moorabool, stored CRS", "tool": "fetch_features", "args": {"id": "5655af5615c9c975", "lon": 144.1, "lat": -37.75, "radius_km": 1, "limit": 2, "native": true}}
+{"label": "US Catoctin, text", "tool": "fetch_features", "args": {"id": "e4bd569397e86d42", "lon": -77.56, "lat": 39.46, "radius_km": 2, "limit": 3, "text": "Catoctin Creek"}}
+{"label": "US Mississippi native", "tool": "fetch_features", "args": {"id": "e4bd569397e86d42", "lon": -90.18, "lat": 38.63, "radius_km": 1.5, "limit": 3, "native": true}}
+{"label": "AU Moorabool", "tool": "fetch_features", "args": {"id": "5655af5615c9c975", "lon": 144.1, "lat": -37.75, "radius_km": 3, "limit": 3, "text": "BUNGAL"}}
+{"label": "AU Murray native", "tool": "fetch_features", "args": {"id": "5655af5615c9c975", "lon": 144.75, "lat": -36.12, "radius_km": 4, "limit": 3, "native": true, "text": "MURRAY"}}
+{"label": "VIC Avon", "tool": "fetch_features", "args": {"id": "fd569732fa9677d2", "lon": 147.0, "lat": -37.9, "radius_km": 3, "limit": 3, "text": "AVON"}}
+{"label": "VIC native", "tool": "fetch_features", "args": {"id": "fd569732fa9677d2", "lon": 144.1, "lat": -37.75, "radius_km": 1, "limit": 3, "native": true}}
+{"label": "GB Moffat", "tool": "fetch_features", "args": {"id": "20465e496dc989cf", "lon": -3.44, "lat": 55.33, "radius_km": 4, "limit": 3, "text": "Annan"}}
+{"label": "GB Thames", "tool": "fetch_features", "args": {"id": "20465e496dc989cf", "lon": -0.97, "lat": 51.46, "radius_km": 3, "limit": 3, "text": "Thames"}}
+{"label": "GB none in N Ireland", "tool": "fetch_features", "args": {"id": "20465e496dc989cf", "lon": -6.35, "lat": 54.6, "radius_km": 5, "limit": 3}}
+{"label": "NL lines Hierden native", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "lon": 5.7, "lat": 52.33, "radius_km": 2, "limit": 3, "native": true, "text": "Hierdensche"}}
+{"label": "NL lines Geul", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "lon": 5.9, "lat": 50.82, "radius_km": 2, "limit": 3, "text": "Gulp"}}
+{"label": "NL areas Waal", "tool": "fetch_features", "args": {"id": "e2b9d01498d8099f", "lon": 5.86, "lat": 51.85, "radius_km": 2, "limit": 3, "text": "Waal"}}
+{"label": "find US", "tool": "find_datasets", "args": {"lon": -77.56, "lat": 39.46, "radius_km": 5, "concept": "river", "capability": "query", "limit": 100}}
+{"label": "find AU", "tool": "find_datasets", "args": {"lon": 144.1, "lat": -37.75, "radius_km": 5, "concept": "river", "capability": "query", "limit": 100}}
+{"label": "find GB", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 5, "concept": "river", "capability": "query", "limit": 100}}
+{"label": "find NL", "tool": "find_datasets", "args": {"lon": 5.86, "lat": 51.85, "radius_km": 5, "concept": "river", "capability": "query", "limit": 100}}
+{"label": "details AU", "tool": "get_dataset", "args": {"id": "5655af5615c9c975"}}
+{"label": "details GB", "tool": "get_dataset", "args": {"id": "20465e496dc989cf"}}
