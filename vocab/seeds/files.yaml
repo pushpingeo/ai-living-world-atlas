@@ -308,6 +308,53 @@ sources:
   - protocol: landing
     url: https://www.planning.data.gov.uk/dataset/conservation-area
 - kind: record
+  id: gb-os-open-rivers
+  title: OS Open Rivers, Great Britain (Ordnance Survey)
+  publisher: Ordnance Survey
+  publisher_type: public-body
+  country: GB
+  abstract: 'Ordnance Survey''s open network of Great Britain''s rivers, streams, lakes and canals as connected centre lines,
+    with names where OS has them (the Gaelic, Welsh or other second name in watercourse_name_alternative) and the direction
+    of flow. Use it for named rivers and confluences, and as a second source beside OpenStreetMap. It is generalised: small
+    streams and ditches are missing. form says river, tidal river, lake or canal; it doesn''t say whether a stream runs all
+    year. Great Britain only. Hosted by the atlas because OS offers it as a download; positions converted from British National
+    Grid. Release: 2026-10 (OS publishes in April and October). 193,722 features. Hosted by the atlas as a copy of the publisher''s
+    download; cite as: OS Open Rivers, Ordnance Survey, 2026-10.'
+  licence: Open Government Licence v3.0
+  landing_page: https://www.ordnancesurvey.co.uk/products/os-open-rivers
+  bbox:
+  - -7.5249
+  - 49.9746
+  - 1.7563
+  - 60.8252
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: geojson
+    url: https://pushpingeo.github.io/ai-living-world-atlas/data/f/gb-os-open-rivers/index.json
+    format: GeoJSON tiles
+    info:
+      name_field: watercourse_name
+      name_field_alternative: watercourse_name_alternative
+      class_field: form
+      class_values:
+      - inlandRiver
+      - tidalRiver
+      - lake
+      - canal
+      nation: Great Britain
+      completeness: partial
+      completeness_note: 'a generalised network of Great Britain''s main rivers, streams, lakes and canals (193,722 links,
+        106,086 of them named). The smallest streams and most ditches aren''t in it, and Northern Ireland isn''t covered:
+        none near a site doesn''t mean no water. OS doesn''t say which streams are perennial.'
+      flow_permanence: not stated by the publisher
+      data_date: '2026-12-23'
+      data_date_source: the day the atlas downloaded the publisher's file
+  - protocol: landing
+    url: https://www.ordnancesurvey.co.uk/products/os-open-rivers
+- kind: record
   id: gem-bioenergy
   title: Bioenergy power plants (Global Bioenergy Power Tracker)
   publisher: Global Energy Monitor
