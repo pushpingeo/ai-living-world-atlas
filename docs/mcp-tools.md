@@ -148,6 +148,12 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Coming with the next publish. Tobler's third
+  point of 23 Dec, ~14:30.) Everything on `wwfke-giscoe.wwfkenya.org`, WWF Kenya's server, was filed under Great Britain, so
+  `find_datasets` kept its African and world layers at UK sites ("Railways" `ebf396cf81dc8e22` first near two Scottish ones). They leave
+  UK answers and are kept where the area touches Kenya. A correction: no id, field or meaning changes, the ranking doesn't move, and none is a
+  record Tobler binds. The server itself has stopped answering, so all 116 read `failing`.
+
 - (23 Dec 2026: **`open_licence` put right: 6,729 datasets go from `false` to `true`.** Live since 23 Dec 2026. A correction, not a change of
   meaning: `open_licence` still says "the publisher names an open licence", and these do, in forms the old rule couldn't read.)
   - **Which:** opendata.swiss's terms codes (3,014), ONS's licence page (1,430), Germany's GeoNutzV (about 1,100), Canada's, Ontario's and
