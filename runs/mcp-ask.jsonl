@@ -1,6 +1,5 @@
-{"label": "23 Dec: 4G at Linlithgow, record", "tool": "get_dataset", "args": {"id": "1d79cc52bfa7d249"}}
-{"label": "23 Dec: Travel time to ports, record", "tool": "get_dataset", "args": {"id": "1feaefe1d255d99b"}}
-{"label": "23 Dec: US hospitals near Houston", "tool": "fetch_features", "args": {"id": "1ac487ceadf18126", "lon": -95.37, "lat": 29.76, "radius_km": 5, "limit": 20, "include_geometry": false}}
-{"label": "23 Dec: AU ambulance near Hexham, Vic", "tool": "fetch_features", "args": {"id": "f88e6e8e5ceca690", "lon": 142.7, "lat": -38.0, "radius_km": 50, "limit": 20}}
-{"label": "23 Dec: Search: telecoms sample, Glen Affric", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "telecoms", "capability": "sample", "limit": 10}}
-{"label": "23 Dec: Search: port-airport, Glen Affric", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "port-airport", "limit": 10}}
+{"label": "23 Dec: telecoms values, Glen Affric", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "telecoms", "capability": "sample", "limit": 10}}
+{"label": "23 Dec: port-airport values, Glen Affric", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "port-airport", "capability": "sample", "limit": 10}}
+{"label": "23 Dec: port-airport to query, Glen Affric", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "port-airport", "capability": "query", "limit": 60}}
+{"label": "23 Dec: health-facility to query, Livingston", "tool": "find_datasets", "args": {"lon": -3.52, "lat": 55.89, "radius_km": 5, "concept": "health-facility", "capability": "query", "limit": 60}}
+{"label": "23 Dec: SAR helicopter bases by text", "tool": "find_datasets", "args": {"lon": -4.05, "lat": 57.54, "radius_km": 5, "text": "SARHelicopter", "limit": 20}}
