@@ -2800,3 +2800,30 @@ Tested: 450 tests; 198 varied calls give the same answer as the deployed code wh
 flag is byte for byte the same. Not tested: D1 itself (SQLite stood in), and `rank: "standing"` live, which waits on step 6.
 Seen on the way: `worker/src/vocab.json` lacks five concepts that `vocab/concepts.yaml` has (groundwater-protection, mining-legacy,
 air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool doesn't list them.
+
+## 23 Dec 2026, 09:10: councils keep their subjects, and standing step 6 is live (Rob's calls 18 and 19: fix first, then load)
+
+- **34 new searches** whose right answer is a council (`dev-local` 16, `held-local` 18, no town in both), written and committed before
+  the change. They showed step 5 as built was doing real harm there: development MRR 0.860 in the usual order, 0.470 by standing.
+- **The fix:** `local` in `vocab/body_concepts.yaml`: councils are the authority for planning, parking, trees, waste, licensing,
+  community facilities and greenspace everywhere, with contaminated land, brownfield and rights of way in Great Britain, and
+  parcels, addresses and schools in the US. No weight changed.
+
+| MRR | usual order | standing, before the fix | standing now |
+|---|---|---|---|
+| councils, development (16) | 0.860 | 0.470 | 0.743 |
+| councils, held back (18, run once) | 0.686 | not run | 0.691 |
+| national and state, development (48) | 0.412 | 0.614 | 0.614 |
+| national and state, held back (32) | 0.344 | 0.687 | 0.687 |
+
+- So on council subjects standing is level with the usual order, not better. Worse on the held-back 18: parking in Olympia (10th to 18th), parcels at
+  Baraboo (1st to 8th; the county's other layers come first). On development, Glasgow's libraries (1st to 15th): the council's
+  services are failing in the sweep, so sinking them is right.
+- **Step 6:** deploy-mcp 51287577677, one full reload; D1 821 to 829 MB. deploy-mcp now passes `--standing`, stops if the standing
+  fields are blank on over 2% of datasets, and its smoke test fails unless Houston's flood search really ranks by standing.
+- **Checked live** (ranking-eval 51289917440 and 51290323500): all four sets score the same as the local copy, in both orders.
+  234 default searches gave the same answer from the old code and table as from the new (locally).
+- **Both held-back sets are now used.** The next ranking change needs new searches.
+- **Left from the design's step 6:** `trusted_only` and `exclude_licence_class` (the columns are loaded, so no reload), the
+  same fields on `get_dataset` and `lookup_layer`, and `open_licence` put right on 6,729 datasets (contract note first).
+- Seen: FEMA layers with no country recorded turn up in Glasgow.

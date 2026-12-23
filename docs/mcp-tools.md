@@ -148,8 +148,8 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (23 Dec 2026: **`rank: "standing"` on `find_datasets`.** Standing steps 5 and 6. Additive, opt-in. Loading into the live
-  database on the morning of 23 Dec; the line below says when it was checked live.)
+- (23 Dec 2026: **`rank: "standing"` on `find_datasets`.** Standing steps 5 and 6. Additive, opt-in. Live since 23 Dec 2026,
+  08:45 UTC; checked on the deployed server.)
   - **The default order doesn't change.** Without `rank`, or with `rank: "fit"`, the answer is what it was, field for field.
   - **`rank: "standing"`** (new optional input) orders the same matches by who publishes them as well as how they fit:
     the body that holds the job for its subject first (a council for the subjects councils hold), its own service before a copy, a layer that has stopped answering
@@ -159,7 +159,10 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     couldn't be done, and on each result a `standing` object: `score`, `authority`, `authority_for_it` (the publisher is the authority for the
     concept you asked about), `trust`, `health`, `licence_class`, and `edition` where the publisher marks one (`superseded`, `draft`).
   - **If the database ever lacks the standing fields, `rank: "standing"` answers in the usual order and says so:** `rank_applied: "fit"` and a `rank_note`. Check `rank_applied`, don't assume it.
-  - Not for Tobler to use yet: Rob sees the before and after first, and a line here will say when it's ready.
+  - **Ready to try, on Rob's word.** On the live server, 114 reference searches: the right source in the top 3 goes from 62 to
+    84, missed from 28 to 12. National and state subjects gain most; council subjects (planning, parking, trees) stay
+    level with the usual order. It knows who should answer, not which of their layers: the right body's wrong layer can
+    still come first.
   - It becomes the default only after a **Retiring:** note for the old order and Tobler's next release.
 
 - (23 Dec 2026, morning: **OSM copy, spec version 3**, Tobler's ask of 23 Dec ~07:40. Additive.) Three new kinds:

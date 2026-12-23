@@ -1,4 +1,4 @@
-{"label": "23 Dec: rank standing before the load, Houston", "tool": "find_datasets", "args": {"lon": -95.37, "lat": 29.76, "radius_km": 5, "concept": "flood-risk", "limit": 5, "rank": "standing"}}
-{"label": "23 Dec: the same without rank", "tool": "find_datasets", "args": {"lon": -95.37, "lat": 29.76, "radius_km": 5, "concept": "flood-risk", "limit": 5}}
-{"label": "23 Dec: a rank that doesn't exist", "tool": "find_datasets", "args": {"lon": -95.37, "lat": 29.76, "concept": "flood-risk", "limit": 5, "rank": "best"}}
-{"label": "23 Dec: rank standing with text", "tool": "find_datasets", "args": {"lon": -2.10, "lat": 54.97, "radius_km": 10, "concept": "protected-area", "text": "SSSI", "limit": 5, "rank": "standing"}}
+{"label": "23 Dec: standing live, Glen Affric airports", "tool": "find_datasets", "args": {"lon": -4.9, "lat": 57.3, "radius_km": 2, "concept": "port-airport", "capability": "query", "limit": 5, "rank": "standing"}}
+{"label": "23 Dec: standing live, Natura 2000 near Nijkerk", "tool": "find_datasets", "args": {"lon": 5.49, "lat": 52.22, "radius_km": 10, "concept": "protected-area", "text": "natura 2000", "limit": 5, "rank": "standing"}}
+{"label": "23 Dec: standing live, a big area (all of Great Britain, roads)", "tool": "find_datasets", "args": {"bbox": [-8, 50, 2, 59], "concept": "road", "limit": 5, "rank": "standing", "debug": true}}
+{"label": "23 Dec: the same in the usual order", "tool": "find_datasets", "args": {"bbox": [-8, 50, 2, 59], "concept": "road", "limit": 5, "debug": true}}

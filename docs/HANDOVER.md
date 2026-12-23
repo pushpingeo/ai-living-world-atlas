@@ -70,11 +70,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
-- **23 Dec, morning: standing step 5 built, opt-in, waiting for Rob's look; Australia's OSM copy on spec v3** (decisions.md 23 Dec
-  morning). `rank: "standing"` on find_datasets: development MRR 0.412 to 0.614, held back 0.344 to 0.687 (run once, now used).
-  The default order is unchanged. It answers in the usual order until step 6 loads D1 (`api_data.py --standing`, full reload, Rob's
-  go). Tobler isn't told to use it yet. AU release `2026-12-23`: 14 of 14, helipads, heliports, ambulance stations. UK, NL and
-  US get spec v3 at their February builds. The 23 Dec sweep passed and `recent` holds.
+- **23 Dec, 09:10: standing steps 5 and 6 live** (decisions.md 23 Dec, two entries). `rank: "standing"` on find_datasets, opt-in; the
+  default order is unchanged. Live scores: national and state subjects, held back, MRR 0.344 to 0.687; council subjects 0.686 to 0.691.
+  Both held-back sets are used: a further ranking change needs new searches. The nightly load now carries the standing
+  fields and stops if they're blank. Tobler can try it on Rob's word (contract note in mcp-tools.md).
+- **23 Dec, morning: Australia's OSM copy on spec v3** (release `2026-12-23`, 14 of 14: helipads, heliports, ambulance stations). UK, NL
+  and US take it at their February builds. The 23 Dec sweep passed and `recent` holds.
 - **23 Dec, early: data for Tobler's CAP skill is in** (decisions.md 23 Dec; reply `docs/cap-data-reply-2026-12-22.md`; contract
   note in mcp-tools.md). Queue 2 (iii), (iv) and most of (v), plus most of Tobler's 12 Dec ask. World grids on R2 at
   `grids/` (add-only; `atlas/grids.py`, workflow `grids`): mobile coverage 2024 (0.26 GB) and travel time 2015 (1.45 GB).
@@ -261,6 +262,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
+| 24 Dec | First nightly load with standing: load-plan on results/mcp-deploy says "incremental" and a modest count (view counts and health move some rows nightly), smoke says `rank standing` |
 | 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
 | 24 Dec | Sweep margin: 23 Dec passed at 97.5% without wholly-down hosts, against a floor of 97%, after 98.9% (21 Dec) and 97.7% (22 Dec). BGS Detailed Geology, PDOK Natura 2000 and RIVM's Netkaart are off the not-answering list. ONS's ArcGIS organisation (`ESMARspQHYMw9BZ9`) was among the hosts down but answered on the second look: back? |
 | 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? |
@@ -300,7 +302,8 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
 cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
 heritage and land titles; and use the new `edition` field (superseded, draft). **Step 5 built 23 Dec**, opt-in (the ranking judges by the corrected publisher
-names; the `publisher` shown stays as it was). **Next: Rob's calls 18 and 19, then step 6.** Step 6 loads D1 once: `health` and `failing_since`, not the nightly-moving share.
+names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** Left of it: `trusted_only`, `exclude_licence_class`,
+the fields on `get_dataset` and `lookup_layer`, and `open_licence` on 6,729 datasets (contract note first). Then step 7: close issues #2-#13.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -408,10 +411,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 17. ~~World Port Index~~ If NGA's site is still down at the end of January, host it as a US government work with NGA's
    disclaimer (Rob, 23 Dec). See Due.
 
-18. **Standing step 6: load D1 with the standing fields?** One full reload (~8 min, search stays up), then `rank: "standing"` works live
-   and gets checked there. Still opt-in; Tobler sees no change until it asks for it.
-19. **Before Tobler uses it, let councils keep their own subjects?** Local bodies as the authority for planning schemes, parking, trees,
-   bins, licensing and the like, as Australian states are for theirs. Recommended, with new held-back searches for it.
+18. ~~Standing step 6~~ Loaded 23 Dec, after the council fix (Rob, 23 Dec).
+19. ~~Councils' own subjects~~ Fixed first, as recommended (Rob, 23 Dec).
 
 ## Ideas (not in the queue yet)
 
