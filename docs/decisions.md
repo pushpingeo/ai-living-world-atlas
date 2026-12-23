@@ -2898,6 +2898,7 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
 - **Vicmap by the state's WFS, not its ArcGIS copy:** GDA2020 as stored, against Web Mercator.
 - **Caught before publishing:** `rename` in a file spec does nothing for GeoPackages, so the first local conversion of OS's file had no river names.
 - **WWF Kenya's 116 datasets: GB to KE,** by a new file of corrections by server (`vocab/country_corrections.yaml`, `hand_fixes.countries`), at publish. KE hides its
-  southern African layers from searches there, as GB did; the server is down anyway. The other servers found are listed in the probe notes, not changed.
+  southern African layers from searches there, as GB did; the server is down anyway. Ten more servers
+  (65 datasets) followed the same evening on Rob's yes; the list is in the probe notes.
 - **Found, not fixed:** `fetch_features` with `text` on WFS and OGC API layers filters only the first `limit` features, and can say 0 with `may_be_more: false`.
 - Runs: curated run 12 51389916367 (294 present, 291 passing, the three EEA failing); files 51392987616; tag runs curated 7 and files 13, under a cent.

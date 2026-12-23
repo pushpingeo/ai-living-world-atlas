@@ -35,7 +35,7 @@ All answer a box query.
 - **Northern Ireland:** no named river lines found. DAERA's river network has no names.
 - Left out: Esri's NHDPlus HR (Esri Master License).
 
-## Servers filed under the wrong country (not changed)
+## Servers filed under the wrong country (put right the same evening, on Rob's yes)
 
 Method: address ending against the country, and servers where half or more of the datasets lie outside it. `wwfke-giscoe.wwfkenya.org` is done.
 

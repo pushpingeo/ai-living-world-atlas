@@ -72,7 +72,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 - **23 Dec, evening: river layers for each market live** (queue 2 vii done; decisions.md 23 Dec evening; reply `docs/rivers-reply-2026-12-23.md`;
   probe notes `docs/spikes/rivers-probe-2026-12-23.md`). Five curated (`vocab/seeds/rivers.yaml`, curated run 12: 294 present, 291 passing) and OS Open Rivers hosted (19 MB,
-  monthly). WWF Kenya's 116 datasets moved from GB to KE (`vocab/country_corrections.yaml`, applied at publish).
+  monthly). Wrong countries put right on eleven servers, 181 datasets, WWF Kenya's first (`vocab/country_corrections.yaml`, applied at publish).
 - **23 Dec, afternoon: standing finished: the rest of step 6, and step 7** (decisions.md 23 Dec, last two entries; contract notes in
   mcp-tools.md). `trusted_only` and `exclude_licence_class` on find_datasets; `standing` on get_dataset and lookup_layer; a new
   `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
@@ -337,7 +337,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
        and cost first. USGS state GeoPackages, 8.8 GB zipped for the six (`prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/State/GPKG/`); too big for `files/`, so R2.
      - **`fetch_features` with `text` on WFS and OGC API layers** filters only the first `limit` features and can say 0 with `may_be_more: false`. Fetch a full page when `text` is set, or say so.
      - **Esri UK's copies:** their Open Data Terms allow use only with ArcGIS software; `open_licence` and `licence_class` read them as open.
-     - **Other servers under the wrong country** (list in the probe notes): waiting on Rob's yes. WorldPop, CSE Senegal and Western Michigan University need marking as wider, a different fix.
+     - **Data hidden from where it belongs:** WorldPop, CSE Senegal and Western Michigan University hold layers far from their own country, and search leaves those out. They need marking as wider
+       (`genuinely_wider` in `vocab/extent_overrides.yaml` matches by title and publisher), not a new country.
 3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
    `claude/atlas-standing-design-2026-12-16.md`, which supersedes the details below where they differ). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
    behaviour change and ship it only after Tobler's next release (or behind an opt-in input first). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
