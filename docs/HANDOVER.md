@@ -70,11 +70,12 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
-- **23 Dec, afternoon: the rest of standing step 6 live, but `open_licence`** (decisions.md 23 Dec, last entry; contract note in
+- **23 Dec, afternoon: standing finished: the rest of step 6, and step 7** (decisions.md 23 Dec, last two entries; contract notes in
   mcp-tools.md). `trusted_only` and `exclude_licence_class` on find_datasets; `standing` on get_dataset and lookup_layer; a new
   `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
-  `python -m atlas.worker_vocab`, and a test fails if it drifts. Default order unchanged (482 calls). **Waiting on Rob:** the
-  `open_licence` fix (branch `open-licence-fix`, built and proved) and step 7 (calls 20 and 21).
+  `python -m atlas.worker_vocab`, and a test fails if it drifts. Default order unchanged after each change (482 calls).
+  `open_licence` now true on 6,729 more datasets. Issues #2-#13 closed; `publishers.yml` and its Monday slot are gone; publishers.yaml is hand
+  overrides only. **Next: Tobler's river layers** (queue 2 vii; scoped in decisions.md, not started).
 - **23 Dec, 09:10: standing steps 5 and 6 live** (decisions.md 23 Dec, two entries). `rank: "standing"` on find_datasets, opt-in; the
   default order is unchanged. Live scores: national and state subjects, held back, MRR 0.344 to 0.687; council subjects 0.686 to 0.691.
   Both held-back sets are used: a further ranking change needs new searches. The nightly load now carries the standing
@@ -308,7 +309,8 @@ night (decisions.md). Views backfill built and running 22 Dec (the rest of step 
 cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
 heritage and land titles; and use the new `edition` field (superseded, draft). **Step 5 built 23 Dec**, opt-in (the ranking judges by the corrected publisher
 names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** The filters and the fields on
-`get_dataset` and `lookup_layer` live 23 Dec, afternoon. Left: `open_licence` (Rob's call 20), then step 7 (call 21). **For the next ranking change** (new
+`get_dataset` and `lookup_layer` live 23 Dec, afternoon. `open_licence` and step 7 done the same day. **Standing is finished**
+but for becoming the default (Tobler's release, after a **Retiring:** note). **For the next ranking change** (new
 searches first): give `listed` the weight of `auto`.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
@@ -420,9 +422,8 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 18. ~~Standing step 6~~ Loaded 23 Dec, after the council fix (Rob, 23 Dec).
 19. ~~Councils' own subjects~~ Fixed first, as recommended (Rob, 23 Dec).
 
-20. **`open_licence` on 6,727 datasets:** merge the branch `open-licence-fix`? Recommended yes. ONS's two UK postcode directories stay false.
-21. **Publisher issues #2-#13:** close them all? **Retire `publishers.yml` first** (and its Monday slot in `cron/src/schedule.js`): it takes a close by Rob as
-   "record everything unticked as declined", and opens a fresh batch on the next Monday that finds none open.
+20. ~~`open_licence`~~ Yes, all 6,729, ONS's two UK postcode directories included (Rob, 23 Dec); the Northern Ireland limit is in their `licence_note`.
+21. ~~Publisher issues #2-#13~~ Closed, workflow removed first (Rob, 23 Dec).
 
 ## Ideas (not in the queue yet)
 

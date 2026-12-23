@@ -2853,3 +2853,23 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
 - **Publisher issues:** closing one as Rob makes `publishers.yml` write its unticked bodies to a declined list, and once none is open Monday's
   run opens a new batch. Retire the workflow before closing. #2 has three ticks (Geoscience Australia, ONS, Institut Cartogràfic Valencià): all
   three are trusted today without the registry.
+
+## 23 Dec 2026, late afternoon: `open_licence` put right, and standing step 7 (Rob's calls 20 and 21)
+
+- **`open_licence`: yes, and the two postcode directories too.** 6,729 datasets go to true. Held back in the draft, ONS's two UK postcode directories are open on
+  Rob's call; their `licence_note` says that commercial use of the Northern Ireland postcodes needs a separate licence. The rule is `recognise()` in
+  licences.py, by the licence class's own rules, so flag and class agree but for 33 Esri copies. A correction, so no **Retiring:** entry.
+- **An older fault put right with it:** the full text of the OGL says "commercially and non-commercially", which read as non-commercial and cost two datasets their flag.
+- **Step 7: yes.** `publishers.yml`, `runs/publishers.env` and the Monday slot removed and the cron Worker redeployed first; then #2-#13 closed with a comment each. Nothing
+  was recorded as declined. publishers.yaml is hand overrides only. `atlas/publishers.py` keeps its matching (trust.py uses it); its `candidates` and
+  `apply` commands have no caller now.
+- **Proved** on the full index: `open_licence` is the only D1 column that changes; 482 calls in the same order.
+
+**Tobler's river ask (22 Dec), scoped only.** The index holds none of the four layers it names, from the publisher that matters:
+- *US, 3DHP:* only NOAA's April 2025 status maps of the programme. *Australia:* Geofabric's drainage divisions, not its streams; no Vicmap Hydro. *Netherlands:* no TOP10NL water. *UK:*
+  OS Open Rivers through Esri UK (`6c50b7f1cf667d7c`), whole and OGL, not curated.
+- So: probe each service (box query, name field, stored CRS, flow permanence field, page limits, speed, licence as stated), then four or five curated records in one
+  seed file, hosted copies where a service is slow or capped, one curated run, a tag run (cents), a contract note. The permanence field decides
+  how useful each is, and isn't checked for any of them.
+- *Source coordinates* (their ask 5 of 16 Dec, P3c) is a separate step for hosted copies; a live service already gives them through `native: true`.
+- `ref`, `highway` are kept today, and the Australian `minor-roads` gap closed with the 23 Dec rebuild.
