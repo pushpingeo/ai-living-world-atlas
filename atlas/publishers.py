@@ -1,6 +1,6 @@
 """Publisher registry: who a dataset really comes from, and whether it's trusted (design: docs/publisher-registry-design.md).
 
-vocab/publishers.yaml is reviewed by Rob. A dataset matches an entry in one of three ways, strongest first:
+vocab/publishers.yaml holds hand overrides only (23 Dec 2026; standing does the rest). A dataset matches an entry in one of three ways, strongest first:
 
   hosts       the publisher's own servers (subdomains included): bgs.ac.uk
   agol_orgs   the publisher's own ArcGIS Online organisation: NSTA's OZMfUznmLTnWccBc
@@ -12,9 +12,8 @@ All three make a dataset `trusted` when the entry is trusted. An exact credit-st
 the publisher name; it never makes a dataset trusted (an Esri Living Atlas copy crediting NOAA isn't NOAA's service).
 Entries with `hosting_only: true` are platforms (Esri UK's org, govConnect...): never credited, never trusted.
 
-Weekly, `python -m atlas.publishers candidates` lists unregistered publishers worth a look, for a GitHub issue with
-one checkbox each (.github/workflows/publishers.yml). When Rob closes the issue, `apply` writes the ticked ones into
-publishers.yaml and the rest into vocab/publishers_declined.yaml, so they don't come back.
+Retired 23 Dec 2026: the weekly GitHub issues of candidates, and the workflow behind them (publishers.yml). `candidates` still lists
+unregistered publishers worth a look, by hand; `apply` has no caller.
 """
 from __future__ import annotations
 

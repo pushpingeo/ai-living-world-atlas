@@ -16,7 +16,6 @@ export const SCHEDULE = [
   { hour: 13, workflow: "views.yml", inputs: { scheduled: "cloudflare 13:23" } },
   { hour: 4, day: 3, workflow: "files.yml", inputs: { scheduled: "monthly" } },
   { hour: 6, day: 15, months: [2, 5, 8, 11], workflow: "curated-refresh.yml", inputs: {} },
-  { hour: 10, weekday: 1, workflow: "publishers.yml", inputs: {} },
   // osm.yml maps these strings (its old GitHub crons) to a market: keep them in step with its "Which market" step
   { hour: 5, day: 1, months: [2, 5, 8, 11], workflow: "osm.yml", inputs: { scheduled: "41 5 1 2,5,8,11 *" } },
   { hour: 5, day: 2, months: [2, 5, 8, 11], workflow: "osm.yml", inputs: { scheduled: "41 5 2 2,5,8,11 *" } },

@@ -1,5 +1,8 @@
 # Publisher registry: design (18 Nov 2026)
 
+**Superseded 23 Dec 2026 by standing** (`atlas/trust.py`, `atlas/authority.py`; decisions.md). The matching rules below still hold for the
+hand overrides in `vocab/publishers.yaml`; the weekly issues and `publishers.yml` are gone.
+
 Agreed by Rob on 18 Nov (decisions below); stage 1 is built. It comes before the `trusted` field and licence classes
 (`docs/trusted-services-design.md`), because both depend on knowing who a dataset really comes from.
 

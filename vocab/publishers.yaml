@@ -1,6 +1,9 @@
-# Publisher registry: reviewed by Rob. Design and matching rules: docs/publisher-registry-design.md, atlas/publishers.py.
-# Weekly candidates arrive as a GitHub issue; ticked ones are added here by the publishers workflow.
-# Hand edits are fine: keep ids stable (Tobler may store them) and never reuse one.
+# Hand overrides to who can be trusted (atlas/trust.py), and nothing else since 23 Dec 2026: trust and authority are worked out
+# from evidence (standing), so a publisher needs an entry only where that gets it wrong. Matching rules: atlas/publishers.py.
+#   trusted: true    its datasets get trust: registry, whatever the rules say
+#   trusted: false   its datasets get trust: none (hosting_only platforms are never matched themselves)
+# `trust` also feeds rank: "standing", so check an edit with tests/ranking/local.py. A body missing from the national list
+# belongs in vocab/national_bodies.yaml, not here. Keep ids stable (Tobler may store them) and never reuse one.
 publishers:
 # Seeded 18 Nov from the bodies Rob named (BGS, Ordnance Survey, NSTA), plus the platform OS uses.
 - id: bgs

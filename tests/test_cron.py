@@ -39,11 +39,11 @@ def test_views_once_a_day():
     assert [h for h in range(24) if any(w == "views.yml" for w, _ in due(f"2026-12-23T{h:02d}:23:00Z"))] == [13]
 
 
-def test_monthly_quarterly_weekly():
+def test_monthly_and_quarterly():
     assert due("2027-01-03T04:23:00Z") == [["files.yml", {"scheduled": "monthly"}]]
     assert due("2027-02-15T06:23:00Z") == [["curated-refresh.yml", {}]]
     assert due("2027-01-15T06:23:00Z") == []
-    assert due("2026-12-21T10:23:00Z") == [["publishers.yml", {}]]  # a Monday
+    assert due("2026-12-21T10:23:00Z") == []  # Mondays: publisher candidates, retired 23 Dec 2026
     assert due("2026-12-22T10:23:00Z") == []
 
 
