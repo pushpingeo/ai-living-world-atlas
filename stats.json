@@ -1,0 +1,118 @@
+{
+ "minutes": 0.3,
+ "http": {
+  "requests": 110,
+  "errors": 1,
+  "robots_blocked": 0
+ },
+ "portals": {
+  "total": 0,
+  "ok": 0,
+  "records_with_service_links": 0
+ },
+ "arcgis_roots": {
+  "total": 0,
+  "reachable": 0
+ },
+ "services": {
+  "attempted": 0,
+  "ok": 0,
+  "skipped_time": 0,
+  "by_type": {},
+  "top_errors": []
+ },
+ "layers": {
+  "total": 110,
+  "by_service_type": {
+   "geojson": 55,
+   "landing": 55
+  },
+  "with_bbox": 110,
+  "with_abstract_50": 110,
+  "with_licence_text": 110,
+  "with_open_licence": 104,
+  "with_keywords": 104,
+  "joined_to_catalogue": 0,
+  "codelike_titles": 0,
+  "junk_flagged": 0,
+  "declared_iso_theme": 4,
+  "declared_theme_how": {
+   "none": 106,
+   "keyword": 4
+  },
+  "publisher_type": {
+   "public-body": 52,
+   "civil-society": 40,
+   "central-gov": 8,
+   "regional-gov": 8,
+   "research": 2
+  },
+  "detail_source": {
+   "none": 106,
+   "stated": 4
+  },
+  "extent_source": {
+   "curated": 110
+  },
+  "extent_flags": {},
+  "cors_ok": 0,
+  "detail_level": {
+   "unknown": 106,
+   "1:100k": 4
+  },
+  "coverage_level": {
+   "national": 50,
+   "global": 42,
+   "regional": 16,
+   "continental": 2
+  },
+  "detail_level_passing": {
+   "unknown": 105,
+   "1:100k": 4
+  }
+ },
+ "checks": {
+  "by_status": {
+   "ok": 109,
+   "fail": 1
+  },
+  "live_rate_of_checked": 0.991,
+  "returns_data_or_empty_rate": 0.991
+ },
+ "quality": {
+  "pass": 109,
+  "pass_rate": 0.991,
+  "score_median": 95.0,
+  "score_bands": {
+   "[70, 80)": 8,
+   "[80, 101)": 102
+  }
+ },
+ "dedupe": {
+  "distinct_title_publisher": 55,
+  "distinct_among_passing": 55
+ },
+ "file_mb": 0.09,
+ "datasets": {
+  "total": 55,
+  "passing": 55,
+  "endpoints_per_dataset": {
+   "2": 55
+  },
+  "multi_protocol": 55,
+  "match_rules": {
+   "catalogue": 55
+  },
+  "role": {
+   "data": 55
+  },
+  "role_passing": {
+   "data": 55
+  },
+  "capabilities": {
+   "download": 55,
+   "query": 55
+  },
+  "detail_known_passing": 2
+ }
+}
