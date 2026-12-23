@@ -3,9 +3,9 @@ skill; Rob's yes, 2 Dec 2026). Each becomes a cloud-optimised GeoTIFF on R2, rea
 Workflow `grids`, run file runs/grids.env. Records: vocab/seeds/values.yaml.
 
   coverage   Koebe and others, Zenodo 21594337. The publisher ships one file per country and technology inside large
-             zips; their members are stored uncompressed, so one year's files are copied out by range. All countries sit
-             on one 30 arc-second grid, so they're placed on it whole-cell (nothing is resampled) and written as one
-             world file per technology: whole percent in a byte, 255 where there's no value. The uncertainty bands are
+             zips; their members are stored uncompressed, so one year's files are copied out by range. All countries but
+             Kosovo sit on one 30 arc-second grid, so they're placed on it whole-cell (nothing is resampled) and written as
+             one world file per technology: whole percent in a byte, 255 where there's no value. The uncertainty bands are
              band 1 moved by a constant per country and technology, so they go in margins.json, not in the grid.
   travel     Nelson, figshare 7638134. Values untouched; the nodata value the README gives (65535) is set, and the file
              is retiled with overviews.
@@ -30,6 +30,9 @@ WIDTH, HEIGHT = 43200, 21600
 ZENODO = "https://zenodo.org/api/records/21594337/files/{}/content"
 FIGSHARE = "https://api.figshare.com/v2/articles/7638134"
 TECHS = ("2G", "3G", "4G")
+# The one country whose file isn't on the shared grid (all 214 headers read, 23 Dec 2026): Kosovo's is 0.15 of a cell east
+# and 0.05 south of it. It goes on the nearest whole cells, a shift of about 100 m and 45 m, and the manifest says so.
+OFF_GRID = {"XKX": 0.2}
 NODATA = 255
 TRAVEL = {**{f"ports-{i}": f"travel_time_to_ports_{i}.tif" for i in range(1, 6)},
           **{f"cities-{i}": f"travel_time_to_cities_{i}.tif" for i in range(1, 13)}}
@@ -50,10 +53,10 @@ def world_origin(left: float, top: float) -> tuple[float, float]:
     return -180 - (0 if fx < 1e-3 or fx > 1 - 1e-3 else 1 - fx) * CELL, 90 + (0 if fy < 1e-3 or fy > 1 - 1e-3 else 1 - fy) * CELL
 
 
-def cell_offset(left: float, top: float, origin: tuple[float, float]) -> tuple[int, int]:
+def cell_offset(left: float, top: float, origin: tuple[float, float], tol: float = 0.02) -> tuple[int, int]:
     """(row, col) of a country file in the world grid. Raises if it isn't on whole cells (0.02 of a cell allowed)."""
     c, r = (left - origin[0]) / CELL, (origin[1] - top) / CELL
-    if abs(c - round(c)) > 0.02 or abs(r - round(r)) > 0.02:
+    if abs(c - round(c)) > tol or abs(r - round(r)) > tol:
         raise ValueError(f"not on the shared grid: col {c:.3f}, row {r:.3f}")
     return round(r), round(c)
 
@@ -119,6 +122,9 @@ def manifest(out: Path, head: dict, files: list) -> None:
 
 def coverage(out: Path, year: int, only: set[str]) -> None:
     import csv
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Lock
+
     import numpy as np
     import rasterio
     import requests
@@ -130,8 +136,11 @@ def coverage(out: Path, year: int, only: set[str]) -> None:
     want = {r["iso3"]: r["archive"] for r in rows if not only or r["iso3"] in only}
     world = {t: np.full((HEIGHT, WIDTH), NODATA, dtype="uint8") for t in TECHS}
     conflict = {t: [0] for t in TECHS}
-    origin, countries, checks = None, {}, []
-    for archive in sorted(set(want.values())):
+    # the shared grid's corner, from a UK file read 22 Dec 2026 (0.8501 of a cell in x, 0.05 in y)
+    origin = world_origin(-180 + 20561.8501 * CELL, 90 - 3496.05 * CELL)
+    countries, checks, lock = {}, [], Lock()
+
+    def one(archive: str) -> None:
         zf = zipfile.ZipFile(RangeFile(ZENODO.format(archive), block=8 << 20))
         names = {}
         for n in zf.namelist():
@@ -147,16 +156,19 @@ def coverage(out: Path, year: int, only: set[str]) -> None:
                         raise SystemExit(f"{iso} {t}: unexpected layout {d.crs} {d.transform} {d.count} bands")
                     a, lo, hi = d.read(1), d.read(2), d.read(3)
                     b, nd = d.bounds, d.nodatavals[0]
-                    if origin is None:
-                        origin = world_origin(b.left, b.top)
-                    row, col = cell_offset(b.left, b.top, origin)
-                n = place(world[t], conflict[t], a, nd, row, col)
-                c = countries.setdefault(iso, {"cells": n})
-                c[t] = margins(a, lo, hi, nd)
-                if t == "4G" and n:  # one cell per country, read back from the finished file below
-                    r, k = np.argwhere(a != nd)[n // 2]
-                    checks.append((iso, origin[0] + (col + k + 0.5) * CELL, origin[1] - (row + r + 0.5) * CELL, float(a[r, k])))
+                row, col = cell_offset(b.left, b.top, origin, OFF_GRID.get(iso, 0.02))
+                mar = margins(a, lo, hi, nd)
+                with lock:
+                    n = place(world[t], conflict[t], a, nd, row, col)
+                    countries.setdefault(iso, {"cells": n})[t] = mar
+                    if t == "4G" and n:  # one cell per country, read back from the finished file below
+                        r, k = np.argwhere(a != nd)[n // 2]
+                        checks.append((iso, origin[0] + (col + k + 0.5) * CELL, origin[1] - (row + r + 0.5) * CELL, float(a[r, k])))
         print(f"{archive}: done, {len(countries)} countries so far", flush=True)
+
+    with ThreadPoolExecutor(3) as ex:  # three archives at once: Zenodo gives each connection 1 to 4 MB/s
+        for f in [ex.submit(one, a) for a in sorted(set(want.values()))]:
+            f.result()
     tr = from_origin(origin[0], origin[1], CELL, CELL)
     files = []
     for t in TECHS:
@@ -185,7 +197,7 @@ def coverage(out: Path, year: int, only: set[str]) -> None:
         "what": "How far the publisher's calibrated 5% and 95% bounds sit below and above the best estimate, as a probability "
                 "(0 to 1), by country (ISO 3166-1 alpha-3) and technology. Bounds are cut off at 0 and 1; null where every "
                 "bound in the country is cut off.",
-        "source": "doi:10.5281/zenodo.21594337 v1, combined, bands 2 and 3", "year": year, "countries": countries}, separators=(",", ":")))
+        "source": "doi:10.5281/zenodo.21594337 v1, combined, bands 2 and 3", "year": year, "countries": dict(sorted(countries.items()))}, separators=(",", ":")))
     files.append({"path": "margins.json"})
     manifest(out, {
         "name": f"Mobile network coverage, {year}: probability of 2G, 3G and 4G coverage at about 1 km (modelled)",
@@ -193,7 +205,8 @@ def coverage(out: Path, year: int, only: set[str]) -> None:
         "licence": "CC BY 4.0",
         "attribution": "Koebe, T., Aidoo, T., El Chami, A., Kanso, A., Maurya, A., Sharma, P., Weber, I. and Kashyap, R. (2026), "
                        "A global mobile network coverage raster product at 1km resolution, 1999-2030, Zenodo, CC BY 4.0.",
-        "changes": "Countries placed on one world grid without resampling; probability rounded to whole percent (255 = no value).",
+        "changes": "Countries placed on one world grid without resampling (Kosovo, whose file is 0.15 of a cell off the shared "
+                   "grid, on the nearest whole cells); probability rounded to whole percent (255 = no value).",
         "countries": len(countries), "read_back": f"{len(checks) - len(bad)} of {len(checks)} country cells equal the source",
     }, files)
 

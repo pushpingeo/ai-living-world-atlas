@@ -19,6 +19,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import traceback
 import zipfile
 from pathlib import Path
@@ -54,14 +55,30 @@ class RangeFile(io.RawIOBase):
         self.pos = off if whence == 0 else self.pos + off if whence == 1 else self.size + off
         return self.pos
 
+    def _get(self, a: int, b: int, tries: int = 6) -> bytes:
+        """One range, waiting and trying again when the server says slow down (Zenodo answers 429), fails or cuts off."""
+        for n in range(tries):
+            wait = 5 * 2 ** n
+            try:
+                r = self.s.get(self.url, headers={**UA, "Range": f"bytes={a}-{b}"}, timeout=300)
+                if r.status_code == 206 and len(r.content) == b - a + 1:
+                    return r.content
+                why = f"HTTP {r.status_code}, {len(r.content)} bytes"
+                if r.status_code not in (206, 429, 500, 502, 503, 504):
+                    break
+                wait = max(wait, min(int(r.headers.get("Retry-After") or 0) if (r.headers.get("Retry-After") or "").isdigit() else 0, 300))
+            except requests.RequestException as e:
+                why = type(e).__name__
+            if n < tries - 1:
+                time.sleep(wait)
+        raise OSError(f"range {a}-{b} of {self.url}: {why} after {n + 1} tries")
+
     def _block(self, i: int) -> bytes:
         if i not in self.cache:
             a, b = i * self.block, min((i + 1) * self.block, self.size) - 1
-            r = self.s.get(self.url, headers={**UA, "Range": f"bytes={a}-{b}"}, timeout=300)
-            r.raise_for_status()
-            self.cache[i] = r.content
+            self.cache[i] = self._get(a, b)
             self.requests_made += 1
-            self.bytes_read += len(r.content)
+            self.bytes_read += len(self.cache[i])
             if len(self.cache) > 64:  # keep memory flat
                 self.cache.pop(next(iter(self.cache)))
         return self.cache[i]

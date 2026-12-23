@@ -40,3 +40,11 @@ def test_margins_say_when_they_are_not_constant():
     m = g.margins(a, a - 0.5, np.ones_like(a), -9999)
     assert m == {"below": 0.5, "constant": True, "above": None}
     assert g.margins(a, a - np.array([[0.5, 0.3, 0]], dtype="float32"), np.ones_like(a), -9999)["constant"] is False
+
+
+def test_kosovo_goes_on_the_nearest_cell_and_nothing_else_may():
+    o = g.world_origin(-180 + 20561.8501 * g.CELL, 90 - 3496.05 * g.CELL)
+    x, y = o[0] + 24002.15 * g.CELL, o[1] - 5608.95 * g.CELL
+    assert g.cell_offset(x, y, o, g.OFF_GRID["XKX"]) == (5609, 24002)
+    with pytest.raises(ValueError):
+        g.cell_offset(x, y, o)
