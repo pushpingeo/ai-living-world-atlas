@@ -148,6 +148,36 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026, afternoon: **filters on trust and licence, and the standing fields on `get_dataset` and `lookup_layer`.** The rest
+  of standing step 6. Additive and opt-in. **Coming, not live yet**; this line changes when it is.)
+  - **Nothing changes for a call that doesn't ask.** No default, order, count or existing field moves.
+  - **`trusted_only: true`** (new optional input, `find_datasets`) keeps only datasets whose `trust` is one of:
+    - `curated`: a hand-picked record, on the body's own service or hosted by the atlas;
+    - `registry`: on a server listed by hand in `vocab/publishers.yaml` and marked trusted there;
+    - `auto`: a government, public or international body, on a server (or ArcGIS Online organisation) where at least 95% of
+      the datasets whose publisher type is known come from such bodies, and none is an Esri copy.
+
+    It leaves out `copy` (an Esri Living Atlas copy on Esri's servers) and `none` (everything else: businesses, charities,
+    universities, unknown publishers, servers with a mix). **Trusted says whose server it is, nothing more:** not that the
+    data is right, current, answering or openly licensed, nor that the body is the authority for the subject
+    (`authority_for` says that). **Known gap:** about 510 datasets on national bodies' own servers read `none` today, among
+    them the uncurated ones in Natural England's ArcGIS organisation and the Met Office's, so `trusted_only` misses them.
+    The curated records there are in. Which datasets are trusted can change from night to night; what the word means can't
+    without a **Retiring:** entry.
+  - **`exclude_licence_class`** (new optional input, `find_datasets`): a list of classes to leave out, or one as a string:
+    `open`, `open-inferred`, `esri-mla`, `restricted`, `stated`, `unknown`. A dataset with no class counts as `unknown`.
+    `unknown` is over half the index (nothing said about terms), so leaving it out is a strict search. The class is the atlas's reading
+    of the publisher's words, not legal advice.
+  - **`filters_applied`** (new output, only when either is used): what was filtered on. Both narrow `matches` as well as `results`.
+    A value that isn't recognised is an error. So is asking while the index has no standing fields: these never answer unfiltered.
+  - **`standing`** (new output object) on `get_dataset`, and on each match of `lookup_layer`: `authority` (level), `authority_for`
+    (the dataset's own concepts its publisher is the authority for), `trust`, `trusted` (as `trusted_only` reads it), `licence_class`,
+    `health` (`ok`, `flaky`, `failing`, `empty`, `unknown`), `views` (ArcGIS Online views; `null` is not known, never zero), and, only where there is one,
+    `failing_since` and `edition` (`superseded`, `draft`). `get_dataset` adds `best_in_class` (the body's name) where there is one.
+    `standing` is `null` if the index has no standing fields.
+  - **Two healths on a `lookup_layer` match:** the match's own `health` is that one layer's address at its last check, as before;
+    `standing.health` is the whole dataset's over 30 days. They can differ.
+
 - (23 Dec 2026: **`rank: "standing"` on `find_datasets`.** Standing steps 5 and 6. Additive, opt-in. Live since 23 Dec 2026,
   08:45 UTC; checked on the deployed server.)
   - **The default order doesn't change.** Without `rank`, or with `rank: "fit"`, the answer is what it was, field for field.
