@@ -148,6 +148,14 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026: **river layers for each market: six curated records.** Tobler's request of 22 Dec, item 1. Coming, not live yet. Additive.)
+  - US `us-usgs-3dhp-flowlines` (3DHP), Australia `5655af5615c9c975` (Geofabric; same id as the crawled record), Victoria (Vicmap Hydro, its WFS),
+    Great Britain (OS Open Rivers, hosted) and the Netherlands (TOP10NL, one record for lines and one for areas). Ids follow when live.
+  - **New optional details on an endpoint,** all left out where they don't apply: `flow_permanence_field` and `flow_permanence_values` (the publisher's value to
+    `perennial`, `non-perennial` or `not stated`) where a layer says whether a stream runs all year; `flow_permanence: "not stated by the publisher"` where it
+    doesn't, which means not known, never "perennial"; `dry_values` (values of `class_field` that mean a ditch mapped as dry); `name_field_alternative`.
+  - `6c50b7f1cf667d7c` (OS Open Rivers through Esri UK) stays findable. **Don't bind it:** Esri UK's Open Data Terms allow use only with ArcGIS software.
+
 - (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Live since 23 Dec 2026, 16:29 UTC. Tobler's third
   point of 23 Dec, ~14:30.) Everything on `wwfke-giscoe.wwfkenya.org`, WWF Kenya's server, was filed under Great Britain, so
   `find_datasets` kept its African and world layers at UK sites ("Railways" `ebf396cf81dc8e22` first near two Scottish ones). They leave
