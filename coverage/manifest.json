@@ -1,0 +1,46 @@
+{
+ "name": "Mobile network coverage, 2024: probability of 2G, 3G and 4G coverage at about 1 km (modelled)",
+ "source": {
+  "doi": "10.5281/zenodo.21594337",
+  "version": "v1 (29 Aug 2026)",
+  "layer": "combined"
+ },
+ "licence": "CC BY 4.0",
+ "attribution": "Koebe, T., Aidoo, T., El Chami, A., Kanso, A., Maurya, A., Sharma, P., Weber, I. and Kashyap, R. (2026), A global mobile network coverage raster product at 1km resolution, 1999-2030, Zenodo, CC BY 4.0.",
+ "changes": "Countries placed on one world grid without resampling (Kosovo, whose file is 0.15 of a cell off the shared grid, on the nearest whole cells); probability rounded to whole percent (255 = no value).",
+ "countries": 214,
+ "read_back": "214 of 214 country cells equal the source",
+ "hosted_by": "AI Living World Atlas",
+ "made": "2026-12-23T01:23:10Z",
+ "files": [
+  {
+   "path": "mobile-2g-2024.tif",
+   "technology": "2G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 85954741,
+   "sha256": "242e8407c8cd9be8294602038df5a281048316332bed4122066a75738428584e"
+  },
+  {
+   "path": "mobile-3g-2024.tif",
+   "technology": "3G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 90908809,
+   "sha256": "c16cd3ab7638fd2499b0a34e53d7bd0b4aa729cef8bb78553126fd5030c3fb84"
+  },
+  {
+   "path": "mobile-4g-2024.tif",
+   "technology": "4G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 86155748,
+   "sha256": "626c276a7f1a3d398b885bd68eab2c2a13562b50e6db1f60c0ca5b454ddf8834"
+  },
+  {
+   "path": "margins.json",
+   "bytes": 37574,
+   "sha256": "69f3f4d7dc97eddbc22076b5091b18b22fd3c733ed033e91a938ff2f5d530085"
+  }
+ ]
+}

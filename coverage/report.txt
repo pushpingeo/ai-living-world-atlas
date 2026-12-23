@@ -1,19 +1,73 @@
 grids/mobile-coverage-2024-v1/manifest.json: HTTP 404
-australia_and_new_zealand.zip: done, 2 countries so far
-caribbean.zip: done, 24 countries so far
-central_america.zip: done, 32 countries so far
-central_asia.zip: done, 37 countries so far
-eastern_africa.zip: done, 57 countries so far
-eastern_asia.zip: done, 65 countries so far
-eastern_europe.zip: done, 75 countries so far
-melanesia.zip: done, 79 countries so far
-micronesia.zip: done, 81 countries so far
-middle_africa.zip: done, 90 countries so far
-northern_africa.zip: done, 96 countries so far
-northern_america.zip: done, 101 countries so far
-northern_europe.zip: done, 113 countries so far
-polynesia.zip: done, 115 countries so far
-south_america.zip: done, 129 countries so far
-south_eastern_asia.zip: done, 140 countries so far
-southern_africa.zip: done, 145 countries so far
-southern_asia.zip: done, 154 countries so far
+caribbean.zip: done, 26 countries so far
+australia_and_new_zealand.zip: done, 28 countries so far
+central_america.zip: done, 37 countries so far
+central_asia.zip: done, 45 countries so far
+eastern_africa.zip: done, 65 countries so far
+melanesia.zip: done, 75 countries so far
+micronesia.zip: done, 77 countries so far
+eastern_asia.zip: done, 79 countries so far
+eastern_europe.zip: done, 90 countries so far
+northern_africa.zip: done, 92 countries so far
+middle_africa.zip: done, 98 countries so far
+polynesia.zip: done, 102 countries so far
+northern_europe.zip: done, 114 countries so far
+south_eastern_asia.zip: done, 131 countries so far
+northern_america.zip: done, 137 countries so far
+southern_africa.zip: done, 143 countries so far
+south_america.zip: done, 148 countries so far
+southern_asia.zip: done, 175 countries so far
+western_africa.zip: done, 178 countries so far
+southern_europe.zip: done, 206 countries so far
+western_europe.zip: done, 208 countries so far
+western_asia.zip: done, 214 countries so far
+{
+ "name": "Mobile network coverage, 2024: probability of 2G, 3G and 4G coverage at about 1 km (modelled)",
+ "source": {
+  "doi": "10.5281/zenodo.21594337",
+  "version": "v1 (29 Aug 2026)",
+  "layer": "combined"
+ },
+ "licence": "CC BY 4.0",
+ "attribution": "Koebe, T., Aidoo, T., El Chami, A., Kanso, A., Maurya, A., Sharma, P., Weber, I. and Kashyap, R. (2026), A global mobile network coverage raster product at 1km resolution, 1999-2030, Zenodo, CC BY 4.0.",
+ "changes": "Countries placed on one world grid without resampling (Kosovo, whose file is 0.15 of a cell off the shared grid, on the nearest whole cells); probability rounded to whole percent (255 = no value).",
+ "countries": 214,
+ "read_back": "214 of 214 country cells equal the source",
+ "hosted_by": "AI Living World Atlas",
+ "made": "2026-12-23T01:23:10Z",
+ "files": [
+  {
+   "path": "mobile-2g-2024.tif",
+   "technology": "2G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 85954741,
+   "sha256": "242e8407c8cd9be8294602038df5a281048316332bed4122066a75738428584e"
+  },
+  {
+   "path": "mobile-3g-2024.tif",
+   "technology": "3G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 90908809,
+   "sha256": "c16cd3ab7638fd2499b0a34e53d7bd0b4aa729cef8bb78553126fd5030c3fb84"
+  },
+  {
+   "path": "mobile-4g-2024.tif",
+   "technology": "4G",
+   "cells_with_a_value": 219909613,
+   "cells_two_countries_claim": 98,
+   "bytes": 86155748,
+   "sha256": "626c276a7f1a3d398b885bd68eab2c2a13562b50e6db1f60c0ca5b454ddf8834"
+  },
+  {
+   "path": "margins.json",
+   "bytes": 37574,
+   "sha256": "69f3f4d7dc97eddbc22076b5091b18b22fd3c733ed033e91a938ff2f5d530085"
+  }
+ ]
+}
+ok  mobile-2g-2024.tif 85,954,741 bytes, CORS https://asktobler.com {'Linlithgow': 100, 'London': 100, 'Glen Affric': 92, 'North Sea': None, 'Amsterdam': 99, 'Veluwe': 99, 'Sydney': 99, 'Simpson Desert': 14}
+ok  mobile-3g-2024.tif 90,908,809 bytes, CORS https://asktobler.com {'Linlithgow': 99, 'London': 99, 'Glen Affric': 20, 'North Sea': None, 'Amsterdam': 100, 'Veluwe': 98, 'Sydney': 100, 'Simpson Desert': 4}
+ok  mobile-4g-2024.tif 86,155,748 bytes, CORS https://asktobler.com {'Linlithgow': 98, 'London': 100, 'Glen Affric': 41, 'North Sea': None, 'Amsterdam': 100, 'Veluwe': 94, 'Sydney': 99, 'Simpson Desert': 2}
+ok  margins.json 37,574 bytes, CORS https://asktobler.com 
