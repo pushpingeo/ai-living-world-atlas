@@ -148,7 +148,7 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Coming with the next publish. Tobler's third
+- (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Live since 23 Dec 2026, 16:29 UTC. Tobler's third
   point of 23 Dec, ~14:30.) Everything on `wwfke-giscoe.wwfkenya.org`, WWF Kenya's server, was filed under Great Britain, so
   `find_datasets` kept its African and world layers at UK sites ("Railways" `ebf396cf81dc8e22` first near two Scottish ones). They leave
   UK answers and are kept where the area touches Kenya. A correction: no id, field or meaning changes, the ranking doesn't move, and none is a

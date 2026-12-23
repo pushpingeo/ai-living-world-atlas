@@ -70,6 +70,11 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
+- **23 Dec, evening: rivers probed, waiting on Rob's choices; WWF Kenya's country fixed and live.** Evidence and the list of other
+  servers under the wrong country: `docs/spikes/rivers-probe-2026-12-23.md`. Nothing curated or hosted. `vocab/country_corrections.yaml` (by server, applied at
+  publish by `hand_fixes.countries`) puts a country right: 116 datasets GB to KE. Two follow-ups found: Esri UK's Open Data Terms allow use only with ArcGIS
+  software, so `open_licence: true` on its copies needs a look; WorldPop, CSE Senegal and Western Michigan University hold data far from home and search hides it.
+  Canada's elevation service answered at 16:20 through a redirect to a new address (70.4 m at Ottawa): see what the 24 Dec sweep says.
 - **23 Dec, afternoon: standing finished: the rest of step 6, and step 7** (decisions.md 23 Dec, last two entries; contract notes in
   mcp-tools.md). `trusted_only` and `exclude_licence_class` on find_datasets; `standing` on get_dataset and lookup_layer; a new
   `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
