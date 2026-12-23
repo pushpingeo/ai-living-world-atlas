@@ -1,6 +1,2 @@
-{"label": "NL Hierden", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "lon": 5.699015367307698, "lat": 52.35349164360033, "radius_km": 0.2, "limit": 100, "text": "Hierdensche", "native": true}}
-{"label": "find GB", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "limit": 100}}
-{"label": "find GB standing", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "rank": "standing", "limit": 100}}
-{"label": "find VIC standing", "tool": "find_datasets", "args": {"lon": 144.1, "lat": -37.75, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "rank": "standing", "limit": 100}}
-{"label": "find VIC", "tool": "find_datasets", "args": {"lon": 144.1, "lat": -37.75, "radius_km": 5, "concept": "river", "capability": "query", "geometry": "line", "limit": 100}}
-{"label": "find NL standing", "tool": "find_datasets", "args": {"lon": 5.86, "lat": 51.85, "radius_km": 5, "concept": "river", "capability": "query", "rank": "standing", "limit": 100}}
+{"label": "NJ parcels", "tool": "find_datasets", "args": {"lon": -74.4, "lat": 40.45, "radius_km": 5, "text": "Tax Parcel", "limit": 10}}
+{"label": "Narok airfields", "tool": "find_datasets", "args": {"lon": 35.4, "lat": -1.5, "radius_km": 10, "text": "Narok", "limit": 20}}
