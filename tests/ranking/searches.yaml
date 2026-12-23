@@ -667,3 +667,280 @@ searches:
     expect: "cultureel erfgoed|\\brce\\b"
     title: "archa?eolog|\\bikaw\\b|\\bamk\\b"
     why: The archaeological expectation map (IKAW) and AMK monuments are the RCE's.
+
+  # ---------------- subjects councils hold (added 23 Dec 2026, standing step 5's council fix) ----------------
+  # The 80 above hardly test a search whose right answer is a council. Splits dev-local and held-local, no town in both,
+  # so the older figures stay comparable. Written from what councils do by law or duty, and only where the index holds a
+  # layer of that council's for the concept (checked by publisher count, not by where it ranks); committed before the change.
+  - id: uk-trees-york
+    market: uk
+    split: dev-local
+    where: {lon: -1.08, lat: 53.96, radius_km: 4}
+    ask: {concept: tree}
+    expect: "city of york council"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Tree preservation orders and council trees are the council's."
+  - id: uk-parking-york
+    market: uk
+    split: dev-local
+    where: {lon: -1.08, lat: 53.96, radius_km: 4}
+    ask: {concept: parking}
+    expect: "city of york council"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "Car parks and residents' zones are the council's."
+  - id: uk-brownfield-sheffield
+    market: uk
+    split: dev-local
+    where: {lon: -1.47, lat: 53.38, radius_km: 5}
+    ask: {concept: brownfield}
+    expect: "sheffield city council"
+    title: "brownfield|vacant|derelict|previously developed"
+    why: "Brownfield registers are kept by planning authorities (2017 regulations)."
+  - id: uk-local-plan-nottingham
+    market: uk
+    split: dev-local
+    where: {lon: -1.15, lat: 52.95, radius_km: 4}
+    ask: {concept: land-use-plan}
+    expect: "nottingham city council"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "The local plan is the city council's."
+  - id: uk-libraries-glasgow
+    market: uk
+    split: dev-local
+    where: {lon: -4.25, lat: 55.86, radius_km: 5}
+    ask: {concept: community-facility}
+    expect: "glasgow"
+    title: "librar|communit|council office|toilet|museum|civic|centre"
+    why: "Libraries and community centres are the council's."
+  - id: us-zoning-austin
+    market: us
+    split: dev-local
+    where: {lon: -97.74, lat: 30.27, radius_km: 8}
+    ask: {concept: land-use-plan}
+    expect: "austin"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "Zoning is the city's."
+  - id: us-parking-phoenix
+    market: us
+    split: dev-local
+    where: {lon: -112.07, lat: 33.45, radius_km: 6}
+    ask: {concept: parking}
+    expect: "phoenix"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "City parking is the city's."
+  - id: us-trees-boulder
+    market: us
+    split: dev-local
+    where: {lon: -105.27, lat: 40.02, radius_km: 5}
+    ask: {concept: tree}
+    expect: "boulder"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Street trees are the city's."
+  - id: us-parcels-provo
+    market: us
+    split: dev-local
+    where: {lon: -111.66, lat: 40.23, radius_km: 6}
+    ask: {concept: land-ownership}
+    expect: "utah county"
+    title: "parcel|cadastr|ownership|\\blots?\\b|owner"
+    why: "Parcels are kept by the county recorder."
+  - id: us-schools-el-paso
+    market: us
+    split: dev-local
+    where: {lon: -106.49, lat: 31.76, radius_km: 8}
+    ask: {concept: school}
+    expect: "el paso"
+    title: "school|education|attendance|campus"
+    why: "Schools and attendance areas are local."
+  - id: au-scheme-brisbane
+    market: au
+    split: dev-local
+    where: {lon: 153.03, lat: -27.47, radius_km: 5}
+    ask: {concept: land-use-plan}
+    expect: "brisbane|brismap"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "City Plan 2014 is Brisbane City Council's planning scheme."
+  - id: au-scheme-gold-coast
+    market: au
+    split: dev-local
+    where: {lon: 153.4, lat: -28.0, radius_km: 6}
+    ask: {concept: land-use-plan}
+    expect: "gold coast"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "The City Plan is the City of Gold Coast's."
+  - id: au-parking-adelaide
+    market: au
+    split: dev-local
+    where: {lon: 138.6, lat: -34.93, radius_km: 3}
+    ask: {concept: parking}
+    expect: "city of adelaide"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "On-street parking is the council's."
+  - id: au-trees-geelong
+    market: au
+    split: dev-local
+    where: {lon: 144.36, lat: -38.15, radius_km: 6}
+    ask: {concept: tree}
+    expect: "geelong"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Street trees are the council's."
+  - id: nl-bomen-arnhem
+    market: nl
+    split: dev-local
+    where: {lon: 5.91, lat: 51.98, radius_km: 5}
+    ask: {concept: tree}
+    expect: "arnhem"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Municipal trees are the gemeente's."
+  - id: nl-parkeren-arnhem
+    market: nl
+    split: dev-local
+    where: {lon: 5.91, lat: 51.98, radius_km: 5}
+    ask: {concept: parking}
+    expect: "arnhem"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "Parking zones are the gemeente's."
+  - id: uk-applications-bristol
+    market: uk
+    split: held-local
+    where: {lon: -2.59, lat: 51.45, radius_km: 5}
+    ask: {concept: planning-application}
+    expect: "bristol city council"
+    title: "planning app|application|permission|decision"
+    why: "Planning applications are the council's."
+  - id: uk-trees-bristol
+    market: uk
+    split: held-local
+    where: {lon: -2.59, lat: 51.45, radius_km: 5}
+    ask: {concept: tree}
+    expect: "bristol city council"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Tree preservation orders and council trees are the council's."
+  - id: uk-parking-fareham
+    market: uk
+    split: held-local
+    where: {lon: -1.18, lat: 50.85, radius_km: 4}
+    ask: {concept: parking}
+    expect: "fareham"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "Car parks are the council's."
+  - id: uk-recycling-stirling
+    market: uk
+    split: held-local
+    where: {lon: -3.94, lat: 56.12, radius_km: 4}
+    ask: {concept: waste}
+    expect: "stirling council"
+    title: "waste|recycl|bins?\\b|refuse|rubbish|garbage|afval|container|glass|landfill"
+    why: "Recycling points and bin collections are the council's."
+  - id: uk-vacant-land-perth
+    market: uk
+    split: held-local
+    where: {lon: -3.43, lat: 56.4, radius_km: 5}
+    ask: {concept: brownfield}
+    expect: "perth (and|&) kinross"
+    title: "brownfield|vacant|derelict|previously developed"
+    why: "The Scottish vacant and derelict land survey is returned by councils."
+  - id: uk-contaminated-derby
+    market: uk
+    split: held-local
+    where: {lon: -1.47, lat: 52.92, radius_km: 5}
+    ask: {concept: contaminated-land}
+    expect: "derby city council"
+    title: "contaminat|landfill"
+    why: "Part 2A of the Environmental Protection Act 1990 gives contaminated land to councils."
+  - id: us-zoning-san-jose
+    market: us
+    split: held-local
+    where: {lon: -121.89, lat: 37.34, radius_km: 8}
+    ask: {concept: land-use-plan}
+    expect: "san ?jos"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "Zoning and the general plan are the city's."
+  - id: us-parking-olympia
+    market: us
+    split: held-local
+    where: {lon: -122.9, lat: 47.04, radius_km: 4}
+    ask: {concept: parking}
+    expect: "olympia"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "City parking is the city's."
+  - id: us-trees-sioux-falls
+    market: us
+    split: held-local
+    where: {lon: -96.73, lat: 43.55, radius_km: 6}
+    ask: {concept: tree}
+    expect: "sioux ?falls"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Street trees are the city's."
+  - id: us-parcels-baraboo
+    market: us
+    split: held-local
+    where: {lon: -89.74, lat: 43.47, radius_km: 8}
+    ask: {concept: land-ownership}
+    expect: "sauk county"
+    title: "parcel|cadastr|ownership|\\blots?\\b|owner"
+    why: "Parcels are the county's."
+  - id: us-parks-plano
+    market: us
+    split: held-local
+    where: {lon: -96.7, lat: 33.02, radius_km: 6}
+    ask: {concept: greenspace}
+    expect: "plano"
+    title: "\\bparks?\\b|open ?space|green|playground|reserve|recreation|allotment|garden|sport"
+    why: "City parks are the city's."
+  - id: au-scheme-maroochydore
+    market: au
+    split: held-local
+    where: {lon: 153.09, lat: -26.65, radius_km: 6}
+    ask: {concept: land-use-plan}
+    expect: "sunshine coast"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "The Sunshine Coast Planning Scheme is the council's."
+  - id: au-parking-sydney
+    market: au
+    split: held-local
+    where: {lon: 151.21, lat: -33.88, radius_km: 3}
+    ask: {concept: parking}
+    expect: "city of sydney"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "On-street parking is the council's."
+  - id: au-parks-caboolture
+    market: au
+    split: held-local
+    where: {lon: 152.95, lat: -27.08, radius_km: 8}
+    ask: {concept: greenspace}
+    expect: "moreton bay"
+    title: "\\bparks?\\b|open ?space|green|playground|reserve|recreation|allotment|garden|sport"
+    why: "Council parks are the City of Moreton Bay's."
+  - id: au-scheme-perth
+    market: au
+    split: held-local
+    where: {lon: 115.86, lat: -31.95, radius_km: 3}
+    ask: {concept: land-use-plan}
+    expect: "city of perth"
+    title: "zon(e|es|ing)\\b|land ?use|local plan|\\bldp\\d?\\b|city ?plan|planning scheme|overlay|allocat|policy|precinct|future land|conservation area|development"
+    why: "The City Planning Scheme is the City of Perth's."
+  - id: nl-bomen-zwolle
+    market: nl
+    split: held-local
+    where: {lon: 6.09, lat: 52.51, radius_km: 5}
+    ask: {concept: tree}
+    expect: "zwolle"
+    title: "\\btrees?\\b|\\btpos?\\b|\\bbo(om|men)\\b|bomen|preservation order"
+    why: "Municipal trees are the gemeente's."
+  - id: nl-parkeren-zwolle
+    market: nl
+    split: held-local
+    where: {lon: 6.09, lat: 52.51, radius_km: 5}
+    ask: {concept: parking}
+    expect: "zwolle"
+    title: "park(ing|and|&)|parkeer|car ?park|permit|\\bbays?\\b|meter|garage|ticket"
+    why: "Parking zones are the gemeente's."
+  - id: nl-afval-amsterdam
+    market: nl
+    split: held-local
+    where: {lon: 4.9, lat: 52.37, radius_km: 4}
+    ask: {concept: waste}
+    expect: "gemeente amsterdam"
+    title: "waste|recycl|bins?\\b|refuse|rubbish|garbage|afval|container|glass|landfill"
+    why: "Household waste is the gemeente's."

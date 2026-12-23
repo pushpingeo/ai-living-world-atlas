@@ -50,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("load"); l.add_argument("sql"); l.add_argument("db")
-    s = sub.add_parser("score"); s.add_argument("db"); s.add_argument("--split", choices=["dev", "held"], default="dev"); s.add_argument("--out", default="")
+    s = sub.add_parser("score"); s.add_argument("db"); s.add_argument("--split", choices=["dev", "held", "dev-local", "held-local"], default="dev"); s.add_argument("--out", default="")
     a = ap.parse_args()
     if a.cmd == "load":
         return load(a.sql, a.db)
@@ -66,7 +66,7 @@ def main():
     moved = [(i, got["fit"][i].get("rank"), got["standing"][i].get("rank")) for i in got["fit"]]
     pos = lambda r: r or 99
     print(f"\nbetter {sum(pos(n) < pos(o) for _, o, n in moved)}, worse {sum(pos(n) > pos(o) for _, o, n in moved)}, same {sum(pos(n) == pos(o) for _, o, n in moved)}")
-    if a.split == "dev":
+    if a.split.startswith("dev"):
         for i, o, n in moved:
             print(f"- {i}: {o or 'missed'} -> {n or 'missed'}" + ("  WORSE" if pos(n) > pos(o) else ""))
     if a.out:

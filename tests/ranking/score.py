@@ -106,7 +106,7 @@ def main(argv=None):
                   + (f" ({v['errors']} errors)" if v["errors"] else ""))
     print()
     for r in rows:
-        if r.get("split") == "held" and not a.show_held:
+        if str(r.get("split")).startswith("held") and not a.show_held:
             continue
         if "error" in r:
             print(f"- {r['id']}: ERROR {r['error']}"); continue
