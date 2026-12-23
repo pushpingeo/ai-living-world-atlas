@@ -2789,7 +2789,8 @@ needs fresh held-back searches before a claim like this one.
   near Chicago (the Census Bureau's other boundaries come first), CBS districts, Brisbane flood, Dutch external safety.
 - Brisbane's own "[Superseded]" titles aren't marked `edition`; only Logan's server is.
 
-**Known cases:** airports near Glen Affric 39th and 45th to 3rd and 5th (of 49, 10 km). Natura 2000 near Nijkerk 5th to 2nd with the
+**Known cases:** airports near Glen Affric (2 km, `query`) 32nd and 38th of 38 to 3rd and 4th, behind Global Energy
+Monitor's LNG and coal terminals, which are curated and tagged `port-airport` too. Natura 2000 near Nijkerk 5th to 2nd with the
 text, RVO's 20th to 4th by concept alone. NFHL in Houston 63rd to 1st. State's own body first inside its state: already so
 in most places by fit; it improves near a border (Albury 9th to 3rd for planning, 11th to 4th for land titles), where the
 neighbour's layers still reach over because extents are boxes. South Australia and the Northern Territory mostly have no layer of

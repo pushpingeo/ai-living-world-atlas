@@ -259,7 +259,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 | When | Check |
 |---|---|
-| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
+| Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
 | 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? |
@@ -314,9 +314,8 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
      **Left:** the World Port Index (Due, 31 Jan).
    - (vi) **Tobler's 12 Dec ask, what's left:** US emergency departments (place Medicare's 4,501 addresses with the Census
      geocoder); Northern Ireland's; Australian states'; curate DfT's ten coastguard bases (`b6810671bd4221b3`,
-     licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). OSM kinds `helipad` and `ambulance station` once Tobler adds them to its spec:
-     build with AU's three missing states. **Rob's yes to that `PUBLISH=yes` run: 23 Dec.** It waits only on Tobler's spec v3
-     (`catalogue/osm-snapshot.json`, still v2 on 23 Dec 07:10); if that isn't in by the 1 Feb build, build AU without it.
+     licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). ~~OSM kinds `helipad`, `heliport` and `ambulance station`~~
+     done for AU 23 Dec; UK, NL and US take them at their February builds.
    - (vii) **Tobler's 22 Dec ask, not started:** the best river layer per market (3DHP, Geofabric and Vicmap Hydro, TOP10NL,
      OS Open Rivers), `ref` and `highway` kept in the OSM copy's tags (they are today).
 3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
