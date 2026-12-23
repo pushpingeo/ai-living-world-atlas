@@ -1,0 +1,43 @@
+# Written 23 Dec 2026 (Rob's yes, 23 Dec; Tobler's ask of 22 Dec for the best river layer in each market). OS Open Rivers, from OS's own
+# download, because the live copy in our index is Esri UK's, whose Open Data Terms (v14082025) allow use only with ArcGIS software and not
+# passing the data on. The download's licence.txt points to os.uk/opendata/licence: OGL v3. OS publishes twice a year; monthly refresh.
+# Lines keep to 1 m (simplify 0.00001 degrees, then five decimals); ends aren't moved, so links that meet still meet. The start and end node
+# ids and the hydro_node points are left out: the shared end points carry the network.
+id: gb-os-open-rivers
+title: OS Open Rivers, Great Britain (Ordnance Survey)
+publisher: Ordnance Survey
+publisher_type: public-body
+country: GB
+licence: Open Government Licence v3.0
+landing_page: https://www.ordnancesurvey.co.uk/products/os-open-rivers
+source: oprvrs_gpkg_gb.zip!Data/oprvrs_gb.gpkg
+source_url: https://api.os.uk/downloads/v1/products/OpenRivers/downloads?area=GB&format=GeoPackage&redirect
+layer: watercourse_link
+attribution: Contains OS data © Crown copyright and database rights 2026
+citation: OS Open Rivers, Ordnance Survey, 2026-10
+release: 2026-10 (OS publishes in April and October)
+simplify_deg: 0.00001
+tile_deg: 0.5
+data_date: download
+columns: [id, watercourse_name, watercourse_name_alternative, form, flow_direction, length]
+endpoint_info:
+  name_field: watercourse_name
+  name_field_alternative: watercourse_name_alternative
+  class_field: form
+  class_values: [inlandRiver, tidalRiver, lake, canal]
+  nation: Great Britain
+  completeness: partial
+  completeness_note: >-
+    a generalised network of Great Britain's main rivers, streams, lakes and canals (193,722 links, 106,086 of them named). The
+    smallest streams and most ditches aren't in it, and Northern Ireland isn't covered: none near a site doesn't mean no water.
+    OS doesn't say which streams are perennial.
+  flow_permanence: not stated by the publisher
+concepts_hint:
+- river
+- rivers-pack
+abstract: >-
+  Ordnance Survey's open network of Great Britain's rivers, streams, lakes and canals as connected centre lines, with names where OS
+  has them (the Gaelic, Welsh or other second name in watercourse_name_alternative) and the direction of flow. Use it for named rivers and
+  confluences, and as a second source beside OpenStreetMap. It is generalised: small streams and ditches are missing. form says river,
+  tidal river, lake or canal; it doesn't say whether a stream runs all year. Great Britain only. Hosted by the atlas because OS
+  offers it as a download; positions converted from British National Grid.

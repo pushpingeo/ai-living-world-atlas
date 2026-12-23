@@ -45,6 +45,7 @@ def test_au_pack_keeps_the_crawled_ids():
     exp = _exp()
     pins = yaml.safe_load((ROOT / "vocab/record_ids.yaml").read_text())
     au = [k for k in exp if k.startswith("au-") and k in pins and k not in ("au-gbrmp-zoning",)]
-    assert len([k for k in pins if k.startswith("au-")]) == 28
+    # the pack's 28 and, since 23 Dec 2026, Geofabric's streams (vocab/seeds/rivers.yaml)
+    assert len([k for k in pins if k.startswith("au-")]) == 29
     assert exp["au-gbrmp-zoning"] == "541ead1d03884da2"
     assert all(exp[k] == pins[k] for k in au)

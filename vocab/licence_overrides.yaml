@@ -2262,3 +2262,39 @@ rules:
     licence_note: "OGL v3, except the Northern Ireland (BT) postcodes: commercial use of those needs a separate licence from Land and Property Services."
     open: true
     source: https://www.ons.gov.uk/methodology/geography/licences
+  # River layers (vocab/seeds/rivers.yaml and gb-os-open-rivers), 23 Dec 2026
+  - host: 3dhp.nationalmap.gov
+    layers: '^us-usgs-3dhp-flowlines:'
+    licence: '"Use Constraints: None. All data are open and non-proprietary."'
+    licence_note: The service's own statement. It also says not to use the data for site-specific regulatory determinations.
+    open: true
+    attribution: U.S. Geological Survey, 3D Hydrography Program (3DHP)
+    source: the service's description, usgs_3dhp_all, read 23 Dec 2026 (USGS asks for acknowledgment; the credit line is ours)
+  - host: services-ap1.arcgis.com
+    layers: '^au-geofabric-mapped-streams:'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on the Digital Atlas of Australia's item.
+    open: true
+    attribution: © Commonwealth of Australia (Bureau of Meteorology) 2022
+    source: ArcGIS Online item 57c94274bdf44a43b115fdc7144aebe0, read 23 Dec 2026
+  - host: opendata.maps.vic.gov.au
+    layers: '^au-vic-vicmap-watercourses:'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    licence_note: Stated on DataVic (Vicmap Hydro - Watercourse Line).
+    open: true
+    attribution: © State of Victoria (Department of Transport and Planning)
+    source: discover.data.vic.gov.au, read 23 Dec 2026
+  - host: api.pdok.nl
+    layers: '^nl-top10nl-water-(lines|areas):'
+    licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.nl)
+    licence_note: The licence link on the PDOK OGC API and in the dataset's metadata record.
+    open: true
+    attribution: Kadaster, Basisregistratie Topografie (BRT) TOP10NL
+    source: api.pdok.nl/kadaster/brt-top10nl/ogc/v1 and Nationaal Georegister record 29d5310f-dd0d-45ba-abad-b4ffc6b8785f, read 23 Dec 2026
+  - host: pushpingeo.github.io
+    url: /data/f/gb-os-open-rivers/
+    licence: Open Government Licence v3.0
+    licence_note: OS's own download, not Esri UK's copy.
+    open: true
+    attribution: Contains OS data © Crown copyright and database rights 2026
+    source: licence.txt in the download (os.uk/opendata/licence), read 23 Dec 2026

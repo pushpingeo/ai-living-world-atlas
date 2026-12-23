@@ -75,3 +75,6 @@ au-wa-bushfire-prone-areas: dff89fa939732600
 # Historic England's conservation areas, crawled since the first waves, curated on 9 Dec 2026 (vocab/seeds/uk-pack.yaml,
 # Tobler's request of 9 Dec): keep the id Tobler and the gate-gaps reply of 29 Nov already name.
 uk-he-conservation-areas-england: 80e7b5e449003b93
+
+# Geofabric's mapped streams, crawled since the first waves, curated on 23 Dec 2026 (vocab/seeds/rivers.yaml): keeps its id.
+au-geofabric-mapped-streams: 5655af5615c9c975

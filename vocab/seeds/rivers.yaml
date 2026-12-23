@@ -1,0 +1,247 @@
+# The best river layer in each market (Tobler, 22 Dec 2026; Rob's yes on each, 23 Dec). What was tried and why these:
+# docs/spikes/rivers-probe-2026-12-23.md. Great Britain is a hosted file (vocab/files/gb-os-open-rivers.yaml): Esri UK's live copy may only
+# be used with ArcGIS software. Not here: NHD, whose flow codes 3DHP leaves out and whose server rarely answers (a hosted copy is the next job).
+# How a record says whether a stream runs all year: info.flow_permanence_field and flow_permanence_values where the publisher does, else
+# info.flow_permanence "not stated by the publisher". au-geofabric-mapped-streams keeps the id it was crawled with (vocab/record_ids.yaml).
+sources:
+- kind: record
+  id: us-usgs-3dhp-flowlines
+  title: 'Rivers and streams, United States: 3DHP flowlines (USGS)'
+  publisher: U.S. Geological Survey (The National Map)
+  publisher_type: central-gov
+  country: US
+  abstract: 'The United States'' rivers, streams, canals and washes as connected lines, from the USGS 3D Hydrography Program
+    (3DHP), which replaced the National Hydrography Dataset (NHD) and still serves NHD''s lines wherever new mapping isn''t
+    done (workunitid says NHD). Names are on reaches named in the Geographic Names Information System only. It has no field
+    for whether a stream runs all year: washes that NHD calls ephemeral read here as plain ''Channel Line''. featuretypelabel
+    separates channels and canals from connectors drawn through lakes and wide rivers.'
+  licence: '"Use Constraints: None. All data are open and non-proprietary." (USGS, on the service)'
+  landing_page: https://www.usgs.gov/3dhp
+  bbox:
+  - -179.24
+  - -14.6
+  - 179.86
+  - 71.6
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: arcgis-mapserver
+    url: https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer/50
+    service_url: https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2500
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      name_field: gnisidlabel
+      class_field: featuretypelabel
+      class_values:
+      - Channel Line
+      - Canal
+      - Surface Connector
+      - Waterbody Connector
+      - Hydro Unenforced Connector
+      source_field: workunitid
+      flow_permanence: not stated by the publisher
+      nation: United States
+      completeness: complete
+      completeness_note: the whole country at NHD's high resolution or better; names on named reaches only (4.6 of 30.3 million
+        lines)
+    check_url: https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer/50/query?where=1%3D1&geometry=-77.58,39.44,-77.54,39.48&geometryType=esriGeometryEnvelope&inSR=4326&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://www.usgs.gov/3dhp
+- kind: record
+  id: au-geofabric-mapped-streams
+  title: 'Rivers and streams, Australia: Geofabric mapped streams, all (Bureau of Meteorology)'
+  publisher: Bureau of Meteorology
+  publisher_type: central-gov
+  country: AU
+  abstract: Australia's mapped rivers, streams and canals as connected lines, from the Bureau of Meteorology's Geofabric (Surface
+    Hydrology Cartography, version 3.3), served by the Digital Atlas of Australia. Perennial says 'Perennial' or 'Non Perennial';
+    the publisher doesn't split the second into intermittent and ephemeral. Name is in capitals and on named streams only.
+    Built from state and national mapping of mixed detail, so small streams are dense in some places and thin in others. In
+    Victoria, Vicmap Hydro has more lines and names.
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  landing_page: https://digital.atlas.gov.au/datasets/57c94274bdf44a43b115fdc7144aebe0
+  bbox:
+  - 113.375345
+  - -43.628964
+  - 153.63164
+  - -10.060211
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: arcgis-featureserver
+    url: https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/Geofabric_Surface_Hydrology_Cartography/FeatureServer/9
+    service_url: https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/Geofabric_Surface_Hydrology_Cartography/FeatureServer
+    capabilities:
+    - query
+    info:
+      max_record_count: 2000
+      paging: true
+      query_formats:
+      - JSON
+      - geoJSON
+      - PBF
+      name_field: Name
+      class_field: Hierarchy
+      class_values:
+      - Major
+      - Minor
+      flow_permanence_field: Perennial
+      flow_permanence_values:
+        Perennial: perennial
+        Non Perennial: non-perennial
+        Not Applicable: not stated
+      nation: Australia
+      completeness: partial
+      completeness_note: the whole country, but how many small streams are mapped varies with each state's source mapping
+        (6.56 million lines, 1.39 million named; 387,000 perennial)
+    check_url: https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/Geofabric_Surface_Hydrology_Cartography/FeatureServer/9/query?where=1%3D1&geometry=144.09,-37.76,144.11,-37.74&geometryType=esriGeometryEnvelope&inSR=4326&returnCountOnly=true&f=json
+  - protocol: landing
+    url: https://digital.atlas.gov.au/datasets/57c94274bdf44a43b115fdc7144aebe0
+- kind: record
+  id: au-vic-vicmap-watercourses
+  title: 'Rivers and streams, Victoria: Vicmap Hydro watercourses'
+  publisher: Victorian Government (Department of Transport and Planning)
+  publisher_type: regional-gov
+  country: AU
+  abstract: Victoria's own mapping of rivers, streams, channels and drains as connected lines, from Vicmap Hydro, updated
+    often (last on 19 December 2026 when read). It holds more small streams, drains and names than the national Geofabric.
+    feature_type_code says what each line is (river, stream, channel, drain, or a connector through a lake or structure).
+    It doesn't say whether a stream runs all year; the Geofabric does. Read from the state's own service, which stores GDA2020.
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), stated on DataVic
+  landing_page: https://discover.data.vic.gov.au/dataset/vicmap-hydro-watercourse-line
+  bbox:
+  - 140.96
+  - -39.2
+  - 150.0
+  - -33.98
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: wfs
+    url: https://opendata.maps.vic.gov.au/geoserver/wfs#open-data-platform:hy_watercourse
+    service_url: https://opendata.maps.vic.gov.au/geoserver/wfs
+    capabilities:
+    - query
+    - download
+    info:
+      type_name: open-data-platform:hy_watercourse
+      output_formats:
+      - application/json
+      max_record_count: 5000
+      name_field: name
+      class_field: feature_type_code
+      class_values:
+      - watercourse_river
+      - watercourse_stream
+      - watercourse_channel
+      - watercourse_drain
+      - watercourse_channel_drain
+      - connector_river
+      - connector_stream
+      - connector_structure
+      flow_permanence: not stated by the publisher
+      nation: Victoria
+      completeness: complete
+      completeness_note: all of Victoria, the state's own base mapping (1.83 million lines)
+    check_url: https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&count=1&outputFormat=application/json&typeNames=open-data-platform:hy_watercourse
+  - protocol: landing
+    url: https://discover.data.vic.gov.au/dataset/vicmap-hydro-watercourse-line
+- kind: record
+  id: nl-top10nl-water-lines
+  title: 'Water, Netherlands: TOP10NL streams and ditches (lines)'
+  publisher: Kadaster (Basisregistratie Topografie), served by PDOK
+  publisher_type: central-gov
+  country: NL
+  abstract: 'From the Dutch national 1:10,000 topographic map (BRT TOP10NL). Water up to 6 m wide, as centre lines. typewater
+    separates watercourses (''waterloop'') from dry ditches (''greppel, droge sloot''); breedteklasse is the width class.
+    The big rivers aren''t here: they are in the areas record (nl-top10nl-water-areas). naamnl is the Dutch name and naamfries
+    the Frisian one, on named water only. It says what was mapped, not how much of the year water flows.'
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.nl), as linked by the service
+  landing_page: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+  bbox: &id001
+  - 3.2
+  - 50.7
+  - 7.3
+  - 53.7
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1/collections/waterdeel_lijn
+    service_url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+    capabilities:
+    - query
+    info:
+      max_record_count: 1000
+      name_field: naamnl
+      name_field_alternative: naamfries
+      class_field: typewater
+      class_values:
+      - waterloop
+      - greppel, droge sloot
+      dry_values:
+      - greppel, droge sloot
+      flow_permanence: not stated by the publisher
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every stream and ditch up to 6 m wide on the 1:10,000 map; wider water is in nl-top10nl-water-areas
+    check_url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1/collections/waterdeel_lijn/items?limit=1&f=json&bbox=5.85,51.84,5.88,51.86
+  - protocol: landing
+    url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+- kind: record
+  id: nl-top10nl-water-areas
+  title: 'Water, Netherlands: TOP10NL rivers, canals and lakes (areas)'
+  publisher: Kadaster (Basisregistratie Topografie), served by PDOK
+  publisher_type: central-gov
+  country: NL
+  abstract: From the Dutch national 1:10,000 topographic map (BRT TOP10NL). Rivers, canals, lakes, ponds and harbours wide
+    enough to draw as areas. typewater separates rivers and canals ('waterloop') from lakes and ponds ('meer, plas'), the
+    sea ('zee') and flats that fall dry with the tide ('droogvallend'). Streams and ditches up to 6 m wide are in the lines
+    record (nl-top10nl-water-lines). naamnl is the Dutch name and naamfries the Frisian one, on named water only. It says
+    what was mapped, not how much of the year water flows.
+  licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.nl), as linked by the service
+  landing_page: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+  bbox: *id001
+  geometry_type: polygon
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: ogc-api-features
+    url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1/collections/waterdeel_vlak
+    service_url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
+    capabilities:
+    - query
+    info:
+      max_record_count: 1000
+      name_field: naamnl
+      name_field_alternative: naamfries
+      class_field: typewater
+      class_values:
+      - waterloop
+      - meer, plas
+      - zee
+      - droogvallend
+      - droogvallend (LAT)
+      flow_permanence: not stated by the publisher
+      nation: Netherlands
+      completeness: complete
+      completeness_note: every water area on the 1:10,000 map; narrower water is in nl-top10nl-water-lines
+    check_url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1/collections/waterdeel_vlak/items?limit=1&f=json&bbox=5.85,51.84,5.88,51.86
+  - protocol: landing
+    url: https://api.pdok.nl/kadaster/brt-top10nl/ogc/v1
