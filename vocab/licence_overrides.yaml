@@ -3,6 +3,8 @@
 # First matching rule wins. A rule matches a dataset when one of its endpoints matches `host` (exact) and, if given,
 # `layers` (regular expression on the layer name) and `url` (regular expression on the endpoint address).
 # `only_if_not_open: true` keeps the licence of datasets that already carry an open one (attribution still applies).
+# A `licence_note` starting "Partly open:" (with `open: false`) is for an open licence that leaves part of the data out: the
+# dataset's licence class is then `stated`, not `open`.
 # Quote attribution and terms verbatim from the publisher, and say where they came from in `source`.
 
 rules:
@@ -2253,3 +2255,11 @@ rules:
     open: true
     attribution: RIVM, Vragenlijst aanbod SEH's en Acute Verloskunde 2026.
     source: data.rivm.nl metadata record afbdf4b9-00f0-4d4e-a67e-fd3bbc8c833c, read 22 Dec 2026
+  # ONS's two UK postcode directories. ONS's licence page puts its postcode products under OGL v3, except that Northern
+  # Ireland postcodes need a licence of their own for commercial use (read 22 and 23 Dec 2026).
+  - host: services1.arcgis.com
+    url: '/ESMARspQHYMw9BZ9/arcgis/rest/services/(ONSPD_Online_latest_Postcode_Centroids|Online_ONS_Postcode_Directory_Live)/'
+    licence: https://www.ons.gov.uk/methodology/geography/licences
+    licence_note: "Partly open: OGL v3, except the Northern Ireland (BT) postcodes. Commercial use of those needs a separate licence from Land and Property Services."
+    open: false
+    source: https://www.ons.gov.uk/methodology/geography/licences

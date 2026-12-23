@@ -49,3 +49,17 @@ def test_classify_adds_and_never_changes():
     assert list(out.index) == [7, 9] and list(out.licence_class) == ["open", "unknown"]
     assert set(out.licence_class) <= set(L.CLASSES)
     pd.testing.assert_frame_equal(ds, before)
+
+
+def test_open_licence_follows_the_wider_rule():
+    """recognise() (23 Dec 2026): the flag is set wherever the class is `open` by a named licence, and nowhere else."""
+    ogl = "Open Government Licence v 3.0 You are free to: exploit the Information commercially and non-commercially"
+    ds = pd.DataFrame({"licence": ["https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", ogl, ogl, "CC BY-NC 4.0", "King County",
+                                   "http://dcat-ap.ch/vocabulary/licenses/terms_by_ask", "© State of Queensland"],
+                       "open_licence": [False, True, False, True, False, False, True]})
+    out = L.recognise(ds)
+    assert out.open_licence.tolist() == [True, True, True, False, False, False, True]
+
+
+def test_partly_open_is_not_open():
+    assert L.licence_class("https://www.ons.gov.uk/methodology/geography/licences", False, "Partly open: OGL v3, except ...")[0] == "stated"

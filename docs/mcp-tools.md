@@ -148,6 +148,16 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026: **`open_licence` put right: 6,727 datasets go from `false` to `true`.** **Coming, not live yet.** A correction, not a change of
+  meaning: `open_licence` still says "the publisher names an open licence", and these do, in forms the old rule couldn't read.)
+  - **Which:** opendata.swiss's terms codes (3,014), ONS's licence page (1,428), Germany's GeoNutzV (about 1,100), Canada's, Ontario's and
+    some Canadian cities' Open Government Licences (739), the UK's OGL given by its address (about 260), CC BY-SA by its short name (94).
+  - **None is a record Tobler binds.** Nothing goes from `true` to `false`. `licence`, scores and the order of results don't move.
+  - **`open_licence` and `standing.licence_class` now agree,** but for 33 Esri copies that name an open licence for the source under Esri's own terms
+    (`open_licence: true`, `licence_class: "esri-mla"`). Read the class there.
+  - **Two are held back on purpose:** ONS's two UK postcode directories (`f0441b75727a0c63`, `c90fd63eac6c52c3`) stay `false`, class `stated`, with a
+    `licence_note`: commercial use of the Northern Ireland postcodes needs a separate licence.
+
 - (23 Dec 2026, afternoon: **filters on trust and licence, and the standing fields on `get_dataset` and `lookup_layer`.** The rest
   of standing step 6. Additive and opt-in. Live since 23 Dec 2026, 13:49 UTC; checked on the deployed server.)
   - **Nothing changes for a call that doesn't ask.** No default, order, count or existing field moves.

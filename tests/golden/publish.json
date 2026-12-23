@@ -36,7 +36,7 @@
   "licence": "https://www.ontario.ca/fr/page/licence-du-gouvernement-ouvert-ontario",
   "licence_note": "",
   "n_endpoints": 2,
-  "open_licence": false,
+  "open_licence": true,
   "protocols": [
    "arcgis-mapserver",
    "wms"
@@ -636,7 +636,7 @@
   "licence": "https://www.ons.gov.uk/methodology/geography/licences",
   "licence_note": "",
   "n_endpoints": 1,
-  "open_licence": false,
+  "open_licence": true,
   "protocols": [
    "arcgis-featureserver"
   ],
@@ -1661,7 +1661,7 @@
   "licence": "© Gouvernement du Canada (2020)\nL'utilisation des données est assujettie à l'Accord de licence de données libres du gouvernement du Canada, disponible à : https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada .\nLes modalités de l'accord régissent l'utilisation et la reproduction des données plutôt que les énoncés des droits d'auteur et de reproduction figurant dans les Avis importants sur le site Web d'Agriculture et Agroalimentaire Canada.",
   "licence_note": "",
   "n_endpoints": 1,
-  "open_licence": false,
+  "open_licence": true,
   "protocols": [
    "arcgis-mapserver"
   ],
@@ -5377,7 +5377,7 @@
   "licence": "http://dcat-ap.ch/vocabulary/licenses/terms_open",
   "licence_note": "",
   "n_endpoints": 2,
-  "open_licence": false,
+  "open_licence": true,
   "protocols": [
    "arcgis-featureserver",
    "arcgis-mapserver"

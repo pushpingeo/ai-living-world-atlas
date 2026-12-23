@@ -14,6 +14,7 @@ import pandas as pd
 
 US_FEDERAL = ("US federal government work: public domain in the US "
               "(inferred, 17 U.S.C. §105; not stated by the publisher)")
+PARTLY_OPEN = "Partly open:"  # how a hand-written licence_note starts when the named open licence leaves part of the data out
 UNKNOWN = "unknown"  # `licence` is the publisher's statement or this; the atlas's own readings go in `licence_note`
 NON_FEDERAL = re.compile(
     r"universit|college|institut(?:e|o)\b|\binc\b|\bllc\b|\bltd\b|corporation|\bcorp\b|associates|consult|"
@@ -35,10 +36,18 @@ def recognise(ds: pd.DataFrame) -> pd.DataFrame:
         return ds
     lic = ds["licence"].fillna("").astype(str)
     old = ds["open_licence"].fillna(False).astype(bool)
+    # Open licences is_open_licence misses (OPEN_MORE, by licence_class's rules, so the flag and the class can't disagree).
+    # Put right 23 Dec 2026. is_open_licence itself stays as it is: the crawl scores quality with it, and a changed score
+    # would move the usual search order.
+    # The full text of the OGL ("commercially and non-commercially") used to read as non-commercial and lose its flag here.
+    memo = {t: licence_class(t) == ("open", "named-more") for t in lic.unique()}
+    wide = lic.map(memo).astype(bool)
+    more = ~old & wide
     up = lic.map(is_open_licence) & ~old
-    down = old & lic.map(names_nc_or_nd)
-    print(f"licences: rule re-read: {int(up.sum()):,} now open; {int(down.sum()):,} no longer open (NC or ND named)",
-          flush=True)
+    down = old & lic.map(names_nc_or_nd) & ~wide
+    print(f"licences: rule re-read: {int(up.sum()):,} now open; {int((more & ~up).sum()):,} more by the wider rule; "
+          f"{int(down.sum()):,} no longer open (NC or ND named)", flush=True)
+    up = up | more
     return ds.assign(open_licence=(old | up) & ~down)
 
 
@@ -124,7 +133,7 @@ CLASSES = ("open", "open-inferred", "esri-mla", "restricted", "stated", "unknown
 
 ESRI_TERMS = re.compile(r"esri (?:\w+ )?(?:master (?:licen[cs]e agreement|terms of use)|terms of (?:use|service))|"
                         r"goto\.arcgisonline\.com/legal|esri\.com/(?:\S*/)?legal|\besri mla\b", re.I)
-# Open licences the older rule behind `open_licence` misses. `open_licence` is left as it is: Tobler reads it.
+# Open licences is_open_licence misses. recognise() sets `open_licence` by them since 23 Dec 2026.
 OPEN_MORE = re.compile(
     r"open[- ]government[- ]licen[cs]e|\bOGL ?v?\d|licence-du-gouvernement-ouvert|licence du gouvernement ouvert|"
     r"dcat-ap\.ch/vocabulary/licenses/terms_(?:open|by)\b(?!_ask)|"  # opendata.swiss: free use, with or without the source named
@@ -181,6 +190,8 @@ def licence_class(text, open_licence: bool = False, note="") -> tuple[str, str]:
     n = note if isinstance(note, str) else ""
     if ESRI_TERMS.search(t):
         return "esri-mla", "esri"
+    if n.startswith(PARTLY_OPEN):  # set by hand: an open licence that doesn't cover all of it
+        return "stated", "partly-open"
     if open_licence:
         if is_open_licence(t) or OPEN_MORE.search(t):
             return "open", "named"
