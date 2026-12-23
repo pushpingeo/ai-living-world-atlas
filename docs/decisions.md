@@ -2743,3 +2743,59 @@ Rob, 22 Dec 23:12: fill the gaps for communication, access and proximity. Hostin
   adds them (still v2 today). Not started.
 - **Coverage authors: no email now;** usage is low. Ask when Tobler goes commercial, before anyone pays.
 - **World Port Index: yes,** host it if NGA's site is still down at the end of January.
+
+## 23 Dec 2026, morning: standing step 5, the ranking behind `rank: "standing"`; Australia on OSM spec v3
+
+**Checks first.** The 03:23 sweep passed (resolving without down hosts 97.5% against the 97% floor; 8 curated not answering:
+TCEQ's six, LandMark, and Canada's elevation service, new today). `recent` holds: 2,597,898 checks on 578,109 endpoints from
+25 backups, and the state has the column. Tobler's OSM spec reached version 3 at 07:23.
+
+**Australia rebuilt** on spec 3 (Rob's yes, 07:10; osm run 51275973982): release `2026-12-23`, 14 of 14 extracts, none
+carried, no slivers, 3.1 GB. ACT, NSW and Victoria have `minor-roads`. New kinds read back from the published files.
+
+**The ranking.** One number per match, a product: fit (square root), text relevance (square root), authority, trust, health,
+edition, licence, views (5% at most). In the Worker (`STANDING`, `standingScore`), opt-in, and answering in the usual order
+with `rank_applied: "fit"` until D1 has the columns (step 6). `api_data.py --standing` writes them; deploy-mcp doesn't pass it.
+- **A body's top mark is only for its own subject** (`vocab/body_concepts.yaml`). Without it the US EPA's county boundaries beat
+  the Census Bureau's and Geoscience Australia crowded out Western Australia's geological survey. Written from the bodies'
+  subjects and committed before any score with it. Australian state bodies count as the authority where the constitution
+  leaves a subject to the states. It took development from 0.565 to 0.614.
+- **Curated records count as the authority for their concepts,** the design's "bound records first". No change to the MRR;
+  it lifts world lists by volunteers (airports). A version lifting only low-level publishers' records scored 0.640; not used,
+  since the only case for it was the score.
+- **The weights are round first guesses, not tuned.** Tuned on three markets they did no better on the fourth (0.604 against
+  0.614), so the best-looking tuned set (0.660) was fitting noise.
+
+**Before and after** (local copy of today's index, the Worker's own code; "before" is 0.412 today against 0.416 on 16 Dec's index):
+
+| | top 3 | missed | Esri copy above | failing in top 5 | wrong layer first | MRR |
+|---|---|---|---|---|---|---|
+| development (48), usual order | 20 | 18 | 0 | 5 | 11 | 0.412 |
+| development, standing | 33 | 7 | 3 | 1 | 15 | 0.614 |
+| held back (32), usual order | 13 | 9 | 1 | 4 | 12 | 0.344 |
+| held back, standing (run once) | 24 | 4 | 2 | 0 | 8 | 0.687 |
+
+By market, held back: UK 0.342 to 0.938, AU 0.750 to 1.000, NL 0.227 to 0.523, US 0.057 to 0.286. Better 41, worse 1 (USGS
+elevation at Asheville, 4th to 5th). **The held-back set is now used for this design.** A later change to the ranking
+needs fresh held-back searches before a claim like this one.
+
+**What got worse, or isn't solved:**
+- **Subjects councils hold.** The set barely tests these: nearly every right answer in it is a national or state body. A probe of ten
+  subjects in Leeds, Houston, Brisbane and Utrecht: local bodies in the first five fell from 88 to 63 of 200. Some of that is
+  right (Dutch buildings from Kadaster), some wrong: Brisbane's planning schemes drop out of the first five behind Queensland's.
+- **A curated record with a side concept can come first:** SSSI Impact Risk Zones for `planning-application` in Leeds.
+- **The right body's wrong layer** is still first more often on development (11 to 15). Standing knows who, not which layer.
+- Still missed on development: three the index doesn't hold (AQMAs, CAL FIRE's zones, Victoria's flood extents), US counties
+  near Chicago (the Census Bureau's other boundaries come first), CBS districts, Brisbane flood, Dutch external safety.
+- Brisbane's own "[Superseded]" titles aren't marked `edition`; only Logan's server is.
+
+**Known cases:** airports near Glen Affric 39th and 45th to 3rd and 5th (of 49, 10 km). Natura 2000 near Nijkerk 5th to 2nd with the
+text, RVO's 20th to 4th by concept alone. NFHL in Houston 63rd to 1st. State's own body first inside its state: already so
+in most places by fit; it improves near a border (Albury 9th to 3rd for planning, 11th to 4th for land titles), where the
+neighbour's layers still reach over because extents are boxes. South Australia and the Northern Territory mostly have no layer of
+their own that the probe found.
+
+Tested: 450 tests; 198 varied calls give the same answer as the deployed code when `rank` isn't given; the D1 load without the
+flag is byte for byte the same. Not tested: D1 itself (SQLite stood in), and `rank: "standing"` live, which waits on step 6.
+Seen on the way: `worker/src/vocab.json` lacks five concepts that `vocab/concepts.yaml` has (groundwater-protection, mining-legacy,
+air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool doesn't list them.

@@ -70,6 +70,11 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
+- **23 Dec, morning: standing step 5 built, opt-in, waiting for Rob's look; Australia's OSM copy on spec v3** (decisions.md 23 Dec
+  morning). `rank: "standing"` on find_datasets: development MRR 0.412 to 0.614, held back 0.344 to 0.687 (run once, now used).
+  The default order is unchanged. It answers in the usual order until step 6 loads D1 (`api_data.py --standing`, full reload, Rob's
+  go). Tobler isn't told to use it yet. AU release `2026-12-23`: 14 of 14, helipads, heliports, ambulance stations. UK, NL and
+  US get spec v3 at their February builds. The 23 Dec sweep passed and `recent` holds.
 - **23 Dec, early: data for Tobler's CAP skill is in** (decisions.md 23 Dec; reply `docs/cap-data-reply-2026-12-22.md`; contract
   note in mcp-tools.md). Queue 2 (iii), (iv) and most of (v), plus most of Tobler's 12 Dec ask. World grids on R2 at
   `grids/` (add-only; `atlas/grids.py`, workflow `grids`): mobile coverage 2024 (0.26 GB) and travel time 2015 (1.45 GB).
@@ -256,9 +261,9 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. Next OSM: AU again (ACT, NSW, Victoria; Rob to confirm) |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
-| 23 Dec | First sweep with `recent`: its step "Recent checks from the backups" says about 2.6M checks on 578k endpoints, and state.parquet on results/liveness has the column. In the pages log, the `standing:` lines have no `::error::`, and health has few `unknown` (about 1,900). On 24 Dec the step should say "kept already" |
+| 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
+| 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? |
 | 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0 (203,962 after the first run on 22 Dec, about 58,000 a day), failures near 0 |
-| 23 Dec | Sweep: 22 Dec failed on a 1.2-point fall (98.9 to 97.7%) and new curated pages and services not answering (BGS Detailed Geology and its page, PDOK's Natura 2000 page, RIVM's Netkaart page). All of those answered again at 20:00 on 22 Dec. Largest failing host is inspire.govconnect.de (3,001). The sweep should pass. Not run yet when looked for at 20:48 on 22 Dec; a scheduled check in the chat reads it on 23 Dec at 08:20 |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
 | Waiting on Rob | TCEQ: `gisweb.tceq.texas.gov` timing out since 2 Dec (six capture-zone records); old viewer item `159a573b…` gone; hub `gis-tceq.opendata.arcgis.com` has no replacement yet. Rob's call 7 (email SWPDATA@tceq.texas.gov?). LandMark `landmarkmap.org/data` 404 since 19 Nov: Rob's call 8 |
@@ -293,8 +298,8 @@ night; contract notes in mcp-tools.md). SNES 503, `layer_count` and the two mani
 **Standing** (design `claude/atlas-standing-design-2026-12-16.md`; queue item 3 below): steps 1 and 2 done 16 Dec
 night (decisions.md). Views backfill built and running 22 Dec (the rest of step 1). **Step 3 (authority levels) built 22 Dec, not live;** Rob's answers to its edge
 cases are applied. **Step 4 merged 22 Dec** on Rob's go. For step 5: test ranking an Australian state's own body first, inside its state, for planning, mining,
-heritage and land titles; and use the new `edition` field (superseded, draft). **Next: step 5**, the ranking behind `rank: "standing"`, with the
-corrected publisher names and types. Step 6 loads D1 once: `health` and `failing_since`, not the nightly-moving share.
+heritage and land titles; and use the new `edition` field (superseded, draft). **Step 5 built 23 Dec**, opt-in (the ranking judges by the corrected publisher
+names; the `publisher` shown stays as it was). **Next: Rob's calls 18 and 19, then step 6.** Step 6 loads D1 once: `health` and `failing_since`, not the nightly-moving share.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
 item 3 (ranking), Rob's pick for the next build; say so when that happens again.
@@ -303,8 +308,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
    watching the daily report; that blocks new waves, not the items below. If the surface water line in mcp-check
    flakes on the EA's 429s, add one retry.
 2. **Rob's yeses of 2 Dec night (data for Tobler's CAP skill)**, in this order; reply `docs/cap-data-reply-2026-12-02.md`:
-   - (i) OSM kinds spec v2: AU 5 Dec; UK 9 Dec; NL complete 12 Dec. **Left:** AU again for ACT, NSW and Victoria
-     (Rob's go 5 Dec); note it in mcp-tools.md.
+   - (i) ~~OSM kinds spec v2~~ done; AU rebuilt whole on spec v3 23 Dec.
    - (ii) ~~Four small files~~ **done 7 Dec** (`docs/hosted-copies-reply-2026-12-07.md`).
    - (iii) ~~Mobile coverage~~, (iv) ~~travel time~~, (v) ~~OurAirports~~ **done 23 Dec** (`docs/cap-data-reply-2026-12-22.md`).
      **Left:** the World Port Index (Due, 31 Jan).
@@ -403,6 +407,11 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
    23 Dec), before anyone pays for it: is commercial use fine, and how should the GSMA data be credited? See Due.
 17. ~~World Port Index~~ If NGA's site is still down at the end of January, host it as a US government work with NGA's
    disclaimer (Rob, 23 Dec). See Due.
+
+18. **Standing step 6: load D1 with the standing fields?** One full reload (~8 min, search stays up), then `rank: "standing"` works live
+   and gets checked there. Still opt-in; Tobler sees no change until it asks for it.
+19. **Before Tobler uses it, let councils keep their own subjects?** Local bodies as the authority for planning schemes, parking, trees,
+   bins, licensing and the like, as Australian states are for theirs. Recommended, with new held-back searches for it.
 
 ## Ideas (not in the queue yet)
 
