@@ -59,6 +59,8 @@ sources:
         - aerodrome
         - port
         - ferry terminal
+        - helipad
+        - heliport
         utilities:
         - power line
         - substation
@@ -75,30 +77,28 @@ sources:
         - health care
         - police
         - fire station
+        - ambulance station
         buildings:
         - building
         minor-roads:
         - minor road
-      release: '2026-12-05'
-      data_date: '2026-11-29'
+      release: '2026-12-23'
+      data_date: '2026-12-22'
       data_date_source: OpenStreetMap replication time of the oldest Geofabrik extract in this release
       data_as_of:
-        oldest: '2026-11-29T21:21:19Z'
-        newest: '2026-12-04T21:21:30Z'
+        oldest: '2026-12-22T21:21:12Z'
+        newest: '2026-12-22T21:21:12Z'
       extracts: 14
       extracts_missing: []
-      extracts_carried:
-      - act
-      - new-south-wales
-      - victoria
+      extracts_carried: []
       features:
-        buildings: 1795268
-        community: 9556
-        landuse: 54191
-        minor-roads: 930810
-        transport: 150874
-        utilities: 19267
-        water: 577815
+        buildings: 4190824
+        community: 25307
+        landuse: 107889
+        minor-roads: 2076177
+        transport: 338254
+        utilities: 43400
+        water: 1087141
       completeness: partial
       completeness_note: complete for the extracts listed (every feature with these tags); OpenStreetMap itself is volunteer-mapped
         and uneven, especially for buildings and land use. Extracts missing from a release are left out of its outline.
