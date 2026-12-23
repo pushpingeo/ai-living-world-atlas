@@ -1,6 +1,9 @@
-{"label":"17 Dec: SNES Latrobe box with geometry (was a 503; expect 7, may_be_more, pages_note)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20}}
-{"label":"17 Dec: SNES Latrobe box, include_geometry false (expect 20)","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[146.3,-38.35,146.7,-38.1],"limit":20,"include_geometry":false}}
-{"label":"17 Dec: SNES Blue Mountains box, include_geometry false","tool":"fetch_features","args":{"id":"b22a06982f5260d2","bbox":[150.5,-34.0,150.8,-33.7],"limit":100,"include_geometry":false}}
-{"label":"17 Dec: England SAC in Edinburgh (empty: expect layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[-3.25,55.9,-3.1,56.0],"limit":20}}
-{"label":"17 Dec: England SAC, where matching nothing near the Wash (empty: layer_count counts without the where)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"where":"1=0","include_geometry":false}}
-{"label":"17 Dec: England SAC near the Wash (features: no layer_count)","tool":"fetch_features","args":{"id":"a9cad137cd6e2466","bbox":[0.0,52.8,0.5,53.1],"limit":5,"include_geometry":false}}
+{"label": "23 Dec: Scotland EDs near Linlithgow", "tool": "fetch_features", "args": {"id": "e2ba3a91ebc8c716", "lon": -3.6, "lat": 55.977, "radius_km": 40, "limit": 50}}
+{"label": "23 Dec: Wales EDs, all", "tool": "fetch_features", "args": {"id": "b9f086a5fa7a3683", "bbox": [-5.5, 51.3, -2.6, 53.5], "limit": 50}}
+{"label": "23 Dec: NL EDs near Nijkerk", "tool": "fetch_features", "args": {"id": "b34e7d2854e3bfa9", "lon": 5.49, "lat": 52.22, "radius_km": 25, "limit": 50}}
+{"label": "23 Dec: Scheduled airports near Glen Affric", "tool": "fetch_features", "args": {"id": "5dcd88939c43f3d7", "lon": -4.9, "lat": 57.3, "radius_km": 120, "limit": 50}}
+{"label": "23 Dec: Scheduled airports, the UK's box", "tool": "fetch_features", "args": {"id": "5dcd88939c43f3d7", "bbox": [-8.7, 49.8, 1.8, 60.9], "limit": 100, "include_geometry": false}}
+{"label": "23 Dec: Landing sites near Glen Affric", "tool": "fetch_features", "args": {"id": "faad1a77bf005bc3", "lon": -4.9, "lat": 57.3, "radius_km": 60, "limit": 50}}
+{"label": "23 Dec: Record: scheduled airports", "tool": "get_dataset", "args": {"id": "5dcd88939c43f3d7"}}
+{"label": "23 Dec: Record: Scotland EDs", "tool": "get_dataset", "args": {"id": "e2ba3a91ebc8c716"}}
+{"label": "23 Dec: Search: health near Livingston", "tool": "find_datasets", "args": {"lon": -3.52, "lat": 55.89, "radius_km": 5, "concept": "health-facility", "limit": 10}}
