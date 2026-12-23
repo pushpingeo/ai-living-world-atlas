@@ -148,6 +148,14 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026, morning: **OSM copy, spec version 3**, Tobler's ask of 23 Dec ~07:40. Additive.) Three new kinds:
+  `helipad` and `heliport` in the `transport` group, `ambulance station` in `community`; and `emergency` joins the kept
+  tags. No kind, group or path changes. Markets move one build at a time: Australia first (Rob's yes, 23 Dec), rebuilt
+  whole, which also gives ACT, New South Wales and Victoria the `minor-roads` file they lack; UK, NL and US at their
+  February builds. Until a market's `spec_version` says 3, read a missing kind in its `kind_groups` as "not in this copy",
+  not as "none". An extract Geofabrik refuses is carried from its older release, so it lacks the new kinds although the
+  manifest's `spec_version` says 3: `carried` names it. `ref` and `highway` stay in the kept tags (they are today).
+
 - (23 Dec 2026, **done: data for the CAP skill**, Tobler's requests of 1 and 12 Dec) Additive: ten new records and one new
   template use; no field, tool or existing id changes. What to read for each CAP line, the caveats that change an answer,
   and what isn't available: `docs/cap-data-reply-2026-12-22.md`.
