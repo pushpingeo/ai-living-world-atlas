@@ -1,3 +1,4 @@
-{"label": "23 Dec: open_licence, Lambeth's leisure centres (OGL by address)", "tool": "find_datasets", "args": {"lon": -0.11, "lat": 51.46, "radius_km": 3, "text": "leisure centres", "limit": 2}}
-{"label": "23 Dec: open_licence and the note, ONS's postcode directory", "tool": "get_dataset", "args": {"id": "f0441b75727a0c63"}}
-{"label": "23 Dec: standing on a listed dataset, National Parks (England)", "tool": "get_dataset", "args": {"id": "6f0ddd9031ec8939"}}
+{"label": "23 Dec: Kenya fix, railways near Moffat", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 10, "concept": "rail", "limit": 4}}
+{"label": "23 Dec: Kenya fix, the same by standing", "tool": "find_datasets", "args": {"lon": -3.44, "lat": 55.33, "radius_km": 10, "concept": "rail", "rank": "standing", "limit": 4}}
+{"label": "23 Dec: Kenya fix, the railways' own record", "tool": "get_dataset", "args": {"id": "ebf396cf81dc8e22"}}
+{"label": "23 Dec: rivers, Geofabric mapped streams at Moorabool, stored CRS", "tool": "fetch_features", "args": {"id": "5655af5615c9c975", "lon": 144.1, "lat": -37.75, "radius_km": 1, "limit": 2, "native": true}}
