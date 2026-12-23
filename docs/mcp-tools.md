@@ -148,6 +148,11 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (23 Dec 2026, evening: **65 more datasets get the right country.** Coming with the next publish. Rob's yes. The same fault as WWF Kenya's below, on ten
+  other servers: Middlesex County, New Jersey (32, CA to US), Kenyan layers under "Kent Wildlife Trust" (13, GB to KE), Pennsylvanian ones under "Brentwood
+  Borough Council" (7, GB to US), BRGM's test server (5, CZ to FR) and six with one or two each. They leave searches in the wrong country and appear in the right
+  one. A correction: no id, field or meaning changes, and none is a record Tobler binds.)
+
 - (23 Dec 2026: **river layers for each market: six curated records.** Tobler's request of 22 Dec, item 1. Live since 23 Dec 2026, 18:05 UTC; checked
   on the deployed server. Additive. What to read for what: `docs/rivers-reply-2026-12-23.md`.)
   - US `e4bd569397e86d42` (3DHP), Australia `5655af5615c9c975` (Geofabric; same id as the crawled record), Victoria `fd569732fa9677d2` (Vicmap Hydro, its
