@@ -1,7 +1,8 @@
 # River layers per market: what the probes found (23 Dec 2026)
 
 For Tobler's ask of 22 Dec (its `docs/atlas-requests.md`, item 1). Every candidate read live from the chat's workspace,
-16:20 to 16:45 UTC, over a 10 km box at 17 places. **Nothing curated or hosted yet: Rob's call.**
+16:20 to 16:45 UTC, over a 10 km box at 17 places. Rob chose from this the same evening: 3DHP, Geofabric, Vicmap, TOP10NL
+(both) and OS's own file hosted; see `docs/rivers-reply-2026-12-23.md`.
 
 | Layer | Names | Perennial or not | 10 km box: lines, distinct names | Page limit | Time for the box | Stored CRS | Licence as stated |
 |---|---|---|---|---|---|---|---|

@@ -2885,3 +2885,19 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
   `claude/atlas-standing-compare-2026-12-23.md`). Better 12, worse 13. It asks for authority only in the nation a body covers (the Environment Agency beats SEPA near Moffat), and
   the right body's best-matching layer first (BGS's "Rare earth elements" for quarries). Both are ranking changes: new searches first.
 - **The Kenyan railways in Scotland, cause found, not fixed:** `wwfke-giscoe.wwfkenya.org`'s datasets carry the country GB, so the UK keeps them. `ebf396cf81dc8e22` is failing too.
+
+## 23 Dec 2026, evening: the best river layer in each market (queue 2 vii; Rob's four yeses), and a wrong country put right
+
+- **Chosen by Rob, on cards, from a probe of 17 real places** (`docs/spikes/rivers-probe-2026-12-23.md`): 3DHP in the US, Geofabric across Australia with Vicmap Hydro
+  in Victoria, OS Open Rivers in Great Britain, TOP10NL's lines and areas in the Netherlands. Reply for Tobler: `docs/rivers-reply-2026-12-23.md`.
+- **3DHP over NHD, though NHD has the better field.** NHD's flow code splits perennial, intermittent and ephemeral, and 3DHP dropped it; but NHD's server mostly timed
+  out. NHD is retired, so a hosted copy wouldn't go stale: Rob's yes to that as the next job, size and cost first.
+- **OS Open Rivers is hosted because of Esri UK's terms, not speed.** They allow use only with ArcGIS software and bar passing the data on. `6c50b7f1cf667d7c` still says
+  `open_licence: true` (it names the OGL): Esri UK's other copies need the same look.
+- **TOP10NL over its INSPIRE version,** which has the same lines and CC0, because TOP10NL is stored in RD and INSPIRE's `persistence: perennial` is only "watercourse" renamed.
+- **Vicmap by the state's WFS, not its ArcGIS copy:** GDA2020 as stored, against Web Mercator.
+- **Caught before publishing:** `rename` in a file spec does nothing for GeoPackages, so the first local conversion of OS's file had no river names.
+- **WWF Kenya's 116 datasets: GB to KE,** by a new file of corrections by server (`vocab/country_corrections.yaml`, `hand_fixes.countries`), at publish. KE hides its
+  southern African layers from searches there, as GB did; the server is down anyway. The other servers found are listed in the probe notes, not changed.
+- **Found, not fixed:** `fetch_features` with `text` on WFS and OGC API layers filters only the first `limit` features, and can say 0 with `may_be_more: false`.
+- Runs: curated run 12 51389916367 (294 present, 291 passing, the three EEA failing); files 51392987616; tag runs curated 7 and files 13, under a cent.

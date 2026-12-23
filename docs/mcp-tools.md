@@ -148,13 +148,16 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (23 Dec 2026: **river layers for each market: six curated records.** Tobler's request of 22 Dec, item 1. Coming, not live yet. Additive.)
-  - US `us-usgs-3dhp-flowlines` (3DHP), Australia `5655af5615c9c975` (Geofabric; same id as the crawled record), Victoria (Vicmap Hydro, its WFS),
-    Great Britain (OS Open Rivers, hosted) and the Netherlands (TOP10NL, one record for lines and one for areas). Ids follow when live.
+- (23 Dec 2026: **river layers for each market: six curated records.** Tobler's request of 22 Dec, item 1. Live since 23 Dec 2026, 18:05 UTC; checked
+  on the deployed server. Additive. What to read for what: `docs/rivers-reply-2026-12-23.md`.)
+  - US `e4bd569397e86d42` (3DHP), Australia `5655af5615c9c975` (Geofabric; same id as the crawled record), Victoria `fd569732fa9677d2` (Vicmap Hydro, its
+    WFS), Great Britain `20465e496dc989cf` (OS Open Rivers, hosted), the Netherlands `38dea5705dcf63aa` (TOP10NL lines) and `e2b9d01498d8099f` (areas).
   - **New optional details on an endpoint,** all left out where they don't apply: `flow_permanence_field` and `flow_permanence_values` (the publisher's value to
     `perennial`, `non-perennial` or `not stated`) where a layer says whether a stream runs all year; `flow_permanence: "not stated by the publisher"` where it
     doesn't, which means not known, never "perennial"; `dry_values` (values of `class_field` that mean a ditch mapped as dry); `name_field_alternative`.
   - `6c50b7f1cf667d7c` (OS Open Rivers through Esri UK) stays findable. **Don't bind it:** Esri UK's Open Data Terms allow use only with ArcGIS software.
+  - **Known fault, not new and not fixed:** `text` on a WFS or OGC API layer is applied after fetching only `limit` features, so it can answer 0 with
+    `may_be_more: false` when the name is there. Use a small area and `limit: 100`, or read the service directly.
 
 - (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Live since 23 Dec 2026, 16:29 UTC. Tobler's third
   point of 23 Dec, ~14:30.) Everything on `wwfke-giscoe.wwfkenya.org`, WWF Kenya's server, was filed under Great Britain, so

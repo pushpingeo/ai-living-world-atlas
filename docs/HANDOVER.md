@@ -38,7 +38,7 @@ downloads), with metadata, standard tags, an honest quality score and rolling li
 through a key-protected MCP server, and a product in its own right. It now has three tiers with different upkeep:
 
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
-2. **Curated records**: 289 hand-picked records (286 passing; not the three EEA) on each body's own service, in one wave,
+2. **Curated records**: 294 hand-picked records (291 passing; not the three EEA) on each body's own service, in one wave,
    `spike-curated` (UK packs, US/NL/AU pollution, screening zones, values, Tobler's 26 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
 3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
@@ -70,17 +70,15 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 ## Current state (23 Dec)
 
-- **23 Dec, evening: rivers probed, waiting on Rob's choices; WWF Kenya's country fixed and live.** Evidence and the list of other
-  servers under the wrong country: `docs/spikes/rivers-probe-2026-12-23.md`. Nothing curated or hosted. `vocab/country_corrections.yaml` (by server, applied at
-  publish by `hand_fixes.countries`) puts a country right: 116 datasets GB to KE. Two follow-ups found: Esri UK's Open Data Terms allow use only with ArcGIS
-  software, so `open_licence: true` on its copies needs a look; WorldPop, CSE Senegal and Western Michigan University hold data far from home and search hides it.
-  Canada's elevation service answered at 16:20 through a redirect to a new address (70.4 m at Ottawa): see what the 24 Dec sweep says.
+- **23 Dec, evening: river layers for each market live** (queue 2 vii done; decisions.md 23 Dec evening; reply `docs/rivers-reply-2026-12-23.md`;
+  probe notes `docs/spikes/rivers-probe-2026-12-23.md`). Five curated (`vocab/seeds/rivers.yaml`, curated run 12: 294 present, 291 passing) and OS Open Rivers hosted (19 MB,
+  monthly). WWF Kenya's 116 datasets moved from GB to KE (`vocab/country_corrections.yaml`, applied at publish).
 - **23 Dec, afternoon: standing finished: the rest of step 6, and step 7** (decisions.md 23 Dec, last two entries; contract notes in
   mcp-tools.md). `trusted_only` and `exclude_licence_class` on find_datasets; `standing` on get_dataset and lookup_layer; a new
   `trust` value, `listed` (1,213 datasets on a listed body's own server; ranks as `none` did). The Worker's vocabulary is now made by
   `python -m atlas.worker_vocab`, and a test fails if it drifts. Default order unchanged after each change (482 calls).
   `open_licence` now true on 6,729 more datasets. Issues #2-#13 closed; `publishers.yml` and its Monday slot are gone; publishers.yaml is hand
-  overrides only. **Next: Tobler's river layers** (queue 2 vii; scoped in decisions.md 23 Dec, read the 16:00 correction; not started).
+  overrides only. Next was Tobler's river layers: done the same evening.
 - **23 Dec, 09:10: standing steps 5 and 6 live** (decisions.md 23 Dec, two entries). `rank: "standing"` on find_datasets, opt-in; the
   default order is unchanged. Live scores: national and state subjects, held back, MRR 0.344 to 0.687; council subjects 0.686 to 0.691.
   Both held-back sets are used: a further ranking change needs new searches. The nightly load now carries the standing
@@ -276,7 +274,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | 24 Dec | (Asked for on 23 Dec, before the sweep had run: still to do, with the three below.) First nightly load with standing: load-plan on results/mcp-deploy says "incremental" and a modest count (view counts and health move some rows nightly; 23 Dec's views run alone moved 6,349, and the order of 24 of 114 `rank: "standing"` searches with them, none of the default ones), smoke says `rank standing` |
 | 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
 | 24 Dec | Sweep margin: 23 Dec passed at 97.5% without wholly-down hosts, against a floor of 97%, after 98.9% (21 Dec) and 97.7% (22 Dec). BGS Detailed Geology, PDOK Natura 2000 and RIVM's Netkaart are off the not-answering list. ONS's ArcGIS organisation (`ESMARspQHYMw9BZ9`) was among the hosts down but answered on the second look: back? |
-| 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? |
+| 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? Read by hand 23 Dec, 16:20: it answers, through a redirect to `/wrapper/ogc/elevation-hrdem-mosaic` (70.4 m at Ottawa). If the sweep still fails it, repoint the record |
 | 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0 (203,962 after the first run on 22 Dec, about 58,000 a day), failures near 0 |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -316,7 +314,7 @@ heritage and land titles; and use the new `edition` field (superseded, draft). *
 names; the `publisher` shown stays as it was). **Step 6 live 23 Dec.** The filters and the fields on
 `get_dataset` and `lookup_layer` live 23 Dec, afternoon. `open_licence` and step 7 done the same day. **The design's steps are
 done, but Tobler won't switch to it yet** (its comparison of 23 Dec, ~14:30: better 12, worse 13; decisions.md 23 Dec 16:00). It asks for (a) authority only in the nation a
-body covers, by outline, and (b) the right body's best-matching layer first; Tobler then reruns its 151 searches. Also `wwfke-giscoe.wwfkenya.org`, filed under GB: a wrong country, not ranking. **For the next ranking change** (new
+body covers, by outline, and (b) the right body's best-matching layer first; Tobler then reruns its 151 searches. (WWF Kenya's wrong country: fixed 23 Dec.) **For the next ranking change** (new
 searches first): give `listed` the weight of `auto`.
 
 In order. Pick from the top unless Rob says otherwise. Since 30 Nov Tobler's requests (CAP, LLA, MMO) have overtaken
@@ -334,8 +332,12 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
      geocoder); Northern Ireland's; Australian states'; curate DfT's ten coastguard bases (`b6810671bd4221b3`,
      licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). ~~OSM kinds `helipad`, `heliport` and `ambulance station`~~
      done for AU 23 Dec; UK, NL and US take them at their February builds.
-   - (vii) **Tobler's 22 Dec ask, not started:** the best river layer per market (3DHP, Geofabric and Vicmap Hydro, TOP10NL,
-     OS Open Rivers), `ref` and `highway` kept in the OSM copy's tags (they are today).
+   - (vii) ~~Tobler's 22 Dec ask: the best river layer per market~~ **done 23 Dec.** Left from it, in order:
+     - **Host NHD's flowlines** (names, `fcode`, geometry) for the six OSM states, for perennial, intermittent and ephemeral (Rob's yes, 23 Dec). Show him size
+       and cost first. USGS state GeoPackages, 8.8 GB zipped for the six (`prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/State/GPKG/`); too big for `files/`, so R2.
+     - **`fetch_features` with `text` on WFS and OGC API layers** filters only the first `limit` features and can say 0 with `may_be_more: false`. Fetch a full page when `text` is set, or say so.
+     - **Esri UK's copies:** their Open Data Terms allow use only with ArcGIS software; `open_licence` and `licence_class` read them as open.
+     - **Other servers under the wrong country** (list in the probe notes): waiting on Rob's yes. WorldPop, CSE Senegal and Western Michigan University need marking as wider, a different fix.
 3. **Standing and ranking** (Rob's pick, 30 Nov; redesigned 16 Dec as standing, design
    `claude/atlas-standing-design-2026-12-16.md`, which supersedes the details below where they differ). **Under the 15 Dec rule** it changes what `find_datasets` returns: note it as a
    behaviour change and ship it only after Tobler's next release (or behind an opt-in input first). Also Tobler's concept examples of 9 Dec (`docs/green-belt-reply-2026-12-09.md` §3):
