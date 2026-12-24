@@ -145,3 +145,96 @@ def test_overlapping_pages_are_deduplicated_and_say_so():
     assert res["features"] == [113, 212, 213, 220, 316, 340, 415, 439, 450]
     assert res["returned"] == 9 and res["may_be_more"] is True and res["pages_repeated"] == 5
     assert res["pages_note"].startswith("the publisher's pages overlapped (5 repeated features left out)")
+
+
+# ---- text on WFS and OGC API layers: the whole area is searched (24 Dec; the Avon in Vicmap, the Waal in TOP10NL) ----
+
+WFS = {"protocol": "wfs", "url": "https://w.example/wfs", "service_url": "https://w.example/wfs", "capabilities": ["query"],
+       "info": json.dumps({"output_formats": ["application/json"], "type_name": "a:b"})}
+OGC = {"protocol": "ogc-api-features", "url": "https://o.example/collections/water", "capabilities": ["query"], "info": "{}"}
+
+
+def feats(a, b, name=lambda i: "", pad=0):
+    return [{"type": "Feature", "id": f"w.{i}", "geometry": {"type": "Point", "coordinates": [146.5, -38.2]},
+             "properties": {"i": i, "name": name(i), "pad": "x" * pad}} for i in range(a, b)]
+
+
+def fc(fs, **k):
+    return {"type": "FeatureCollection", "features": fs, **k}
+
+
+def river(*at):
+    return lambda i: "AVON RIVER" if i in at else "DRAIN"
+
+
+def nxt(cursor):  # a next link naming an inside host, as a server behind a proxy does
+    return [{"rel": "self", "href": "x"}, {"rel": "next", "href": f"http://inside:8080/x/items?cursor={cursor}&limit=1000"}]
+
+
+def test_wfs_text_finds_a_name_past_the_limit():
+    r = one([{"match": "GetFeature", "body": fc(feats(0, 771, river(500, 600)), numberMatched=771)}], eps=[WFS], limit=3, text="avon")
+    res = r["result"]
+    assert res["features"] == [500, 600] and res["may_be_more"] is False
+    assert res["text_searched"] == 771 and res["text_total"] == 771 and "text_note" not in res
+    assert len(r["seen"]) == 1 and "maxFeatures=1000" in r["seen"][0]
+
+
+def test_wfs_text_reads_on_by_start_index():
+    r = one([{"match": "startIndex=1000", "body": fc(feats(1000, 1300, river(1200)), totalFeatures=1300)},
+             {"match": "GetFeature", "body": fc(feats(0, 1000, river()), totalFeatures=1300)}], eps=[WFS], limit=3, text="Avon")
+    res = r["result"]
+    assert res["features"] == [1200] and res["may_be_more"] is False and res["text_searched"] == 1300 and res["pages_read"] == 2
+
+
+def test_wfs_capped_with_no_total_isnt_called_whole():
+    # the server hands out 500 at most and doesn't count: a round hundred is asked about once more
+    r = one([{"match": "startIndex=500", "body": fc([])}, {"match": "GetFeature", "body": fc(feats(0, 500, river()))}],
+            eps=[WFS], limit=3, text="avon")
+    assert r["result"]["may_be_more"] is False and r["result"]["text_searched"] == 500 and len(r["seen"]) == 2
+    # and one that ignores startIndex sends the same page again
+    r = one([{"match": "GetFeature", "body": fc(feats(0, 500, river()))}], eps=[WFS], limit=3, text="avon")
+    res = r["result"]
+    assert res["returned"] == 0 and res["may_be_more"] is True and "repeated a page" in res["text_note"]
+
+
+def test_ogc_text_follows_the_next_link_on_our_own_address():
+    r = one([{"match": "cursor=B", "body": fc(feats(1000, 1400, river(1399)))},
+             {"match": "/items?", "body": fc(feats(0, 1000, river()), links=nxt("B"))}], eps=[OGC], limit=3, text="avon")
+    res = r["result"]
+    assert res["features"] == [1399] and res["may_be_more"] is False and res["text_searched"] == 1400
+    assert r["seen"][1].startswith("https://o.example/collections/water/items?cursor=B")
+
+
+def test_text_stops_at_the_limit_and_says_there_may_be_more():
+    r = one([{"match": "/items?", "body": fc(feats(0, 1000, river(1, 2, 3, 4)), links=nxt("B"))}], eps=[OGC], limit=3, text="avon")
+    assert r["result"]["features"] == [1, 2, 3] and r["result"]["may_be_more"] is True and len(r["seen"]) == 1
+
+
+def test_text_with_a_page_missing_says_so():
+    r = one([{"match": "cursor=B", "status": 500, "body": "x"},
+             {"match": "/items?", "body": fc(feats(0, 1000, river()), links=nxt("B"))}], eps=[OGC], limit=3, text="avon")
+    res = r["result"]
+    assert res["returned"] == 0 and res["may_be_more"] is True and res["text_note"].startswith("a page of the answer didn't come back")
+
+
+def test_text_stops_on_bytes_and_says_so():
+    # three pages of about 8.1 MB, each different: a third would pass 24 MB
+    page = lambda a, c: fc(feats(a, a + 1000, river(), pad=8000), links=nxt(c))
+    r = one([{"match": "cursor=B", "body": page(1000, "C")}, {"match": "cursor=C", "body": page(2000, "D")},
+             {"match": "/items?", "body": page(0, "B")}], eps=[OGC], limit=3, text="avon")
+    res = r["result"]
+    assert res["may_be_more"] is True and res["text_searched"] == 2000 and len(r["seen"]) == 2
+    assert res["text_note"].startswith("stopped after 16 MB from the publisher")
+
+
+def test_a_page_the_server_refuses_is_asked_for_at_the_old_size():
+    r = one([{"match": "limit=1000", "status": 400, "body": "limit too large"},
+             {"match": "cursor=B", "body": fc(feats(3, 5, river(4)))},
+             {"match": "/items?", "body": fc(feats(0, 3, river()), links=[{"rel": "next", "href": "?cursor=B&limit=3"}])}],
+            eps=[OGC], limit=3, text="avon")
+    assert r["result"]["features"] == [4] and r["result"]["may_be_more"] is False
+
+
+def test_without_text_nothing_changes():
+    r = one([{"match": "/items?", "body": fc(feats(0, 3), links=nxt("B"))}], eps=[OGC], limit=3)
+    assert "limit=3&" in r["seen"][0] and "text_searched" not in r["result"] and len(r["seen"]) == 1

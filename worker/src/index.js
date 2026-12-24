@@ -69,7 +69,7 @@ const TOOLS = [
         lon: { type: "number" }, lat: { type: "number" }, radius_km: { type: "number", description: "Default 2" },
         bbox: { type: "array", items: { type: "number" }, minItems: 4, maxItems: 4 },
         where: { type: "string", description: "Optional ArcGIS SQL filter, e.g. \"STATUS='Designated'\" (ArcGIS endpoints only)" },
-        text: { type: "string", description: "Only features with this text in a name-like field (name, title, road number…), e.g. 'M9' or 'Kipoi'. ArcGIS endpoints: searched on the server; others: filtered after fetching." },
+        text: { type: "string", description: "Only features with this text in a name-like field (name, title, road number…), e.g. 'M9' or 'Kipoi'. ArcGIS endpoints: searched on the server; WFS and OGC API: every feature in the area is read and checked (text_searched), up to a limit that text_note reports." },
         limit: { type: "integer", minimum: 1, maximum: 500, description: "Default 100" },
         include_geometry: { type: "boolean", description: "Default true; false returns attributes only" },
         native: { type: "boolean", description: "Geometry in the layer's stored CRS, untransformed and not simplified (native_crs says which; coordinates east, north). Where that can't be had: native false, native_reason, and WGS84 as usual. The area is still given in WGS84." },
@@ -719,6 +719,31 @@ function tooBig(bytes, geometry) {
     (geometry ? " (with geometry): ask with include_geometry: false, or for a smaller area" : ": ask for a smaller area");
 }
 
+// Name search on WFS and OGC API layers (24 Dec): neither has a text filter every server supports, so the area's features
+// are read TEXT_PAGE at a time and only the matches kept. Until then only the first `limit` features were looked at,
+// and the answer could say 0 with may_be_more false when the name was there (Avon in Vicmap, Waal in TOP10NL).
+// The matches are all that's held, so the bytes may run past PAGE_BUDGET; each page still has to be under ANSWER_CAP.
+const TEXT_PAGE = 1000, TEXT_BYTES = 24e6, TEXT_MS = 25000;
+const hasText = (t) => (f) => Object.values(f.properties || {}).some((x) => typeof x === "string" && x.toLowerCase().includes(t));
+// How many features the publisher says are in the box, or null ("unknown" is allowed by WFS 2.0)
+function statedTotal(gj) {
+  for (const n of [gj.numberMatched, gj.totalFeatures]) if (Number.isInteger(n) && n >= 0) return n;
+  return null;
+}
+// The next page's address, or null when that was the last. OGC API: the answer's own next link, its query put on our
+// address (a server behind a proxy can name an inside host). WFS: startIndex, by the stated total; with no total, a
+// page as long as was asked for, or one of a round hundred (a server's own cap), may not be the last.
+function nextTextPage(protocol, url, gj, got, read, asked) {
+  if (protocol === "ogc-api-features") {
+    const next = (gj.links || []).find((l) => l.rel === "next" && l.href);
+    return next ? url.split("?")[0] + new URL(next.href, url).search : null;
+  }
+  if (!got) return null;
+  const total = statedTotal(gj);
+  const more = total != null ? read < total : got >= asked || got % 100 === 0;
+  return more ? `${url.replace(/&startIndex=\d+/, "")}&startIndex=${read}` : null;
+}
+
 // A whole-layer count beside an empty ArcGIS answer (Tobler's F101, 14 Dec): with no geometry filter and without the
 // caller's `where`, since the question is whether the layer holds anything at all, not whether the filter matched.
 const layerCountUrl = (layerUrl) => `${layerUrl.split("#")[0].replace(/\/$/, "")}/query?where=1%3D1&returnCountOnly=true&f=json`;
@@ -1074,13 +1099,15 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
     let url, alts = [], crs = null; // crs (native): what the answer must be in, and how we know
     const [x0, y0, x1, y1] = v.map((n) => n.toFixed(6));
     const isArc = e.protocol !== "wfs" && e.protocol !== "ogc-api-features";
+    const scan = !!a.text && !isArc; // a name search the atlas does itself, page by page
+    const ask = scan ? Math.max(TEXT_PAGE, limit) : limit;
     try {
       if (e.protocol === "wfs") {
         const fmt = (info(e).output_formats || []).find((x) => /json/i.test(x));
         if (!fmt) { errors.push("WFS offers GML only"); continue; }
         // The bbox must say it's in degrees: without a CRS, WFS reads it in the layer's own CRS (e.g. British
         // National Grid metres), so a lon/lat box lands off Cornwall and returns nothing. CRS84 keeps lon/lat order.
-        const head = `${e.service_url}${sep(e.service_url)}service=WFS&request=GetFeature&typeName=${encodeURIComponent(wfsType(e))}&outputFormat=${encodeURIComponent(fmt)}&maxFeatures=${limit}`;
+        const head = `${e.service_url}${sep(e.service_url)}service=WFS&request=GetFeature&typeName=${encodeURIComponent(wfsType(e))}&outputFormat=${encodeURIComponent(fmt)}&maxFeatures=${ask}`;
         const crs84 = "urn:ogc:def:crs:OGC:1.3:CRS84";
         if (nat) {
           // no srsName: the server answers in its default CRS (the feature type's DefaultCRS) and names it in the
@@ -1096,7 +1123,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         // info.query: a fixed filter the record needs (e.g. PDOK WKPB grondslag_code=WBA: one law's decisions out of many)
         const base = e.url.split("#")[0].replace(/\/$/, "");
         const q = info(e).query ? `&${info(e).query}` : "";
-        url = `${base}/items?bbox=${x0},${y0},${x1},${y1}&limit=${limit}&f=json${q}`;
+        url = `${base}/items?bbox=${x0},${y0},${x1},${y1}&limit=${ask}&f=json${q}`;
         if (nat) {
           // OGC API Features Part 2: the collection states storageCrs; asked for it, the server returns the stored
           // coordinates (in that CRS's own axis order). The bbox stays CRS84 (bbox-crs defaults to it).
@@ -1143,12 +1170,15 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         // we cut to the limit below.
         alts = [noPaging(url)];
       }
+      // a page of 1,000 that the server refuses, or that is too big to parse: the old size, still read to the end
+      if (scan && ask > limit) alts.push(url.replace(/([?&](?:maxFeatures|limit)=)\d+/, `$1${limit}`));
     } catch (err) {
       errors.push(`${e.protocol}: ${err.name === "TimeoutError" ? "its description timed out" : String(err.message || err)}`);
       continue;
     }
     try {
       let r, gj, used = url, contentCrs = null, firstBytes = 0;
+      const started = Date.now();
       const geometry = a.include_geometry !== false;
       // One wait per endpoint, not per attempt: a WFS that times out on 1.1.0 won't answer 1.0.0 any faster, and two
       // 25 s waits made EMODnet Seabed Habitats' point layers fail after ~52 s (Tobler, 22 Nov). A timeout ends the
@@ -1162,7 +1192,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         const t = await r.text();
         firstBytes = t.length;
         // too big to parse safely: say so (the alternative request would be the same size or bigger)
-        if (t.length > ANSWER_CAP) { gj = { error: { message: tooBig(t.length, geometry) }, _tooBig: true }; break; }
+        if (t.length > ANSWER_CAP) { gj = { error: { message: tooBig(t.length, geometry) }, _tooBig: true }; if (scan) continue; break; }
         try { gj = JSON.parse(t); } catch { gj = { error: { message: t.trimStart().startsWith("<") ? "the server answered in XML (an exception report)" : "not JSON" } }; }
         if (!nat && Array.isArray(gj.features) && notDegrees(gj.features)) {
           // Some WFS servers (MapServer, e.g. PDOK) ignore the requested CRS and answer in their own projected CRS
@@ -1196,7 +1226,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         }
       }
       if (!r.ok && !gj) { errors.push(`${e.protocol}: HTTP ${r.status}`); continue; }
-      if (!Array.isArray(gj.features) && !gj._tooBig && a.text && !e._filterAfter && e.protocol !== "wfs") {
+      if (!Array.isArray(gj.features) && !gj._tooBig && a.text && !e._filterAfter && isArc) {
         // The server refused the text filter (some don't allow UPPER or LIKE): fetch without it and filter here.
         e._filterAfter = true;
         const plain = used.replace(/where=[^&]*/, `where=${encodeURIComponent(a.where || "1=1")}`).replace(/resultRecordCount=\d+/, "resultRecordCount=2000");
@@ -1204,6 +1234,39 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         gj = r2.ok ? await r2.json() : {};
       }
       if (!Array.isArray(gj.features)) { errors.push(`${e.protocol}: ${gj.error?.message || "not GeoJSON"}`); continue; }
+      let search = null; // the name search's own account: text_searched, text_total, text_note
+      if (scan) {
+        const match = hasText(String(a.text).toLowerCase()), total = statedTotal(gj);
+        const asked = Number(used.match(/[?&](?:maxFeatures|limit)=(\d+)/)?.[1]) || ask;
+        const seen = new Set(gj.features.map(featureKey).filter((k) => k != null));
+        let read = gj.features.length, why = null, twice = 0;
+        let next = nextTextPage(e.protocol, used, gj, read, read, asked);
+        gj.features = gj.features.filter(match);
+        while (next && gj.features.length < limit) {
+          if (pages >= MAX_PAGES) { why = `stopped after ${pages} pages`; break; }
+          if (usedBytes + usedBytes / pages > TEXT_BYTES) { why = `stopped after ${mb(usedBytes)} MB from the publisher`; break; }
+          const left = TEXT_MS - (Date.now() - started);
+          if (left < 1000) { why = `stopped after ${Math.round(TEXT_MS / 1000)} s`; break; }
+          let g = null;
+          try {
+            const x = await fetch(next, { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" }, signal: AbortSignal.timeout(Math.min(wait, left)) });
+            const t = x.ok ? await x.text() : "";
+            usedBytes += t.length;
+            if (t && t.length <= ANSWER_CAP) g = JSON.parse(t);
+          } catch { /* said below */ }
+          if (!Array.isArray(g?.features)) { why = "a page of the answer didn't come back"; break; }
+          const fresh = g.features.filter((f) => { const k = featureKey(f); if (k == null) return true; if (seen.has(k)) return false; seen.add(k); return true; });
+          if (g.features.length && !fresh.length) { why = "the publisher's server repeated a page instead of giving the next"; break; }
+          pages++; read += g.features.length; twice += g.features.length - fresh.length;
+          for (const f of fresh) if (match(f)) gj.features.push(f);
+          next = nextTextPage(e.protocol, next, g, g.features.length, read, asked);
+        }
+        // pages that overlap may skip some too, as SNES's did (16 Dec), so that isn't "every feature checked"
+        if (!why && !next && twice) why = `the publisher's pages overlapped (${twice} repeated)`;
+        search = { text_searched: read - twice, ...(total != null ? { text_total: total } : {}),
+          ...(why ? { text_note: `${why}, so not every feature in the area was checked for the text: there may be more. A smaller area may be read whole` } : {}) };
+        gj._more = !!next || twice > 0; // features in the area nobody has looked at
+      }
       let nativeOut = null;
       if (nat) {
         // what the answer is in, checked against what was asked for; anything unclear ends this endpoint
@@ -1247,10 +1310,7 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
         if (!isArc && looksNorthEast(gj.features, v)) { gj.features = gj.features.map((f) => ({ ...f, geometry: swapAxes(f.geometry) })); nativeOut.axis_swapped = true; }
       }
       let raw = gj.features;
-      if (a.text && (e.protocol === "wfs" || e.protocol === "ogc-api-features" || e._filterAfter)) {
-        const t = String(a.text).toLowerCase();
-        raw = raw.filter((f) => Object.values(f.properties || {}).some((x) => typeof x === "string" && x.toLowerCase().includes(t)));
-      }
+      if (a.text && e._filterAfter) raw = raw.filter(hasText(String(a.text).toLowerCase()));
       // nothing sent for the box (and no error): how many the whole layer holds tells "none here" from "sent nothing"
       const count = isArc && gj.features.length === 0 ? await layerCount(e.url) : null;
       const feats = raw.slice(0, limit).map((f) => ({
@@ -1261,12 +1321,13 @@ async function readEndpoints(d, a, v, limit, eps, nat) {
       }));
       return {
         dataset: a.id, endpoint: { protocol: e.protocol, url: e.url.split("#")[0] }, area: v.map((n) => +n.toFixed(5)),
-        returned: feats.length, may_be_more: feats.length >= limit || repeated > 0 || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
+        returned: feats.length, may_be_more: feats.length >= limit || repeated > 0 || !!gj._more || !!gj.exceededTransferLimit || !!gj.properties?.exceededTransferLimit,
         ...(pages > 1 ? { pages_read: pages } : {}),
         ...(pagesFailed ? { pages_note: "a page of the answer didn't come back, so there may be more" }
           : pagesStopped ? { pages_note: pagesStopped }
           : repeated ? { pages_note: `the publisher's pages overlapped (${repeated} repeated feature${repeated === 1 ? "" : "s"} left out), so its paging may skip some too: there may be more` } : {}),
         ...(repeated ? { pages_repeated: repeated } : {}),
+        ...(search || {}),
         ...(count || {}),
         licence: d.licence || "not stated", ...(d.licence_note ? { licence_note: d.licence_note } : {}),
         ...(nativeOut ? { native: true, ...nativeOut, axis_order: "east-north" } : {}),
