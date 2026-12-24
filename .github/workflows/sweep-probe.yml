@@ -1,0 +1,36 @@
+name: sweep-probe
+# A gentle look at listed services from a GitHub runner (atlas/sweep_probe.py): one request at a time per host, at most
+# two a service, with how far each got (name lookup, connection, TLS, first byte) and whether a browser-like request
+# fares better. For telling a host that is down from one that refuses the runner's address or our User-Agent.
+# Reads runs/sweep-probe.csv; results on results/sweep-probe, a folder per run. Dispatch by hand; nothing else starts it.
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: a word for the folder name (e.g. evening, night)
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: sweep-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask each service once
+        run: python -m atlas.sweep_probe runs/sweep-probe.csv /tmp/out
+      - name: Publish to results/sweep-probe (a new folder per run; earlier runs kept)
+        env:
+          LABEL: ${{ inputs.label }}
+        run: |
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          dir="run-${GITHUB_RUN_NUMBER}${LABEL:+-$(echo "$LABEL" | tr -cd 'a-z0-9-')}"
+          if git fetch -q --depth 1 origin results/sweep-probe 2>/dev/null; then git checkout -q -B results/sweep-probe FETCH_HEAD; else git checkout -q --orphan results/sweep-probe && git rm -rfq . && git clean -fdxq; fi
+          mkdir -p "$dir" && cp /tmp/out/* "$dir/"
+          git add "$dir" && git commit -qm "sweep-probe $dir" && git push -q origin HEAD:refs/heads/results/sweep-probe
