@@ -55,6 +55,22 @@ this is `claude/sweep-not-checked-design-2026-12-24.md` in the claude.ai project
   reproduce `history.csv` exactly (rate and retirements, all 26 nights), which is the check on the replay.
 - The chat's workspace reaches hosts through a proxy that resets a connection it can't make, so "doesn't connect" from
   here doesn't prove a host is down.
-- Not done: the same look from a GitHub runner. `atlas/sweep_probe.py` and a `sweep-probe` workflow are written
-  (one request at a time per host, with the sweep's headers and then a browser's, and how far each request got), but
-  pushing a new workflow that asks 517 outside hosts was stopped by the session's safety check and waits for Rob's go.
+
+## The same look from a GitHub runner (24 Dec, 23:32 to 23:55 UTC)
+
+`sweep-probe`, run 2 (`results/sweep-probe`, `run-2-evening/`): 825 services on 517 hosts, one request at a time per
+host, as the sweep asks and then, where that got no answer, as a browser would.
+
+- **The control group answers:** 79 of 80 services that were fine on 24 Dec.
+- **180 of the 745 failing services answer the sweep's own request.** They sit on 95 hosts where every sampled service
+  answered and 9 where some did: 9,286 of the failing endpoints. These are the false failures: the hosts of 22 Dec
+  (inspire.govconnect.de, Alberta, USDA Forest Service, ECan, Duke, Mines) and the ArcGIS Online organisation that
+  stopped mid-run.
+- **It isn't our User-Agent.** Of 565 services that didn't answer the sweep's request, 2 answered a browser's.
+- **332 hosts (25,250 endpoints) answer neither.** For 193 of those services the name resolves and the connection never
+  opens; 33 send 403, 13 Cloudflare's 522, 15 a 503, and 206 a 200 with an error inside (mostly gone services). The
+  runner and the chat's workspace agree on 727 of the 745. So the long-silent hosts are unreachable from three
+  data-centre networks (a fresh runner, the chat, the cloud browser). Down, or refusing data-centre addresses: still
+  not known, and the same answer either way for anything that asks from a data centre, Tobler's Worker included. The
+  sweep's second look from Cloudflare is what decides each one, when it comes up to retire.
+- Run 1 failed before asking anything (the script imported a package the job hadn't installed).
