@@ -5,7 +5,7 @@ NHD's flow code says whether a stream is perennial, intermittent or ephemeral; 3
 packed Hilbert R-tree, read by range request.
 
 - Coordinates are the publisher's own, NAD 83 (EPSG:4269), not transformed or rounded; only the Z and M values go
-  (Z is 0 throughout, M is a linear reference). The file's header says EPSG:4269.
+  (Z is 0, or at most 1.2 m in New York's; M is a linear reference). The file's header says EPSG:4269.
 - Every flowline is kept, whatever its code: a reader leaves out pipelines or coastline by fcode.
 - wbarea_fcode is the fcode of the polygon a line runs through (NHDArea, else NHDWaterbody), by the publisher's own key
   (wbarea_permanent_identifier). A wide river's centre line is an "Artificial Path" (55800), which has no flow class;
@@ -24,6 +24,15 @@ from datetime import datetime, timezone
 CRS = "EPSG:4269"
 COLS = ["permanent_identifier", "gnis_name", "fcode", "wbarea_permanent_identifier"]
 BATCH = 100_000
+
+
+def horizontal(crs):
+    """The horizontal part of a CRS as "EPSG:<code>". New York's file, reissued in September 2026, is NAD 83 with NAVD 88
+    heights (a compound CRS); the others are plain NAD 83. The longitudes and latitudes are on the same system."""
+    import pyproj
+    c = pyproj.CRS.from_user_input(crs)
+    c = c.sub_crs_list[0] if c.sub_crs_list else c
+    return f"EPSG:{c.to_epsg()}"
 
 
 def area_codes(gpkg):
@@ -68,7 +77,8 @@ def build(gpkg, state, out_dir, log=print):
     st = {"state": state, "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "crs": CRS,
           "features": 0, "named": 0, "vertices": 0, "dropped_no_geometry": 0, "area_key_not_found": 0, "fcodes": {}, "wbarea_fcodes": {}, "path_codes": {}}
     want = pyogrio.read_info(gpkg, layer="NHDFlowline")
-    assert want["crs"] == CRS, want["crs"]
+    assert horizontal(want["crs"]) == CRS, want["crs"]
+    st["source_crs"] = want["crs"] if want["crs"] == CRS else "EPSG:4269 with NAVD 88 heights (heights dropped)"
 
     def batches():
         with pyogrio.open_arrow(gpkg, layer="NHDFlowline", columns=COLS, batch_size=BATCH, use_pyarrow=True) as (meta, reader):

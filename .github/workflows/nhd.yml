@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip }
-      - run: pip install -q shapely pyogrio pyarrow pandas geopandas numpy boto3
+      - run: pip install -q shapely pyogrio pyproj pyarrow pandas geopandas numpy boto3
       - name: Read the run file; stop if this release is already published
         run: |
           set -euo pipefail

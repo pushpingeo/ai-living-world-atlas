@@ -91,3 +91,9 @@ def test_build_keeps_codes_names_and_coordinates(build, tmp_path):
     assert d.crs.to_epsg() == 4269 and set(d.geom_type) == {"LineString"} and not d.has_z.any()
     assert d.loc["id0", "wbarea_fcode"] == 46006 and d.loc["id0", "gnis_name"] == "Avon"
     assert shapely.get_coordinates(d.loc["id7"].geometry)[0].tolist() == xy[7].tolist()
+
+
+def test_a_compound_crs_is_read_by_its_horizontal_part(build):
+    pytest.importorskip("pyproj")
+    assert build.horizontal("EPSG:4269") == "EPSG:4269" and build.horizontal("EPSG:4269+5703") == "EPSG:4269"
+    assert build.horizontal("EPSG:4326+5703") == "EPSG:4326"
