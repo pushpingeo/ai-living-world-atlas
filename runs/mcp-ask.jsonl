@@ -1,2 +1,5 @@
-{"label": "NJ parcels", "tool": "find_datasets", "args": {"lon": -74.4, "lat": 40.45, "radius_km": 5, "text": "Tax Parcel", "limit": 10}}
-{"label": "Narok airfields", "tool": "find_datasets", "args": {"lon": 35.4, "lat": -1.5, "radius_km": 10, "text": "Narok", "limit": 20}}
+{"label": "Avon, Vicmap, limit 3", "tool": "fetch_features", "args": {"id": "fd569732fa9677d2", "bbox": [147.0, -38.02, 147.12, -37.92], "text": "Avon", "limit": 3}}
+{"label": "Avon native", "tool": "fetch_features", "args": {"id": "fd569732fa9677d2", "bbox": [147.0, -38.02, 147.12, -37.92], "text": "Avon", "limit": 3, "native": true}}
+{"label": "Waal, TOP10NL areas, limit 3", "tool": "fetch_features", "args": {"id": "e2b9d01498d8099f", "bbox": [5.79, 51.80, 5.93, 51.89], "text": "Waal", "limit": 3}}
+{"label": "No such name, TOP10NL lines", "tool": "fetch_features", "args": {"id": "38dea5705dcf63aa", "bbox": [5.79, 51.80, 5.93, 51.89], "text": "zzzz", "limit": 3}}
+{"label": "No text, as before", "tool": "fetch_features", "args": {"id": "e2b9d01498d8099f", "bbox": [5.79, 51.80, 5.93, 51.89], "limit": 3}}
