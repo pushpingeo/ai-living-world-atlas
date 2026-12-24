@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (23 Dec 2026)
+# AI Living World Atlas: handover (24 Dec 2026)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -38,10 +38,10 @@ downloads), with metadata, standard tags, an honest quality score and rolling li
 through a key-protected MCP server, and a product in its own right. It now has three tiers with different upkeep:
 
 1. **Crawled index**: ~267k passing datasets from the waves below. Filtering does the curation.
-2. **Curated records**: 294 hand-picked records (291 passing; not the three EEA) on each body's own service, in one wave,
+2. **Curated records**: 295 hand-picked records (292 passing; not the three EEA) on each body's own service, in one wave,
    `spike-curated` (UK packs, US/NL/AU pollution, screening zones, values, Tobler's 26 sources, the NL and AU packs). Fixed ids; what Tobler's
    checks point at.
-3. **Hosted data**: the OpenStreetMap copy (R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
+3. **Hosted data**: the OpenStreetMap copy (R2), NHD's stream lines for six US states (`nhd/` on R2) and downloaded files (GEM, JNCC, NSIP, EA, NPI, 18 Spatial Hub layers, NL's national NNN, BRO soil map and landscape
    policy, SA heritage places, Peatlands of Wales, Welsh battle sites, OurAirports, emergency departments) and world grids (`grids/` on R2) the atlas serves itself.
 
 ## Where things live
@@ -68,8 +68,11 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (23 Dec)
+## Current state (24 Dec)
 
+- **24 Dec, evening: NHD's stream lines hosted for six states** (`b247595879fcf1cc`, curated run 13: 295 present, 292 passing; decisions.md 24 Dec evening; contract note in mcp-tools.md; when to read it,
+  `docs/rivers-reply-2026-12-23.md`). Release `nhd/2026-12-24/` on R2, 5.47 GB, 8.2 million lines, NAD 83 as stored, FlatGeobuf only. `nhd/build.py`, `nhd/publish.py`, `runs/nhd.env`, workflow `nhd`, report on `results/nhd`. To add a
+  state: a new `RELEASE` naming **all** the states wanted (nothing is carried over yet). **`fetch_features` with `text`** now searches the whole area on WFS and OGC API layers. The 24 Dec checks all passed.
 - **23 Dec, evening: river layers for each market live** (queue 2 vii done; decisions.md 23 Dec evening; reply `docs/rivers-reply-2026-12-23.md`;
   probe notes `docs/spikes/rivers-probe-2026-12-23.md`). Five curated (`vocab/seeds/rivers.yaml`, curated run 12: 294 present, 291 passing) and OS Open Rivers hosted (19 MB,
   monthly). Wrong countries put right on eleven servers, 181 datasets, WWF Kenya's first (`vocab/country_corrections.yaml`, applied at publish).
@@ -271,10 +274,10 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 |---|---|
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
-| 24 Dec | (Asked for on 23 Dec, before the sweep had run: still to do, with the three below.) First nightly load with standing: load-plan on results/mcp-deploy says "incremental" and a modest count (view counts and health move some rows nightly; 23 Dec's views run alone moved 6,349, and the order of 24 of 114 `rank: "standing"` searches with them, none of the default ones), smoke says `rank standing` |
-| 24 Dec | The sweep's step "Recent checks from the backups" should say "kept already" (23 Dec: 2,597,898 checks back-filled) |
-| 24 Dec | Sweep margin: 23 Dec passed at 97.5% without wholly-down hosts, against a floor of 97%, after 98.9% (21 Dec) and 97.7% (22 Dec). BGS Detailed Geology, PDOK Natura 2000 and RIVM's Netkaart are off the not-answering list. ONS's ArcGIS organisation (`ESMARspQHYMw9BZ9`) was among the hosts down but answered on the second look: back? |
-| 24 Dec | `c1c0d7ddb50c2b3e` (Canada's elevation, datacube.services.geo.ca): 503 in the 23 Dec sweep, a 400 on the second look. Still failing? Read by hand 23 Dec, 16:20: it answers, through a redirect to `/wrapper/ogc/elevation-hrdem-mosaic` (70.4 m at Ottawa). If the sweep still fails it, repoint the record |
+| Daily to 31 Dec | **Sweep margin is thin:** 97.25% on 24 Dec without wholly-down hosts, floor 97%; 98.9, 97.7, 97.5 the three days before. If it fails, look first at `inspire.govconnect.de` (3,001 of 13,692 endpoints failing, too few to count as wholly down) before touching the floor |
+| 25 Dec | `f10189e9a8785772` (North Rhine-Westphalia's terrain WCS, wcs.nrw.de): timed out for the first time on 24 Dec, as did www.wms.nrw.de. Back? |
+| 25 Dec | The NHD record's first sweep (`b247595879fcf1cc`) |
+| Dec 2027 | NHD: has USGS reissued any of the six state files? Compare each zip's ETag with `source.etag` in `nhd/us.json` |
 | 23-29 Dec | views.yml each day: REPORT.md on results/views, "still to search" falling to 0 (203,962 after the first run on 22 Dec, about 58,000 a day), failures near 0 |
 | Daily | REPORT.md top on results/liveness: curated not answering (18 on 12 Dec). Each line now says what the service answered ("said today"). Anything new needs a look the same day |
 | 13 Dec | First sweep with "said today": check it reads well. Recheck BGS Detailed Geology (maintenance page 12 Dec) and UNH GEBCO (timing out since 11 Dec; if still down, mcp-check now skips it after one timeout). DAERA should be off the list |
@@ -333,9 +336,7 @@ item 3 (ranking), Rob's pick for the next build; say so when that happens again.
      licence to read) and a hand-made table of air ambulance bases with a source a row (`vocab/tables/`). ~~OSM kinds `helipad`, `heliport` and `ambulance station`~~
      done for AU 23 Dec; UK, NL and US take them at their February builds.
    - (vii) ~~Tobler's 22 Dec ask: the best river layer per market~~ **done 23 Dec.** Left from it, in order:
-     - **Host NHD's flowlines** (names, `fcode`, geometry) for the six OSM states, for perennial, intermittent and ephemeral (Rob's yes, 23 Dec). Show him size
-       and cost first. USGS state GeoPackages, 8.8 GB zipped for the six (`prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/State/GPKG/`); too big for `files/`, so R2.
-     - **`fetch_features` with `text` on WFS and OGC API layers** filters only the first `limit` features and can say 0 with `may_be_more: false`. Fetch a full page when `text` is set, or say so.
+     - ~~Host NHD's flowlines~~, ~~`fetch_features` with `text` on WFS and OGC API layers~~ **done 24 Dec.**
      - **Esri UK's copies:** their Open Data Terms allow use only with ArcGIS software; `open_licence` and `licence_class` read them as open.
      - **Data hidden from where it belongs:** WorldPop, CSE Senegal and Western Michigan University hold layers far from their own country, and search leaves those out. They need marking as wider
        (`genuinely_wider` in `vocab/extent_overrides.yaml` matches by title and publisher), not a new country.
