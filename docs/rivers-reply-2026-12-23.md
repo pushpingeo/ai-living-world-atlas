@@ -42,9 +42,8 @@ so it can't separate intermittent from ephemeral.
 
 ## Watch out
 
-- **`text` in `fetch_features` misses names on Vicmap and TOP10NL.** On WFS and OGC API layers it fetches `limit` features and filters those, so with a small limit it can
-  answer 0 with `may_be_more: false` when the name is there (the Avon, the Waal and the Hierdensche Beek, 23 Dec). An older fault, not yet fixed. Read the
-  service directly and filter on the name field, or use a small area with `limit: 100`. ArcGIS layers and the hosted copy filter first and are fine.
+- **`text` in `fetch_features` finds names on Vicmap and TOP10NL since 24 Dec.** It used to look only at the first `limit` features. It matches any part of a
+  name, so "Waal" also finds the Maas-Waalkanaal: with a small limit, that may be all you get.
 - **Page limits:** 3DHP 2,500; Geofabric 2,000; Vicmap 5,000; TOP10NL 1,000. Around Nijmegen a 10 km box is 3,768 lines, four pages and 4 to 7 seconds.
 - **Bind by id.** In a topic search for river lines, `rank: "standing"` puts each market's record first, but the default order has them between 4th and 54th.
 

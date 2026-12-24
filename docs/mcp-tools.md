@@ -44,7 +44,7 @@ Each tool below says who calls it. A tool with no page caller is still under the
 **`fetch_features`** (from 21 Dec: no v3 page calls it; Tobler's shadow scripts do, comparing the two read routes.
 v3's API on asktobler.com would still pass a call on until Tobler's next release; the preview's Worker already refuses it)
 - Inputs: `id`; `lon`, `lat`, `radius_km` or `bbox`; `limit` (50–100); `text` (name-like fields, server-side on
-  ArcGIS, filtered after fetching on others).
+  ArcGIS; on WFS and OGC API every feature in the area is read and checked, with `text_searched`, `text_total` and `text_note`, 24 Dec).
 - Outputs read: `returned`, `features` (GeoJSON in WGS84 with properties).
 - Also on ArcGIS answers: `may_be_more`, `pages_read`, `pages_note` (paging stopped early: a page didn't come back, or
   the answer got too big; or the publisher's pages overlapped, with `pages_repeated`; 16 Dec), and on an empty answer `layer_count` or `layer_count_error` (the whole layer's count;
@@ -148,15 +148,17 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (24 Dec 2026: **`fetch_features` with `text` searches the whole area on WFS and OGC API layers.** Coming, not live yet. The fault noted on 23 Dec.) Until now the
+- (24 Dec 2026: **`fetch_features` with `text` searches the whole area on WFS and OGC API layers.** Live since 24 Dec 2026, 17:36 UTC; checked on the deployed server. The fault noted on 23 Dec.) Until now the
   atlas fetched `limit` features and looked for the name among those, so a small limit could answer 0 with `may_be_more: false` when the name was there.
   - Now it reads the area's features 1,000 at a time and keeps the matches, until it has `limit` of them or has read everything in the box. It stops early at
     25 pages, 24 MB or about 25 seconds.
   - **New fields, on these answers only:** `text_searched` (how many features were read and checked) and `text_total` (how many the publisher says are in the
     box, where it says). `text_note` says why when it stopped before the end.
   - `may_be_more` keeps its meaning and becomes true where it was wrongly false: 0 with `may_be_more: false` now means every feature in the box was checked.
-  - ArcGIS layers and hosted copies are unchanged (they filter first). Searches without `text` are unchanged. A `text` search on a busy box takes longer: about 7 seconds
-    for 3,768 TOP10NL lines.
+  - ArcGIS layers and hosted copies are unchanged (they filter first). Searches without `text` are unchanged. A `text` search on a busy box can take longer: a
+    3,170-line TOP10NL box took 2 seconds over four pages.
+  - `text` still matches any part of a name, in any text field: "Waal" with `limit: 3` near Nijmegen gives three pieces of the Maas-Waalkanaal. Ask for more, or
+    compare the name yourself.
 
 - (23 Dec 2026, evening: **65 more datasets get the right country.** Live since 23 Dec 2026, evening; checked in New Jersey and Narok. Rob's yes. The same fault as WWF Kenya's below, on ten
   other servers: Middlesex County, New Jersey (32, CA to US), Kenyan layers under "Kent Wildlife Trust" (13, GB to KE), Pennsylvanian ones under "Brentwood
@@ -171,7 +173,7 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     `perennial`, `non-perennial` or `not stated`) where a layer says whether a stream runs all year; `flow_permanence: "not stated by the publisher"` where it
     doesn't, which means not known, never "perennial"; `dry_values` (values of `class_field` that mean a ditch mapped as dry); `name_field_alternative`.
   - `6c50b7f1cf667d7c` (OS Open Rivers through Esri UK) stays findable. **Don't bind it:** Esri UK's Open Data Terms allow use only with ArcGIS software.
-  - **Known fault, not new and not fixed:** `text` on a WFS or OGC API layer is applied after fetching only `limit` features, so it can answer 0 with
+  - **Known fault, fixed 24 Dec (entry above):** `text` on a WFS or OGC API layer is applied after fetching only `limit` features, so it can answer 0 with
     `may_be_more: false` when the name is there. Use a small area and `limit: 100`, or read the service directly.
 
 - (23 Dec 2026, ~16:08: **a wrong country put right: 116 datasets go from `country: "GB"` to `"KE"`.** Live since 23 Dec 2026, 16:29 UTC. Tobler's third
