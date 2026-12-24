@@ -31,10 +31,32 @@ NHDPlus put Quilotosa Wash kilometres apart. Use more than one point.
 have `flow_permanence: "not stated by the publisher"`: show that as not known, never as perennial. Geofabric says only "Perennial" or "Non Perennial",
 so it can't separate intermittent from ephemeral.
 
+## US streams: NHD's copy or 3DHP? (added 24 Dec)
+
+**Read both; they hold the same lines.** In seven 10 km boxes the counts matched to within two (exactly, once clipped to the box in the four checked).
+
+| Question | Read |
+|---|---|
+| Does it flow all year, part of it, or only after rain? | **NHD copy**, in Texas, California, New York, Washington, Colorado and Maine |
+| Anything outside the NHD copy's `outline` | **3DHP** (`e4bd569397e86d42`); the class is "not stated" |
+| Which streams are there, newest mapping | **3DHP**: USGS puts new mapping there and has stopped updating NHD |
+| Names and confluences | either |
+
+- **How:** `https://data.asktobler.com/nhd/us.json`, then one FlatGeobuf per state by range request, as the OpenStreetMap copy is read. `fetch_features` can't read it. The reader needs its own
+  small function: `element()` in `js/osmsnapshot.js` expects OpenStreetMap's fields, and without ids of that kind would keep only the first line. Everything else is in the contract, 24 Dec entry of `docs/mcp-tools.md`.
+- **The class:** `fcode`, or `wbarea_fcode` where `fcode` is 55800 (a wide river's centre line). 46000 is "not stated", never perennial.
+- **Dammed rivers sit in lake polygons:** the Columbia at Wenatchee is 55800 with 39004 (perennial lake). Keep named lines.
+- **Coordinates are NAD 83,** not WGS 84: say so in the record, and transform before overlaying.
+- **"Ephemeral" is what USGS's mappers wrote,** at different dates and by different habits from state to state: New York has 2 ephemeral lines and Maine 9, California 1.7 million. So "no ephemeral
+  streams" in the north-east means none were classed that way. It isn't a ruling on whether a stream is protected.
+- **Tested live, 24 Dec,** with Tobler's own FlatGeobuf library: Desert Center, California, has 140 lines, 129 of them ephemeral, where 3DHP has the same lines with no class. Also Blythe, Big Bend, and the Columbia,
+  Hudson, Colorado and Penobscot. A 10 km box took 1 to 3 seconds, 5 to 7 requests, under 1 MB. **Not tested:** from Tobler's pages, on a phone, or against the ground.
+- **Gila Bend itself is in Arizona,** which isn't in the copy. Arizona is a 1.06 GB download, so roughly 0.5 to 0.7 GB more: Rob's call.
+
 ## What isn't available
 
-- **Ephemeral washes in the US.** NHD has the code and 3DHP dropped it: at Gila Bend, 1,320 of 1,520 lines are ephemeral in NHD and plain channels in 3DHP. NHD's own
-  server mostly timed out on 23 Dec, so don't bind it. Rob has said yes to hosting NHD's names and codes, for the six states with an OpenStreetMap copy; size and cost come first.
+- **Ephemeral washes outside the six states.** NHD has the code and 3DHP dropped it: at Gila Bend, Arizona, 1,320 of 1,520 lines are ephemeral in NHD and plain channels in 3DHP. NHD's own server mostly
+  timed out on 23 Dec, so don't bind it.
 - **Northern Ireland.** No layer with river names was found. DAERA's network has lines and stream order, no names. OpenStreetMap stays the source.
 - **OS Open Rivers in British National Grid.** The hosted copy is converted to WGS 84 with a stated accuracy of 2 m, rounded to about 1 m. The
   publisher's coordinates come with P3c.

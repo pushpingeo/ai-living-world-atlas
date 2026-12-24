@@ -2902,3 +2902,22 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
   (65 datasets) followed the same evening on Rob's yes; the list is in the probe notes.
 - **Found, not fixed:** `fetch_features` with `text` on WFS and OGC API layers filters only the first `limit` features, and can say 0 with `may_be_more: false`.
 - Runs: curated run 12 51389916367 (294 present, 291 passing, the three EEA failing); files 51392987616; tag runs curated 7 and files 13, under a cent.
+
+## 24 Dec 2026, evening: NHD's stream lines hosted for six states (Rob's yes, on cards), and name search put right
+
+- **Hosted because of one field.** NHD says perennial, intermittent or ephemeral; 3DHP has the same lines and dropped it. Release `2026-12-24`: 8,242,544 lines, 5.47 GB, about 10 cents a month (R2 storage goes
+  from $0.015 to $0.0185 a GB on 15 March 2027 for accounts like ours). nhd run 2, 51643250835: nine minutes, downloads included. 20,971 lines compared with USGS's files, coordinates to the last bit: none different.
+- **Rob's four answers:** all six states; FlatGeobuf only (GeoParquet can be added beside it); the polygon's code as a second field; keep what lies past the state line.
+- **`wbarea_fcode` is ours, joined by USGS's key.** NHD's line down a wide river is an "Artificial Path" with no class: a third of Maine's lines, and the Hudson, Colorado and Penobscot. Without the
+  join every big river reads "not stated". Dammed rivers run through lake polygons (the Columbia at Wenatchee), so the contract tells Tobler to keep named lines.
+- **NAD 83 kept, not converted.** It cost nothing, and it's what the queue's P3c wants for other copies.
+- **State borders:** USGS cuts by river basin, so files run past the state line, and into Canada in Maine's, mapped as densely as inside. The outline is the basins, about 1 km in. None of the six states touch.
+- **Turned down:** the live NHD server (timed out most of the time on 23 Dec); `files/` GeoJSON tiles (too big); clipping to states (cuts streams); streams only (a reader can filter, and canals matter).
+- **Caught before publishing:** (1) New York's file, repackaged in September 2026, is labelled NAD 83 with NAVD 88 heights; the first run stopped on it, nothing uploaded. (2) 3,565 rounding gaps of a few square metres between Maine's
+  basins grew into holes in the outline when it was shrunk, one of 1,167 km2 of false "not covered"; closed when the coverage is made, and the report counts holes.
+- **Correction to 23 Dec:** "a hosted copy wouldn't go stale" is nearly right. USGS reissued four states' files in 2025 and 2026 (NY, PA, RI, AR); New York's latest edits are still from 2023. The manifest carries USGS's date and ETag
+  for each state, so a yearly look is enough.
+- **`fetch_features` with `text` on WFS and OGC API layers** reads the whole area, 1,000 features at a time, and says how many it checked. Before, it looked at the first `limit`. Live 17:36 UTC; the Avon in Vicmap and the Waal
+  in TOP10NL found with a limit of 3. A server-side filter was the alternative: WFS and OGC API servers don't share one that works everywhere.
+- **The 24 Dec checks:** all passed. The nightly load also rewrites about 160,000 rows of last-checked dates after each full sweep; that is normal. The sweep's margin is down to a quarter of a point (97.25% against 97%), a little lower each day since 21 Dec.
+
