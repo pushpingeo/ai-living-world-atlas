@@ -153,3 +153,15 @@ def test_floor_and_drop_on_the_rate_without_down_hosts():
     assert fails == []
     fails, _ = watch.sweep_rules(hist(base, {"date": "2026-12-18", "resolving_rate_up": 0.9770}), date(2026, 12, 18))
     assert any("fell from 98.8% to 97.7%" in f for f in fails)
+
+
+def test_notes_for_services_not_asked_and_retirements_waiting():
+    import pandas as pd
+    from datetime import date
+    from atlas.watch import sweep_rules
+    h = pd.DataFrame([dict(date="2026-12-24", services_due=10, services_checked=10, resolving_rate=0.95, resolving_rate_up=0.985),
+                      dict(date="2026-12-25", services_due=10, services_checked=10, resolving_rate=0.95, resolving_rate_up=0.985,
+                           services_not_asked=724, retire_waiting=60)])
+    fails, notes = sweep_rules(h, date(2026, 12, 25))
+    assert not fails
+    assert any(n.startswith("724 services weren't asked") for n in notes) and any(n.startswith("60 endpoints met the retirement rule") for n in notes)

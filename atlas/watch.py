@@ -108,6 +108,13 @@ def sweep_rules(hist: pd.DataFrame, today: date) -> tuple[list[str], list[str]]:
     due, checked = _num(cur.get("services_due")) or 0, _num(cur.get("services_checked")) or 0
     if due and checked < due:
         notes.append(f"{int(due - checked):,} of {int(due):,} due services weren't checked (time limit); they stay due")
+    na = _num(cur.get("services_not_asked")) or 0
+    if na:
+        notes.append(f"{int(na):,} services weren't asked (their hosts had stopped answering): last results kept, due tomorrow")
+    wt = _num(cur.get("retire_waiting")) or 0
+    if wt:
+        notes.append(f"{int(wt):,} endpoints met the retirement rule on silence or a refusal and wait for a second look "
+                     "from another network")
     rt = _num(cur.get("retired_today")) or 0
     if rt >= BIG_RETIRE_NIGHT:
         notes.append(f"{int(rt):,} endpoints retired today: look at which hosts before the next big night")

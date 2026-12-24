@@ -36,7 +36,7 @@ def test_retires_after_three_fails_over_fourteen_days():
     pop, st = world(5)
     out, _, _, _, r = sweep.apply(pop, st, all_fail(pop), TODAY)
     assert out["retired"].all() and (out["retired_at"] == "2026-12-01").all()
-    assert r == {"due": 5, "cap": sweep.RETIRE_CAP, "held": False, "curated": []}
+    assert {k: r[k] for k in ("due", "cap", "held", "curated")} == {"due": 5, "cap": sweep.RETIRE_CAP, "held": False, "curated": []}
 
 
 def test_not_retired_before_fourteen_days_or_three_checks():

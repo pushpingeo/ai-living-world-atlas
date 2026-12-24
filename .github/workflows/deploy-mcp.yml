@@ -131,6 +131,12 @@ jobs:
           curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"get_dataset","arguments":{"id":"a9cad137cd6e2466"}}}' \
             | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']['standing']; print('get_dataset standing', s); assert s and s['trusted'] is True, s" | tee -a /tmp/smoke.txt
+          # POST /reach, the sweep's second look (24 Dec 2026): a known service is fetched, an unknown address never is
+          curl -sf "${EP%/mcp}/reach" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+            -d '{"services":[{"url":"https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer","protocol":"arcgis-featureserver"},{"url":"https://example.com/not-in-the-atlas","protocol":"landing"}]}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['results']; print('reach', [(x.get('reached'), x.get('answers'), x.get('status'), x.get('note')) for x in r]); assert r[1]['reached'] is None and r[1].get('note') == 'not in the atlas', r[1]; assert isinstance(r[0]['reached'], bool), r[0]; r[0].get('answers') or print('::warning::/reach did not get an answer from the SAC service')" | tee -a /tmp/smoke.txt
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "${EP%/mcp}/reach" -d '{}')
+          [ "$code" = "401" ] || { echo "expected 401 from /reach without key, got $code"; exit 1; }
       # How big the database is, and which tables hold it (Workers Paid allows 10 GB; the free plan 500 MB). A note,
       # never a failure: dbstat may not be offered.
       - name: Database size

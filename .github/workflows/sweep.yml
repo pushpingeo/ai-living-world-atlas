@@ -104,6 +104,11 @@ jobs:
             && mv /tmp/prev/state-new.parquet /tmp/prev/state.parquet || echo "::warning::recent checks not back-filled; the sweep starts them tonight"
           rm -rf /tmp/lb
       - name: Check services that are due
+        env:
+          # the second look before anything retires on silence or a refusal (atlas/elsewhere.py): the atlas Worker,
+          # asked whether it can reach the host. Without the key those retirements wait.
+          ATLAS_MCP_URL: https://atlas-mcp.robdunfey.workers.dev/mcp
+          ATLAS_MCP_KEY: ${{ secrets.ATLAS_MCP_KEY }}
         run: |
           set -a; . runs/sweep.env; set +a
           set -o pipefail

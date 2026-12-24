@@ -1497,12 +1497,58 @@ async function rpc(env, msg) {
   }
 }
 
+/* ---------------- reach (24 Dec) ---------------- */
+// POST /reach {services: [{url, protocol}]}: can this Worker reach each service? Not an MCP tool and not for Tobler:
+// it is the liveness sweep's second look (atlas/elsewhere.py). The sweep runs on GitHub's runners, and some hosts drop
+// those addresses while serving everyone else, so before an endpoint retires on silence its host is asked once from
+// here, the network Tobler's own requests leave from. Only addresses already in the atlas's register are fetched (the
+// svc table), so the route can't be used to fetch anything else. One GET each, 20 s, body unread.
+// reached: true when any HTTP answer came back from the service; false on no answer, or Cloudflare's own 52x for an
+// origin it couldn't reach; null when the address isn't in the atlas. answers: true when that answer wasn't an error
+// (a status under 400), which is what the sweep goes by: a host that refuses the runner and refuses us too is no better off.
+const REACH_MAX = 20, REACH_WAIT_MS = 20000;
+const OGC_SERVICE = { wms: "WMS", wfs: "WFS", wmts: "WMTS", wcs: "WCS" };
+function reachUrl(service, protocol) {
+  const p = String(protocol || "").toLowerCase();
+  if (p.startsWith("arcgis-") || ARC_ANY.test(service)) return `${service}?f=json`;
+  if (OGC_SERVICE[p]) return `${service}${service.includes("?") ? "&" : "?"}service=${OGC_SERVICE[p]}&request=GetCapabilities`;
+  return service;
+}
+async function reachOne(env, item, fetcher = fetch) {
+  const url = String(item?.url ?? item ?? "");
+  const out = { url, reached: null };
+  if (!/^https?:\/\//i.test(url)) return { ...out, note: "not an http address" };
+  const known = await env.DB.prepare("SELECT skey FROM svc WHERE skey = ?").bind(await skeyOf(parseAddress(url)[0])).first();
+  if (!known) return { ...out, note: "not in the atlas" };
+  const t0 = Date.now();
+  try {
+    const r = await fetcher(reachUrl(url, item?.protocol), { headers: { "user-agent": "AI-Living-World-Atlas-MCP/0.1" },
+      redirect: "follow", cf: { cacheTtl: 0 }, signal: AbortSignal.timeout(REACH_WAIT_MS) });
+    try { await r.body?.cancel(); } catch { /* nothing to cancel */ }
+    return { ...out, reached: !(r.status >= 520 && r.status <= 530), answers: r.status >= 200 && r.status < 400, status: r.status, ms: Date.now() - t0 };
+  } catch (e) {
+    return { ...out, reached: false, answers: false, error: String(e?.name || e).slice(0, 60), ms: Date.now() - t0 };
+  }
+}
+async function reach(env, body, fetcher = fetch) {
+  const list = Array.isArray(body?.services) ? body.services.slice(0, REACH_MAX) : [];
+  return { results: await Promise.all(list.map((x) => reachOne(env, x, fetcher))), asked: list.length, max: REACH_MAX };
+}
+
+/* ---------------- entry ---------------- */
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
     const url = new URL(req.url);
     if (url.pathname === "/" && req.method === "GET")
       return json({ name: SERVER.name, mcp_endpoint: "/mcp", auth: "Bearer key required" });
+    if (url.pathname === "/reach") {
+      if (!authorised(req, env)) return json({ error: "unauthorised" }, 401, { "www-authenticate": "Bearer" });
+      if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+      let body;
+      try { body = await req.json(); } catch { return json({ error: "body must be JSON" }, 400); }
+      return json(await reach(env, body));
+    }
     if (url.pathname !== "/mcp") return json({ error: "not found" }, 404);
     if (!authorised(req, env)) return json({ error: "unauthorised" }, 401, { "www-authenticate": "Bearer" });
     if (req.method === "GET") return new Response("Server-sent events are not used by this server.", { status: 405, headers: cors() });

@@ -25,6 +25,7 @@ class Resp:
     content_type: str = ""
     error: str = ""
     cors: bool | None = None  # did the server allow a browser page on another site to read this?
+    retry_after: float | None = None  # seconds, from a Retry-After header given as a number
 
     @property
     def ok(self) -> bool:
@@ -126,13 +127,15 @@ class Client:
                         body = b"".join(chunks)
                         ms = int((time.monotonic() - t0) * 1000)
                         acao = r.headers.get("Access-Control-Allow-Origin", "")
+                        ra = r.headers.get("Retry-After", "").strip()
                         last = Resp(str(r.url), r.status, ms, body, r.headers.get("Content-Type", ""),
-                                    cors=acao.strip() in ("*", VIEWER_ORIGIN))
+                                    cors=acao.strip() in ("*", VIEWER_ORIGIN), retry_after=float(ra) if ra.isdigit() else None)
                 except Exception as e:  # network error, timeout, TLS
                     ms = int((time.monotonic() - t0) * 1000)
                     last = Resp(url, 0, ms, error=f"{type(e).__name__}: {e}"[:200])
             if last.status in (0, 429, 502, 503, 504) and attempt < retries:
-                await asyncio.sleep(2 * (attempt + 1))
+                # a server that says when to come back is taken at its word, up to 20 s (24 Dec)
+                await asyncio.sleep(min(max(last.retry_after or 0, 2 * (attempt + 1)), 20))
                 continue
             break
         if not last.ok:

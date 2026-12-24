@@ -15,6 +15,21 @@ An endpoint is retired after failing on 3 checks spanning at least 14 days (30 w
 which can also be a block on our runner rather than a dead server). A retired endpoint that resolves again
 comes back. Robots.txt refusals don't count as failures.
 
+Only what was seen is recorded (24 Dec 2026; docs/spikes/sweep-false-failures-2026-12-24.md). Three things used to be
+written as "fail": the service sent an error, the service sent nothing, and we never asked. Now:
+  - A service we didn't ask (we had stopped knocking on its host) records nothing. It keeps its last result, gets
+    `last_tried` and `tried_note`, and is due again the next night.
+  - No answer at all (timeout, connection, name lookup) from an endpoint that answered at its last check is held, not
+    counted: `silent_since` is set and it is asked again the next night, by another runner. Silent again, it is
+    failing from the first silent night. An error the service sends back, and a layer gone from a live service, count
+    at once. Curated endpoints are never held: they are asked every night and reported the same day.
+  - A host where nothing answered is remembered as a host (`host_silent_since`, `host_silent_nights`). From its second
+    such night the services we didn't ask read "host-down" on the host's evidence. After 3 nights spanning 30 days with
+    nothing answering in between, the host retires whole.
+  - Nothing retires on silence or a refusal (403, 429, 503) alone: both can be about where we ask from. A second
+    look from another network has to fail too (`elsewhere` in apply(), atlas/elsewhere.py); until one is given,
+    those retirements wait and REPORT.md counts them.
+
 Two guards on retiring (28 Nov). If more endpoints come due to retire in one run than --retire-cap, none are
 retired: they stay failing, REPORT.md says so, RETIRE_HELD is written and the workflow fails after publishing the
 state. And a curated record's endpoint is never retired by the sweep; it is listed in REPORT.md for a person to look at.
@@ -68,7 +83,13 @@ HOST_OUTAGE_SHARE = 0.5                     # standing picture (hosts_wholly_dow
 SECOND_LOOK_MAX, SECOND_LOOK_PER_HOST, SECOND_LOOK_TIMEOUT, SECOND_LOOK_RESERVE = 3000, 40, 90, 20
 FIRST_PASS_SLOTS = 256                     # services in progress at once in the first pass (see run_checks)
 FIRST_PASS_GRACE = 120                     # seconds a service already started may run past the first pass's end before it is cut
-HOST_GIVE_UP = 10                          # stop knocking on a host (host_key) after this many network failures in a row
+HOST_GIVE_UP = 10                          # stop asking a host (host_key) tonight after this many silences or refusals in a row
+HOST_SLOW_PAUSE, HOST_SLOWER_PAUSE = 1.0, 3.0   # seconds between services, one at a time, after a host's first
+                                                # refusal or silence, and after three in a row
+HOST_RECOVERED = 20                        # answers in a row after which a slowed host goes back to the usual pace
+HOST_SILENT_CONFIRMED = 2                  # nights running with nothing answering before unasked services read host-down
+HOST_RETIRE_NIGHTS = 3                     # ...and before the host can retire whole (with RETIRE_DAYS_HOST)
+NOT_ASKED = "not-asked"                    # a service result, never an endpoint status: we stopped asking its host tonight
 OGC = {"wms": "WMS", "wfs": "WFS", "wmts": "WMTS", "wcs": "WCS"}
 PLAIN = {"download", "cloud", "api", "landing", "geojson", "opendap", "ogc-api-features"}  # geojson: atlas-hosted tiles, checked via index.json; opendap: GET of its .dds; ogc-api-features: GET of the collection
 RESOLVING = {"ok", "unmatched"}
@@ -77,7 +98,11 @@ FAILING = {"fail", "missing", "host-down"}
 STATE_COLS = ["uid", "dataset_id", "service_url", "protocol", "status", "detail", "last_checked", "last_ok",
               "fails_in_row", "first_fail", "retired", "retired_at", "data_check", "data_checked",
               "data_detail", "cur_title", "cur_abstract", "text_changed", "text_seen", "title_from_service",
-              "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent"]  # recent: 30 days of checks (atlas/health.py)
+              "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent",  # recent: 30 days of checks (atlas/health.py)
+              # 24 Dec: what was tried but not seen. last_tried/tried_note: the night we last recorded nothing for it
+              # and why; silent_since: a first silence waiting to be confirmed; host_silent_*: nights running that
+              # nothing on its host answered
+              "last_tried", "tried_note", "silent_since", "host_silent_since", "host_silent_nights"]
 
 
 # ArcGIS Online's shared hosts (services2.arcgis.com, tiles.arcgis.com, ...) serve thousands of organisations, each under
@@ -167,6 +192,24 @@ def same_title(title, layers, gone_key: str = "") -> str | None:
     return hits[0].layer_url if len(hits) == 1 else None
 
 
+_SAID_SOMETHING = ("HTTP", "parse", "not json", "{", "S3 prefix", "ClientConnectorCertificateError", "ClientResponseError",
+                   "TooManyRedirects", "InvalidURL")
+_REFUSAL = re.compile(r"^HTTP (403|429|503)\b")
+
+
+def silence(err: str) -> bool:
+    """No answer at all: a timeout, a connection that wouldn't open or was dropped, a name that didn't resolve. It says
+    as much about where we asked from as about the service (22 Dec: a dozen healthy hosts silent to one night's runner).
+    False for anything the service or its front end sent back: an HTTP status, an error document, a bad certificate."""
+    err = str(err or "")
+    return bool(err) and not err.startswith(_SAID_SOMETHING) and "robots.txt" not in err
+
+
+def refusal(err: str) -> bool:
+    """The host answered, and the answer was to go away or slow down (403, 429, 503)."""
+    return bool(_REFUSAL.match(str(err or "")))
+
+
 def population(datasets: str, layers: str) -> pd.DataFrame:
     """Every published endpoint with the title/description it was published with."""
     ds = pd.read_parquet(datasets, columns=["dataset_id", "endpoints"])
@@ -198,15 +241,22 @@ def load_state(path: str | None) -> pd.DataFrame:
 def due_services(pop: pd.DataFrame, st: pd.DataFrame, today: date, cap: int, seed: int) -> list[tuple[str, str]]:
     """Which services to check today, most urgent first, at most `cap`."""
     pop = pop if "match_key" in pop.columns else pop.assign(match_key=pop["uid"])
+    st = st if "last_tried" in st.columns else st.assign(last_tried=None, status=st.get("status"))
     m = pop[["uid", "service_url", "protocol", "match_key"]].merge(
-        st[["uid", "last_checked", "fails_in_row", "retired"]], on="uid", how="left")
+        st[["uid", "last_checked", "fails_in_row", "retired", "last_tried", "status"]], on="uid", how="left")
     m["retired"] = m["retired"].fillna(False).astype(bool)
     m["fails_in_row"] = m["fails_in_row"].fillna(0).astype(int)
     m["curated"] = m["match_key"] != m["uid"]
-    g = m.groupby(["service_url", "protocol"]).agg(
-        last=("last_checked", lambda s: min((x for x in s if isinstance(x, str) and x), default="")),
-        failing=("fails_in_row", "max"), retired=("retired", "all"), curated=("curated", "any")).reset_index()
     t = today.isoformat()
+    # tried since its last real check and recorded nothing (not asked, or a first silence held to confirm): it is owed
+    # a real check, the next night. Not for one already failing: a dead host's services keep the 3-day rhythm.
+    lc, lt = m["last_checked"].fillna("").astype(str), m["last_tried"].fillna("").astype(str)
+    m["owed"] = (lt > lc) & (lt < t) & ~m["status"].isin(FAILING)
+    m["last_seen"] = [b if a and b > a and f else (a or None) for a, b, f in zip(lc, lt, m["status"].isin(FAILING))]
+    g = m.groupby(["service_url", "protocol"]).agg(
+        last=("last_seen", lambda s: min((x for x in s if isinstance(x, str) and x), default="")),
+        failing=("fails_in_row", "max"), retired=("retired", "all"), curated=("curated", "any"),
+        owed=("owed", "any")).reset_index()
 
     def age(d):
         return 10_000 if not d else (today - date.fromisoformat(d)).days
@@ -215,6 +265,7 @@ def due_services(pop: pd.DataFrame, st: pd.DataFrame, today: date, cap: int, see
     g["urgency"] = 3  # 0 = failing, 1 = never checked, 2 = routine, 3 = not due
     g.loc[(g["failing"] > 0) & ~g["retired"] & (g["age"] >= DUE_FAIL), "urgency"] = 0
     g.loc[g["curated"] & ~g["retired"] & (g["age"] >= DUE_CURATED), "urgency"] = 0
+    g.loc[g["owed"] & ~g["retired"], "urgency"] = 0
     g.loc[g["last"] == "", "urgency"] = 1
     g.loc[(g["urgency"] == 3) & ~g["retired"] & (g["failing"] == 0) & (g["age"] >= DUE_OK), "urgency"] = 2
     g.loc[(g["urgency"] == 3) & g["retired"] & (g["age"] >= DUE_RETIRED), "urgency"] = 2
@@ -226,7 +277,7 @@ def due_services(pop: pd.DataFrame, st: pd.DataFrame, today: date, cap: int, see
 
 
 async def check_service(c: Client, svc: str, proto: str):
-    """Returns (status, detail, layers, network_failure). status: ok | fail | robots."""
+    """Returns (status, detail, layers, silent). status: ok | fail | robots. silent: it failed with no answer at all."""
     if proto.startswith("arcgis-"):
         layers, s = await crawl_arcgis.crawl_service(c, svc, {})
     elif proto in OGC:
@@ -250,13 +301,26 @@ async def check_service(c: Client, svc: str, proto: str):
         return "ok", f"{len(layers)} layers", layers, False
     if "robots.txt" in err:
         return "robots", err, [], False
-    net = not err.startswith("HTTP") and not err.startswith("parse") and err not in ("not json",)
-    return "fail", err[:160], [], net
+    return "fail", err[:160], [], silence(err)
 
 
-async def run_checks(services, deadline: float, week: int, data_checks: bool = True):
+def give_up_note(silent: bool, n: int, last: str) -> str:
+    return f"not asked: host {'silent' if silent else 'refusing'} after {n} services in a row ({str(last)[:60]})"
+
+
+async def run_checks(services, deadline: float, week: int, data_checks: bool = True, always: frozenset = frozenset(),
+                     check=None, sleep=asyncio.sleep):
+    """Check each (service, protocol). Returns ({(service, protocol): (status, detail, layers, silent, data)}, stats).
+    status is ok, fail, robots, unchecked, or NOT_ASKED when we had stopped asking its host. `always`: services asked
+    whatever their host is doing (curated ones). `check` and `sleep` are for tests."""
+    check = check or check_service
     results = {}
-    host_net_fails: Counter = Counter()
+    host_bad: Counter = Counter()       # silences or refusals in a row, per host_key
+    host_last: dict[str, tuple] = {}    # the last of them: (silent, detail)
+    host_good: Counter = Counter()      # answers in a row since
+    slow: dict[str, float] = {}         # hosts asked one service at a time, and the pause before each
+    turn: dict[str, asyncio.Lock] = {}
+    pair: dict[str, asyncio.Semaphore] = {}
     stats = Counter()
 
     # A service waits for a slot before it looks at the clock. gather() starts every task at once, so a clock check at
@@ -265,38 +329,72 @@ async def run_checks(services, deadline: float, week: int, data_checks: bool = T
     # A service still waiting on a slow host when time runs out is cancelled at `hard` and records nothing, so it
     # stays due and is first in line tomorrow.
     async def one(c, gate, svc, proto, until, hard, second=False):
+        host = host_key(svc)
         async with gate:
             if time.monotonic() > until:
                 return
-            try:
-                async with asyncio.timeout(max(1.0, hard - time.monotonic())):
-                    await _one(c, svc, proto, until, second)
-            except TimeoutError:
-                stats["cut_at_deadline"] += 1
-
-    async def _one(c, svc, proto, until, second=False):
-            host = host_key(svc)
+            if not (host in slow or second):
+                # two at a time per host, as the client allows; whoever was waiting here when the host turned slow
+                # takes the slow path below instead of being asked in a burst
+                async with pair.setdefault(host, asyncio.Semaphore(2)):
+                    if time.monotonic() > until:
+                        return
+                    if host not in slow:
+                        await timed(_ask(c, svc, proto, host, until, second), hard)
+                        return
+        # A host that has refused us or gone quiet is asked one service at a time with a pause, not two at once with
+        # none (24 Dec); the second look has always gone one at a time. The wait for the host's turn holds no slot, so
+        # a big slow host can't fill the 256 and starve the rest.
+        async with turn.setdefault(host, asyncio.Lock()):
             if time.monotonic() > until:
                 return
-            if not second and host_net_fails[host] >= HOST_GIVE_UP:
-                results[(svc, proto)] = ("fail", "host unreachable (stopped after repeated network failures)", [], True, None)
+            if not second and host_bad[host] >= HOST_GIVE_UP and (svc, proto) not in always:
+                silent, last = host_last[host]
+                results[(svc, proto)] = (NOT_ASKED, give_up_note(silent, host_bad[host], last), [], False, None)
                 return
+            async with gate:
+                if time.monotonic() > until:
+                    return
+                await timed(paused(c, svc, proto, host, until, second), hard)
+
+    async def timed(coro, hard):
+        try:
+            async with asyncio.timeout(max(1.0, hard - time.monotonic())):
+                await coro
+        except TimeoutError:
+            stats["cut_at_deadline"] += 1
+
+    async def paused(c, svc, proto, host, until, second):
+        await sleep(slow.get(host, HOST_SLOW_PAUSE))
+        await _ask(c, svc, proto, host, until, second)
+
+    async def _ask(c, svc, proto, host, until, second):
+        try:
+            status, detail, layers, silent = await check(c, svc, proto)
+        except Exception as e:  # one odd service must not stop the sweep
+            status, detail, layers, silent = "fail", f"{type(e).__name__}: {e}"[:160], [], False
+        if status == "fail" and (silent or refusal(detail)):
+            host_bad[host] += 1
+            host_good[host] = 0
+            host_last[host] = (silent, detail)
+            slow[host] = HOST_SLOWER_PAUSE if host_bad[host] >= 3 else HOST_SLOW_PAUSE
+        elif status in ("ok", "fail"):
+            host_bad[host] = 0  # it answered, or sent an error of its own: the host is there
+            host_good[host] += 1
+            if host_good[host] >= HOST_RECOVERED:
+                slow.pop(host, None)  # one bad moment doesn't cost a big host its whole night
+        data = None
+        if status == "ok" and layers and data_checks and time.monotonic() < until:
+            L = layers[week % len(layers)]
+            fn = crawl_ogc.check_layer if L.service_type in OGC else crawl_arcgis.check_layer
             try:
-                status, detail, layers, net = await check_service(c, svc, proto)
-            except Exception as e:  # one odd service must not stop the sweep
-                status, detail, layers, net = "fail", f"{type(e).__name__}: {e}"[:160], [], False
-            host_net_fails[host] = host_net_fails[host] + 1 if net else 0
-            data = None
-            if status == "ok" and layers and data_checks and time.monotonic() < until:
-                L = layers[week % len(layers)]
-                fn = crawl_ogc.check_layer if L.service_type in OGC else crawl_arcgis.check_layer
-                try:
-                    data = (L.uid, *(await fn(c, L)))
-                except Exception as e:
-                    data = (L.uid, "fail", type(e).__name__)
-            if second and status != "ok":
-                return  # keep the first pass's result and detail
-            results[(svc, proto)] = (status, detail, layers, net, data)
+                data = (L.uid, *(await fn(c, L)))
+            except Exception as e:
+                data = (L.uid, "fail", type(e).__name__)
+        was = results.get((svc, proto))
+        if second and status != "ok" and was is not None and was[0] != NOT_ASKED:
+            return  # keep the first pass's result and detail
+        results[(svc, proto)] = (status, detail, layers, silent, data)
 
     async with Client(total=64, per_host=2, timeout=30) as c:
         # spread hosts out so a slow host with thousands of services doesn't hold the queue
@@ -305,6 +403,7 @@ async def run_checks(services, deadline: float, week: int, data_checks: bool = T
         gate = asyncio.Semaphore(FIRST_PASS_SLOTS)
         await asyncio.gather(*[one(c, gate, s, p, first_until, first_until + FIRST_PASS_GRACE) for s, p in services])
         stats.update(c.stats)
+    stats["not_asked_first_pass"] = sum(v[0] == NOT_ASKED for v in results.values())
     # Second look at failures, one at a time per host and with a long timeout. Some live services are just slow
     # (a 3.7 MB WFS GetCapabilities taking 47 s; dados.gov.pt redirects taking 40-60 s) and would otherwise fail
     # every visit and be retired; others refuse or time out only when we arrive alongside other requests.
@@ -320,46 +419,83 @@ async def run_checks(services, deadline: float, week: int, data_checks: bool = T
             before = sum(results[k][0] == "ok" for k in again)
             # stop starting retries 3 minutes early: one in flight can take 2 x 90 s (18 Nov ran 4.5 min over)
             # one slot per connection, hosts interleaved, so the 3-minute stop isn't overrun by retries queued on one host
-            by_host = defaultdict(list)
-            for k in again:
-                by_host[host_key(k[0])].append(k)
-            order = [k for grp in zip_longest(*by_host.values()) for k in grp if k is not None]
+            def interleaved(keys):
+                by_host = defaultdict(list)
+                for k in keys:
+                    by_host[host_key(k[0])].append(k)
+                return [k for grp in zip_longest(*by_host.values()) for k in grp if k is not None]
+
             gate = asyncio.Semaphore(16)
-            await asyncio.gather(*[one(c, gate, s, p, deadline - 180, deadline, second=True) for s, p in order])
-            stats.update(c.stats)
+            await asyncio.gather(*[one(c, gate, s, p, deadline - 180, deadline, second=True) for s, p in interleaved(again)])
             stats["second_look"] = len(again)
             stats["second_look_ok"] = sum(results[k][0] == "ok" for k in again) - before
-        print(f"second look: {stats['second_look_ok']:,} of {len(again):,} failed services answered", flush=True)
+            # A host that answered its second look was slow or briefly refusing, not gone: everything else of its
+            # that failed or wasn't asked gets asked too, one at a time, for as long as the run has time (24 Dec).
+            # Before, at most 40 services a host were retried and the rest stood as failed.
+            woke = {host_key(k[0]) for k in again if results[k][0] == "ok"}
+            seen = set(again)
+            rest = [k for k, v in results.items() if v[0] in ("fail", NOT_ASKED) and k not in seen and host_key(k[0]) in woke]
+            if rest and time.monotonic() < deadline - 180:
+                for h in woke:
+                    host_bad[h] = 0
+                n0 = sum(results[k][0] == "ok" for k in rest)
+                await asyncio.gather(*[one(c, gate, s, p, deadline - 180, deadline, second=True) for s, p in interleaved(rest)])
+                stats["woken_hosts"], stats["woken_retried"] = len(woke), len(rest)
+                stats["woken_ok"] = sum(results[k][0] == "ok" for k in rest) - n0
+            stats.update(c.stats)
+        print(f"second look: {stats['second_look_ok']:,} of {len(again):,} failed services answered"
+              + (f"; {stats['woken_ok']:,} of {stats['woken_retried']:,} more on the {stats['woken_hosts']:,} hosts that answered"
+                 if stats.get("woken_retried") else ""), flush=True)
+    stats["not_asked"] = sum(v[0] == NOT_ASKED for v in results.values())
+    if stats["not_asked"]:
+        print(f"{stats['not_asked']:,} services not asked (their hosts had stopped answering): last results kept, due tomorrow", flush=True)
     if stats["cut_at_deadline"]:
         print(f"{stats['cut_at_deadline']:,} services cut off at the deadline (left due for tomorrow)", flush=True)
     return results, dict(stats)
 
 
-def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retire_cap: int | None = RETIRE_CAP):
+def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retire_cap: int | None = RETIRE_CAP,
+          elsewhere: dict | None = None):
     """Fold today's results into the per-endpoint state.
     Returns (state, today's per-endpoint outcomes, retag ids, hosts down, retiring summary).
     The summary: {"due": endpoints that met the retirement rule today, "cap", "held": True when due > cap and so
-    none were retired, "curated": [(uid, dataset_id, service_url, first_fail)] curated endpoints that met the rule}."""
+    none were retired, "curated": [(uid, dataset_id, service_url, first_fail)] curated endpoints that met the rule,
+    "waiting": endpoints that met it on silence or a refusal and wait for a second look from somewhere else, "waiting_hosts",
+    "alive_elsewhere": hosts that answered that second look (not retired), "not_asked", "to_confirm": endpoint counts}.
+    `elsewhere`: {host_key: True if a look from another network got an answer, False if it didn't}; a host not in it
+    hasn't been looked at, and nothing on it retires on silence or a refusal."""
     t = today.isoformat()
+    elsewhere = elsewhere or {}
     if "match_key" not in pop.columns:
         pop = pop.assign(match_key=pop["uid"])
+    st = st[[c for c in STATE_COLS if c in st.columns]]  # a state as written, or the frame a previous apply() returned
+    for c in STATE_COLS:
+        if c not in st.columns:
+            st = st.assign(**{c: None})
     st = pop[["uid", "dataset_id", "service_url", "protocol", "match_key", "orig_title", "orig_abstract"]].merge(
         st.drop(columns=["dataset_id", "service_url", "protocol"]), on="uid", how="left")
     for col in ("status", "detail", "last_checked", "last_ok", "first_fail", "retired_at", "data_check", "data_detail",
                 "data_checked", "cur_title", "cur_abstract", "text_changed", "orig_title", "orig_abstract", "text_seen",
-                "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent"):
+                "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent",
+                "last_tried", "tried_note", "silent_since", "host_silent_since"):
         st[col] = st[col].astype(object).where(st[col].notna(), None)  # NaN from the merge -> None
     st["retired"] = st["retired"].fillna(False).astype(bool)
     st["fails_in_row"] = st["fails_in_row"].fillna(0).astype(int)
+    st["host_silent_nights"] = pd.to_numeric(st["host_silent_nights"], errors="coerce").fillna(0).astype(int)
 
-    # host-level outage: most of a host's checked services failed today
-    by_host = defaultdict(lambda: [0, 0])
+    # Tonight's picture of each host, from the services we asked. A service we didn't ask says nothing about itself;
+    # that we had stopped asking says the host is down tonight.
+    by_host = defaultdict(lambda: [0, 0, 0])  # asked, failed, not asked
     for (svc, _), (status, *_r) in results.items():
+        h = by_host[host_key(svc)]
         if status in ("ok", "fail"):
-            h = by_host[host_key(svc)]
             h[0] += 1
             h[1] += status == "fail"
-    down = {h for h, (n, f) in by_host.items() if n >= HOST_DOWN_MIN and f / n >= HOST_DOWN_SHARE}
+        elif status == NOT_ASKED:
+            h[2] += 1
+    down = {h for h, (n, f, na) in by_host.items() if na or (n >= HOST_DOWN_MIN and f / n >= HOST_DOWN_SHARE)}
+    answered = {h for h, (n, f, na) in by_host.items() if n > f}
+    quiet = down - answered  # nothing on it answered tonight
 
     found: dict[str, object] = {}
     svc_matched: Counter = Counter()
@@ -383,16 +519,48 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         svc_matched[k] = sum(u in found for u in uids)
 
     retag, outcomes = set(), []
-    to_retire, curated_due = [], []
+    to_retire, curated_due, on_silence = [], [], set()
     rec = st.to_dict("records")
-    for r in rec:
+    hosts = [host_key(r["service_url"]) for r in rec]
+
+    # What we remember of each host tried tonight: since when nothing on it has answered, and on how many nights.
+    memory: dict[str, tuple] = {}
+    for r, h in zip(rec, hosts):
+        if h in quiet and r["host_silent_since"]:
+            since, nights = memory.get(h, (r["host_silent_since"], 0))
+            memory[h] = (min(since, r["host_silent_since"]), max(nights, r["host_silent_nights"]))
+    for h in quiet:
+        since, nights = memory.get(h, (t, 0))
+        memory[h] = (since, nights + 1)
+    for h in answered:
+        memory[h] = (None, 0)
+
+    counts = Counter()
+    for r, host in zip(rec, hosts):
+        if host in memory:
+            r["host_silent_since"], r["host_silent_nights"] = memory[host]
         k = (r["service_url"], r["protocol"])
         if k not in results:
             continue
-        status, detail = results[k][0], results[k][1]
+        status, detail, silent = results[k][0], results[k][1], results[k][3] is True
+        curated = r["match_key"] != r["uid"]
         if status in ("robots", "unchecked"):
             r.update(status=status, detail=detail, last_checked=t)
             outcomes.append((r["uid"], status))
+            continue
+        if status == NOT_ASKED:
+            # Nothing was seen of this endpoint tonight. Its last result stands, and it is owed a check.
+            r["last_tried"], r["tried_note"] = t, detail
+            counts["not_asked"] += 1
+            since, nights = memory.get(host, (None, 0))
+            if nights >= HOST_SILENT_CONFIRMED and not r["retired"]:
+                # ...unless nothing on its host has answered for two nights running: that is evidence about the host,
+                # and every service on it reads host-down on the host's say-so. Only the whole-host rule retires these.
+                r["status"], r["detail"] = "host-down", f"host silent since {since}: not asked tonight"
+                r["fails_in_row"] = int(r["fails_in_row"]) + 1
+                r["first_fail"] = r["first_fail"] or since
+                r["silent_since"] = None
+                outcomes.append((r["uid"], "host-down"))
             continue
         if status == "ok":
             if r["protocol"] in PLAIN:
@@ -410,7 +578,18 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
                 # restructure we can't attribute, so don't count it against the endpoint
                 s, detail = "unmatched", "service resolves; layer ids no longer match"
         else:
-            s = "host-down" if host_key(r["service_url"]) in down else "fail"
+            s = "host-down" if host in down else "fail"
+            if silent and not curated and not r["retired"] and r["status"] not in FAILING:
+                if not r["silent_since"]:
+                    # No answer at all from an endpoint that answered last time. One runner's silence isn't the
+                    # service's failure (22 Dec): hold it, and ask again tomorrow from another.
+                    r["silent_since"], r["last_tried"], r["tried_note"] = t, t, f"no answer, to confirm ({str(detail)[:80]})"
+                    counts["to_confirm"] += 1
+                    continue
+                # silent again: it has been failing since the first silence, and that check counts too
+                r["first_fail"] = r["first_fail"] or r["silent_since"]
+                r["fails_in_row"] = int(r["fails_in_row"]) + 1
+        r["silent_since"], r["tried_note"] = None, None
         r["status"], r["detail"], r["last_checked"] = s, detail, t
         if s == "missing":
             # the title it was last listed under: the service's own for a curated record (seen_title), else the
@@ -438,6 +617,8 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
                     curated_due.append((r["uid"], r["dataset_id"], r["service_url"], r["first_fail"]))
                 else:
                     to_retire.append(r)
+                    if silent or refusal(detail):
+                        on_silence.add(r["uid"])
         L = found.get(r["match_key"])
         du = L.uid if L is not None else r["uid"]
         if du in data_by_uid:
@@ -467,16 +648,53 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
                 r.update(cur_title=ct, cur_abstract=ca)
                 retag.add(r["dataset_id"])
         outcomes.append((r["uid"], r["status"]))
-    held = retire_cap is not None and len(to_retire) > retire_cap
+
+    # A host where nothing has answered on 3+ nights spanning 30 days retires whole: the services we asked and the ones
+    # we stopped asking. Without this a dead host's unasked services would never go (their last result was "ok").
+    gone = {h for h, (since, nights) in memory.items()
+            if since and nights >= HOST_RETIRE_NIGHTS and (today - date.fromisoformat(since)).days >= RETIRE_DAYS_HOST}
+    if gone:
+        queued = {r["uid"] for r in to_retire} | {c[0] for c in curated_due}
+        for r, host in zip(rec, hosts):
+            if host not in gone or r["retired"] or r["uid"] in queued or r["status"] in ("robots", "unchecked"):
+                continue
+            since, nights = memory[host]
+            if r["match_key"] != r["uid"]:
+                curated_due.append((r["uid"], r["dataset_id"], r["service_url"], r["first_fail"] or since))
+                continue
+            if r["status"] not in FAILING:
+                r["status"], r["first_fail"] = "host-down", r["first_fail"] or since
+                outcomes.append((r["uid"], "host-down"))
+            r["detail"] = f"host silent since {since}: nothing on it answered on {nights} nights"
+            to_retire.append(r)
+            on_silence.add(r["uid"])
+            counts["with_host"] += 1
+
+    # Silence, or "go away", is what a blocked runner hears too. An endpoint that would retire on either waits until
+    # a look from another network has failed as well; a host that answers there is alive, and is listed for a person.
+    waiting, alive, clear = [], set(), []
+    for r in to_retire:
+        h = host_key(r["service_url"])
+        if r["uid"] not in on_silence or elsewhere.get(h) is False:
+            clear.append(r)
+        elif elsewhere.get(h):
+            alive.add(h)
+            r["tried_note"] = f"answers from another network, not from the sweep's ({t})"
+        else:
+            waiting.append(r)
+    held = retire_cap is not None and len(clear) > retire_cap
     if not held:
-        for r in to_retire:
+        for r in clear:
             r["retired"], r["retired_at"] = True, t
     said = dict(outcomes)
     for r in rec:
         if r["uid"] in said:
             r["recent"] = add_check(r.get("recent"), t, said[r["uid"]])
     st = pd.DataFrame(rec)
-    retiring = {"due": len(to_retire), "cap": retire_cap, "held": held, "curated": curated_due}
+    retiring = {"due": len(clear), "cap": retire_cap, "held": held, "curated": curated_due,
+                "waiting": len(waiting), "waiting_hosts": sorted({host_key(r["service_url"]) for r in waiting}),
+                "alive_elsewhere": sorted(alive), "not_asked": counts["not_asked"], "to_confirm": counts["to_confirm"],
+                "with_host": counts["with_host"]}
     return st, outcomes, retag, down, retiring
 
 
@@ -583,7 +801,8 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
            retiring: dict | None = None, looks: dict | None = None) -> tuple[str, dict]:
     """looks: {service url or host: what it said today} (look_at); shown under curated and down-host lines."""
     looks = looks or {}
-    retiring = retiring or {"due": 0, "cap": None, "held": False, "curated": []}
+    retiring = {"due": 0, "cap": None, "held": False, "curated": [], "waiting": 0, "waiting_hosts": [],
+                "alive_elsewhere": [], "not_asked": 0, "to_confirm": 0, "with_host": 0, **(retiring or {})}
     oc = Counter(s for _, s in outcomes)
     checked = st[st["last_checked"].notna() & (st["last_checked"] != "")]
     live = checked[~checked["retired"]]
@@ -601,6 +820,10 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
         "text_changes_today": retag_n, "requests": stats.get("requests", 0), "minutes": round(secs / 60, 1),
         "second_look": stats.get("second_look", 0), "second_look_ok": stats.get("second_look_ok", 0),
     }
+    held_now = st[st["silent_since"].notna() & ~st["retired"]] if "silent_since" in st.columns else st.iloc[0:0]
+    not_asked_hosts = sorted({host_key(k[0]) for k, v in results.items() if v[0] == NOT_ASKED})
+    h.update(services_not_asked=svc_today.get(NOT_ASKED, 0), endpoints_not_asked=retiring["not_asked"],
+             to_confirm=len(held_now), retire_waiting=retiring["waiting"])
     fails = live[live["status"].isin(FAILING)]
     cur = st[(st["match_key"] != st["uid"]) & st["status"].isin(FAILING | {"unmatched"})] if "match_key" in st.columns \
         else st.iloc[0:0]
@@ -616,7 +839,17 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
           if stats.get("cut_at_deadline") else []),
         f"- Service results today: " + ", ".join(f"{k} {v:,}" for k, v in svc_today.most_common()),
         f"- Endpoints checked today: {len(outcomes):,}: " + ", ".join(f"{k} {v:,}" for k, v in oc.most_common()),
-        f"- Second look (slow retry of failed services): {h['second_look_ok']:,} of {h['second_look']:,} answered",
+        f"- Second look (slow retry of failed services): {h['second_look_ok']:,} of {h['second_look']:,} answered"
+        + (f"; {stats['woken_hosts']:,} hosts answered it, and {stats.get('woken_ok', 0):,} of {stats['woken_retried']:,} more of their services answered when asked again"
+           if stats.get("woken_retried") else ""),
+        *([f"- Not asked tonight: {h['services_not_asked']:,} services ({h['endpoints_not_asked']:,} endpoints) on "
+           f"{len(not_asked_hosts):,} hosts that had stopped answering. They keep their last result and are due "
+           f"tomorrow. Largest: " + ", ".join(f"{k} {v:,}" for k, v in Counter(
+               host_key(k[0]) for k, v in results.items() if v[0] == NOT_ASKED).most_common(8))]
+          if h["services_not_asked"] else []),
+        *([f"- No answer, held to confirm: {h['to_confirm']:,} endpoints ({retiring['to_confirm']:,} new tonight). "
+           f"They answered at their last check; they are asked again tomorrow and count as failing only if silent again"]
+          if h["to_confirm"] else []),
         "",
         *([f"- **Curated endpoints not answering: {len(cur)}.** Tobler names these directly, so each needs a look today "
            f"(a moved layer means repointing the record and pinning its id in vocab/record_ids.yaml):"]
@@ -636,7 +869,16 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
           if h.get("resolving_rate_up") is not None else []),
         f"- By protocol: " + ", ".join(f"{k} {v:.1%}" for k, v in sorted(by_proto.items())),
         f"- Data checks on record (one sampled layer per service per visit): " + ", ".join(f"{k} {v:,}" for k, v in dc.items()),
-        f"- Retired: {h['retired_total']:,} endpoints ({newly:,} today); revived today: {revived:,}",
+        f"- Retired: {h['retired_total']:,} endpoints ({newly:,} today); revived today: {revived:,}"
+        + (f"; {retiring['with_host']:,} of those due today are on hosts silent for 30 days" if retiring["with_host"] else ""),
+        *([f"- **Waiting for a second look: {retiring['waiting']:,} endpoints on {len(retiring['waiting_hosts']):,} hosts "
+           f"met the retirement rule on silence or a refusal alone.** They aren't retired until a look from another network fails "
+           f"too. Hosts: " + ", ".join(retiring["waiting_hosts"][:25])
+           + (f" and {len(retiring['waiting_hosts']) - 25} more" if len(retiring["waiting_hosts"]) > 25 else "")]
+          if retiring["waiting"] else []),
+        *([f"- **Answer from another network but not from the sweep's: {len(retiring['alive_elsewhere'])} hosts.** Not "
+           f"retired. They are refusing the runner, not down; each needs a look: " + ", ".join(retiring["alive_elsewhere"][:40])]
+          if retiring["alive_elsewhere"] else []),
         *([f"- **Retirements held: {retiring['due']:,} endpoints came due to retire today, over the cap of "
            f"{retiring['cap']:,}. None were retired and this run fails on purpose.** Look at the failing hosts below; "
            f"if they are really gone, set RETIRE_CAP above {retiring['due']:,} in runs/sweep.env for one run."]
@@ -647,14 +889,16 @@ def report(st: pd.DataFrame, outcomes, results, down, retag_n, retag_note, today
            + (f"; and {len(retiring['curated']) - 20} more" if len(retiring["curated"]) > 20 else "")]
           if retiring["curated"] else []),
         f"- Failing but not yet retired: {len(fails):,}",
-        f"- Hosts down today (80%+ of 20+ services failed): {', '.join(sorted(down)) or 'none'}",
+        f"- Hosts down today (we stopped asking, or 80%+ of 20+ services failed): {', '.join(sorted(down)) or 'none'}",
         *([f"  - {d} said: {looks[d]}" for d in sorted(down) if d in looks]),
         f"- Publisher text changes today: {retag_n:,} datasets. {retag_note}",
         "", "## Hosts with most failing endpoints", "",
         *[f"- {k}: {v:,}" for k, v in top.items()],
         "", "Rules: curated endpoints rechecked every night; others every 7 days if resolving, every 3 if failing, every 28",
         "if retired. Retired after 3 failed",
-        "checks over 14+ days (30 when the whole host was down). Robots.txt refusals are not failures.",
+        "checks over 14+ days (30 when the whole host was down). Robots.txt refusals are not failures. A service we",
+        "didn't ask keeps its last result; a first silence is held and asked again the next night; nothing retires on",
+        "silence or a refusal alone without a second look from another network.",
     ]
     return "\n".join(lines) + "\n", h
 
@@ -686,9 +930,23 @@ def main():
     services = due_services(sel, st, today, a.max_services, seed=7)
     print(f"{len(pop):,} endpoints; {len(services):,} services due today", flush=True)
     week = (today - date(2026, 1, 5)).days // 7
-    results, stats = asyncio.run(run_checks(services, t0 + a.minutes * 60, week))
+    cur = pop[pop["match_key"] != pop["uid"]]
+    always = frozenset(zip(cur["service_url"], cur["protocol"]))  # curated services are asked whatever their host does
+    results, stats = asyncio.run(run_checks(services, t0 + a.minutes * 60, week, always=always))
     print(f"checked {len(results):,} services", flush=True)
-    st, outcomes, retag, down, retiring = apply(pop, st, results, today, a.retire_cap)
+    prev = st
+    st, outcomes, retag, down, retiring = apply(pop, prev, results, today, a.retire_cap)
+    if retiring["waiting_hosts"]:
+        # the second look, from somewhere that isn't a GitHub runner (atlas/elsewhere.py). Without one, they wait.
+        try:
+            from .elsewhere import look as look_elsewhere
+            seen = look_elsewhere(retiring["waiting_hosts"], st)
+        except Exception as e:  # noqa: BLE001  a second look that goes wrong must never cost the night's state
+            print(f"second look from another network went wrong ({type(e).__name__}: {e}); those retirements wait", flush=True)
+            seen = {}
+        if seen:
+            print(f"second look from another network: {sum(seen.values()):,} of {len(seen):,} hosts answered there", flush=True)
+            st, outcomes, retag, down, retiring = apply(pop, prev, results, today, a.retire_cap, elsewhere=seen)
 
     changes = st[st["cur_title"].notna() | st["cur_abstract"].notna()][
         ["uid", "dataset_id", "orig_title", "orig_abstract", "cur_title", "cur_abstract", "text_changed"]]

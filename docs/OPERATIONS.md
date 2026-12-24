@@ -121,6 +121,27 @@ the seed, pin its old id in `vocab/record_ids.yaml`, bump `runs/spike-curated.en
 up to 40) records what each said: REPORT.md shows it as "said today: HTTP 500: "Site Maintenance..."", so a maintenance
 page, a dead server and a host that doesn't answer read differently (12 Dec).
 
+**The sweep records only what it saw** (24 Dec; `tests/test_sweep_seen.py`; why: `docs/spikes/sweep-false-failures-2026-12-24.md`).
+- *Not asked.* After ten silences or refusals (403, 429, 503) in a row the sweep stops asking that host for the night.
+  The rest of its services record nothing: last result kept, `last_tried` and `tried_note` set, due the next night.
+  Curated services are always asked. REPORT.md: "Not asked tonight".
+- *Silence heard twice.* No answer at all (timeout, connection, name lookup) from an endpoint that answered last time is
+  held (`silent_since`), not counted, and asked again the next night. Silent again, it has been failing since the first
+  night. An error the service sends counts at once. Curated endpoints are never held. REPORT.md: "held to confirm".
+- *Hosts.* Where nothing on a host answered, every endpoint on it carries `host_silent_since` and `host_silent_nights`.
+  From the second such night, services we didn't ask read `host-down` on the host's evidence (their `last_checked`
+  stays the last real check). After 3 nights spanning 30 days with nothing answering in between, the host retires whole.
+- *Pace.* After a host's first silence or refusal it is asked one service at a time with a second's pause (three
+  seconds after three in a row); `atlas/net.py` waits as long as a `Retry-After` says, up to 20 s. A host that answers
+  the second look has everything else of its that failed or wasn't asked tried again.
+- *The second look.* Nothing retires on silence or a refusal alone. `atlas/elsewhere.py` asks the atlas Worker
+  (`POST /reach`, key-protected, only addresses in the `svc` table, 20 a call) whether Cloudflare gets an answer from one
+  failing service on the host. No answer or an error there too: it retires. An answer: not retired, and REPORT.md lists
+  the host under "Answer from another network but not from the sweep's" for a person. Worker not asked (no key, an
+  error): the retirements wait, and REPORT.md counts them under "Waiting for a second look".
+- **`sweep-probe`** (`atlas/sweep_probe.py`, `runs/sweep-probe.csv`, dispatch by hand): asks listed services once each
+  from a runner, as the sweep and then as a browser, and keeps how far each request got. Results on `results/sweep-probe`.
+
 **Capacity** (`atlas/capacity.py`, 15 Dec). The sweep times its index rebuild and itself; `capacity.csv` and a
 "Capacity" section at the end of REPORT.md give tonight, the most in 14 nights and the share of each limit (runner
 memory; the job's 350 minutes, `JOB_LIMIT_MIN`, kept in step with sweep.yml). Over 75% is a note. Also says what

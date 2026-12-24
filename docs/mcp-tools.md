@@ -140,6 +140,15 @@ its details. Rewritten after every published build.
 
 ## Requests and changes
 
+- **24 Dec 2026, night: the liveness sweep stops recording failures it hasn't seen. No field, value or id changes.**
+  `health`, `failing_since`, `last_checked` and an endpoint's `"status": "failing"` mean what they did. What changes is
+  how often they are wrong: a service the sweep didn't ask keeps its last result, and a first night of no answer is
+  asked again before it counts. From the first sweep with it (25 Dec) fewer datasets read `failing` that were fine; on
+  24 Dec about 14,000 endpoints did. `last_checked` stays the last time the service was really asked. The Worker has a
+  new route, `POST /reach`, for the sweep's own use (can Cloudflare reach a host the runner can't): not an MCP tool,
+  not for Tobler, and it fetches only addresses already in the atlas. Nothing for Tobler to do. Why and how:
+  `docs/decisions.md`, 24 Dec night.
+
 - **22 Dec 2026, evening: 43 curated catalogue pages move to item-id addresses. No field, id or data service changes.**
   `catalogue_page` (and the `landing` endpoint, where a record has one) for 43 curated records on ArcGIS Hub sites goes
   from `/datasets/<owner>::<slug>` to `/datasets/<item id>` on the same site. The page is the same; the old address

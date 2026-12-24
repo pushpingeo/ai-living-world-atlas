@@ -2921,3 +2921,33 @@ air-quality-area, contaminated-land, pollution-source), so the `vocabulary` tool
   in TOP10NL found with a limit of 3. A server-side filter was the alternative: WFS and OGC API servers don't share one that works everywhere.
 - **The 24 Dec checks:** all passed. The nightly load also rewrites about 160,000 rows of last-checked dates after each full sweep; that is normal. The sweep's margin is down to a quarter of a point (97.25% against 97%), a little lower each day since 21 Dec.
 
+## 24 Dec 2026, night: the sweep records only what it saw
+
+Rob's yes at 23:05 UTC to all three cards: build the five rules, run the runner probe, add a second look from the Worker.
+Findings and replay: `docs/spikes/sweep-false-failures-2026-12-24.md`, `docs/spikes/sweep-replay/`. Design:
+`claude/sweep-not-checked-design-2026-12-24.md` in the claude.ai project. How it works now: OPERATIONS.md, "The sweep
+records only what it saw".
+
+- **Why.** "Failed" meant three things: the service sent an error, sent nothing, or was never asked. On 24 Dec 11,081 of
+  35,808 failing endpoints had never been asked (the give-up after ten network failures), and on four of 27 nights a
+  batch of healthy hosts was silent to that night's runner only (22 Dec: inspire.govconnect.de and a dozen more).
+- **What changed.** Not asked records nothing. A first silence is held and asked again the next night. A host where
+  nothing answers is remembered as a host and retires whole after 3 nights over 30 days. The sweep slows down on a
+  host's first refusal or silence, and retries a host's whole queue if its second look answers. Nothing retires on
+  silence or a refusal until the atlas Worker (`POST /reach`) has failed to get an answer too.
+- **Replay on the 27 saved nights** (today's rules reproduce history.csv exactly): the floor measure on 24 Dec 98.8%
+  instead of 97.25%, lowest 98.4%, no night the rate rules fail, 301 fewer retirements and none added.
+- **Changed from the design shown to Rob, and why.** (1) From a host's second silent night its unasked services read
+  `host-down`, not their last result: two nights of nothing is evidence about the host, and a layer on a dead server
+  shouldn't read "ok" to Tobler for a month. (2) Refusals (403, 429, 503) wait for the second look too, and the second
+  look counts as agreeing unless Cloudflare gets a status under 400: a 403 is as much about who asks as silence is.
+  (3) Ten refusals in a row stop the asking for the night, as ten silences do.
+- **Turned down.** A check of our own network before blaming hosts (a canary): no night in the history shows a blip of
+  ours, so there is no case for it. Lowering the floor, or adding content, as Rob ruled out. A new status value: the
+  state's statuses and every field Tobler reads keep their meaning, and what wasn't seen lives in new columns.
+- **Not known yet.** Whether the 81 hosts silent since 8-12 Dec are down or refusing data-centre addresses. The runner
+  probe and the Worker's second look are what will say.
+- **Found by trying it for real.** The first trial of the new loop against real services asked a silent host 16 times,
+  not 10: services already queued when a host turned slow went out in a burst. A unit test had passed with "at least
+  28 not asked"; it now says exactly 30 and counts the knocks.
+
