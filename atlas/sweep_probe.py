@@ -22,7 +22,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .net import USER_AGENT, VIEWER_ORIGIN
+# The sweep's own headers, written out so this runs with no packages installed (atlas/net.py needs aiohttp);
+# tests/test_sweep_probe.py fails if they drift.
+USER_AGENT = ("AI-Living-World-Atlas/0.1 (+https://github.com/pushpingeo/ai-living-world-atlas; "
+              "open index of public map services)")
+VIEWER_ORIGIN = "https://pushpingeo.github.io"
 
 BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 WORKERS, PAUSE, TIMEOUT = 12, 1.5, 30
