@@ -1,6 +1,6 @@
 # The best river layer in each market (Tobler, 22 Dec 2026; Rob's yes on each, 23 Dec). What was tried and why these:
 # docs/spikes/rivers-probe-2026-12-23.md. Great Britain is a hosted file (vocab/files/gb-os-open-rivers.yaml): Esri UK's live copy may only
-# be used with ArcGIS software. Not here: NHD, whose flow codes 3DHP leaves out and whose server rarely answers (a hosted copy is the next job).
+# be used with ArcGIS software. NHD, whose flow codes 3DHP leaves out and whose server rarely answers, is a copy on R2 for six states (24 Dec; nhd/).
 # How a record says whether a stream runs all year: info.flow_permanence_field and flow_permanence_values where the publisher does, else
 # info.flow_permanence "not stated by the publisher". au-geofabric-mapped-streams keeps the id it was crawled with (vocab/record_ids.yaml).
 sources:
@@ -56,6 +56,59 @@ sources:
     check_url: https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/MapServer/50/query?where=1%3D1&geometry=-77.58,39.44,-77.54,39.48&geometryType=esriGeometryEnvelope&inSR=4326&returnCountOnly=true&f=json
   - protocol: landing
     url: https://www.usgs.gov/3dhp
+- kind: record
+  id: us-usgs-nhd-flowlines-copy
+  title: 'Streams by whether they flow all year, six US states: NHD flowlines (USGS), hosted copy'
+  publisher: U.S. Geological Survey (National Hydrography Dataset)
+  publisher_type: central-gov
+  country: US
+  abstract: 'Rivers, streams, washes and canals for Texas, California, New York, Washington, Colorado and Maine from the USGS
+    National Hydrography Dataset (NHD, high resolution), with its code for perennial, intermittent or ephemeral. USGS has replaced
+    NHD with 3DHP, which carries the same lines but dropped that code, so the atlas hosts this copy. A line down a wide river
+    has no class of its own: wbarea_fcode gives the class of the river polygon it runs through. Streams with no class given are
+    not stated, never perennial. Coordinates are USGS''s own, in NAD 83. One FlatGeobuf file per state, read by range request:
+    start from the manifest, which lists each file, USGS''s date for it and the outline covered.'
+  licence: 'No use constraints; USGS asks to be acknowledged (stated in the metadata of each state file)'
+  landing_page: https://www.usgs.gov/national-hydrography/national-hydrography-dataset
+  bbox:
+  - -124.91
+  - 25.43
+  - -66.01
+  - 50.64
+  geometry_type: line
+  concepts_hint:
+  - river
+  - rivers-pack
+  endpoints:
+  - protocol: cloud
+    url: https://data.asktobler.com/nhd/us.json
+    format: FlatGeobuf, with a JSON manifest
+    info:
+      manifest: https://data.asktobler.com/nhd/us.json
+      layout: 'us.json is the manifest; files at <release>/us/<state>/flowlines.fgb, relative to it. Contract: docs/mcp-tools.md,
+        24 Dec 2026.'
+      native_crs: EPSG:4269
+      id_field: permanent_identifier
+      name_field: gnis_name
+      class_field: fcode
+      flow_permanence_field: fcode
+      flow_permanence_values:
+        '46006': perennial
+        '46003': intermittent
+        '46007': ephemeral
+        '46000': not stated
+      flow_permanence_area_field: wbarea_fcode
+      flow_permanence_note: where fcode is 55800 (a line down a wide river or through a lake), read flow_permanence_area_field
+        with the same values; a lake or reservoir code there can be a dammed river (the Columbia at Wenatchee), so keep named lines
+      nation: United States
+      release: '2026-12-24'
+      data_date: '2023-12-27'
+      data_date_source: USGS's date for the oldest state file; New York's was repackaged on 2026-09-10
+      features: 8242544
+      completeness: partial
+      completeness_note: six states, past each state line to the edge of its river basins; the manifest's outline says how far
+  - protocol: landing
+    url: https://www.usgs.gov/national-hydrography/national-hydrography-dataset
 - kind: record
   id: au-geofabric-mapped-streams
   title: 'Rivers and streams, Australia: Geofabric mapped streams, all (Bureau of Meteorology)'

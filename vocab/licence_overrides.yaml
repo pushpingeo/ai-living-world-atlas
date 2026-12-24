@@ -2270,6 +2270,13 @@ rules:
     open: true
     attribution: U.S. Geological Survey, 3D Hydrography Program (3DHP)
     source: the service's description, usgs_3dhp_all, read 23 Dec 2026 (USGS asks for acknowledgment; the credit line is ours)
+  - host: data.asktobler.com
+    url: /nhd/
+    licence: "No use constraints (USGS: \"Use constraints: None\")"
+    licence_note: Stated in the metadata USGS packs with each state's file. A US government work, hosted by the atlas unchanged but for one added field (wbarea_fcode).
+    open: true
+    attribution: U.S. Geological Survey, National Hydrography Dataset
+    source: the .xml in USGS's Maine and New York state downloads, read 24 Dec 2026 (USGS asks for acknowledgment; the credit line is ours)
   - host: services-ap1.arcgis.com
     layers: '^au-geofabric-mapped-streams:'
     licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)

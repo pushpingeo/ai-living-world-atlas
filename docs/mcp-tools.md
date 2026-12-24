@@ -148,7 +148,7 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (24 Dec 2026, evening: **a hosted copy of USGS's NHD stream lines, for perennial, intermittent and ephemeral.** Coming, not live yet. Rob's yes, 24 Dec. Additive:
+- (24 Dec 2026, evening: **a hosted copy of USGS's NHD stream lines, for perennial, intermittent and ephemeral.** Files live since 24 Dec 2026, 18:33 UTC (release `2026-12-24`); the atlas record follows the same evening. Rob's yes, 24 Dec. Additive:
   new files and one new record; no tool, id or field changes. When to read it and when 3DHP: `docs/rivers-reply-2026-12-23.md`.) Six states: Texas, California, New York,
   Washington, Colorado, Maine. Read by range request, as the OpenStreetMap copy is; `fetch_features` can't read it.
   - **Files,** at `https://data.asktobler.com/`: `nhd/us.json` (the manifest, cached 5 minutes), `nhd/us/<release>.json` (that release's own, never overwritten, `base: "../"`) and
@@ -157,8 +157,11 @@ Newest first. Tobler's chat adds requests here; the atlas chat marks them done o
     `sha256`, `etag`, `size` mean what they do in the OpenStreetMap copy. New: `crs`, `fields`, `flow_permanence`, and `source` on each region (address, bytes, ETag and date of USGS's zip).
   - **Fields on a line:** `permanent_identifier` (NHD's own stable id), `gnis_name` (null where unnamed), `fcode`, `wbarea_fcode` (null where none).
   - **Reading the class:** `fcode` 46006 perennial, 46003 intermittent, 46007 ephemeral; 46000 is a stream with no class given, so "not stated". A line down a wide river or through a lake is an
-    "Artificial Path", 55800, with no class of its own: `wbarea_fcode` is the code of the polygon it runs through, joined by USGS's own key, and takes the same 460xx values on a river. Any other
-    `wbarea_fcode` (390xx lake, 436xx reservoir, 466xx marsh, 493xx estuary) means the line crosses that, not a stream.
+    "Artificial Path", 55800, with no class of its own: `wbarea_fcode` is the code of the polygon it runs through, joined by USGS's own key, and takes the same 460xx values on a river.
+  - **A dammed river runs through a lake polygon, so don't drop those lines.** The Columbia at Wenatchee is 55800 with `wbarea_fcode` 39004, a perennial lake. Where the polygon is a lake, reservoir or marsh, some codes
+    say so for the water there: perennial 39004, 39009 to 39012, 43615, 43621, 46602; intermittent 39001, 39005, 39006, 43614, 46601. A named line is the river; an unnamed one is usually a pond's connector. The
+    manifest's `flow_permanence` lists only the 460xx codes. Codes from USGS's own table, `NHDFCode`.
+  - **The browser library returns a line whose box is just outside yours** (one or two in 200 in our tests). Clip to the box before counting.
   - **Every line is kept,** pipelines (428xx), canals (336xx), connectors (33400) and coastline (56600) too: filter by `fcode`.
   - **Coordinates are the publisher's own, NAD 83 (EPSG:4269), longitude then latitude, not WGS 84.** Nothing was transformed or rounded. A box in WGS 84 should be widened by a few metres.
   - **Edges:** USGS cuts a state's file by river basin (HUC8), so it runs past the state line, and `outline` says how far (drawn about 1 km inside). Inside it, nothing found means NHD maps none; outside, not
