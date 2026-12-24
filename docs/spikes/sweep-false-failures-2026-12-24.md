@@ -1,14 +1,60 @@
 # Why the sweep's margin is shrinking (24 Dec 2026)
 
-Measured about 22:05 UTC from a chat's workspace, on the state left by the 03:27 sweep. Nothing changed yet.
+Two passes on the state left by the 03:27 sweep of 24 Dec: a first look about 22:05 UTC, then a longer one the same
+night with the 27 nightly backups (28 Nov to 24 Dec). Nothing in the sweep has been changed. The design that follows from
+this is `claude/sweep-not-checked-design-2026-12-24.md` in the claude.ai project.
 
-- **What was asked:** up to 3 failing services on each of 334 hosts (715 services), hosts wholly down and layers marked missing left out. One plain request each, 30 s timeout.
-- **What answered:** scaled up by each host's failing endpoints, about 7,900 of 11,843 are on services that answer now. This is an estimate: 3 services speak for a whole host, and a service answering doesn't prove each layer does.
-  Some connection resets may be this workspace's proxy, which would make the true figure higher.
-- **Biggest:** inspire.govconnect.de (3,001 endpoints), geospatial.alberta.ca, apps.fs.usda.gov, mgelmaps.env.duke.edu, services1.arcgis.com, cgsarcimage.mines.edu and gis.ecan.govt.nz all answered 3 of 3, in under 2 s.
-  Not answering: geodienste.hamburg.de (reset), geodienste.ch (403), maps.planogis.org (503).
-- **One cause in the code:** `HOST_GIVE_UP = 10` in `atlas/sweep.py`. After ten network failures in a row, every other service on that host is recorded `fail`, "host unreachable (stopped after repeated network failures)", without being
-  asked. That is about 6,450 endpoints, half of all failures. The second look retries at most 40 services a host.
-- **Not explained:** the second look answered only 103 of 2,110 that night, so those hosts were still refusing us hours later. They may be blocking the runner or our request rate. Timeouts on first failure (144 of 217 answered now) point the same way.
-- **Timing:** 10,522 of about 12,800 failures are first failures, and the falls came on 22-24 Dec, when 45,000 services were checked a night, against 4,000 to 7,000 on 20-21 Dec.
-- **Why it matters beyond the alert:** a false failure counts towards retirement (3 failures over 14 days, 30 if the host is down). Whether any of the 6,895 retired endpoints were retired this way hasn't been checked.
+## What was found
+
+1. **A third of today's failures were never asked.** 11,081 of the 35,808 failing endpoints read "host unreachable
+   (stopped after repeated network failures)": `HOST_GIVE_UP = 10` in `atlas/sweep.py` records every remaining service
+   on a host as failed after ten network failures in a row. Another 15,247 rest on no answer at all (timeout, connection,
+   name lookup), 8,283 on an error the service sent back, 1,197 on a layer gone from a service that answers.
+
+2. **Some nights a set of healthy hosts doesn't answer that night's runner at all.** 22 Dec is the clear case:
+   inspire.govconnect.de (0 of 1,632 services), geospatial.alberta.ca, apps.fs.usda.gov, gis.ecan.govt.nz,
+   owsproxy.lgl-bw.de, map.bgs.ac.uk and others, all at 100% the night before and the night after. Each timed out on its
+   first ten services and was given up on. They were spread through the queue (rebuilt from the 21 Dec state), 40,000
+   other services answered around them, and the second look four hours later got 45 of 2,245. So it wasn't a network
+   blip of ours, the hour, or our request rate (the same hosts take the same load on other nights). What's left is that
+   night's runner: its address, or its route. Counting hosts with 5+ services that were silent for one night and fine on
+   both sides: 29 on 10 Dec, 11 on 11 Dec, 16 on 12 Dec, 13 on 22 Dec (4,327 endpoints), and 0 to 4 on other nights.
+   The runner is gone by morning, so this can't be re-run; it is the reading that fits, not a measurement.
+
+3. **81 hosts last answered between 8 and 12 Dec and haven't answered any runner since**, 15,681 endpoints
+   (www.ogd.stadt-zuerich.ch, ingtgeo.gov.cv, oceandata.rad.rutgers.edu, ide.cime.es, maps.horizons.govt.nz,
+   gis.metrovancouver.org, www.mapping.glasgow.gov.uk and more). Asked once each tonight from the chat's workspace and
+   from the cloud browser, they don't connect there either. Both of those are data-centre addresses, as the runners are.
+   **Not known:** whether these hosts are down or have started dropping data-centre addresses. A look from a home or
+   office connection would settle it. North Rhine-Westphalia's two hosts (from 24 Dec) are in the same position.
+
+4. **Refusals that look like rate limits are a smaller part:** 1,232 endpoints on HTTP 403, 869 on Aargau's 473
+   ("Kein Zugriff"), 1,189 on 503, and one ArcGIS Online organisation that answered 26 services and then stopped. The
+   sweep asks each host two requests at a time with no pause.
+
+5. **No sign of our own network or the hour.** Service failures by position in the queue are flat after the first
+   2,500 (which are the known-failing services, asked first).
+
+## The retired endpoints (6,895)
+
+- From the backups, by what their counted checks rested on: 2,027 a layer gone from a service that answered every time;
+  3,777 the service answered with an error at least once (860 of those are also layers gone, on inspire.govconnect.de);
+  552 no answer on every check; 539 had at least one check that was never asked, and 32 of those had fewer than three
+  real asks (26 on gisweb.cityoflivermore.net, 3 dados.gov.pt, 2 gis.dublin.ca.gov, 1 gh.space.gov.rw).
+- Asked tonight from the chat, 362 services on 229 hosts (up to two a host, layers-gone left out): 21 answer, 213 send a
+  200 with an error inside (mostly "Token Required" and "Service not found"), 66 another HTTP error, 62 don't connect.
+  The 21 are on 15 hosts. The large one is inspire.govconnect.de: 355 WFS endpoints retired on HTTP 500 between 9 and 16
+  Dec, and 14 of 14 of those services sampled answer now. gis12.cookcountyil.gov (130) is back too.
+- So the retirements to date mostly stand. The risk is ahead: under today's rules 9,736 endpoints come due to retire
+  between 25 and 31 Dec and 8,573 in the first week of January, and 5,977 and 5,778 of those rest on no answer or on
+  not being asked.
+
+## How this was measured
+
+- `Per-night checks`: each backup's endpoints whose `last_checked` is that night. The present rules replayed over them
+  reproduce `history.csv` exactly (rate and retirements, all 26 nights), which is the check on the replay.
+- The chat's workspace reaches hosts through a proxy that resets a connection it can't make, so "doesn't connect" from
+  here doesn't prove a host is down.
+- Not done: the same look from a GitHub runner. `atlas/sweep_probe.py` and a `sweep-probe` workflow are written
+  (one request at a time per host, with the sweep's headers and then a browser's, and how far each request got), but
+  pushing a new workflow that asks 517 outside hosts was stopped by the session's safety check and waits for Rob's go.
