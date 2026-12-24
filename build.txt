@@ -1,0 +1,25 @@
+us/maine: 262,285 lines, 203 MB, 1,650 compared with the source, 4.0 s, 1043 MB peak
+  return ogr_read(
+  return ogr_read(
+  return ogr_read_info(
+  return next(self.gen)
+  for b in reader:
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+  return ogr_read(
+us/new-york: 503,112 lines, 437 MB, 3,814 compared with the source, 8.6 s, 1564 MB peak
+us/colorado: 1,277,831 lines, 678 MB, 4,494 compared with the source, 10.6 s, 1391 MB peak
+us/washington: 1,394,610 lines, 1489 MB, 4,867 compared with the source, 17.6 s, 4032 MB peak
+us/california: 2,766,491 lines, 1302 MB, 2,706 compared with the source, 21.3 s, 1420 MB peak
+us/texas: 2,038,215 lines, 1361 MB, 3,440 compared with the source, 22.7 s, 1802 MB peak
