@@ -6,7 +6,7 @@ name: tests
 on:
   push:
     branches: [main]
-    paths: ['atlas/**', 'osm/**', 'worker/**', 'cron/**', 'vocab/**', 'tests/**', 'requirements.txt', 'constraints.txt', '.github/workflows/tests.yml']
+    paths: ['atlas/**', 'osm/**', 'nhd/**', 'worker/**', 'cron/**', 'vocab/**', 'tests/**', 'requirements.txt', 'constraints.txt', '.github/workflows/tests.yml']
   workflow_dispatch:
 env:
   PIP_CONSTRAINT: constraints.txt

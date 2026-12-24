@@ -1,0 +1,97 @@
+name: nhd
+# USGS's National Hydrography Dataset stream lines, one FlatGeobuf per state, on R2 at data.asktobler.com/nhd/ (nhd/build.py;
+# contract in docs/mcp-tools.md, 24 Dec 2026). Every state is built and checked against USGS's file before anything is uploaded;
+# files go first, then the release's own manifest, then nhd/us.json. Releases are add-only. Report on results/nhd.
+# Edit runs/nhd.env and push to run.
+on:
+  push:
+    branches: [main]
+    paths: ['runs/nhd.env']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: nhd, cancel-in-progress: false }
+env:
+  PIP_CONSTRAINT: constraints.txt
+  BUCKET: atlas-data
+  BASE: https://data.asktobler.com/nhd/
+  USGS: https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/State/GPKG
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q shapely pyogrio pyarrow pandas geopandas numpy boto3
+      - name: Read the run file; stop if this release is already published
+        run: |
+          set -euo pipefail
+          set -a; . runs/nhd.env; set +a
+          mkdir -p /tmp/r
+          for k in RELEASE STATES MAX_GB PUBLISH; do echo "$k=${!k}" >> "$GITHUB_ENV"; done
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${BASE}us/$RELEASE.json")
+          [ "$code" = 404 ] || { echo "::error::nhd/us/$RELEASE.json answered HTTP $code: a release is never written over"; exit 1; }
+      - name: Build each state and compare it with USGS's file
+        run: |
+          set -euo pipefail
+          df -h . | tail -1
+          for S in $STATES; do
+            id=us/$(echo "$S" | tr 'A-Z_' 'a-z-'); z="NHD_H_${S}_State_GPKG"
+            curl -sS --fail --retry 4 --retry-all-errors --speed-limit 10000 --speed-time 120 -D /tmp/h.txt -o /tmp/s.zip "$USGS/$z.zip"
+            mkdir -p /tmp/s && unzip -qo /tmp/s.zip "$z.gpkg" -d /tmp/s
+            python nhd/build.py --gpkg "/tmp/s/$z.gpkg" --state "$id" --out "out/$id" 2>&1 | grep -v Warning | tee -a /tmp/r/build.txt
+            NAME="${S//_/ }" URL="$USGS/$z.zip" OUT="out/$id/stats.json" python - <<'PY'
+          import email.utils, json, os
+          h = {}
+          for line in open("/tmp/h.txt"):
+              if ":" in line:
+                  k, v = line.split(":", 1); h[k.strip().lower()] = v.strip()
+          n = os.path.getsize("/tmp/s.zip"); assert n == int(h["content-length"]), (n, h)
+          s = json.load(open(os.environ["OUT"])); s["name"] = os.environ["NAME"]
+          s["source"] = {"url": os.environ["URL"], "bytes": n, "etag": h["etag"].strip('"'),
+                         "date": email.utils.parsedate_to_datetime(h["last-modified"]).strftime("%Y-%m-%dT%H:%M:%SZ")}
+          json.dump(s, open(os.environ["OUT"], "w"), indent=1)
+          PY
+            rm -rf /tmp/s /tmp/s.zip
+          done
+          df -h . | tail -1
+      - name: Manifest and sizes; stop here over the agreed size
+        run: |
+          set -euo pipefail
+          python nhd/publish.py manifest --stats out --release "$RELEASE" --out /tmp/m.json --max-gb "$MAX_GB" --expect "$(echo $STATES | wc -w)" | tee /tmp/r/REPORT.md
+      - name: Upload the files
+        if: env.PUBLISH == 'yes'
+        run: |
+          set -euo pipefail
+          S3ENV=$(osm/r2-s3-env.sh); eval "$S3ENV"; echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          n=$(aws s3 ls "s3://$BUCKET/nhd/$RELEASE/" --recursive --endpoint-url "$R2_ENDPOINT" | wc -l || true)
+          [ "$n" = 0 ] || { echo "::error::nhd/$RELEASE/ already holds $n files and has no manifest (a run that stopped half way?): use a new RELEASE"; exit 1; }
+          aws s3 cp out "s3://$BUCKET/nhd/$RELEASE/" --recursive --exclude '*' --include '*.fgb' --endpoint-url "$R2_ENDPOINT" \
+            --content-type application/octet-stream --cache-control "public, max-age=31536000, immutable" --only-show-errors
+      - name: Hash what the bucket holds, then the manifests (the release's, then us.json last)
+        if: env.PUBLISH == 'yes'
+        run: |
+          set -euo pipefail
+          python nhd/publish.py pin --manifest /tmp/m.json --out /tmp/release.json --market-out /tmp/us.json | tee -a /tmp/r/REPORT.md
+          put() { aws s3 cp "$1" "s3://$BUCKET/$2" --endpoint-url "$R2_ENDPOINT" --content-type application/json --cache-control "$3" --only-show-errors; }
+          put /tmp/release.json "nhd/us/$RELEASE.json" "public, max-age=31536000, immutable"
+          put /tmp/us.json nhd/us.json "public, max-age=300"
+          cp /tmp/us.json /tmp/r/us.json
+      - name: Read back through the public address
+        if: env.PUBLISH == 'yes'
+        run: |
+          set -euo pipefail
+          python nhd/publish.py readback --base "$BASE" --market us | tee -a /tmp/r/REPORT.md
+      - name: Publish the report
+        if: always()
+        run: |
+          mkdir -p /tmp/r; find out -name stats.json | while read -r f; do cp "$f" "/tmp/r/$(basename "$(dirname "$f")").json"; done 2>/dev/null || true
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ) publish ${PUBLISH:-?}" > /tmp/r/RUN.txt
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          rm -rf out; git checkout -q --orphan tmp && git rm -rfq . && git clean -fdxq
+          cp /tmp/r/* . && git add -A && git commit -qm "nhd $RELEASE" && git push -qf origin HEAD:refs/heads/results/nhd
