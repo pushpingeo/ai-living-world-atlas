@@ -51,6 +51,7 @@ so it can't separate intermittent from ephemeral.
   streams" in the north-east means none were classed that way. It isn't a ruling on whether a stream is protected.
 - **Tested live, 24 Dec,** with Tobler's own FlatGeobuf library: Desert Center, California, has 140 lines, 129 of them ephemeral, where 3DHP has the same lines with no class. Also Blythe, Big Bend, and the Columbia,
   Hudson, Colorado and Penobscot. A 10 km box took 1 to 3 seconds, 5 to 7 requests, under 1 MB. **Not tested:** from Tobler's pages, on a phone, or against the ground.
+- **The record's box spans all six states,** so searches in Ohio or Kansas can show it. The manifest's `outline` is what says whether a site is covered.
 - **Gila Bend itself is in Arizona,** which isn't in the copy. Arizona is a 1.06 GB download, so roughly 0.5 to 0.7 GB more: Rob's call.
 
 ## What isn't available

@@ -148,7 +148,8 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
-- (24 Dec 2026, evening: **a hosted copy of USGS's NHD stream lines, for perennial, intermittent and ephemeral.** Files live since 24 Dec 2026, 18:33 UTC (release `2026-12-24`); the atlas record follows the same evening. Rob's yes, 24 Dec. Additive:
+- (24 Dec 2026, evening: **a hosted copy of USGS's NHD stream lines, for perennial, intermittent and ephemeral.** Files live since 24 Dec 2026, 18:33 UTC (release `2026-12-24`); atlas record `b247595879fcf1cc`, live since 19:02 UTC and checked on the
+  deployed server. Rob's yes, 24 Dec. Additive:
   new files and one new record; no tool, id or field changes. When to read it and when 3DHP: `docs/rivers-reply-2026-12-23.md`.) Six states: Texas, California, New York,
   Washington, Colorado, Maine. Read by range request, as the OpenStreetMap copy is; `fetch_features` can't read it.
   - **Files,** at `https://data.asktobler.com/`: `nhd/us.json` (the manifest, cached 5 minutes), `nhd/us/<release>.json` (that release's own, never overwritten, `base: "../"`) and
