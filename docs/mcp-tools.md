@@ -148,6 +148,16 @@ its details. Rewritten after every published build.
 
 Newest first. Tobler's chat adds requests here; the atlas chat marks them done or declined.
 
+- (24 Dec 2026: **`fetch_features` with `text` searches the whole area on WFS and OGC API layers.** Coming, not live yet. The fault noted on 23 Dec.) Until now the
+  atlas fetched `limit` features and looked for the name among those, so a small limit could answer 0 with `may_be_more: false` when the name was there.
+  - Now it reads the area's features 1,000 at a time and keeps the matches, until it has `limit` of them or has read everything in the box. It stops early at
+    25 pages, 24 MB or about 25 seconds.
+  - **New fields, on these answers only:** `text_searched` (how many features were read and checked) and `text_total` (how many the publisher says are in the
+    box, where it says). `text_note` says why when it stopped before the end.
+  - `may_be_more` keeps its meaning and becomes true where it was wrongly false: 0 with `may_be_more: false` now means every feature in the box was checked.
+  - ArcGIS layers and hosted copies are unchanged (they filter first). Searches without `text` are unchanged. A `text` search on a busy box takes longer: about 7 seconds
+    for 3,768 TOP10NL lines.
+
 - (23 Dec 2026, evening: **65 more datasets get the right country.** Live since 23 Dec 2026, evening; checked in New Jersey and Narok. Rob's yes. The same fault as WWF Kenya's below, on ten
   other servers: Middlesex County, New Jersey (32, CA to US), Kenyan layers under "Kent Wildlife Trust" (13, GB to KE), Pennsylvanian ones under "Brentwood
   Borough Council" (7, GB to US), BRGM's test server (5, CZ to FR) and six with one or two each. They leave searches in the wrong country and appear in the right
