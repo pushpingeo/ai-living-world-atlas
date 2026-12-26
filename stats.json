@@ -1,0 +1,18 @@
+{
+ "datasets": 263560,
+ "known_ids": 9458,
+ "ids_due": 0,
+ "ids_gone": 0,
+ "addresses_left": 0,
+ "searched_now": 23215,
+ "requests": 1163,
+ "errors": 0,
+ "items": 55388,
+ "with_views": 66300,
+ "found_by": {
+  "service": 39511,
+  "layer": 14555,
+  "landing": 12234
+ },
+ "minutes": 11.3
+}
