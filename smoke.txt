@@ -1,0 +1,14 @@
+MCP endpoint: https://atlas-mcp.robdunfey.workers.dev/mcp
+matches 6625
+ - Polling Places 2024
+ - Scheduled Ancient Monuments
+ - Listed Buildings
+get_dataset endpoints 4
+get_dataset details from: r2
+no-key request: 401
+lookup_layer current ['a9cad137cd6e2466']
+rank standing ['Federal Emergency Management A', 'H Gac', 'Federal Emergency Management A']
+filters {'trusted_only': True, 'exclude_licence_class': ['unknown', 'restricted']} 149
+get_dataset standing {'authority': 'national-authority', 'authority_for': ['protected-area'], 'trust': 'curated', 'trusted': True, 'licence_class': 'open', 'health': 'ok', 'views': 2528854, 'best_in_class': 'Natural England and Environment Agency (Defra group)'}
+reach [(True, True, 200, None), (None, None, None, 'not in the atlas')]
+D1 size: 868 MB

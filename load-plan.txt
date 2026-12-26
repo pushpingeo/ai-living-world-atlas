@@ -1,0 +1,6 @@
+cell keys: 1853989 for 261294 datasets
+geometry types known for 132447 datasets; home country set for 247099
+standing: 9 columns; authority for one of its concepts: 58,758 datasets; view counts: 57,577
+identity incremental: 19,949 services and 69,721 endpoints to write, 0 to delete
+incremental: 261294 datasets, 48182 to write, 692 to delete, 277537 tags; 90.13 MB of SQL
+identity: 578,197 endpoints in the register (569,434 published: 0 new, 0 back; 8,763 gone, 1,193 of them this time; 183 marked moved); 263,550 datasets keyed; 0 keys merged
