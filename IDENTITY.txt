@@ -1,0 +1,1 @@
+identity: 578,197 endpoints in the register (569,434 published: 0 new, 0 back; 8,763 gone, 1,193 of them this time; 183 marked moved); 263,550 datasets keyed; 0 keys merged
