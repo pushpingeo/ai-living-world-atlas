@@ -1,0 +1,158 @@
+--- part-0
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5734 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5734 records with service links
+[    0s] targets: 0 ArcGIS roots, 5734 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5734 ArcGIS services total
+[   56s] services crawled 500/5734; layers so far 960
+[   99s] services crawled 1000/5734; layers so far 1878
+[  153s] services crawled 1500/5734; layers so far 2769
+[  217s] services crawled 2000/5734; layers so far 3882
+[  301s] services crawled 2500/5734; layers so far 4724
+[  393s] services crawled 3000/5734; layers so far 5855
+[  469s] services crawled 3500/5734; layers so far 6732
+[  541s] services crawled 4000/5734; layers so far 7727
+[  604s] services crawled 4500/5734; layers so far 8862
+[  674s] services crawled 5000/5734; layers so far 9658
+[  786s] services crawled 5500/5734; layers so far 10831
+[  850s] services crawled 5734/5734; layers so far 11189
+[  850s] curated records: 0 endpoints
+[ 1106s] extents: {'suspect': 2047, 'attempted': 1616, 'measured': 1475, 'shrunk': 361, 'empty': 0}
+[ 1106s] layers joined to a catalogue record: 5570/11189
+[ 1467s] checked 5000/6344
+[ 1535s] checks run: 6344 (sampled 6344)
+[ 1536s] curated layers' stored CRS read: 0
+[ 1539s] unique layers: 11189
+datasets built in 103s: 10452 from 11189 endpoints
+--- part-1
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5734 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5734 records with service links
+[    0s] targets: 0 ArcGIS roots, 5734 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5734 ArcGIS services total
+[   62s] services crawled 500/5734; layers so far 922
+[  124s] services crawled 1000/5734; layers so far 1782
+[  210s] services crawled 1500/5734; layers so far 2709
+[  322s] services crawled 2000/5734; layers so far 3906
+[  423s] services crawled 2500/5734; layers so far 4808
+[  512s] services crawled 3000/5734; layers so far 5619
+[  595s] services crawled 3500/5734; layers so far 6485
+[  676s] services crawled 4000/5734; layers so far 7388
+[  853s] services crawled 4500/5734; layers so far 8574
+[  933s] services crawled 5000/5734; layers so far 9486
+[ 1024s] services crawled 5500/5734; layers so far 10303
+[ 1079s] services crawled 5734/5734; layers so far 10653
+[ 1079s] curated records: 0 endpoints
+[ 1485s] extents: {'suspect': 1685, 'attempted': 1247, 'measured': 1094, 'shrunk': 312, 'empty': 0}
+[ 1485s] layers joined to a catalogue record: 5638/10653
+[ 1885s] checked 5000/6330
+[ 1945s] checks run: 6330 (sampled 6330)
+[ 1945s] curated layers' stored CRS read: 0
+[ 1948s] unique layers: 10653
+datasets built in 91s: 10108 from 10653 endpoints
+--- part-2
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5734 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5734 records with service links
+[    0s] targets: 0 ArcGIS roots, 5734 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5734 ArcGIS services total
+[   57s] services crawled 500/5734; layers so far 1023
+[  100s] services crawled 1000/5734; layers so far 2059
+[  149s] services crawled 1500/5734; layers so far 2994
+[  202s] services crawled 2000/5734; layers so far 4043
+[  276s] services crawled 2500/5734; layers so far 4815
+[  363s] services crawled 3000/5734; layers so far 5727
+[  439s] services crawled 3500/5734; layers so far 6499
+[  506s] services crawled 4000/5734; layers so far 7346
+[  561s] services crawled 4500/5734; layers so far 8021
+[  618s] services crawled 5000/5734; layers so far 9021
+[  696s] services crawled 5500/5734; layers so far 9959
+[  770s] services crawled 5734/5734; layers so far 10439
+[  770s] curated records: 0 endpoints
+[ 1082s] extents: {'suspect': 1664, 'attempted': 1141, 'measured': 1029, 'shrunk': 311, 'empty': 0}
+[ 1082s] layers joined to a catalogue record: 5655/10439
+[ 1429s] checked 5000/6320
+[ 1475s] checks run: 6320 (sampled 6320)
+[ 1475s] curated layers' stored CRS read: 0
+[ 1477s] unique layers: 10439
+datasets built in 64s: 10025 from 10439 endpoints
+--- part-3
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5734 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5734 records with service links
+[    0s] targets: 0 ArcGIS roots, 5734 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5734 ArcGIS services total
+[   49s] services crawled 500/5734; layers so far 805
+[   93s] services crawled 1000/5734; layers so far 1597
+[  153s] services crawled 1500/5734; layers so far 2357
+[  210s] services crawled 2000/5734; layers so far 3375
+[  262s] services crawled 2500/5734; layers so far 4484
+[  314s] services crawled 3000/5734; layers so far 5594
+[  365s] services crawled 3500/5734; layers so far 6417
+[  416s] services crawled 4000/5734; layers so far 7476
+[  471s] services crawled 4500/5734; layers so far 8360
+[  571s] services crawled 5000/5734; layers so far 9120
+[  623s] services crawled 5500/5734; layers so far 9974
+[  644s] services crawled 5734/5734; layers so far 10446
+[  644s] curated records: 0 endpoints
+[  895s] extents: {'suspect': 1522, 'attempted': 1071, 'measured': 948, 'shrunk': 276, 'empty': 0}
+[  895s] layers joined to a catalogue record: 5635/10446
+[ 1195s] checked 5000/6337
+[ 1241s] checks run: 6337 (sampled 6337)
+[ 1242s] curated layers' stored CRS read: 0
+[ 1243s] unique layers: 10446
+datasets built in 49s: 10105 from 10446 endpoints
+--- part-4
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5734 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5734 records with service links
+[    0s] targets: 0 ArcGIS roots, 5734 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5734 ArcGIS services total
+[   56s] services crawled 500/5734; layers so far 784
+[  102s] services crawled 1000/5734; layers so far 1578
+[  178s] services crawled 1500/5734; layers so far 2685
+[  222s] services crawled 2000/5734; layers so far 3647
+[  268s] services crawled 2500/5734; layers so far 4809
+[  321s] services crawled 3000/5734; layers so far 5575
+[  367s] services crawled 3500/5734; layers so far 6454
+[  513s] services crawled 4000/5734; layers so far 7339
+[  563s] services crawled 4500/5734; layers so far 8119
+[  616s] services crawled 5000/5734; layers so far 9248
+[  704s] services crawled 5500/5734; layers so far 10286
+[  767s] services crawled 5734/5734; layers so far 10677
+[  767s] curated records: 0 endpoints
+[  978s] extents: {'suspect': 1771, 'attempted': 1314, 'measured': 1190, 'shrunk': 277, 'empty': 0}
+[  978s] layers joined to a catalogue record: 5609/10677
+[ 1291s] checked 5000/6289
+[ 1337s] checks run: 6289 (sampled 6289)
+[ 1337s] curated layers' stored CRS read: 0
+[ 1339s] unique layers: 10677
+datasets built in 52s: 9982 from 10677 endpoints
+--- part-5
+[    0s] seeds: {'arcgis_roots': 0, 'arcgis_services': 0, 'wms': 0, 'wfs': 0, 'wmts': 0, 'wcs': 0, 'hub': 0, 'ckan': 0, 'agol': 0, 'gn': 0, 'records': [], 'catalogues': 0}
+[    0s] portal cache: 5733 records from 0 catalogues
+[    0s] portals: 0/0 ok, 5733 records with service links
+[    0s] targets: 0 ArcGIS roots, 5733 ArcGIS services from portals, 0 OGC endpoints
+[    0s] ArcGIS roots listed: 0/0 reachable; 5733 ArcGIS services total
+[   95s] services crawled 500/5733; layers so far 796
+[  167s] services crawled 1000/5733; layers so far 1665
+[  233s] services crawled 1500/5733; layers so far 2680
+[  299s] services crawled 2000/5733; layers so far 3574
+[  363s] services crawled 2500/5733; layers so far 4371
+[  435s] services crawled 3000/5733; layers so far 5228
+[  533s] services crawled 3500/5733; layers so far 6053
+[  610s] services crawled 4000/5733; layers so far 6942
+[  667s] services crawled 4500/5733; layers so far 7771
+[  729s] services crawled 5000/5733; layers so far 8503
+[  792s] services crawled 5500/5733; layers so far 9429
+[  849s] services crawled 5733/5733; layers so far 9874
+[  849s] curated records: 0 endpoints
+[ 1175s] extents: {'suspect': 1539, 'attempted': 1064, 'measured': 958, 'shrunk': 290, 'empty': 0}
+[ 1175s] layers joined to a catalogue record: 5609/9874
+[ 1602s] checked 5000/6261
+[ 1667s] checks run: 6261 (sampled 6261)
+[ 1667s] curated layers' stored CRS read: 0
+[ 1669s] unique layers: 9874
+datasets built in 60s: 9522 from 9874 endpoints
+rescored: 16,586 layers passed when crawled, 16,531 by today's rules
+datasets built in 240s: 56083 from 63278 endpoints

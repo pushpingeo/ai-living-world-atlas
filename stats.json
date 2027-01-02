@@ -1,0 +1,189 @@
+{
+ "minutes": 32.5,
+ "http": {
+  "requests": 119238,
+  "errors": 7624,
+  "robots_blocked": 0
+ },
+ "portals": {
+  "total": 0,
+  "ok": 0,
+  "records_with_service_links": 0
+ },
+ "arcgis_roots": {
+  "total": 0,
+  "reachable": 0
+ },
+ "services": {
+  "attempted": 34403,
+  "ok": 34290,
+  "skipped_time": 0,
+  "by_type": {
+   "arcgis-vectortileserver": 257,
+   "arcgis-imageserver": 44,
+   "arcgis-mapserver": 3839,
+   "arcgis-featureserver": 30150
+  },
+  "top_errors": [
+   [
+    "{'code': N, 'message': 'Token Required', 'messageCode': 'G",
+    60
+   ],
+   [
+    "{'code': N, 'message': 'Invalid URL', 'details': ['Invalid",
+    48
+   ],
+   [
+    "TimeoutError: ",
+    2
+   ],
+   [
+    "{'code': N, 'message': 'Token Required.', 'details': None}",
+    1
+   ],
+   [
+    "{'code': N, 'message': 'Item does not exist or is inaccess",
+    1
+   ],
+   [
+    "HTTP N",
+    1
+   ]
+  ]
+ },
+ "layers": {
+  "total": 63278,
+  "by_service_type": {
+   "arcgis-featureserver": 56441,
+   "arcgis-mapserver": 6536,
+   "arcgis-vectortileserver": 257,
+   "arcgis-imageserver": 44
+  },
+  "with_bbox": 62377,
+  "with_abstract_50": 27107,
+  "with_licence_text": 23951,
+  "with_open_licence": 2387,
+  "with_keywords": 1709,
+  "joined_to_catalogue": 33716,
+  "codelike_titles": 31804,
+  "junk_flagged": 6153,
+  "declared_iso_theme": 77,
+  "declared_theme_how": {
+   "none": 63201,
+   "keyword": 77
+  },
+  "publisher_type": {
+   "central-gov": 40346,
+   "regional-gov": 22932
+  },
+  "detail_source": {
+   "none": 59048,
+   "display": 2412,
+   "stated": 1649,
+   "tile-cache": 125,
+   "pixel-size": 44
+  },
+  "extent_source": {
+   "declared": 56584,
+   "measured": 6694
+  },
+  "extent_flags": {
+   "world": 6589,
+   "shared-default": 4324
+  },
+  "cors_ok": 63278,
+  "detail_level": {
+   "unknown": 59048,
+   "1:500k": 1291,
+   "1:25k": 925,
+   "1:2M": 878,
+   "1:100k": 835,
+   "1:5k": 188,
+   "coarser": 113
+  },
+  "coverage_level": {
+   "national": 20583,
+   "regional": 14694,
+   "local": 13062,
+   "global": 9241,
+   "continental": 4797,
+   "unknown": 901
+  },
+  "detail_level_passing": {
+   "unknown": 15116,
+   "1:500k": 406,
+   "1:25k": 389,
+   "1:100k": 266,
+   "1:2M": 247,
+   "1:5k": 60,
+   "coarser": 47
+  }
+ },
+ "checks": {
+  "by_status": {
+   "ok": 32708,
+   "unchecked": 27516,
+   "fail": 2335,
+   "empty": 719
+  },
+  "live_rate_of_checked": 0.915,
+  "returns_data_or_empty_rate": 0.935
+ },
+ "quality": {
+  "pass": 16531,
+  "pass_rate": 0.261,
+  "score_median": 66.0,
+  "score_bands": {
+   "[40, 50)": 183,
+   "[50, 60)": 19870,
+   "[60, 70)": 15373,
+   "[70, 80)": 10187,
+   "[80, 101)": 17665
+  }
+ },
+ "dedupe": {
+  "distinct_title_publisher": 47454,
+  "distinct_among_passing": 13568
+ },
+ "file_mb": 29.57,
+ "datasets": {
+  "total": 56083,
+  "passing": 14893,
+  "endpoints_per_dataset": {
+   "1": 52229,
+   "2": 2545,
+   "3": 563,
+   "4": 273,
+   "5": 122,
+   "6": 95,
+   "7": 50,
+   "8": 206
+  },
+  "multi_protocol": 433,
+  "match_rules": {
+   "title-extent": 3814,
+   "catalogue": 32,
+   "arcgis-pair": 15
+  },
+  "role": {
+   "data": 55604,
+   "elevation": 334,
+   "imagery": 74,
+   "basemap": 71
+  },
+  "role_passing": {
+   "data": 14639,
+   "elevation": 189,
+   "imagery": 42,
+   "basemap": 23
+  },
+  "capabilities": {
+   "query": 49372,
+   "download": 6438,
+   "tiles": 5969,
+   "render": 5714,
+   "time": 492
+  },
+  "detail_known_passing": 1226
+ }
+}
