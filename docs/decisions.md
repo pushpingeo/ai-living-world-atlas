@@ -2964,7 +2964,7 @@ full and Tobler's as concept, country and count only; the snapshot under CC BY 4
 - **Codes of fields that look personal are dropped** (an "Inspector" domain is a staff list). A kind of owner or agency is kept.
 - **Discovery reuses the ordinary crawler and quality bar** on a sample, instead of guessing from titles. *Alternative:* a metadata-only count, which would have
   said "100,000 missing" and not that two thirds wouldn't pass.
-- **The first run's finding:** the atlas had read about 7% of what its known organisations host on ArcGIS Online. Organisations got in through Hubs or Esri's collections,
+- **The first run's finding** (its counts were too low, see the evening note; the share holds at 8%)**:** the atlas had read about 7% of what its known organisations host on ArcGIS Online. Organisations got in through Hubs or Esri's collections,
   which list a few items each. My morning sample said 22%; it only took organisations with five or more services already in the index, which flattered it.
 - **The quality bar isn't enough for these accounts.** It was written for servers and catalogues, where somebody decided to publish. Coursework passes because ArcGIS writes a description
   for every analysis output. Of 100 that passed, 41 were junk (Claude's reading, one pass): 27 of 32 from universities, 14 of 65 from official bodies. A rule for generated descriptions
@@ -2972,3 +2972,20 @@ full and Tobler's as concept, country and count only; the snapshot under CC BY 4
 - **The pass rates are estimates from samples:** older official services 45% of 284 looked at (39 to 51%).
 - **US searches, baseline** (`held-us2`, top three): 6 of 20 in the usual order, 9 of 20 with standing. One pattern is known to be generous: King County's farmland parcels count as parcels. Left
   alone, because patterns don't change after an answer is seen.
+
+## 2027-01-02, evening: the first US batch, and what checking it found
+
+- **A refusal had been read as "nothing there".** ArcGIS Online refuses with HTTP 200 and an error in the body. In the first dry run 188 of 457 organisations
+  came back blank. The harvester now waits, retries and stops on a refusal, and a run with over 2% unread is marked INCOMPLETE. Complete counts:
+  193,759 services hosted, 15,044 in the atlas, about 171,000 never seen. The "20,000 from official bodies" estimate is withdrawn.
+- **The first crawl of the batch overran and saved nothing.** The data checks were all queued at once, so the time limit didn't reach them. They now run 500 at a
+  time, in six parts that are each saved. The whole crawl then took about 65 minutes.
+- **One of each numbered series.** A river's flood map published once per foot of water is one find, not forty. Sets of eight or more that differ only by a number keep
+  the first. *Alternative:* group by shared description, which would have thrown away dozens of EnviroAtlas layers that differ in words. *Cost:* the other
+  water levels aren't searchable.
+- **The id check's first answer was a false alarm.** Ten datasets share an endpoint with another and have no stored key; two blanks compared as different. Fixed, and the
+  replay shows no changes.
+- **Layers about private people are turned away from batches.** The quality bar asks whether a layer is described and answers, not whether anyone should be helped to find it.
+  Read from field names and titles, never records. It errs towards refusing: some harmless layers go (congressional districts, which carry members' names).
+  Layers already published aren't touched by the rule; that is Rob's call.
+- **Junk:** about 8 in a fresh 100 (Claude's reading, one pass), inside the 10% target but not clearly: the range is roughly 4% to 15%.

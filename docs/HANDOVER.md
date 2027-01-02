@@ -77,9 +77,15 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
   - *The sweep keeps fields and codes* (`atlas/schema.py`): new or changed ones in one add-only file a run, R2 `atlas-backup/schema/`;
     a fingerprint (`schema_seen`) in the state. Rehearsed on 920 live services. First real night: 3 Jan.
   - *Discovery dry run* (`atlas/discover.py`, workflow `discover`, Saturdays 17:23 UTC from atlas-cron; results/discover). Publishes nothing.
-    **First run: 457 ArcGIS Online organisations host about 112,000 services; the atlas has about 8,100 and had never seen about
-    100,600.** About a third would pass the quality bar. Official bodies alone: about 20,000 worth adding, 22,800 never-seen in the US
-    (NOAA 5 of 5,942, FEMA 1 of 2,403, US Fish & Wildlife 3 of 1,434). The US crawl never read organisations' own accounts.
+    **First complete run (2 Jan, 53331485513): 457 ArcGIS Online organisations host 193,759 services; the atlas has 15,044 and had
+    never seen about 171,000**, 81,700 of them official bodies'. About 21% of a sample would pass the quality bar, so about 35,000 worth adding,
+    universities included. NOAA 5 of 5,942, FEMA 13 of 3,795, US Fish & Wildlife 3 of 1,434. (The morning's run said 112,000 and 100,600: too low.
+    ArcGIS Online refused 188 organisations and the refusals were read as empty. A run now stops being "complete" at 2% unread.)
+  - **First batch, `usgov-2027-01`, is ready and NOT published: waiting for Rob.** 25 federal and state accounts; 34,290 services answered; 14,896
+    datasets to add; replay (53332064996): no id, key, endpoint, publisher or title changes. About 8 junk in a fresh 100. To publish:
+    `spike-usgov-2027-01` in runs/published.txt, then tag (about $1.50). Report: BATCH.md on results/spike-usgov-2027-01.
+  - **Layers about private people** (`about_people` in `atlas/quality.py`): found while checking the batch. Batches now turn them away by field
+    names. The published atlas has some too: hiding them needs Rob's yes. The list isn't kept in this repo, because it's public.
   - *Junk:* of 100 that would pass, 41 were junk by Claude's reading; 27 of those 41 were universities' coursework.
   - *40 new US searches* (`dev-us2`, `held-us2`), written before asking. Baseline, held back, top three: 6 of 20 (fit), 9 of 20
     (standing). Gate for inviting a team: 14 of 20.
@@ -297,7 +303,7 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | When | Check |
 |---|---|
 | 3 Jan | **First sweep that keeps fields and codes:** the "Save new fields and codes" step's line (size; expect about 30 MB over the first week), `fields and codes:` in sweep.log, minutes against the usual 135-190, state.parquet still under about 22 MB. Any warning there means they weren't saved and will be written again |
-| 9 Jan | Second discovery run (Saturday 17:23 UTC): nothing looked at on 2 Jan drawn again; new services since; incomplete answers still 0 |
+| 9 Jan | Next weekly discovery run (Saturday 17:23 UTC): nothing looked at on 2 Jan drawn again; new services since; incomplete answers still 0 |
 | 3 Jan | **Phase 0 gate:** 18-31 Dec had one failure besides 22 Dec's, on 29 Dec: EMODnet's WFS timed out at 15 s, not the atlas. Treat as 22 Dec's was (Rob to confirm), after checking no empty-shard errors and `r2` in each smoke test, which hasn't been done |
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
@@ -429,9 +435,9 @@ deploy that has already finished (7 Dec 13:51; decisions.md): check its steps be
 
 ## Rob's calls (open)
 
-22. **Add official bodies' own ArcGIS Online accounts?** About 20,000 services from central, regional and local government and
-   international bodies; universities left out. Recommended: yes, US federal and state first, in dated batches, once the ids are proved
-   not to move. It makes the index about a tenth bigger by services, which the sweep has room for.
+22. **Add official bodies' own ArcGIS Online accounts?** Universities left out. The first batch is ready (14,896 datasets from 25 US
+   federal and state accounts; ids proved not to move): **publish it?** Recommended: yes, after the layers about private people are dealt with.
+23. **Hide published datasets that are clearly about private people?** Recommended: yes, after reading each title and field list.
 
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first, and the 2024
    Natura 2000 licence (2019 said CC BY 4.0); waits on the EEA (every host still 503 on 12 Dec).
