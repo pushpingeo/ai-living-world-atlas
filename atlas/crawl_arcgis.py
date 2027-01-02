@@ -5,7 +5,7 @@ import asyncio
 import re
 from datetime import datetime, timezone
 
-from . import endpoints
+from . import endpoints, schema
 from .net import Client
 from .record import Layer, clean_text, to_wgs84
 
@@ -152,7 +152,7 @@ async def crawl_service(c: Client, surl: str, ctx: dict) -> tuple[list[Layer], d
                 abstract=_txt(L.get("description")), keywords=svc_kw,
                 licence_text=_txt(L.get("copyrightText")) or svc_lic,
                 bbox=_bbox(L.get("extent")) or _bbox(sj.get("fullExtent") or sj.get("initialExtent")),
-                geometry_type=gt, fields=flds, has_time=bool(L.get("timeInfo")),
+                geometry_type=gt, fields=flds, codes=schema.layer_codes(L), has_time=bool(L.get("timeInfo")),
                 # ArcGIS: minScale is the coarsest scale shown, maxScale the finest; 0 means no limit
                 scale_finest=(L.get("maxScale") or None), scale_coarsest=(L.get("minScale") or None),
                 native_crs=str(((L.get("extent") or {}).get("spatialReference") or {}).get("latestWkid") or ((L.get("extent") or {}).get("spatialReference") or {}).get("wkid") or ""),

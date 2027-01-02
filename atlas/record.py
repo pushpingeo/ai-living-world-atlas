@@ -87,6 +87,7 @@ class Layer:
     # ArcGIS Online item behind the catalogue record that links to it (16 Dec, standing step 1). Not used yet.
     agol_item: str = ""
     agol_views: int | None = None
+    codes: str = ""                        # JSON: the values a field's codes stand for (atlas/schema.py). For the sweep only
 
     @property
     def uid(self) -> str:
@@ -94,6 +95,7 @@ class Layer:
 
     def to_row(self) -> dict:
         d = asdict(self)
+        d.pop("codes")  # kept by the sweep, which visits every layer within a week; crawl files stay as they were
         d["uid"] = self.uid
         return d
 

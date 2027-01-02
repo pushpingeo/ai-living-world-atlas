@@ -87,12 +87,15 @@ async def run(args):
         cached = None
         if args.portal_cache and Path(args.portal_cache).exists():
             cached = pickle.loads(Path(args.portal_cache).read_bytes())  # written by --harvest-only in the same workflow run
+            # atlas/discover.py hands over ArcGIS Online records with who each organisation is; --harvest-only has no "ctx"
+            args.cache_ctx = cached.get("ctx") or {}
             note(f"portal cache: {len(cached['records'])} records from {len(cached['status'])} catalogues")
         if cached is None:
             jobs += [safe(gn_job(u, ctx), ctx["discovered_via"], ctx.get("api", "geonetwork")) for u, ctx in targets["gn"].items()]
         portal_ctx = {ctx["discovered_via"].split(":", 1)[1] if ctx["discovered_via"].startswith("hub:") else ctx["portal"]: ctx
                       for ctx in list(targets["hub"].values()) + list(targets["ckan"].values())}
         portal_ctx.update({ctx["discovered_via"]: ctx for ctx in list(targets["agol"].values()) + list(targets["gn"].values())})
+        portal_ctx.update(getattr(args, "cache_ctx", None) or {})
         for coro in asyncio.as_completed(jobs):
             recs, st = await coro
             portal_status.append(st)
@@ -507,7 +510,8 @@ def main():
     ap.add_argument("--portal-cache", default="", help="pickle of catalogue records from a --harvest-only run")
     ap.add_argument("--harvest-only", default="", help="harvest the big catalogues (GeoNetwork, data.europa.eu), write a pickle here, stop")
     ap.add_argument("--shard", default="", help="i/n: crawl only the i-th of n slices of the seed targets")
-    ap.add_argument("--expand-roots", action="store_true", default=True)
+    ap.add_argument("--expand-roots", action=argparse.BooleanOptionalAction, default=True,
+                    help="also list everything on a server a catalogue record points at (--no-expand-roots: only what was asked)")
     args = ap.parse_args()
     args.countries = [c.strip().upper() for c in args.countries.split(",") if c.strip()]
     asyncio.run(run(args))

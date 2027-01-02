@@ -14,6 +14,8 @@ export const SCHEDULE = [
   { hour: 11, workflow: "mcp-check.yml", inputs: { scheduled: "cloudflare 11:23" } },
   // ArcGIS Online views (standing step 1): a capped number of searches a day, clear of the night's sweep and publish
   { hour: 13, workflow: "views.yml", inputs: { scheduled: "cloudflare 13:23" } },
+  // what known publishers have put out that the atlas hasn't got (atlas/discover.py): a dry run, Saturdays, until Rob decides
+  { hour: 17, weekday: 6, workflow: "discover.yml", inputs: { scheduled: "cloudflare Saturday 17:23" } },
   { hour: 4, day: 3, workflow: "files.yml", inputs: { scheduled: "monthly" } },
   { hour: 6, day: 15, months: [2, 5, 8, 11], workflow: "curated-refresh.yml", inputs: {} },
   // osm.yml maps these strings (its old GitHub crons) to a market: keep them in step with its "Which market" step

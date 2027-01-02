@@ -34,6 +34,7 @@ class PortalRecord:
     # read today. A Hub feed gives the id but not the views; those come later from the capped nightly backfill.
     item_id: str = ""
     views: int | None = None
+    created: int | None = None  # when the item was made, ms since 1970 (atlas/discover.py)
 
 
 def ogc_layer_key(url: str, name: str) -> tuple[str, str]:
@@ -227,6 +228,7 @@ async def harvest_arcgis_online(c: Client, query: str, portal: str, max_records:
                     publisher=(credits[:120] if credits else it.get("owner", "")),
                     landing_page=f"https://www.arcgis.com/home/item.html?id={it.get('id')}", links=[k],
                     item_id=it.get("id") or "", views=it.get("numViews") if isinstance(it.get("numViews"), int) else None,
+                    created=it.get("created") if isinstance(it.get("created"), int) else None,
                 ))
             start = j.get("nextStart", -1)
     st.update(ok=st["scanned"] > 0, records=len(out))

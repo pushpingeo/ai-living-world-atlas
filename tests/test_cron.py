@@ -77,3 +77,8 @@ def test_dispatch_posts_to_main_and_retries_a_5xx_only():
     assert r["sent"][0]["auth"] == "Bearer t"
     r = run(call="runDue", when="2026-12-16T03:23:00Z", responses=[{"status": 401, "body": "Bad credentials"}])
     assert r["out"][0]["ok"] is False and len(r["sent"]) == 1 and "401" in r["out"][0]["error"]
+
+
+def test_discovery_on_saturdays():
+    assert due("2027-01-09T17:23:00Z") == [["discover.yml", {"scheduled": "cloudflare Saturday 17:23"}]]
+    assert due("2027-01-10T17:23:00Z") == []

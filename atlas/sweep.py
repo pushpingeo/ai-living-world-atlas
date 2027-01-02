@@ -56,7 +56,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from . import crawl_arcgis, crawl_ogc
+from . import crawl_arcgis, crawl_ogc, schema
 from .datasets import CURATED_LAYER
 from .health import add_check
 from .net import Client
@@ -102,7 +102,8 @@ STATE_COLS = ["uid", "dataset_id", "service_url", "protocol", "status", "detail"
               # 24 Dec: what was tried but not seen. last_tried/tried_note: the night we last recorded nothing for it
               # and why; silent_since: a first silence waiting to be confirmed; host_silent_*: nights running that
               # nothing on its host answered
-              "last_tried", "tried_note", "silent_since", "host_silent_since", "host_silent_nights"]
+              "last_tried", "tried_note", "silent_since", "host_silent_since", "host_silent_nights",
+              "schema_seen"]  # fingerprint of an ArcGIS layer's fields and codes; the things themselves: atlas/schema.py
 
 
 # ArcGIS Online's shared hosts (services2.arcgis.com, tiles.arcgis.com, ...) serve thousands of organisations, each under
@@ -477,7 +478,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
     for col in ("status", "detail", "last_checked", "last_ok", "first_fail", "retired_at", "data_check", "data_detail",
                 "data_checked", "cur_title", "cur_abstract", "text_changed", "orig_title", "orig_abstract", "text_seen",
                 "title_from_service", "abstract_from_service", "seen_title", "moved_hint_url", "moved_hint_since", "recent",
-                "last_tried", "tried_note", "silent_since", "host_silent_since"):
+                "last_tried", "tried_note", "silent_since", "host_silent_since", "schema_seen"):
         st[col] = st[col].astype(object).where(st[col].notna(), None)  # NaN from the merge -> None
     st["retired"] = st["retired"].fillna(False).astype(bool)
     st["fails_in_row"] = st["fails_in_row"].fillna(0).astype(int)
@@ -536,6 +537,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
         memory[h] = (None, 0)
 
     counts = Counter()
+    schemas = []  # layers whose fields or codes are new or changed tonight
     for r, host in zip(rec, hosts):
         if host in memory:
             r["host_silent_since"], r["host_silent_nights"] = memory[host]
@@ -620,6 +622,10 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
                     if silent or refusal(detail):
                         on_silence.add(r["uid"])
         L = found.get(r["match_key"])
+        if s == "ok":
+            row = schema.note(r, L, t)
+            if row:
+                schemas.append(row)
         du = L.uid if L is not None else r["uid"]
         if du in data_by_uid:
             r["data_check"], r["data_detail"], r["data_checked"] = data_by_uid[du][0], str(data_by_uid[du][1])[:120], t
@@ -694,7 +700,7 @@ def apply(pop: pd.DataFrame, st: pd.DataFrame, results: dict, today: date, retir
     retiring = {"due": len(clear), "cap": retire_cap, "held": held, "curated": curated_due,
                 "waiting": len(waiting), "waiting_hosts": sorted({host_key(r["service_url"]) for r in waiting}),
                 "alive_elsewhere": sorted(alive), "not_asked": counts["not_asked"], "to_confirm": counts["to_confirm"],
-                "with_host": counts["with_host"]}
+                "with_host": counts["with_host"], "schemas": schemas}
     return st, outcomes, retag, down, retiring
 
 
@@ -948,6 +954,12 @@ def main():
             print(f"second look from another network: {sum(seen.values()):,} of {len(seen):,} hosts answered there", flush=True)
             st, outcomes, retag, down, retiring = apply(pop, prev, results, today, a.retire_cap, elsewhere=seen)
 
+    # before the workflow publishes the state it saves this file; if it can't, it takes the fingerprints back (schema.undo)
+    if retiring["schemas"]:
+        sc = pd.DataFrame(retiring["schemas"])
+        sc.to_parquet(out / f"schema-{today.isoformat()}.parquet", compression="zstd")
+        print(f"fields and codes: {len(sc):,} layers written ({int(sc['was'].notna().sum()):,} changed since last seen, the rest first seen); "
+              f"{int((sc['codes'] != '').sum()):,} state codes", flush=True)
     changes = st[st["cur_title"].notna() | st["cur_abstract"].notna()][
         ["uid", "dataset_id", "orig_title", "orig_abstract", "cur_title", "cur_abstract", "text_changed"]]
     changes.to_parquet(out / "changes.parquet")

@@ -1,0 +1,67 @@
+name: discover
+# What have the publishers the atlas already knows put out that it hasn't got? (atlas/discover.py; design
+# claude/atlas-open-pilot-design-2027-01-02.md, step 3.) A DRY RUN: it publishes no dataset. ArcGIS Online only.
+# Saturdays at 17:23 UTC from atlas-cron, or by hand. Each run lists every known organisation's services, looks properly at a
+# random sample of the never-seen with the ordinary crawler and quality bar, and remembers what it looked at.
+# Results on results/discover: REPORT.md, to-read.csv, organisations.csv, names.csv, seen.parquet, history.csv.
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled: { description: "set by atlas-cron", default: "" }
+      sample_new: { description: "services created since November to look at", default: "1500" }
+      sample_old: { description: "older services to look at", default: "600" }
+permissions:
+  contents: write
+concurrency:
+  group: discover
+  cancel-in-progress: false
+env:
+  PIP_CONSTRAINT: constraints.txt
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Published datasets
+        run: bash .github/actions-fetch.sh
+      - name: Every service crawled so far, and what earlier dry runs looked at
+        run: |
+          mkdir -p /tmp/crawled /tmp/prev
+          # a wave that can't be read would make everything in it look new, so that stops the run
+          while read -r b; do
+            case "$b" in ''|\#*) continue;; esac
+            git fetch -q --depth 1 origin "results/$b"
+            python -m atlas.parts get FETCH_HEAD services "/tmp/crawled/$b.parquet"
+            [ -s "/tmp/crawled/$b.parquet" ] || { echo "::error::$b: no services list"; exit 1; }
+          done < runs/published.txt
+          if git ls-remote --exit-code --heads origin results/discover >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin results/discover
+            for f in seen.parquet history.csv; do git show "FETCH_HEAD:$f" > "/tmp/prev/$f"; done
+          fi
+      - name: List, and draw the sample
+        run: |
+          python -m atlas.discover list --datasets /tmp/pub/datasets.parquet --crawled /tmp/crawled/*.parquet --seen /tmp/prev/seen.parquet \
+            --out out --sample-new "${{ inputs.sample_new || '1500' }}" --sample-old "${{ inputs.sample_old || '600' }}"
+      - name: Look at the sample (the ordinary crawler, only what was asked)
+        run: |
+          touch /tmp/empty.parquet
+          python -m atlas.spike --registry /tmp/empty.parquet --countries "" --portal-cache out/sample.pkl --no-expand-roots --out /tmp/crawl --minutes 60
+      - name: Report
+        run: |
+          python -m atlas.discover report --crawl /tmp/crawl --history /tmp/prev/history.csv --out out
+          rm -f out/sample.pkl
+          cat out/REPORT.md >> $GITHUB_STEP_SUMMARY
+      - name: Publish results/discover
+        run: |
+          echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > out/RUN.txt
+          cp -r out /tmp/results
+          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
+          git checkout -q --orphan tmp-results && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/results/. . && git add -A && git commit -qm "Discovery dry run (run ${GITHUB_RUN_ID})"
+          git push -qf origin HEAD:refs/heads/results/discover
