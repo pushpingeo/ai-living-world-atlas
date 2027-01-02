@@ -1,0 +1,25 @@
+skipping 0 already tagged; tagging 0 again
+submitted batch msgbatch_01JsYjq4vmNynteM6Vx5g72e with 8418 requests
+submitted batch msgbatch_018a54TzRYEgcEQ88jESVE4g with 6475 requests
+[0s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[60s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[121s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[182s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[242s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[303s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[363s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[424s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[484s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[545s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[605s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g in_progress {'processing': 6475, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}
+[666s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g ended {'processing': 0, 'succeeded': 6475, 'errored': 0, 'canceled': 0, 'expired': 0}
+[726s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g ended {'processing': 0, 'succeeded': 6475, 'errored': 0, 'canceled': 0, 'expired': 0}
+[787s] x5g72e in_progress {'processing': 8418, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g ended {'processing': 0, 'succeeded': 6475, 'errored': 0, 'canceled': 0, 'expired': 0}
+[847s] x5g72e ended {'processing': 0, 'succeeded': 8418, 'errored': 0, 'canceled': 0, 'expired': 0}; ESVE4g ended {'processing': 0, 'succeeded': 6475, 'errored': 0, 'canceled': 0, 'expired': 0}
+# Tagging batch(es) msgbatch_01JsYjq4vmNynteM6Vx5g72e,msgbatch_018a54TzRYEgcEQ88jESVE4g
+
+- Requests: 14893; succeeded: 14893
+- Model: claude-haiku-5-5 (batch rates)
+- Tokens: {"input_tokens": 9252547, "output_tokens": 3094674, "cache_read_input_tokens": 52673004, "cache_creation_input_tokens": 3537}
+- **Cost: $1.50** (estimated from token counts and published batch prices)
+
