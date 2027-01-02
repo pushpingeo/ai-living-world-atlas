@@ -27,6 +27,7 @@ the sweep's 21:23 backup slot. To change a schedule, edit schedule.js (deploy-cr
 | `mcp-check` / `mcp-ask` | `runs/mcp-check.env` / `runs/mcp-ask.jsonl` | Live test of the three tools Tobler uses / quick live MCP calls (results on `results/mcp-ask`) |
 | `probe`, `eval-tags`, `check-key`, `osm-health` | own run files | Fetch URLs the workspace can't reach; tag quality; secret check; OSM rule and manifest ages |
 | `peek` | `runs/peek.txt` | Looks inside remote zips and GeoTIFFs by range request (`atlas/peek.py`): a zip's listing, single members, a raster's layout, nodata and values at a few points. Text only, on `results/peek` (a folder per run). Added 2 Dec |
+| `discover` | Saturdays 17:23 UTC by atlas-cron, or dispatch | **Dry run, publishes nothing** (`atlas/discover.py`): what known ArcGIS Online organisations host that the atlas hasn't got, a sample put through the ordinary crawler and quality bar, and 100 to read by hand. On `results/discover`; `seen.parquet` remembers what was looked at. About 20 minutes. Added 2 Jan |
 | `views` | dispatched daily at 13:23 UTC by atlas-cron; input `searches` (3000) | ArcGIS Online view counts per dataset (`atlas/views.py`), a capped number of searches a run; state and results on `results/views`, copied to R2. Added 22 Dec |
 | `authority` | dispatch by hand only (it spends money, about $0.30); input `batch_id` to resume | The model pass for publisher levels (`atlas/authority_batch.py`): reads `runs/authority-names.jsonl` (made by `python -m atlas.authority names`), answers, score and cost on `results/authority`. Look at the answers, then write them to `vocab/authority_model.csv` by hand. Added 22 Dec |
 | `deploy-cron` | automatic, on a push to `cron/` | Deploys `atlas-cron`, the Cloudflare Worker that runs the schedules, with the `ATLAS_DISPATCH_TOKEN` secret (a fine-grained GitHub token: this repo, Actions read and write). Fails on purpose without it. Logs: Workers Logs for atlas-cron |
@@ -141,6 +142,15 @@ page, a dead server and a host that doesn't answer read differently (12 Dec).
   error): the retirements wait, and REPORT.md counts them under "Waiting for a second look".
 - **`sweep-probe`** (`atlas/sweep_probe.py`, `runs/sweep-probe.csv`, dispatch by hand): asks listed services once each
   from a runner, as the sweep and then as a browser, and keeps how far each request got. Results on `results/sweep-probe`.
+
+**Fields and codes** (`atlas/schema.py`, `tests/test_schema.py`; 2 Jan). ArcGIS only. The sweep already downloads each layer's description; it
+now keeps the field list and the codes the publisher states (coded domains, subtypes, single-field legends; 50 a field; never a field that looks like it
+names a person). New or changed layers go in `schema-<date>.parquet`, saved to R2 `atlas-backup/schema/<name>-<run id>.parquet` before the state is published. A layer's newest row is
+what it holds; `was` links to the one before. If the save fails, `schema undo` takes the fingerprints back and those layers are written again. A layer that comes back with no fields
+is "not read", never "removed". Read by nothing yet.
+
+**Discovery** (`atlas/discover.py`, `tests/test_discover.py`; 2 Jan). Who an organisation is comes from its own account; about a quarter keep their name private, and then the atlas's guess
+stands, which can be wrong (names.csv lists where the two differ). It hands the sample to `atlas.spike` as `--portal-cache` with `--no-expand-roots`, so one item never pulls in a whole server.
 
 **Capacity** (`atlas/capacity.py`, 15 Dec). The sweep times its index rebuild and itself; `capacity.csv` and a
 "Capacity" section at the end of REPORT.md give tonight, the most in 14 nights and the share of each limit (runner

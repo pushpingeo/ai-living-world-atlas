@@ -2951,3 +2951,24 @@ records only what it saw".
   not 10: services already queued when a host turned slow went out in a burst. A unit test had passed with "at least
   28 not asked"; it now says exactly 30 and counts the knocks.
 
+
+## 2027-01-02: the atlas in its own right; fields and codes kept; what the atlas hasn't got
+
+Rob's answers (cards, 2 Jan ~09:50): a product in its own right, by invitation; start the first build; log pilot teams' searches in
+full and Tobler's as concept, country and count only; the snapshot under CC BY 4.0. Design and architect review:
+`claude/atlas-open-pilot-design-2027-01-02.md` in the claude.ai project.
+
+- **Fields and codes come from what the sweep already downloads**, so they cost no requests. They live beside the state, not in it: the
+  state is copied every night and read whole by four callers. Add-only files instead of one rewritten file: nothing to merge, and the
+  history comes free. *Alternative:* a schema crawl, which would ask 190,000 services for something we were throwing away.
+- **Codes of fields that look personal are dropped** (an "Inspector" domain is a staff list). A kind of owner or agency is kept.
+- **Discovery reuses the ordinary crawler and quality bar** on a sample, instead of guessing from titles. *Alternative:* a metadata-only count, which would have
+  said "100,000 missing" and not that two thirds wouldn't pass.
+- **The first run's finding:** the atlas had read about 7% of what its known organisations host on ArcGIS Online. Organisations got in through Hubs or Esri's collections,
+  which list a few items each. My morning sample said 22%; it only took organisations with five or more services already in the index, which flattered it.
+- **The quality bar isn't enough for these accounts.** It was written for servers and catalogues, where somebody decided to publish. Coursework passes because ArcGIS writes a description
+  for every analysis output. Of 100 that passed, 41 were junk (Claude's reading, one pass): 27 of 32 from universities, 14 of 65 from official bodies. A rule for generated descriptions
+  would catch 7 of those 14, leaving 7 of 58; that rule was written after reading the same hundred, so it needs a fresh hundred before it's believed.
+- **The pass rates are estimates from samples:** older official services 45% of 284 looked at (39 to 51%).
+- **US searches, baseline** (`held-us2`, top three): 6 of 20 in the usual order, 9 of 20 with standing. One pattern is known to be generous: King County's farmland parcels count as parcels. Left
+  alone, because patterns don't change after an answer is seen.

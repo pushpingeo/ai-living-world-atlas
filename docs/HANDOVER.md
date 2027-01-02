@@ -1,4 +1,4 @@
-# AI Living World Atlas: handover (24 Dec 2026)
+# AI Living World Atlas: handover (2 Jan 2027)
 
 Start here in a new atlas chat. Read this file, then `docs/OPERATIONS.md` before running or changing anything, and
 `docs/mcp-tools.md` if the work touches what Tobler reads. History and reasons: `docs/decisions.md`.
@@ -68,7 +68,21 @@ Secrets (Rob set them; never print or handle the values): `ANTHROPIC_API_KEY`, `
 
 Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; deploy-mcp prints it), over the free plan's 500 MB: switching Paid off needs a trim first.
 
-## Current state (24 Dec)
+## Current state (2 Jan)
+
+- **2 Jan: the atlas becomes a product in its own right, by invitation** (Rob's four answers, 2 Jan; design
+  `claude/atlas-open-pilot-design-2027-01-02.md` in the claude.ai project; decisions.md 2 Jan). Aim: one to three research teams
+  (Microsoft's GLIMPSE authors first) using it without anyone watching. Still key-protected. Steps: open it safely, describe
+  what's inside, maintain itself. **Built today, step A:**
+  - *The sweep keeps fields and codes* (`atlas/schema.py`): new or changed ones in one add-only file a run, R2 `atlas-backup/schema/`;
+    a fingerprint (`schema_seen`) in the state. Rehearsed on 920 live services. First real night: 3 Jan.
+  - *Discovery dry run* (`atlas/discover.py`, workflow `discover`, Saturdays 17:23 UTC from atlas-cron; results/discover). Publishes nothing.
+    **First run: 457 ArcGIS Online organisations host about 112,000 services; the atlas has about 8,100 and had never seen about
+    100,600.** About a third would pass the quality bar. Official bodies alone: about 20,000 worth adding, 22,800 never-seen in the US
+    (NOAA 5 of 5,942, FEMA 1 of 2,403, US Fish & Wildlife 3 of 1,434). The US crawl never read organisations' own accounts.
+  - *Junk:* of 100 that would pass, 41 were junk by Claude's reading; 27 of those 41 were universities' coursework.
+  - *40 new US searches* (`dev-us2`, `held-us2`), written before asking. Baseline, held back, top three: 6 of 20 (fit), 9 of 20
+    (standing). Gate for inviting a team: 14 of 20.
 
 - **24 Dec, night: the sweep records only what it saw** (Rob's yes 23:05 UTC; decisions.md 24 Dec night; how it works:
   OPERATIONS.md, "The sweep records only what it saw"; findings `docs/spikes/sweep-false-failures-2026-12-24.md`). A service
@@ -282,6 +296,9 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 
 | When | Check |
 |---|---|
+| 3 Jan | **First sweep that keeps fields and codes:** the "Save new fields and codes" step's line (size; expect about 30 MB over the first week), `fields and codes:` in sweep.log, minutes against the usual 135-190, state.parquet still under about 22 MB. Any warning there means they weren't saved and will be written again |
+| 9 Jan | Second discovery run (Saturday 17:23 UTC): nothing looked at on 2 Jan drawn again; new services since; incomplete answers still 0 |
+| 3 Jan | **Phase 0 gate:** 18-31 Dec had one failure besides 22 Dec's, on 29 Dec: EMODnet's WFS timed out at 15 s, not the atlas. Treat as 22 Dec's was (Rob to confirm), after checking no empty-shard errors and `r2` in each smoke test, which hasn't been done |
 | Next chat | Phase 0, checked 15 Dec evening: pages 49641860107 put 4,096 shards (129 MB) on R2 (first upload ~4 min; later ones only changed shards); deploy-mcp 49644260212 smoke `get_dataset details from: r2`; mcp-check 49645383217 green. 16 Dec checked 07:45: the 03:23 sweep (49709630372) was started by atlas-cron; Capacity: rebuild peak 4,963 of 15,983 MB (31%), sweep job 213 of 350 min (61%), figures in the plan doc; deploy-mcp 49740821233 smoke `r2`; mcp-check green (06:50). That sweep failed on a 0.6-point resolving drop and curated endpoints (9 not answering, 7 long enough to retire: TCEQ Texas 522 since 2 Dec, two AU hub pages 404 since today): needs a look. OSM: whole US live 15 Dec; Tobler still to add `"us"` to `osmSnapshotMarkets`. |
 | 18-31 Dec | Phase 0 gate: 14 days of success in results/mcp-check history.csv, `r2` in every deploy-mcp smoke test, no empty-shard errors. 22 Dec 08:01's failure doesn't count against it (the EA's WMS timed out; Rob, 22 Dec): earliest pass stays 31 Dec. Then retire the Pages fallback for details (Worker and pages' live check of dz/) |
 | 26-27 Dec | **Sweep, new rules: first night (25 Dec) read.** 98.6% without wholly-down hosts (97.25% on 24 Dec), 147 minutes (241), 1,320 services not asked on 33 hosts, 1,765 endpoints held to confirm, 644 retired after the Worker's second look found 0 of 20 hosts answering. Of the 8,492 endpoints that first failed on 22 Dec, 7,320 resolve again. Check on 26 Dec: how many of the 1,765 held were silent again; vector.sitg.ge.ch (402 services not asked) and www.mozgis.gov.mz (150), both fine on 24 Dec; the rate. Then propose to Rob what to bring back (the 32 retired on fewer than three real asks) |
@@ -306,6 +323,15 @@ Cloudflare is on Workers Paid ($5/month). D1 is 821 MB (16 Dec, after phase 1; d
 | 1-4 Feb 2027 | Quarterly OSM builds (uk, nl, au) |
 
 ## The queue
+
+**The open pilot first** (Rob, 2 Jan; design in the project). Next, in order:
+a. Official bodies' own ArcGIS Online accounts, as a frozen dated batch (Rob's call 22). Before it: a rule for analysis output ("Generated
+   from running...", "_results", "_form"), universities left out, and the id replay (publish, then publish with the batch: no id or key moves).
+b. US ranking on `dev-us2`: authority only where the body has the job; the right body's best-matching layer first (Tobler's two asks);
+   names such as "City of Ca, California" and "Hc, Texas". Score `held-us2` once, at the end.
+c. `describe_layer` from the schema files (R2 shards; contract note first). WFS fields with curated_refresh's reader.
+d. Pilot keys, limits and search log (Rob: full log for pilot teams; for Tobler the concept, country and count only); terms page; snapshot under CC BY 4.0
+   (check Dateno's terms and add a licence column per row first).
 
 **Robustness plan first** (Rob, 15 Dec; `claude/atlas-robustness-plan-2026-12-15.md`). Phase 0 is under way (see
 Current state); left in it: the 14-night gate, then retiring the Pages fallback, and the hosted files (`data/f/`) to R2
@@ -402,6 +428,10 @@ bioenergy has 9 "NaT" dates; they go at its next manual refresh. deploy-mcp's `c
 deploy that has already finished (7 Dec 13:51; decisions.md): check its steps before rerunning.
 
 ## Rob's calls (open)
+
+22. **Add official bodies' own ArcGIS Online accounts?** About 20,000 services from central, regional and local government and
+   international bodies; universities left out. Recommended: yes, US federal and state first, in dated batches, once the ids are proved
+   not to move. It makes the index about a tenth bigger by services, which the sweep has room for.
 
 1. **Host the EEA's Natura 2000 and CDDA downloads** (CC BY 4.0) as the European default. Sizes first, and the 2024
    Natura 2000 licence (2019 said CC BY 4.0); waits on the EEA (every host still 503 on 12 Dec).

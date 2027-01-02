@@ -9,6 +9,9 @@ on:
       extra: { description: "extra find_datasets arguments as JSON, e.g. {\"rank\":\"standing\"}", default: "{}" }
 permissions:
   contents: write
+concurrency:  # two at once raced to push results/ranking and the second lost its answers (2 Jan 2027)
+  group: ranking-eval
+  cancel-in-progress: false
 jobs:
   eval:
     runs-on: ubuntu-latest
