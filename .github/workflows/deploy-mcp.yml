@@ -131,6 +131,14 @@ jobs:
           curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"get_dataset","arguments":{"id":"a9cad137cd6e2466"}}}' \
             | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert not r.get('isError'), r; s=r['structuredContent']['standing']; print('get_dataset standing', s); assert s and s['trusted'] is True, s" | tee -a /tmp/smoke.txt
+          # a dataset about private people (atlas/sensitive.py): opens with a warning, is never fetched. Its id is never printed: these logs are public
+          SID=$(grep -o "INTO sensitive VALUES ('[0-9a-f]*" /tmp/api.sql | head -1 | sed "s/.*'//"); [ -n "$SID" ] || { echo "::error::no sensitive datasets in the load"; exit 1; }; echo "::add-mask::$SID"
+          for T in get_dataset fetch_features; do
+            curl -sf "$EP" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
+              -d "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"$T\",\"arguments\":{\"id\":\"$SID\",\"lon\":0,\"lat\":0}}}" \
+              | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; s=json.dumps(r); ok=('Not fetched' in s and r.get('isError')) if sys.argv[1]=='fetch_features' else r.get('structuredContent',{}).get('sensitive') is True; print('sensitive', sys.argv[1], 'ok' if ok else 'WRONG'); sys.exit(not ok)" $T | tee -a /tmp/smoke.txt
+          done
+          [ "$(grep -c '^sensitive .* ok$' /tmp/smoke.txt)" = 2 ] || { echo "::error::a dataset about private people wasn't held back (see the lines above)"; exit 1; }
           # POST /reach, the sweep's second look (24 Dec 2026): a known service is fetched, an unknown address never is
           curl -sf "${EP%/mcp}/reach" -H "Authorization: Bearer $ATLAS_MCP_KEY" -H 'content-type: application/json' -A atlas-smoke \
             -d '{"services":[{"url":"https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Special_Areas_of_Conservation_England/FeatureServer","protocol":"arcgis-featureserver"},{"url":"https://example.com/not-in-the-atlas","protocol":"landing"}]}' \
