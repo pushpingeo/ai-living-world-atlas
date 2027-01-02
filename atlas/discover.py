@@ -138,6 +138,29 @@ def sort_items(records: dict[str, list], published: set, crawled: set, seen: pd.
     return pd.DataFrame(list(rows.values()), columns=SEEN), todo, left
 
 
+SERIES = 8  # this many services that differ only by a number are frames of one thing
+
+
+def one_of_each_series(todo: dict) -> tuple[dict, dict[str, int]]:
+    """Agencies publish a river's flood map as one service for every foot of water ("Marianna14ft" ... "Marianna51ft"), all with
+    one description. Keep the first of a set of eight or more that share an organisation, a description and a title once its
+    numbers are taken out. Titles that differ in words are left alone: EPA's EnviroAtlas and USGS's protected areas share a
+    description across dozens of layers that are each worth finding. Returns (what's left, {kept service: size of its set})."""
+    words = lambda s: " ".join(re.sub(r"[\W_]+", " ", str(s or "")).casefold().split())
+    sets = defaultdict(list)
+    for k, (org, rec) in todo.items():
+        about = words(rec.abstract)
+        # a description may name its own frame ("for a stage of 10 ft"), so its numbers go too
+        sets[(org, re.sub(r"\d+", "#", about)[:400], re.sub(r"\d+", "#", words(rec.title)))].append(k)
+    drop, kept = set(), {}
+    for (_, about, title), ks in sets.items():
+        if len(ks) >= SERIES and "#" in title and about:
+            first = min(ks, key=lambda k: [int(n) for n in re.findall(r"\d+", todo[k][1].title)])
+            kept[first] = len(ks)
+            drop |= set(ks) - {first}
+    return {k: v for k, v in todo.items() if k not in drop}, kept
+
+
 def sample(todo: dict, rows: pd.DataFrame, n_new: int, n_old: int, seed: str) -> list[str]:
     created = dict(zip(rows["service"], rows["created"]))
     new = sorted(k for k in todo if (created.get(k) or "") >= CRAWLED_FROM)
@@ -209,6 +232,11 @@ def cmd_list(a):
     seen = pd.read_parquet(a.seen) if a.seen and Path(a.seen).exists() and Path(a.seen).stat().st_size else pd.DataFrame(columns=SEEN)
     records, failed, http = asyncio.run(ask(orgs, a.minutes))
     rows, todo, left = sort_items(records, published_services(a.datasets), crawled, seen, today)
+    series = {}
+    if a.batch:
+        n = len(todo)
+        todo, series = one_of_each_series(todo)
+        print(f"{n - len(todo):,} services left out as frames of {len(series):,} numbered series; the first of each is kept")
     if a.batch and failed:  # a batch is frozen once made: one with a body half read would stay that way
         raise SystemExit(f"::error::{len(failed)} organisations not read in full: {failed[:5]}")
     pick = sorted(todo) if a.batch else sample(todo, rows, a.sample_new, a.sample_old, today)
@@ -227,7 +255,7 @@ def cmd_list(a):
     rows.to_parquet(out / "seen.parquet", compression="zstd")
     (out / "list.json").write_text(json.dumps({
         "names_differ": differ, "copies": left_out, "who": orgs, "today": today, "organisations": len(orgs), "answered": len(records), "left_out_collections": len(left_out),
-        "incomplete": failed, "left": dict(left), "sampled": pick, "http": http}, indent=1, default=str))
+        "incomplete": failed, "series": series, "left": dict(left), "sampled": pick, "http": http}, indent=1, default=str))
     print(f"{len(orgs)} organisations, {len(failed)} incomplete; {len(rows):,} services; never seen {len(todo):,}; sampled {len(pick):,}; {dict(left)}")
 
 
@@ -235,7 +263,8 @@ def why_not(r) -> str:
     """The first thing that kept a layer under the bar (atlas/quality.py score)."""
     flags = list(r["q_flags"]) if r["q_flags"] is not None else []
     if flags:
-        return {"analysis-output": "an analysis result nobody described", "survey-form": "a survey form or its answers"}.get(str(flags[0]), "junk title: " + str(flags[0]))
+        return {"analysis-output": "an analysis result nobody described", "survey-form": "a survey form or its answers",
+                "only-a-number": "title is only a number"}.get(str(flags[0]), "junk title: " + str(flags[0]))
     if r["check_status"] == "fail":
         return "no data came back"
     if (r["q_abstract_len"] or 0) < 50:

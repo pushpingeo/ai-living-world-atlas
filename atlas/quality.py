@@ -62,7 +62,9 @@ JUNK_TITLE = [
 # the description rule without anyone having written a word. Applied only to services found that way (atlas/discover.py), so no
 # dataset already in the atlas changes. Written from the 100 read by hand on 2 Jan 2027.
 MACHINE_TEXT = re.compile(r"generated from (running|the) |outlines the workflow used to optimi[sz]e|hosted feature layer published from arcgis pro|"
-                          r"^(feature layer|output|results?) (generated|created) (from|by) ", re.I)
+                          r"^(feature layer|output|results?) (generated|created) (from|by) |"
+                          r"\b(test layer|exported layer exported on|view only layer|public data collection layer)\b", re.I)
+JUST_A_NUMBER = re.compile(r"^[\W_]*\d+([.,]\d+)?[\W_]*(ft|feet|m|metres?|meters?|cm|in|inch(es)?|km|mi|yr|year|%)?[\W_]*$", re.I)  # "29ft"
 FORM_TITLE = re.compile(r"_(results|form|stakeholder|fieldworker)$|^survey123[_ ]|^service_[0-9a-f]{16,}", re.I)
 OWN_ACCOUNT = "agol:orgid:"
 
@@ -72,6 +74,8 @@ def machine_made(row: dict) -> str | None:
         return None
     if any(FORM_TITLE.search(str(row.get(k) or "").strip()) for k in ("portal_title", "service_title", "title")):
         return "survey-form"
+    if JUST_A_NUMBER.match(str(row.get("portal_title") or row.get("title") or "")):
+        return "only-a-number"
     text = max((str(row.get(k) or "") for k in ("abstract", "portal_abstract", "service_abstract")), key=len)
     return "analysis-output" if MACHINE_TEXT.search(text[:400]) else None
 

@@ -114,3 +114,24 @@ def test_comparing_before_and_after():
     a2 = pd.DataFrame([("1", "9", "f", "P", "T")], columns=c)
     r = d.compare(b, a2)
     assert r["ids gone"] == ["2"] and r["keys changed"] == ["1"] and r["endpoints changed"] == ["1"]
+
+
+def test_one_of_each_numbered_series():
+    def item(name, title, about):
+        r = rec(svc("A", name), title=title)
+        r.abstract = about
+        return norm_url(svc("A", name)), ("A", r)
+    flood = dict(item(f"m{i}", f"Marianna{i}ft", f"Flood extent map for the Chipola River at a stage of {i} ft") for i in range(9, 20))
+    atlas = dict(item(f"e{i}", t, "This is an EnviroAtlas web service") for i, t in enumerate("abcdefghij"))
+    few = dict(item(f"c{i}", f"Counties {2010 + i}", "County boundaries") for i in range(5))
+    left, kept = d.one_of_each_series({**flood, **atlas, **few})
+    assert kept == {norm_url(svc("A", "m9")): 11}
+    assert len(left) == 1 + 10 + 5
+
+
+def test_a_title_that_is_only_a_number():
+    from atlas.quality import machine_made
+    row = {"discovered_via": "agol:orgid:A", "portal_abstract": "These flood extent maps are produced using a model of the river."}
+    assert machine_made({**row, "title": "29ft"}) == "only-a-number" and machine_made({**row, "title": "x", "portal_title": "54 ft"}) == "only-a-number"
+    for ok in ("80 meter isobath", "2020 Census Tracts", "HUC 8", "Marianna20ft"):
+        assert machine_made({**row, "title": ok}) is None
