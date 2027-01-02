@@ -271,7 +271,12 @@ async def run(args):
                 checks[L.uid] = await fn(c, L)
             except Exception as e:
                 checks[L.uid] = ("fail", f"{type(e).__name__}")
-        await asyncio.gather(*[chk(L) for L in sample])
+        # in chunks, as the services are: all at once, every check read the clock before it queued, so on a batch of 36,000
+        # services (2 Jan 2027) the checks ran on long past the time allowed
+        for i in range(0, len(sample), 500):
+            await asyncio.gather(*[chk(L) for L in sample[i:i + 500]])
+            if i and i % 5000 == 0:
+                note(f"checked {i}/{len(sample)}")
         note(f"checks run: {len(checks)} (sampled {len(sample)})")
         if time.monotonic() < deadline - reserve / 4:
             try:

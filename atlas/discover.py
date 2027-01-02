@@ -219,6 +219,10 @@ def cmd_list(a):
         recs.append(rec)
         ctx[rec.portal] = {**{x: orgs[org][x] for x in ("publisher", "publisher_type", "country")}, "seed_catalog": "discover",
                            "discovered_via": rec.portal, "portal": rec.portal}
+    if a.parts:  # shuffled, so one big organisation doesn't make one slow part
+        order = random.Random(1).sample(recs, len(recs))
+        for i in range(a.parts):
+            (out / f"part-{i}.pkl").write_bytes(pickle.dumps({"records": order[i::a.parts], "status": [], "ctx": ctx}))
     (out / "sample.pkl").write_bytes(pickle.dumps({"records": recs, "status": [], "ctx": ctx}))
     rows.to_parquet(out / "seen.parquet", compression="zstd")
     (out / "list.json").write_text(json.dumps({
@@ -403,6 +407,7 @@ def main():
     l.add_argument("--today", default="")
     l.add_argument("--only", type=int, default=0, help="testing: this many organisations")
     l.add_argument("--batch", default="", help="vocab/batches/<name>.yaml: everything never seen in these organisations, not a sample")
+    l.add_argument("--parts", type=int, default=0, help="also write the records in this many part-<i>.pkl, for separate jobs")
     m = sub.add_parser("compare")
     m.add_argument("--name", required=True)
     m.add_argument("--before", required=True)

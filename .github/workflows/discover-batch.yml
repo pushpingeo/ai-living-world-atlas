@@ -3,11 +3,13 @@ name: discover-batch
 # publishing it would do. IT PUBLISHES NOTHING: the batch goes live only when `spike-<name>` is added to runs/published.txt.
 # A batch is crawled once and then left alone, because crawling it again could change its ids; the nightly sweep keeps it current.
 # So this refuses a name that is already published. Results on results/spike-<name>: the crawl, BATCH.md and to-read.csv.
+# Six parts, three at a time: as one job the first batch (36,000 services) was still going after four hours, with nothing saved.
+# A part that fails can be rerun alone ("Re-run failed jobs").
 on:
   workflow_dispatch:
     inputs:
       name: { description: "the batch: vocab/batches/<name>.yaml", required: true }
-      minutes: { description: "for the crawl", default: "240" }
+      minutes: { description: "for each part's crawl", default: "180" }
 permissions:
   contents: write
 concurrency:
@@ -18,23 +20,20 @@ env:
   NAME: ${{ inputs.name }}
   GH_TOKEN: ${{ github.token }}
 jobs:
-  batch:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
+        with: { python-version: '3.12', cache: pip }
       - run: pip install -q -r requirements.txt
       - name: Refuse a batch that is already published
         run: |
           [ -s "vocab/batches/$NAME.yaml" ] || { echo "::error::no vocab/batches/$NAME.yaml"; exit 1; }
           if grep -qx "spike-$NAME" runs/published.txt; then echo "::error::spike-$NAME is published; a batch is crawled once"; exit 1; fi
       - name: The atlas as it is
-        env: { IDENTITY: "1" }
-        run: bash .github/actions-fetch.sh && mv /tmp/pub /tmp/pub-before
+        run: bash .github/actions-fetch.sh
       - name: Every service crawled so far
         run: |
           mkdir -p /tmp/crawled
@@ -46,33 +45,75 @@ jobs:
           done < runs/published.txt
       - name: What these organisations host that the atlas has never seen
         run: |
-          python -m atlas.discover list --batch "vocab/batches/$NAME.yaml" --datasets /tmp/pub-before/datasets.parquet \
-            --crawled /tmp/crawled/*.parquet --out /tmp/list
-      - name: Crawl them
+          python -m atlas.discover list --batch "vocab/batches/$NAME.yaml" --datasets /tmp/pub/datasets.parquet \
+            --crawled /tmp/crawled/*.parquet --out list --parts 6
+          rm list/sample.pkl
+      - uses: actions/upload-artifact@v4
+        with: { name: list, path: list, retention-days: 14 }
+  crawl:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: { part: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: list, path: list }
+      - name: Crawl this part
         run: |
           touch /tmp/empty.parquet
           set -o pipefail
-          python -m atlas.spike --registry /tmp/empty.parquet --countries "" --portal-cache /tmp/list/sample.pkl --no-expand-roots \
-            --max-checks 100000 --max-extent-checks 30000 --out out --minutes "${{ inputs.minutes || '240' }}" 2>&1 | tee /tmp/crawl.log
+          python -m atlas.spike --registry /tmp/empty.parquet --countries "" --portal-cache "list/part-${{ matrix.part }}.pkl" --no-expand-roots \
+            --max-checks 100000 --max-extent-checks 30000 --out out --minutes "${{ inputs.minutes || '180' }}" 2>&1 | tee /tmp/crawl.log
           cp /tmp/crawl.log out/crawl.log
-          skipped=$(python -c "import pandas as p; s=p.read_parquet('out/services.parquet'); print(int(s.error.fillna('').str.startswith('skipped').sum()))")
-          [ "$skipped" = 0 ] || { echo "::error::$skipped services not reached in the time: give it more minutes"; exit 1; }
+          python - <<'P'
+          import re, sys, pandas as pd
+          n = int(pd.read_parquet("out/services.parquet")["error"].fillna("").str.startswith("skipped").sum())
+          m = re.search(r"checks run: (\d+) \(sampled (\d+)\)", open("/tmp/crawl.log").read())
+          if n or not m or m[1] != m[2]:
+              sys.exit(f"::error::out of time: {n} services not reached, checks {m and m[0]}. Give it more minutes")
+          P
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "part-${{ matrix.part }}", path: out, retention-days: 14, overwrite: true }
+  finish:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: parts }
+      - name: Put the parts together
+        run: |
+          [ "$(ls -d parts/part-* | wc -l)" = 6 ] || { echo "::error::parts missing"; exit 1; }
+          python -m atlas.merge --name "$NAME" --out out parts/part-*
+          cp -r out /tmp/whole
           python -m atlas.parts split out
       - name: Keep the crawl (results/spike-<name>)
         run: |
           echo "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID} $(date -u +%FT%TZ)" > out/RUN.txt
-          git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
           git init -q /tmp/b && cp -r out/. /tmp/b/ && cd /tmp/b
           git config user.name atlas-bot; git config user.email atlas-bot@users.noreply.github.com
           git checkout -q -b b && git add -A && git commit -qm "Batch ${NAME} (run ${GITHUB_RUN_ID})"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" b:refs/heads/results/spike-${NAME}
-      - name: The atlas with the batch in it (here only), and what changed
+      - name: The atlas without the batch, and with it (here only)
         env: { IDENTITY: "1" }
         run: |
+          bash .github/actions-fetch.sh && mv /tmp/pub /tmp/pub-before
           echo "spike-$NAME" >> runs/published.txt
           bash .github/actions-fetch.sh
           mkdir -p /tmp/report
-          python -m atlas.discover compare --name "$NAME" --before /tmp/pub-before/datasets.parquet --after /tmp/pub/datasets.parquet --crawl out --out /tmp/report
+          python -m atlas.discover compare --name "$NAME" --before /tmp/pub-before/datasets.parquet --after /tmp/pub/datasets.parquet --crawl /tmp/whole --out /tmp/report
           cat /tmp/report/BATCH.md >> $GITHUB_STEP_SUMMARY
       - name: Keep the report
         run: |
