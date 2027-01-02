@@ -24,6 +24,7 @@ def test_set_is_well_formed():
     c = Counter((s["market"], s["split"]) for s in ss)
     for m in ("uk", "us", "au", "nl"):
         assert c[(m, "dev")] == 12 and c[(m, "held")] == 8, m
+    assert c[("us", "dev-us2")] == 20 and c[("us", "held-us2")] == 20  # 2 Jan 2027
     known = concepts()
     for s in ss:
         re.compile(s["expect"])

@@ -50,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("load"); l.add_argument("sql"); l.add_argument("db")
-    s = sub.add_parser("score"); s.add_argument("db"); s.add_argument("--split", choices=["dev", "held", "dev-local", "held-local"], default="dev"); s.add_argument("--out", default="")
+    s = sub.add_parser("score"); s.add_argument("db"); s.add_argument("--split", choices=["dev", "held", "dev-local", "held-local", "dev-us2", "held-us2"], default="dev"); s.add_argument("--out", default="")
     a = ap.parse_args()
     if a.cmd == "load":
         return load(a.sql, a.db)

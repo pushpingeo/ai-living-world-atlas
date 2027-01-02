@@ -944,3 +944,328 @@ searches:
     expect: "gemeente amsterdam"
     title: "waste|recycl|bins?\\b|refuse|rubbish|garbage|afval|container|glass|landfill"
     why: "Household waste is the gemeente's."
+  # ---------------- US, second set (2 Jan 2027) ----------------
+  # Written for the research pilot (design claude/atlas-open-pilot-design-2027-01-02.md), because the first held-back set was
+  # used on 23 Dec and the US is where the atlas does worst. 20 to tune on (dev-us2), 20 held back (held-us2): ten federal, five
+  # state and five local in each. Written from who publishes what, before asking the atlas any of them. The pilot's gate: 14 of
+  # the 20 held back in the top three. One or two could turn out not to be published anywhere: retire those, don't bend them.
+  - id: us-faults-salt-lake
+    market: us
+    split: dev-us2
+    where: {lon: -111.89, lat: 40.76, radius_km: 20}
+    ask: {concept: natural-hazard, text: "fault"}
+    expect: "geological survey|\\busgs\\b"
+    title: "fault"
+    why: "Quaternary faults are the US Geological Survey's, with the Utah Geological Survey."
+  - id: us-minerals-elko
+    market: us
+    split: dev-us2
+    where: {lon: -115.76, lat: 40.83, radius_km: 30}
+    ask: {concept: mineral-extraction}
+    expect: "geological survey|\\busgs\\b|bureau of land management|\\bblm\\b|bureau of mines"
+    title: "\\bmin(e|es|ing|eral|erals)\\b|\\bmrds\\b|prospect|deposit"
+    why: "Mineral deposits are the US Geological Survey's; mining claims on federal land are the Bureau of Land Management's."
+  - id: us-landcover-des-moines
+    market: us
+    split: dev-us2
+    where: {lon: -93.62, lat: 41.59, radius_km: 15}
+    ask: {concept: land-cover}
+    expect: "geological survey|\\busgs\\b|\\bmrlc\\b|multi-resolution"
+    title: "land ?cover|\\bnlcd\\b"
+    why: "The National Land Cover Database is the US Geological Survey's, for the MRLC consortium."
+  - id: us-airports-atlanta
+    market: us
+    split: dev-us2
+    where: {lon: -84.43, lat: 33.64, radius_km: 15}
+    ask: {concept: port-airport}
+    expect: "federal aviation|\\bfaa\\b|transportation statistics|department of transportation|\\busdot\\b"
+    title: "airport|runway|aerodrome|aviation"
+    why: "Airports and runways are the Federal Aviation Administration's, republished by the Bureau of Transportation Statistics."
+  - id: us-rail-kansas-city
+    market: us
+    split: dev-us2
+    where: {lon: -94.58, lat: 39.1, radius_km: 10}
+    ask: {concept: rail}
+    expect: "federal railroad|\\bfra\\b|transportation statistics|department of transportation|\\busdot\\b"
+    title: "\\brail"
+    why: "The North American Rail Network is the Federal Railroad Administration's."
+  - id: us-dams-chattanooga
+    market: us
+    split: dev-us2
+    where: {lon: -85.31, lat: 35.05, radius_km: 40}
+    ask: {concept: river, text: "dam"}
+    expect: "corps of engineers|\\busace\\b"
+    title: "\\bdams?\\b"
+    why: "The National Inventory of Dams is the Army Corps of Engineers'."
+  - id: us-blockgroups-denver
+    market: us
+    split: dev-us2
+    where: {lon: -104.99, lat: 39.74, radius_km: 5}
+    ask: {concept: statistical-area}
+    expect: "census bureau|u\\.?s\\.? census"
+    title: "block|tract"
+    why: "Block groups and tracts are the Census Bureau's."
+  - id: us-turbines-abilene
+    market: us
+    split: dev-us2
+    where: {lon: -99.73, lat: 32.45, radius_km: 40}
+    ask: {concept: power-plant, text: "wind turbine"}
+    expect: "geological survey|\\busgs\\b|energy information|\\beia\\b"
+    title: "turbine|\\buswtdb\\b"
+    why: "The US Wind Turbine Database is the US Geological Survey's."
+  - id: us-nonattainment-los-angeles
+    market: us
+    split: dev-us2
+    where: {lon: -118.24, lat: 34.05, radius_km: 20}
+    ask: {concept: air-quality-area}
+    expect: "environmental protection agency|\\bepa\\b"
+    title: "non.?attainment|maintenance area|\\bnaaqs\\b"
+    why: "Areas that don't meet national air quality standards are designated by the EPA."
+  - id: us-ocs-leases-gulf
+    market: us
+    split: dev-us2
+    where: {lon: -90.0, lat: 28.2, radius_km: 40}
+    ask: {concept: oil-gas}
+    expect: "ocean energy|\\bboem\\b|\\bbsee\\b|safety and environmental enforcement"
+    title: "lease|block|protraction|platform|pipeline|\\bwells?\\b"
+    why: "Offshore oil and gas leases are the Bureau of Ocean Energy Management's."
+  - id: us-ny-wetlands-albany
+    market: us
+    split: dev-us2
+    where: {lon: -73.76, lat: 42.65, radius_km: 15}
+    ask: {concept: wetland, text: "freshwater"}
+    expect: "environmental conservation|\\bnys ?dec\\b|new york state"
+    title: "wetland"
+    why: "New York's regulated freshwater wetlands are mapped by its Department of Environmental Conservation."
+  - id: us-co-wells-greeley
+    market: us
+    split: dev-us2
+    where: {lon: -104.71, lat: 40.42, radius_km: 20}
+    ask: {concept: oil-gas}
+    expect: "carbon management|\\becmc\\b|\\bcogcc\\b|oil (and|&) gas conservation"
+    title: "\\bwells?\\b|wellbore|well ?pad|location"
+    why: "Oil and gas wells in Colorado are permitted by its Energy and Carbon Management Commission (formerly COGCC)."
+  - id: us-me-conserved-bangor
+    market: us
+    split: dev-us2
+    where: {lon: -68.77, lat: 44.8, radius_km: 30}
+    ask: {concept: protected-area, text: "conserved"}
+    expect: "\\bmaine\\b|megis"
+    title: "conserved"
+    why: "Maine's conserved lands are the state's own layer."
+  - id: us-wa-cleanup-tacoma
+    market: us
+    split: dev-us2
+    where: {lon: -122.44, lat: 47.25, radius_km: 10}
+    ask: {concept: contaminated-land}
+    expect: "ecology"
+    title: "clean ?up|contaminat|toxic|facilit|site"
+    why: "State cleanup sites in Washington are its Department of Ecology's."
+  - id: us-ca-faults-hayward
+    market: us
+    split: dev-us2
+    where: {lon: -122.08, lat: 37.67, radius_km: 10}
+    ask: {concept: natural-hazard, text: "fault"}
+    expect: "california geological|department of conservation|\\bcgs\\b"
+    title: "fault|alquist"
+    why: "Earthquake fault zones in California are drawn by the California Geological Survey."
+  - id: us-parcels-king-county
+    market: us
+    split: dev-us2
+    where: {lon: -122.33, lat: 47.61, radius_km: 3}
+    ask: {concept: land-ownership}
+    expect: "king county"
+    title: "parcel|cadastr|\\blots?\\b|assess|ownership"
+    why: "Parcels in Seattle are King County's."
+  - id: us-flood-harris-county
+    market: us
+    split: dev-us2
+    where: {lon: -95.37, lat: 29.76, radius_km: 10}
+    ask: {concept: flood-risk}
+    expect: "harris county|\\bhcfcd\\b"
+    title: "flood|channel|watershed|bayou|drainage"
+    why: "Harris County has its own Flood Control District."
+  - id: us-zoning-fairfax
+    market: us
+    split: dev-us2
+    where: {lon: -77.31, lat: 38.85, radius_km: 8}
+    ask: {concept: land-use-plan, text: "zoning"}
+    expect: "fairfax"
+    title: "\\bzon(e|es|ing)\\b"
+    why: "Zoning in Fairfax County is the county's."
+  - id: us-schools-tampa
+    market: us
+    split: dev-us2
+    where: {lon: -82.46, lat: 27.95, radius_km: 8}
+    ask: {concept: school}
+    expect: "hillsborough"
+    title: "school|education|attendance"
+    why: "Schools in Tampa are run by Hillsborough County."
+  - id: us-transit-denver
+    market: us
+    split: dev-us2
+    where: {lon: -104.99, lat: 39.74, radius_km: 8}
+    ask: {concept: public-transport}
+    expect: "regional transportation district|\\brtd\\b"
+    title: "bus|rail|stop|route|station|transit|park"
+    why: "Denver's buses and trains are the Regional Transportation District's."
+  - id: us-earthquake-memphis
+    market: us
+    split: held-us2
+    where: {lon: -90.05, lat: 35.15, radius_km: 40}
+    ask: {concept: natural-hazard, text: "earthquake"}
+    expect: "geological survey|\\busgs\\b"
+    title: "earthquake|seismic|shaking|fault"
+    why: "Earthquake hazard is mapped by the US Geological Survey."
+  - id: us-surge-new-orleans
+    market: us
+    split: held-us2
+    where: {lon: -90.07, lat: 29.95, radius_km: 20}
+    ask: {concept: natural-hazard, text: "surge"}
+    expect: "\\bnoaa\\b|oceanic|hurricane center|weather service"
+    title: "surge|slosh"
+    why: "Storm surge hazard maps are the National Hurricane Center's, at NOAA."
+  - id: us-national-forest-asheville
+    market: us
+    split: held-us2
+    where: {lon: -82.55, lat: 35.6, radius_km: 30}
+    ask: {concept: protected-area, text: "national forest"}
+    expect: "forest service|\\busfs\\b|department of agriculture"
+    title: "forest|ownership|boundar|wilderness"
+    why: "National Forest boundaries are the Forest Service's."
+  - id: us-national-park-moab
+    market: us
+    split: held-us2
+    where: {lon: -109.55, lat: 38.57, radius_km: 40}
+    ask: {concept: protected-area, text: "national park"}
+    expect: "national park service|\\bnps\\b"
+    title: "park|boundar|\\bunits?\\b|tract"
+    why: "National Park boundaries are the National Park Service's."
+  - id: us-transmission-omaha
+    market: us
+    split: held-us2
+    where: {lon: -95.94, lat: 41.26, radius_km: 25}
+    ask: {concept: power-line}
+    expect: "homeland|\\bhifld\\b|geoplatform|oak ridge|energy information|\\beia\\b"
+    title: "transmission|power ?line|electric"
+    why: "High-voltage lines were published through Homeland Security's HIFLD and are carried by the Energy Information Administration."
+  - id: us-pipelines-houston
+    market: us
+    split: held-us2
+    where: {lon: -95.37, lat: 29.76, radius_km: 20}
+    ask: {concept: pipeline}
+    expect: "energy information|\\beia\\b|pipeline and hazardous|\\bphmsa\\b|railroad commission"
+    title: "pipeline"
+    why: "Interstate pipelines are mapped by the Energy Information Administration, and Texas's by its Railroad Commission."
+  - id: us-tracts-baltimore
+    market: us
+    split: held-us2
+    where: {lon: -76.61, lat: 39.29, radius_km: 8}
+    ask: {concept: statistical-area, text: "tract"}
+    expect: "census bureau|u\\.?s\\.? census"
+    title: "tract"
+    why: "Census tracts are the Census Bureau's."
+  - id: us-sole-source-long-island
+    market: us
+    split: held-us2
+    where: {lon: -73.1, lat: 40.85, radius_km: 30}
+    ask: {concept: groundwater-protection}
+    expect: "environmental protection agency|\\bepa\\b"
+    title: "sole.?source"
+    why: "Sole source aquifers are designated by the EPA."
+  - id: us-military-san-diego
+    market: us
+    split: held-us2
+    where: {lon: -117.16, lat: 32.72, radius_km: 25}
+    ask: {concept: military}
+    expect: "defense|army|navy|census bureau|u\\.?s\\.? census|transportation statistics|department of transportation"
+    title: "military|installation|\\bbases?\\b|range"
+    why: "Installation boundaries are the Department of Defense's, also carried by the Census Bureau and the Bureau of Transportation Statistics."
+  - id: us-sanctuary-florida-keys
+    market: us
+    split: held-us2
+    where: {lon: -81.4, lat: 24.6, radius_km: 40}
+    ask: {concept: protected-area, text: "sanctuary"}
+    expect: "\\bnoaa\\b|oceanic|marine sanctuar"
+    title: "sanctuar|marine protected|\\bmpas?\\b"
+    why: "National Marine Sanctuaries are NOAA's."
+  - id: us-tx-aquifers-lubbock
+    market: us
+    split: held-us2
+    where: {lon: -101.86, lat: 33.58, radius_km: 30}
+    ask: {concept: groundwater-protection, text: "aquifer"}
+    expect: "water development board|\\btwdb\\b"
+    title: "aquifer"
+    why: "Texas's major and minor aquifers are mapped by the Texas Water Development Board."
+  - id: us-ny-ag-districts-ithaca
+    market: us
+    split: held-us2
+    where: {lon: -76.5, lat: 42.44, radius_km: 25}
+    ask: {concept: agriculture, text: "district"}
+    expect: "new york|\\bnys\\b|cornell|agriculture (and|&) markets"
+    title: "agricultur.*district|\\bag\\b.*district"
+    why: "New York's Agricultural Districts are the state's, mapped by Cornell for the Department of Agriculture and Markets."
+  - id: us-co-wildlife-durango
+    market: us
+    split: held-us2
+    where: {lon: -107.88, lat: 37.28, radius_km: 30}
+    ask: {concept: species-occurrence}
+    expect: "parks (and|&) wildlife|\\bcpw\\b"
+    title: "elk|deer|moose|bear|sheep|range|habitat|species|winter|migration|activity|trout|lynx|turkey"
+    why: "Colorado's species activity maps are Colorado Parks and Wildlife's."
+  - id: us-wa-geology-yakima
+    market: us
+    split: held-us2
+    where: {lon: -120.51, lat: 46.6, radius_km: 20}
+    ask: {concept: geology}
+    expect: "natural resources|\\bdnr\\b|washington geological"
+    title: "geolog|bedrock|surficial|lithology|fault|landslide"
+    why: "Washington's geology is mapped by the Washington Geological Survey, in its Department of Natural Resources."
+  - id: us-ca-coastal-zone-eureka
+    market: us
+    split: held-us2
+    where: {lon: -124.16, lat: 40.8, radius_km: 20}
+    ask: {concept: land-use-plan, text: "coastal zone"}
+    expect: "coastal commission"
+    title: "coastal zone"
+    why: "The Coastal Zone boundary is the California Coastal Commission's."
+  - id: us-parcels-maricopa
+    market: us
+    split: held-us2
+    where: {lon: -112.07, lat: 33.45, radius_km: 3}
+    ask: {concept: land-ownership}
+    expect: "maricopa"
+    title: "parcel|cadastr|\\blots?\\b|assess|ownership"
+    why: "Parcels in Phoenix are Maricopa County's."
+  - id: us-zoning-montgomery-md
+    market: us
+    split: held-us2
+    where: {lon: -77.15, lat: 39.08, radius_km: 8}
+    ask: {concept: land-use-plan, text: "zoning"}
+    expect: "montgomery|m-?ncppc|maryland-national"
+    title: "\\bzon(e|es|ing)\\b"
+    why: "Zoning in Montgomery County, Maryland is the county planning department's (M-NCPPC)."
+  - id: us-address-wake
+    market: us
+    split: held-us2
+    where: {lon: -78.64, lat: 35.78, radius_km: 5}
+    ask: {concept: address}
+    expect: "\\bwake\\b|raleigh"
+    title: "address"
+    why: "Addresses in Raleigh are Wake County's and the city's."
+  - id: us-bike-minneapolis
+    market: us
+    split: held-us2
+    where: {lon: -93.27, lat: 44.98, radius_km: 8}
+    ask: {concept: active-travel}
+    expect: "minneapolis|hennepin"
+    title: "bike|bicycl|trail|cycl|pedestrian|walk"
+    why: "Bikeways in Minneapolis are the city's and Hennepin County's."
+  - id: us-facilities-san-diego
+    market: us
+    split: held-us2
+    where: {lon: -117.16, lat: 32.72, radius_km: 10}
+    ask: {concept: community-facility}
+    expect: "san ?diego|sangis|sandag"
+    title: "fire|station|librar|recreation|cent(er|re)|facilit|police"
+    why: "Fire stations, libraries and centres in San Diego are the city's and county's (SanGIS)."
