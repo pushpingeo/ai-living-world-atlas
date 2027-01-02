@@ -1,0 +1,2853 @@
+{
+ "aggregate": {
+  "dev/all": {
+   "n": 48,
+   "errors": 0,
+   "top3": 33,
+   "missed": 7,
+   "copy_above": 2,
+   "failing_top5": 3,
+   "wrong_layer": 11,
+   "mrr": 0.665
+  },
+  "dev/au": {
+   "n": 12,
+   "errors": 0,
+   "top3": 8,
+   "missed": 2,
+   "copy_above": 0,
+   "failing_top5": 2,
+   "wrong_layer": 3,
+   "mrr": 0.699
+  },
+  "dev/nl": {
+   "n": 12,
+   "errors": 0,
+   "top3": 9,
+   "missed": 2,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 4,
+   "mrr": 0.646
+  },
+  "dev/uk": {
+   "n": 12,
+   "errors": 0,
+   "top3": 9,
+   "missed": 1,
+   "copy_above": 0,
+   "failing_top5": 1,
+   "wrong_layer": 1,
+   "mrr": 0.792
+  },
+  "dev/us": {
+   "n": 12,
+   "errors": 0,
+   "top3": 7,
+   "missed": 2,
+   "copy_above": 2,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.522
+  },
+  "dev-local/all": {
+   "n": 16,
+   "errors": 0,
+   "top3": 13,
+   "missed": 0,
+   "copy_above": 2,
+   "failing_top5": 1,
+   "wrong_layer": 7,
+   "mrr": 0.712
+  },
+  "dev-local/au": {
+   "n": 4,
+   "errors": 0,
+   "top3": 4,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 1,
+   "mrr": 0.875
+  },
+  "dev-local/nl": {
+   "n": 2,
+   "errors": 0,
+   "top3": 1,
+   "missed": 0,
+   "copy_above": 1,
+   "failing_top5": 1,
+   "wrong_layer": 1,
+   "mrr": 0.538
+  },
+  "dev-local/uk": {
+   "n": 5,
+   "errors": 0,
+   "top3": 4,
+   "missed": 0,
+   "copy_above": 1,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.614
+  },
+  "dev-local/us": {
+   "n": 5,
+   "errors": 0,
+   "top3": 4,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 2,
+   "mrr": 0.75
+  },
+  "dev-us2/all": {
+   "n": 20,
+   "errors": 0,
+   "top3": 7,
+   "missed": 8,
+   "copy_above": 3,
+   "failing_top5": 1,
+   "wrong_layer": 4,
+   "mrr": 0.33
+  },
+  "dev-us2/us": {
+   "n": 20,
+   "errors": 0,
+   "top3": 7,
+   "missed": 8,
+   "copy_above": 3,
+   "failing_top5": 1,
+   "wrong_layer": 4,
+   "mrr": 0.33
+  },
+  "held/all": {
+   "n": 32,
+   "errors": 0,
+   "top3": 23,
+   "missed": 5,
+   "copy_above": 1,
+   "failing_top5": 3,
+   "wrong_layer": 10,
+   "mrr": 0.658
+  },
+  "held/au": {
+   "n": 8,
+   "errors": 0,
+   "top3": 8,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 1,
+   "mrr": 0.938
+  },
+  "held/nl": {
+   "n": 8,
+   "errors": 0,
+   "top3": 5,
+   "missed": 2,
+   "copy_above": 0,
+   "failing_top5": 1,
+   "wrong_layer": 4,
+   "mrr": 0.51
+  },
+  "held/uk": {
+   "n": 8,
+   "errors": 0,
+   "top3": 7,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 1,
+   "mrr": 0.906
+  },
+  "held/us": {
+   "n": 8,
+   "errors": 0,
+   "top3": 3,
+   "missed": 3,
+   "copy_above": 1,
+   "failing_top5": 2,
+   "wrong_layer": 4,
+   "mrr": 0.279
+  },
+  "held-local/all": {
+   "n": 18,
+   "errors": 0,
+   "top3": 16,
+   "missed": 1,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 7,
+   "mrr": 0.736
+  },
+  "held-local/au": {
+   "n": 4,
+   "errors": 0,
+   "top3": 4,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.583
+  },
+  "held-local/nl": {
+   "n": 3,
+   "errors": 0,
+   "top3": 3,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 0,
+   "mrr": 1.0
+  },
+  "held-local/uk": {
+   "n": 6,
+   "errors": 0,
+   "top3": 5,
+   "missed": 1,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 1,
+   "mrr": 0.833
+  },
+  "held-local/us": {
+   "n": 5,
+   "errors": 0,
+   "top3": 4,
+   "missed": 0,
+   "copy_above": 0,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.583
+  },
+  "held-us2/all": {
+   "n": 20,
+   "errors": 0,
+   "top3": 9,
+   "missed": 8,
+   "copy_above": 2,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.41
+  },
+  "held-us2/us": {
+   "n": 20,
+   "errors": 0,
+   "top3": 9,
+   "missed": 8,
+   "copy_above": 2,
+   "failing_top5": 0,
+   "wrong_layer": 3,
+   "mrr": 0.41
+  }
+ },
+ "searches": [
+  {
+   "id": "uk-sssi-hexham",
+   "market": "uk",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Natural England | SSSI Impact Risk Zones, England (Natural England)",
+    "Natural England | Sssi Impact Risk Zones England",
+    "Defra group ArcGIS Online organisation | Sites of Special Scientific Interest Condition Uni"
+   ]
+  },
+  {
+   "id": "uk-flood-york",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Environment Agency | Flood Map for Planning: Flood Zones 2 and 3, river",
+    "Environment Agency | Risk of Flooding from Surface Water: extent by lik",
+    "Environment Agency | Remotely Sensed Flood Estimates"
+   ]
+  },
+  {
+   "id": "uk-flood-perth",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Scottish Environment Protection Agency ( | River flooding, low likelihood (1 in 1,000 years a",
+    "Scottish Environment Protection Agency ( | Surface water and small watercourses flooding, med",
+    "Scottish Environment Protection Agency ( | River flooding, medium likelihood (1 in 200 years)"
+   ]
+  },
+  {
+   "id": "uk-flood-carmarthen",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Natural Resources Wales | Flood Map for Planning: sea, Wales (Natural Resour",
+    "Natural Resources Wales | Flood Map for Planning: surface water and small wa",
+    "Natural Resources Wales | Flood Map for Planning: rivers, Wales (Natural Res"
+   ]
+  },
+  {
+   "id": "uk-listed-bath",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Historic England | Listed Buildings, England (Historic England)",
+    "Historic England | Listed Building polygons",
+    "Historic England | Listed Building points"
+   ]
+  },
+  {
+   "id": "uk-scheduled-brecon",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Cadw (Welsh Government) | Scheduled Monuments, Wales (Cadw)",
+    "Historic England | Scheduled Monuments, England (Historic England)",
+    "Historic England | Scheduled Monuments"
+   ]
+  },
+  {
+   "id": "uk-listed-stirling",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Historic Environment Scotland | Listed Buildings, Scotland (Historic Environment S",
+    "Historic Environment Scotland | Listed Buildings by Category",
+    "Historic Environment Scotland | Listed Buildings boundaries"
+   ]
+  },
+  {
+   "id": "uk-geology-sheffield",
+   "market": "uk",
+   "split": "held",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "British Geological Survey (BGS) | GBR BGS Opencast coal prospecting sites",
+    "British Geological Survey | Coalfield Temperature Maps",
+    "British Geological Survey (BGS) | GBR BGS British Coal Seismics"
+   ]
+  },
+  {
+   "id": "uk-sssi-aviemore",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NatureScot | Sites of Special Scientific Interest",
+    "Improvement Service (Spatial Hub Scotlan | Local Nature Conservation Sites, Scotland (council",
+    "NatureScot | Sites of Special Scientific Interest (SSSI), Scotl"
+   ]
+  },
+  {
+   "id": "uk-ancient-woodland-sevenoaks",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Natural England | Ancient Woodland, England (Natural England)",
+    "Natural England | Ancient Woodland (England)",
+    "Natural England | Habitat Network Individual England Ancient Semi Na"
+   ]
+  },
+  {
+   "id": "uk-mcz-tyne",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Joint Nature Conservation Committee (JNC | UK offshore Marine Protected Areas (JNCC)",
+    "Natural England | Marine Conservation Zones (MCZ), England (Natural ",
+    "Natural England | Marine Conservation Zones (England)"
+   ]
+  },
+  {
+   "id": "uk-mmo-licences-tyne",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Marine Management Organisation (MMO) | Marine licence cases, variation requested: points,",
+    "Marine Management Organisation (MMO) | Marine licence cases, variation requested: areas, ",
+    "Marine Management Organisation (MMO) | Marine licence cases, decided: lines, England and "
+   ]
+  },
+  {
+   "id": "uk-roads-linlithgow",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "OpenStreetMap contributors | OpenStreetMap copy for site checks: United Kingdom",
+    "Contains OS data \u00a9 Crown Copyright and d | Motorway Junction",
+    "Contains OS data \u00a9 Crown Copyright and d | Road Link"
+   ]
+  },
+  {
+   "id": "uk-councils-leeds",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Office for National Statistics | Metropolitan Counties (December 2018) Boundaries E",
+    "Office for National Statistics | Local Enterprise Partnerships Overlapping Parts (A",
+    "Office for National Statistics | Local Enterprise Partnerships Overlapping Parts (A"
+   ]
+  },
+  {
+   "id": "uk-coal-wigan",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Mining Remediation Authority | Coal Development High Risk Area, Great Britain (Mi",
+    "Environment Agency | Inventory of Closed Mining Waste Facilities, Engla",
+    "Mining Remediation Authority | Coal Development Low Risk Area, Great Britain (Min"
+   ]
+  },
+  {
+   "id": "uk-aqma-westminster",
+   "market": "uk",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Natural England | Catchment Sensitive Farming Air Quality Priority A",
+    "Transport for London | Ultra Low Emission Zone",
+    "London Borough of Lambeth | Ultra Low Emission Zone"
+   ]
+  },
+  {
+   "id": "uk-assi-strangford",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Department of Agriculture, Environment a | Areas of Special Scientific Interest (ASSI), North",
+    "ArcGIS Online | DAERA | ASSI Habitat Points 2026",
+    "ArcGIS Online | DAERA | Area of Special Scientific Interest"
+   ]
+  },
+  {
+   "id": "uk-green-belt-guildford",
+   "market": "uk",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Ministry of Housing, Communities and Loc | Green Belt, England (MHCLG, from local planning au",
+    "North Hertfordshire District Council | Rural Area beyond the Green Belt",
+    "North Hertfordshire District Council | Green Belt"
+   ]
+  },
+  {
+   "id": "uk-spz-reading",
+   "market": "uk",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Environment Agency | Source Protection Zones, England (Environment Agen",
+    "Environment Agency | Groundwater Management Units coloured according to",
+    "Environment Agency | Drinking Water Safeguard Zones (Groundwater)"
+   ]
+  },
+  {
+   "id": "uk-bathymetry-irish-sea",
+   "market": "uk",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "South Atlantic Environmental Research In | Kinetic energy at the seabed due to currents in th",
+    "NOAA National Centers for Environmental  | DEM Global Mosaic: elevation and water depth from ",
+    "GEBCO (IHO-IOC); distributed by NERC CED | GEBCO_2026 Grid: global elevation and water depth,"
+   ]
+  },
+  {
+   "id": "us-nfhl-houston",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Federal Emergency Management Agency (FEM | Flood hazard zones, National Flood Hazard Layer (F",
+    "H Gac | Floodplain",
+    "Federal Emergency Management Agency (FEM | Shelter in 500 yr Floodplain"
+   ]
+  },
+  {
+   "id": "us-wetlands-gainesville",
+   "market": "us",
+   "split": "dev",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Fish & Wildlife Service | Areas of Interest",
+    "U.S. Fish & Wildlife Service | Image Year",
+    "U.S. Fish & Wildlife Service | Source Type"
+   ]
+  },
+  {
+   "id": "us-critical-habitat-sacramento",
+   "market": "us",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NOAA Fisheries (National Marine Fisherie | ESA critical habitat designated by NOAA Fisheries ",
+    "U.S. Fish and Wildlife Service (FWS) | Final Critical Habitat Features",
+    "City of Ca, California | Western Snowy Plover Critical Habitat"
+   ]
+  },
+  {
+   "id": "us-padus-boise",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Land Management | BLM ID NLCS Wilderness Study Area (WSA) - Released",
+    "Bureau of Land Management | BLM ID NLCS Wilderness Area",
+    "Bureau of Land Management | BLM ID SW Montana Greater Sage Grouse FEIS Sagebru"
+   ]
+  },
+  {
+   "id": "us-nrhp-savannah",
+   "market": "us",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "National Park Service | National Register Of Historic Places Points",
+    "National Park Service | National Register of Historic Places Polygons",
+    "Savannah Area Geographic Information Sys | Local Historic Districts"
+   ]
+  },
+  {
+   "id": "us-geology-denver",
+   "market": "us",
+   "split": "dev",
+   "rank": 11,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Global Earthquake Model Foundation | Active Faults",
+    "co2public.er.usgs.gov | Public Points",
+    "co2public.er.usgs.gov | CoalFieldsbyRank"
+   ]
+  },
+  {
+   "id": "us-soils-ames",
+   "market": "us",
+   "split": "dev",
+   "rank": 15,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Story County | Soils",
+    "U.S. Department of Agriculture | DominantFlood",
+    "Environment Canada, Agriculture and Agri | Canada Land Inventory (CLI) 1:250,000 - Land Capab"
+   ]
+  },
+  {
+   "id": "us-elevation-asheville",
+   "market": "us",
+   "split": "held",
+   "rank": 7,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": true,
+   "first": [
+    "NOAA National Centers for Environmental  | DEM Global Mosaic: elevation and water depth from ",
+    "European Space Agency / Copernicus (AWS  | Copernicus DEM GLO-30: 30 m global surface heights",
+    "GEBCO (IHO-IOC); distributed by NERC CED | GEBCO_2026 Grid: global elevation and water depth,"
+   ]
+  },
+  {
+   "id": "us-superfund-newark",
+   "market": "us",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | RCRA corrective action site boundaries (EPA)",
+    "U.S. Environmental Protection Agency | Brownfield properties with EPA grant funding (EPA,",
+    "U.S. Environmental Protection Agency | Superfund National Priorities List sites with stat"
+   ]
+  },
+  {
+   "id": "us-tribal-phoenix",
+   "market": "us",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Native Land Digital | Indigenous Territories (Native Land Digital)",
+    "U.S. Census | Oklahoma Tribal Statistical Areas Labels",
+    "U.S. Census | Hawaiian Home Lands"
+   ]
+  },
+  {
+   "id": "us-wildfire-redding",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "USFS | Annual burn probability 300m",
+    "USFS | Annual burn probability 300m normalized",
+    "US Forest Service Enterprise Map Service | Wildfire Crisis Strategy Landscapes"
+   ]
+  },
+  {
+   "id": "us-fhsz-santa-rosa",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Santa Rosa | CalFire Fire Severity Zones",
+    "City of Santa Rosa | CalFire FHSZLRA25",
+    "USFS | Recent Fire Severity 2012 - 2021"
+   ]
+  },
+  {
+   "id": "us-farmland-fresno",
+   "market": "us",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "California Department of Conservation | Urban and Built-up Land",
+    "California Department of Conservation | First Mapped",
+    "California Department of Conservation | Williamson Act Enrollment 2021"
+   ]
+  },
+  {
+   "id": "us-rivers-st-louis",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Geological Survey (National Hydrogr | Streams by whether they flow all year, six US stat",
+    "U.S. Geological Survey (The National Map | Rivers and streams, United States: 3DHP flowlines ",
+    "Global Energy Monitor | Hydropower plants (Global Hydropower Tracker)"
+   ]
+  },
+  {
+   "id": "us-power-plants-pittsburgh",
+   "market": "us",
+   "split": "held",
+   "rank": 11,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Global Energy Monitor | Nuclear power plants (Global Nuclear Power Tracker",
+    "Global Energy Monitor | Geothermal power plants (Global Geothermal Power T",
+    "Global Energy Monitor | Bioenergy power plants (Global Bioenergy Power Tra"
+   ]
+  },
+  {
+   "id": "us-counties-chicago",
+   "market": "us",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Census | Consolidated Cities Labels",
+    "U.S. Census | Consolidated Cities",
+    "U.S. Census | Tribal Subdivisions"
+   ]
+  },
+  {
+   "id": "us-wa-phs-olympia",
+   "market": "us",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "USFS | Collaborative Forest Landscape Restoration Project",
+    "Washington Department of Fish and Wildli | PHS - Herbaceous Balds",
+    "Washington Department of Fish and Wildli | PHS - Snag-rich Areas"
+   ]
+  },
+  {
+   "id": "us-tx-wells-midland",
+   "market": "us",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "Bureau of Land Management | APD Polygons (1:250,000)",
+    "Bureau of Land Management | APD Lines (1:250,000)",
+    "Bureau of Land Management | APD Points (1:250,000)"
+   ]
+  },
+  {
+   "id": "us-marine-ch-monterey",
+   "market": "us",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NOAA Fisheries (National Marine Fisherie | ESA critical habitat designated by NOAA Fisheries ",
+    "U.S. Fish and Wildlife Service (FWS) | Final Critical Habitat Features",
+    "City of Ca, California | Western Snowy Plover Critical Habitat"
+   ]
+  },
+  {
+   "id": "us-epa-tri-baton-rouge",
+   "market": "us",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | RCRA corrective action site boundaries (EPA)",
+    "U.S. Environmental Protection Agency | Hazardous waste treatment, storage and disposal fa",
+    "U.S. Environmental Protection Agency | Air emission sources in EPA's compliance system (E"
+   ]
+  },
+  {
+   "id": "au-bushfire-katoomba",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "NSW Rural Fire Service | Bush fire prone land, New South Wales",
+    "Spatial Services (DCS) | Fire type",
+    "Spatial Services (DCS) | Bushfire Prone Land (Non-EPI)"
+   ]
+  },
+  {
+   "id": "au-ramsar-lakes-entrance",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Australian Government Department of Clim | Ramsar wetlands, Australia"
+   ]
+  },
+  {
+   "id": "au-capad-cairns",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Great Barrier Reef Marine Park Authority | Great Barrier Reef Marine Park zoning (GDA2020)",
+    "Australian Government Department of Clim | Indigenous Protected Areas (dedicated), Australia",
+    "Australian Government Department of Clim | Ramsar wetlands, Australia"
+   ]
+  },
+  {
+   "id": "au-nhl-sydney",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Australian Government Department of Clim | National Heritage List places, Australia",
+    "NSW Department of Climate Change, Energy | Aboriginal Heritage Impact Permit Boundaries",
+    "gis.environment.gov.au | EPBC Heritage Boundaries (related to shipwrecks)"
+   ]
+  },
+  {
+   "id": "au-nsw-heritage-parramatta",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Department of Climate Change, Energy | State Heritage Register curtilages, New South Wale",
+    "NSW Department of Climate Change, Energy | State Heritage Register Curtilage",
+    "NSW Department of Climate Change, Energy | State Heritage Register - Centroids"
+   ]
+  },
+  {
+   "id": "au-vic-heritage-ballarat",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Victorian Government (Department of Tran | Victorian Heritage Register places, Victoria",
+    "Centre for eResearch and Digital Innovat | Heritage Status"
+   ]
+  },
+  {
+   "id": "au-geology-kalgoorlie",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Department of Energy, Mines, Industry Re | 1:50 000 Geological Map Sheet Index (DMIRS-094)",
+    "Department of Energy, Mines, Industry Re | Regionally significant basic raw materials 1:100 0",
+    "Department of Energy, Mines, Industry Re | 1:100 000 geological series mosaic image (DMIRS-09"
+   ]
+  },
+  {
+   "id": "au-npi-newcastle",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Environment Protection Authority | Environment protection licences, New South Wales (",
+    "Department of Climate Change, Energy, th | National Pollutant Inventory reporting facilities,",
+    "NSW Department of Climate Change, Energy | EPA Licenced Premises"
+   ]
+  },
+  {
+   "id": "au-epl-wollongong",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Environment Protection Authority | Environment protection licences, New South Wales (",
+    "NSW Department of Climate Change, Energy | EPA Licenced Premises"
+   ]
+  },
+  {
+   "id": "au-ea-gladstone",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Queensland Department of Environment, To | Environmental authority locations, Queensland (Dep",
+    "Natural Resources and Mines, Manufacturi | Environmental authority locations"
+   ]
+  },
+  {
+   "id": "au-flood-brisbane",
+   "market": "au",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Natural Resources and Mines, Manufacturi | 1974 Floodline Brisbane and Bremer Rivers",
+    "Natural Resources and Mines, Manufacturi | Brisbane Ipswich Floods 1974",
+    "Natural Resources and Mines, Manufacturi | 2011 Floodline Queensland towns - January"
+   ]
+  },
+  {
+   "id": "au-flood-shepparton",
+   "market": "au",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NSW Department of Planning, Housing and  | Flood Prone Land Map",
+    "Spatial Services (DCS) | 1 in 100 AEP Flood Extents",
+    "Department of Primary Industries and Reg | Bush Fire Prone Land"
+   ]
+  },
+  {
+   "id": "au-marine-parks-townsville",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Great Barrier Reef Marine Park Authority | Great Barrier Reef Marine Park zoning (GDA2020)",
+    "Australian Government Department of Clim | Australian Marine Parks (Commonwealth waters), wit",
+    "Natural Resources and Mines, Manufacturi | Great Barrier Reef Coast Marine Park zones"
+   ]
+  },
+  {
+   "id": "au-native-title-broome",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "National Native Title Tribunal | Native title determination outcomes, Australia",
+    "Australian Government Department of Clim | Indigenous Protected Areas (dedicated), Australia",
+    "National Native Title Tribunal | Registered Native Title Bodies Corporate (prescrib"
+   ]
+  },
+  {
+   "id": "au-acid-sulfate-port-macquarie",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": true,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Spatial Services (DCS) | Acid Sulfate Soils",
+    "Spatial Services (DCS) | Acid Sulfate Soils Map",
+    "Spatial Services (DCS) | Acid Sulfate Soils"
+   ]
+  },
+  {
+   "id": "au-land-use-mildura",
+   "market": "au",
+   "split": "dev",
+   "rank": 7,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "NSW Rural Fire Service | Bush fire prone land, New South Wales",
+    "Geoscience Australia | DEA Mangroves (Landsat)",
+    "Geoscience Australia | Green Vegetation Content"
+   ]
+  },
+  {
+   "id": "au-elevation-hobart",
+   "market": "au",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "Geoscience Australia | Australia: Geoscience Australia 1 second (30 m) na",
+    "Geoscience Australia | Australia: Geoscience Australia 5 m lidar DEM (bar",
+    "NOAA National Centers for Environmental  | DEM Global Mosaic: elevation and water depth from "
+   ]
+  },
+  {
+   "id": "au-waste-adelaide",
+   "market": "au",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Geoscience Australia | Mine waste (tailings, waste rock), Australia (Geos",
+    "Geoscience Australia | Waste management facilities, Australia (Geoscience",
+    "Geoscience Australia | Waste Management Facilities"
+   ]
+  },
+  {
+   "id": "au-mines-port-hedland",
+   "market": "au",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Department of Energy, Mines, Industry Re | Basic raw materials 1:200 000 (DMIRS-043)",
+    "Department of Energy, Mines, Industry Re | WA Petroleum Special Prospecting Authorities (DMIR",
+    "Department of Energy, Mines, Industry Re | Tenements - Amalgamation pending (DMIRS-031)"
+   ]
+  },
+  {
+   "id": "au-wetlands-darwin",
+   "market": "au",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Australian Government Department of Clim | Ramsar wetlands, Australia",
+    "Bureau of Meteorology | AHGF Waterbody - Largest",
+    "Australian Bureau of Statistics | ABS Saltmarsh extent - National ocean account, exp"
+   ]
+  },
+  {
+   "id": "nl-natura2000-nijkerk",
+   "market": "nl",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Rijksdienst voor Ondernemend Nederland ( | Natura 2000 sites, Netherlands (RVO)",
+    "PDOK | Natura 2000",
+    "PDOK | Natura 2000 (INSPIRE geharmoniseerd)"
+   ]
+  },
+  {
+   "id": "nl-nnn-arnhem",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Interprovinciaal Overleg (IPO), for the  | Natuurnetwerk Nederland (NNN), national, from the ",
+    "PDOK | Natuurnetwerk Nederland - Provincies (INSPIRE geha",
+    "PDOK | Protected Sites \u2013 Special Area Of Conservation"
+   ]
+  },
+  {
+   "id": "nl-flood-dordrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Rijkswaterstaat | Protection zones of primary flood defences managed",
+    "Rijkswaterstaat (LIWO, Landelijke Databa | Regional flood defences, Netherlands (Floods Direc",
+    "Het Waterschapshuis (all Dutch water boa | Protection zones along water works, Netherlands (w"
+   ]
+  },
+  {
+   "id": "nl-soil-wageningen",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Wageningen Environmental Research, for t | Soil map of the Netherlands 1:50,000 (BRO Bodemkaa",
+    "PDOK | Wandonderzoek",
+    "PDOK | BRO - Wandonderzoek (SFR) - Bodem (INSPIRE geharmo"
+   ]
+  },
+  {
+   "id": "nl-geology-utrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Geologische Dienst Nederland | Coverage van potenti\u00eble energie uit duurzaam en af",
+    "Geologische Dienst Nederland | GKNederlandGeolLijn",
+    "Geologische Dienst Nederland | Geologische eenheden"
+   ]
+  },
+  {
+   "id": "nl-buildings-amsterdam",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Kadaster (BAG; municipalities are the so | Addressable units with their use (BAG verblijfsobj",
+    "PDOK | BGT Terugmeldingen",
+    "PDOK | Gebouwen (INSPIRE geharmoniseerd) WMS"
+   ]
+  },
+  {
+   "id": "nl-parcels-zwolle",
+   "market": "nl",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Kadaster | Soil Protection Act decisions on serious contamina",
+    "PDOK | Cadastral Parcel",
+    "service.pdok.nl | Kadastralekaart"
+   ]
+  },
+  {
+   "id": "nl-monuments-delft",
+   "market": "nl",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Rijksdienst voor het Cultureel Erfgoed ( | Rijksmonumenten (national listed monuments), point",
+    "Provincie Zuid-Holland | Areas of high or very high known archaeological va",
+    "Rijksdienst voor het Cultureel Erfgoed | Rijksmonumentcontouren"
+   ]
+  },
+  {
+   "id": "nl-groundwater-enschede",
+   "market": "nl",
+   "split": "dev",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "RIVM (National Institute for Public Heal | Groundwater protection areas around drinking water",
+    "RIVM (National Institute for Public Heal | Bore-free zones for drinking water, Netherlands (R",
+    "RIVM (National Institute for Public Heal | Drinking water abstraction areas (waterwingebieden"
+   ]
+  },
+  {
+   "id": "nl-elevation-rotterdam",
+   "market": "nl",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "Rijkswaterstaat / Het Waterschapshuis (A | Netherlands: AHN 50 cm terrain model (DTM) heights",
+    "NOAA National Centers for Environmental  | DEM Global Mosaic: elevation and water depth from ",
+    "European Space Agency / Copernicus (AWS  | Copernicus DEM GLO-30: 30 m global surface heights"
+   ]
+  },
+  {
+   "id": "nl-municipalities-eindhoven",
+   "market": "nl",
+   "split": "dev",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "PDOK | Administrative boundary",
+    "PDOK | Administrative unit",
+    "World Bank Group | World Bank official boundaries (admin 0 and admin "
+   ]
+  },
+  {
+   "id": "nl-cbs-groningen",
+   "market": "nl",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "PDOK | Vierkant 500m",
+    "PDOK | Vierkant 100m 2015",
+    "PDOK | Postcode-6 jaar 2020"
+   ]
+  },
+  {
+   "id": "nl-wind-north-sea",
+   "market": "nl",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "EMODnet Human Activities | Wind Farms (Polygons)",
+    "geoservices.noord-holland.nl | Wind Aanlanding Varianten",
+    "EMODnet Human Activities | Wind Farms (Points)"
+   ]
+  },
+  {
+   "id": "nl-contaminated-utrecht",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Kadaster | Soil Protection Act decisions on serious contamina",
+    "PDOK | BRO - Milieuhygi\u00ebnisch bodemonderzoek (SAD)",
+    "Provincie Flevoland | Verdachtgebied Ontplofbare Oorlogsresten2023"
+   ]
+  },
+  {
+   "id": "nl-roads-amersfoort",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "OpenStreetMap contributors | OpenStreetMap copy for site checks: Netherlands (r",
+    "PDOK | Weggegevens Rijstroken",
+    "PDOK | Weggegevens Maximum Snelheden"
+   ]
+  },
+  {
+   "id": "nl-rail-utrecht",
+   "market": "nl",
+   "split": "held",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "OpenStreetMap contributors | OpenStreetMap copy for site checks: Netherlands (r",
+    "Copyright ProRail. | NTGI binnen basisuurpatroon",
+    "Copyright ProRail. | NTGI buiten basisuurpatroon"
+   ]
+  },
+  {
+   "id": "nl-external-safety-rotterdam",
+   "market": "nl",
+   "split": "dev",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "RIVM (National Institute for Public Heal | Industrial pollutant releases to air and water, Ne",
+    "data.rivm.nl | Afgevoerde hoeveelheid afval in 2011 vanuit de ind",
+    "data.rivm.nl | LCP emissies (Richtlijn Industri\u00eble emissies) 2016"
+   ]
+  },
+  {
+   "id": "nl-landscape-maastricht",
+   "market": "nl",
+   "split": "dev",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Interprovinciaal Overleg (IPO), for the  | Provinciaal Landschapsbeleid (formerly Nationale L",
+    "Stabsstelle Digitales Bauen und GeoIT -  | Development plans \u2013 Stabsstelle Digitales Bauen un",
+    "Stadt Trebbin | Development plans \u2013 Stadt Trebbin"
+   ]
+  },
+  {
+   "id": "nl-bathymetry-north-sea",
+   "market": "nl",
+   "split": "held",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "geo.rijkswaterstaat.nl | Hydrographic locations on the North Sea",
+    "geo.rijkswaterstaat.nl | Marking depth map compared to LAT",
+    "Ministerie van Defensie, Koninklijke Mar | MultiPointObservation"
+   ]
+  },
+  {
+   "id": "nl-archaeology-nijmegen",
+   "market": "nl",
+   "split": "held",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Rijksdienst voor het Cultureel Erfgoed | Indicatieve Kaart Archeologischewaarden (2008) - I",
+    "Rijksdienst voor het Cultureel Erfgoed | Gemeentelijke archeologische kaarten",
+    "Data cultureelerfgoed | AMK 2014 - Archeologische terreinen"
+   ]
+  },
+  {
+   "id": "uk-trees-york",
+   "market": "uk",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of York Council | Council tree groups",
+    "City of York Council | TPO type",
+    "City of York Council | Council trees"
+   ]
+  },
+  {
+   "id": "uk-parking-york",
+   "market": "uk",
+   "split": "dev-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of York Council | Electrical Vehicle Charging",
+    "City of York Council | Park & Ride car parks",
+    "City of York Council | Lorry parks"
+   ]
+  },
+  {
+   "id": "uk-brownfield-sheffield",
+   "market": "uk",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Sheffield City Council | Brownfield Register",
+    "Sheffield City Council | Housing and Employment Land Availability Assessmen",
+    "This EPA Geospatial data set is generate | EPA Facility Registry Service - Assessment Cleanup"
+   ]
+  },
+  {
+   "id": "uk-local-plan-nottingham",
+   "market": "uk",
+   "split": "dev-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Nottingham City Council | Article4 Direction Areas: HMO",
+    "Nottingham City Council | Local Plan - Greenbelt",
+    "Nottingham City Council | Local Plan - Plan Boundary"
+   ]
+  },
+  {
+   "id": "uk-libraries-glasgow",
+   "market": "uk",
+   "split": "dev-local",
+   "rank": 14,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Scottish Government SpatialData.gov.scot | Productive - Marine Management - Marine Scotland O",
+    "Federal Emergency Management Agency (FEM | Generator Onsite",
+    "Federal Emergency Management Agency (FEM | Open Joint Field Offices"
+   ]
+  },
+  {
+   "id": "us-zoning-austin",
+   "market": "us",
+   "split": "dev-local",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Austin | Downtown District",
+    "City of Austin | Neighborhood Planning Area Status",
+    "City of Austin | Neighborhood Planning Areas"
+   ]
+  },
+  {
+   "id": "us-parking-phoenix",
+   "market": "us",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Phoenix | Residential Parking Permit Areas",
+    "City of Phoenix | Phoenix EV Charging Sites: Fleet",
+    "City of Phoenix | Phoenix EV Charging Sites: Employee"
+   ]
+  },
+  {
+   "id": "us-trees-boulder",
+   "market": "us",
+   "split": "dev-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Boulder, Colorado | Condition Summary by Segment",
+    "City of Boulder, Colorado | Tree Canopy",
+    "City of Boulder, Colorado | Tree Maintenance Districts"
+   ]
+  },
+  {
+   "id": "us-parcels-provo",
+   "market": "us",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Utah County | PublicLandOwnership",
+    "Utah County | Public Land Ownership v2",
+    "Utah County | Public Land Ownership"
+   ]
+  },
+  {
+   "id": "us-schools-el-paso",
+   "market": "us",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of El Paso, Texas | PrivateSchool",
+    "City of El Paso, Texas | viewing.DBO.PrivateSchool",
+    "City of El Paso, Texas | EPCCCampus"
+   ]
+  },
+  {
+   "id": "au-scheme-brisbane",
+   "market": "au",
+   "split": "dev-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "BrisMAP Public | Corner land dedication",
+    "BrisMAP Public | City Plan 2014 \u2014 LTIP \u2014 Community purposes network",
+    "BrisMAP Public | City Plan 2014 \u2014 LTIP \u2014 Community purposes network"
+   ]
+  },
+  {
+   "id": "au-scheme-gold-coast",
+   "market": "au",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Gold Coast | Waterfront development control area",
+    "City of Gold Coast | Light rail",
+    "City of Gold Coast | Place in proximity to a local heritage place"
+   ]
+  },
+  {
+   "id": "au-parking-adelaide",
+   "market": "au",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Adelaide | 4 Hr Weekday Ticket Parking",
+    "City of Adelaide | 4 Hr Weekend Free Parking",
+    "City of Adelaide | 2 Hr Weekend Free Parking"
+   ]
+  },
+  {
+   "id": "au-trees-geelong",
+   "market": "au",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Greater Geelong | Trees",
+    "City of Greater Geelong | Trees Existing",
+    "City of Greater Geelong | Removed Trees"
+   ]
+  },
+  {
+   "id": "nl-bomen-arnhem",
+   "market": "nl",
+   "split": "dev-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "geo.arnhem.nl | Bomenkaart",
+    "geo.arnhem.nl | Bomen kappen",
+    "geo.arnhem.nl | Plukkaart"
+   ]
+  },
+  {
+   "id": "nl-parkeren-arnhem",
+   "market": "nl",
+   "split": "dev-local",
+   "rank": 13,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Kreis Viersen | Tankstellen NRW",
+    "Stadt Frankfurt am Main - Stra\u00dfenverkehr | Fahrradboxen",
+    "Stadt Frankfurt am Main - Stra\u00dfenverkehr | Bewohnerparken"
+   ]
+  },
+  {
+   "id": "uk-applications-bristol",
+   "market": "uk",
+   "split": "held-local",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Bristol City Council | S106 agreements",
+    "Bristol City Council | Private SuDS register",
+    "Bristol City Council | Residential Development Survey"
+   ]
+  },
+  {
+   "id": "uk-trees-bristol",
+   "market": "uk",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Bristol City Council | Tree preservation zone",
+    "Bristol City Council | Tree dataset (TPO)",
+    "Bristol City Council | Tree preservation order"
+   ]
+  },
+  {
+   "id": "uk-parking-fareham",
+   "market": "uk",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Fareham Borough Council | Coastal Car Parks (FBC Run)",
+    "Fareham Borough Council | Car Parks",
+    "Department for Transport | LicensedPlugInVehiclesCarsVEH0142 UK DfT Poly 2024"
+   ]
+  },
+  {
+   "id": "uk-recycling-stirling",
+   "market": "uk",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Stirling Council - insights by location | waste & recycling - recycling points",
+    "Stirling Council - insights by location | litter bins (land services) - open data",
+    "Stirling Council - insights by location | waste collections (march 2025-) - open data"
+   ]
+  },
+  {
+   "id": "uk-vacant-land-perth",
+   "market": "uk",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Perth & Kinross Council | Scottish Vacant and Derelict Land Survey 2016",
+    "Perth & Kinross Council | Scottish Vacant and Derelict Land Survey 2015",
+    "Perth and Kinross Council | Scottish Vacant and Derelict Land Survey 2017"
+   ]
+  },
+  {
+   "id": "uk-contaminated-derby",
+   "market": "uk",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Derby City Council | Potentially Contaminated Sites, Derby (Derby City ",
+    "Environment Agency | Authorised Landfill Site Boundaries, England (Envi",
+    "Environment Agency | Inventory of Closed Mining Waste Facilities, Engla"
+   ]
+  },
+  {
+   "id": "us-zoning-san-jose",
+   "market": "us",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "geo.sanjoseca.gov | Redevelopment Project Area",
+    "geo.sanjoseca.gov | SB79 One-Mile Walkshed",
+    "geo.sanjoseca.gov | SB79 Pedestrian Access Points Buffers"
+   ]
+  },
+  {
+   "id": "us-parking-olympia",
+   "market": "us",
+   "split": "held-local",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Olympia | Gravel Steets & Driveways",
+    "Bureau of Land Management | Parking Area",
+    "City of Olympia | Residential Parking Zones"
+   ]
+  },
+  {
+   "id": "us-trees-sioux-falls",
+   "market": "us",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Siouxfalls | Trees",
+    "City of Siouxfalls | Project TRIM Boundary",
+    "City of Siouxfalls | Bid Lots"
+   ]
+  },
+  {
+   "id": "us-parcels-baraboo",
+   "market": "us",
+   "split": "held-local",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Sauk County, Wisconsin | Survey Boundaries",
+    "Sauk County, Wisconsin | Plat of Survey Point",
+    "Sauk County, Wisconsin | TaxParcel"
+   ]
+  },
+  {
+   "id": "us-parks-plano",
+   "market": "us",
+   "split": "held-local",
+   "rank": 4,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Plano | Proposed Trails",
+    "City of Allen | Park Assets",
+    "City of Richardson | Landscaping In-House"
+   ]
+  },
+  {
+   "id": "au-scheme-maroochydore",
+   "market": "au",
+   "split": "held-local",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Sunshine Coast Council Public Access Hub | Runway Separation Distances",
+    "Sunshine Coast Council Public Access Hub | Obstacle Limitation Surface (OLS)",
+    "Sunshine Coast Council Public Access Hub | Local Plan Precincts"
+   ]
+  },
+  {
+   "id": "au-parking-sydney",
+   "market": "au",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Sydney | Parking permit areas",
+    "City of Sydney | Ticket parking rates",
+    "City of Sydney | Mobility parking"
+   ]
+  },
+  {
+   "id": "au-parks-caboolture",
+   "market": "au",
+   "split": "held-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City Of Moreton Bay | SAI line",
+    "City Of Moreton Bay | Recreation",
+    "City Of Moreton Bay | Sportsfields"
+   ]
+  },
+  {
+   "id": "au-scheme-perth",
+   "market": "au",
+   "split": "held-local",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Perth | Metropolitan Region Scheme",
+    "City of Perth | Precincts",
+    "City of Perth | Scheme Boundary"
+   ]
+  },
+  {
+   "id": "nl-bomen-zwolle",
+   "market": "nl",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "gisservices.zwolle.nl | Bomen",
+    "gisservices.zwolle.nl | Areaal uitbreiding bomen",
+    "gisservices.zwolle.nl | Kap uitvoering"
+   ]
+  },
+  {
+   "id": "nl-parkeren-zwolle",
+   "market": "nl",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "gisservices.zwolle.nl | Parkeervakken",
+    "gisservices.zwolle.nl | Parkeerzones",
+    "gisservices.zwolle.nl | Bestaande laadpaal locatie"
+   ]
+  },
+  {
+   "id": "nl-afval-amsterdam",
+   "market": "nl",
+   "split": "held-local",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Gemeente Amsterdam | Rest container",
+    "Gemeente Amsterdam | Afval apart plaats",
+    "Gemeente Amsterdam | Afvalbak"
+   ]
+  },
+  {
+   "id": "us-faults-salt-lake",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Global Earthquake Model Foundation | Active Faults",
+    "U.S. Geological Survey (USGS) | Earthquake Faults and Folds in the USA",
+    "U.S. Geological Survey (USGS) | Qfaults"
+   ]
+  },
+  {
+   "id": "us-minerals-elko",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 8,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Global Energy Monitor | Iron ore mines (Global Iron Ore Mines Tracker)",
+    "Global Energy Monitor | Chemical plants (Global Chemicals Tracker)",
+    "Global Energy Monitor | Cement and concrete plants (Global Cement and Conc"
+   ]
+  },
+  {
+   "id": "us-landcover-des-moines",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Esri, U.S. Geological Survey (USGS), 202 | USA Annual NLCD - Land Cover",
+    "Esri, U.S. Geological Survey (USGS), 202 | USA Annual NLCD - Fractional Impervious Surface",
+    "Esri, U.S. Geological Survey (USGS), 202 | USA Annual NLCD - Land Cover Confidence"
+   ]
+  },
+  {
+   "id": "us-airports-atlanta",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Global Energy Monitor | LNG import and export terminals (Global Gas Infras",
+    "Global Energy Monitor | Coal terminals (Global Coal Terminals Tracker)",
+    "OurAirports | Airports with scheduled flights, world (OurAirport"
+   ]
+  },
+  {
+   "id": "us-rail-kansas-city",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 8,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Geological Survey (The National Map | Rail 1M-Scale labels",
+    "U.S. Geological Survey (The National Map | Railroad labels",
+    "U.S. Geological Survey (The National Map | Railroads"
+   ]
+  },
+  {
+   "id": "us-dams-chattanooga",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Geological Survey (The National Map | Flowline - Small Scale",
+    "U.S. Geological Survey (The National Map | Waterbody - Small Scale",
+    "U.S. Geological Survey (The National Map | Area - Small Scale"
+   ]
+  },
+  {
+   "id": "us-blockgroups-denver",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "U.S. Census | Consolidated Cities Labels",
+    "U.S. Census | Tribal Subdivisions Labels",
+    "U.S. Census | Consolidated Cities"
+   ]
+  },
+  {
+   "id": "us-turbines-abilene",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "co2public.er.usgs.gov | U.S. Wind Turbine Database",
+    "NOAA Office for Coastal Management | Weather Radar Impact Zones",
+    "Map services and data are available from | Wind Turbines"
+   ]
+  },
+  {
+   "id": "us-nonattainment-los-angeles",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | Air quality nonattainment and maintenance areas: P",
+    "U.S. Environmental Protection Agency | Air quality nonattainment and maintenance areas: 8",
+    "U.S. Environmental Protection Agency | Air quality nonattainment and maintenance areas: 8"
+   ]
+  },
+  {
+   "id": "us-ocs-leases-gulf",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Ocean Energy Management (BOEM) | BOEM Oil and Gas Lease Points",
+    "Bureau of Ocean Energy Management (BOEM) | BOEM OCS Lease Blocks",
+    "Bureau of Ocean Energy Management (BOEM) | BOEM Oil and Gas Planning Areas"
+   ]
+  },
+  {
+   "id": "us-ny-wetlands-albany",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": true,
+   "first": [
+    "Erie County, New York | DEC Wetlands",
+    "City of Ny, New York | Informational Freshwater Wetland Mapping",
+    "City of Ny, New York | Wetlands"
+   ]
+  },
+  {
+   "id": "us-co-wells-greeley",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Land Management | BLM CO Oil and Gas Lease Sale",
+    "Bureau of Land Management | BLM CO Oil and Gas Potential",
+    "Bureau of Land Management | Open To Leasing - Moderate Stipulations (Controlle"
+   ]
+  },
+  {
+   "id": "us-me-conserved-bangor",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "UNEP-WCMC and IUCN (2026), Protected Pla | WDPA - Community Protected Areas",
+    "UNEP-WCMC and IUCN (2026), Protected Pla | WDPA - Marine and Coastal Protected Areas",
+    "Environment and Climate Change Canada |  | Conserved areas (2025)"
+   ]
+  },
+  {
+   "id": "us-wa-cleanup-tacoma",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | RCRA corrective action site boundaries (EPA)",
+    "U.S. Environmental Protection Agency | Brownfield properties with EPA grant funding (EPA,",
+    "U.S. Environmental Protection Agency | Superfund National Priorities List sites with stat"
+   ]
+  },
+  {
+   "id": "us-ca-faults-hayward",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 8,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Global Earthquake Model Foundation | Active Faults",
+    "U.S. Geological Survey (USGS) | Earthquake Faults and Folds in the USA",
+    "City of Berkeley | CA Geological Survey Alquist Priolo Earthquake Fau"
+   ]
+  },
+  {
+   "id": "us-parcels-king-county",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "King County | Farmland preservation properties",
+    "King County | Farm and agricultural parcels",
+    "King County, Washington | Farmland Preservation Program Parcels"
+   ]
+  },
+  {
+   "id": "us-flood-harris-county",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Federal Emergency Management Agency (FEM | Flood hazard zones, National Flood Hazard Layer (F",
+    "H Gac | Floodplain",
+    "H Gac | Floodplains (WAT)"
+   ]
+  },
+  {
+   "id": "us-zoning-fairfax",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Fairfax county, Virginia | Zoning",
+    "Prince William County | Zoning",
+    "Prince William County | Zoning Districts"
+   ]
+  },
+  {
+   "id": "us-schools-tampa",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Census | Elementary School Districts Labels",
+    "U.S. Census | Secondary School Districts Labels",
+    "U.S. Census | Elementary School Districts"
+   ]
+  },
+  {
+   "id": "us-transit-denver",
+   "market": "us",
+   "split": "dev-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Bureau of Land Management | Boat Ramp",
+    "U.S. Geological Survey (The National Map | Ferries and Tunnels",
+    "California Department of Transportation  | Cal-ITP Product Services"
+   ]
+  },
+  {
+   "id": "us-earthquake-memphis",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Geological Survey (Earthquake Hazar | USGS earthquakes worldwide, past 30 days (GeoJSON ",
+    "Global Earthquake Model Foundation | Active Faults",
+    "U.S. Geological Survey (USGS) | Earthquake Faults and Folds in the USA"
+   ]
+  },
+  {
+   "id": "us-surge-new-orleans",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": []
+  },
+  {
+   "id": "us-national-forest-asheville",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "USFS | National Forest Foundation Priority Areas",
+    "US Forest Service Enterprise Map Service | National Forest - National Extent",
+    "US Forest Service Enterprise Map Service | Other National Designated Area Status"
+   ]
+  },
+  {
+   "id": "us-national-park-moab",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 2,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "National Park Service | Legislated Wilderness",
+    "National Park Service (NPS) | Administrative Boundaries of National Park System ",
+    "3D National Hydrography Program | National Park"
+   ]
+  },
+  {
+   "id": "us-transmission-omaha",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Energy Information Administration ( | Electricity Demand and Forecasted Demand (Hourly)",
+    "U.S. Department of Agriculture | RUS Electric Program Smart Utility",
+    "U.S. Energy Information Administration | Electricity Rates (Median) Resolution 5"
+   ]
+  },
+  {
+   "id": "us-pipelines-houston",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 5,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Global Energy Monitor | Oil and NGL pipelines (Global Oil Infrastructure T",
+    "Global Energy Monitor | Gas pipelines (Global Gas Infrastructure Tracker)",
+    "NOAA National Centers for Environmental  | Oil and Gas Pipelines"
+   ]
+  },
+  {
+   "id": "us-tracts-baltimore",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Census | Tribal Census Tracts",
+    "U.S. Census | Tribal Census Tracts Labels",
+    "Baltimore City Government | CENSUS TRACTS"
+   ]
+  },
+  {
+   "id": "us-sole-source-long-island",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | Sole Source Aquifers (EPA)",
+    "USFS | Forests to Faucets 2.0 with PWS",
+    "USFS | Watershed Improvement Tracking Indicator"
+   ]
+  },
+  {
+   "id": "us-military-san-diego",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 3,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "3D National Hydrography Program | Military Reserve",
+    "3D National Hydrography Program | Military Reserve labels",
+    "U.S. Census Bureau | Military Area"
+   ]
+  },
+  {
+   "id": "us-sanctuary-florida-keys",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NOAA National Centers for Environmental  | Florida Keys National Marine Sanctuaries Boundary",
+    "NOAA National Centers for Environmental  | FKNMS Management Zones",
+    "NOAA National Centers for Environmental  | National Marine Sanctuary"
+   ]
+  },
+  {
+   "id": "us-tx-aquifers-lubbock",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "U.S. Environmental Protection Agency | Sole Source Aquifers (EPA)",
+    "Colorado School of Mines | Leader line-Dakota Aquifer",
+    "Colorado School of Mines | Leader line-Mesaverde Group Aquifer"
+   ]
+  },
+  {
+   "id": "us-ny-ag-districts-ithaca",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "University of Kansas | Agricultural Statistics Districts",
+    "University of Kansas | GreenReport/GreennessDifferenceFromPreviousWeek",
+    "University of Kansas | GreenReport/GreennessDifferenceFromAverage"
+   ]
+  },
+  {
+   "id": "us-co-wildlife-durango",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "NOAA Fisheries (National Marine Fisherie | ESA critical habitat designated by NOAA Fisheries ",
+    "UN Environment Programme World Conservat | IUCN Important Marine Mammal Areas",
+    "USFS | plains sampled points only"
+   ]
+  },
+  {
+   "id": "us-wa-geology-yakima",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 18,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": true,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "Global Earthquake Model Foundation | Active Faults",
+    "co2public.er.usgs.gov | CoalFieldsbyRank",
+    "co2public.er.usgs.gov | Coal Fields by Age"
+   ]
+  },
+  {
+   "id": "us-ca-coastal-zone-eureka",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Ca, California | Coastal Zone Boundary"
+   ]
+  },
+  {
+   "id": "us-parcels-maricopa",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 9,
+   "folded": false,
+   "top3": false,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": true,
+   "failing_top5": false,
+   "first": [
+    "City of Phoenix | Elevation Certificate",
+    "City of Phoenix | Monument Line",
+    "City of Phoenix | City-Owned Parcels"
+   ]
+  },
+  {
+   "id": "us-zoning-montgomery-md",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "Maryland Mdp | Generalized Zoning 2025",
+    "Fairfax county, Virginia | Zoning",
+    "Maryland Mdp | Generalized Zoning 2021"
+   ]
+  },
+  {
+   "id": "us-address-wake",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Rockville, Maryland | All Hansen Addresses",
+    "Grundy County | Registered Riders (07/03/2014)",
+    "City of Starkcountyohio | Address Change Request"
+   ]
+  },
+  {
+   "id": "us-bike-minneapolis",
+   "market": "us",
+   "split": "held-us2",
+   "rank": null,
+   "folded": false,
+   "top3": false,
+   "missed": true,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "University of Twente (Nelson, figshare) | Travel time to the nearest port, world, 2015, in m",
+    "Metropolitan Council | RBTN - Alignments",
+    "Metropolitan Council | RBTN Corridor Centerlines"
+   ]
+  },
+  {
+   "id": "us-facilities-san-diego",
+   "market": "us",
+   "split": "held-us2",
+   "rank": 1,
+   "folded": false,
+   "top3": true,
+   "missed": false,
+   "copy_above": false,
+   "wrong_layer": false,
+   "failing_top5": false,
+   "first": [
+    "City of Sandiego | Recreation Centers",
+    "City of Sandiego | Rec Centers",
+    "City of Sandiego | Community Rec Group"
+   ]
+  }
+ ]
+}
