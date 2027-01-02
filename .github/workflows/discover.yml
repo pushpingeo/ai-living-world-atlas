@@ -65,3 +65,5 @@ jobs:
           git checkout -q --orphan tmp-results && git rm -rfq . && git clean -fdxq
           cp -r /tmp/results/. . && git add -A && git commit -qm "Discovery dry run (run ${GITHUB_RUN_ID})"
           git push -qf origin HEAD:refs/heads/results/discover
+      - name: Fail if too many organisations weren't read
+        run: if [ -s /tmp/results/ALERTS ]; then echo "::error::discover - $(cat /tmp/results/ALERTS)"; exit 1; fi

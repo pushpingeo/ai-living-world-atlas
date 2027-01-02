@@ -1,0 +1,34 @@
+# US federal and state bodies' own ArcGIS Online accounts: the first discovery batch (2 Jan 2027; atlas/discover.py, workflow
+# discover-batch). Chosen by hand from the organisations the atlas already knew, before the batch was crawled.
+# In: federal and state bodies whose account says in public who it is. Out for now: cities and counties (next batch), universities,
+# and accounts that keep their name private (the atlas only has a guess from credit lines).
+# `name` is how the body is credited where its account name isn't a name ("FEMA AGOL").
+country: US
+organisations:
+  # federal
+  C8EMgrsFcRFL6LrL: {name: National Oceanic and Atmospheric Administration (NOAA), type: central-gov, account: NOAA GeoPlatform}
+  XG15cJAlne2vxtgt: {name: Federal Emergency Management Agency (FEMA), type: central-gov, account: FEMA AGOL}
+  v01gqwM5QqNysAAi: {name: U.S. Geological Survey (USGS), type: central-gov}
+  QVENGdaPbd4LUkLV: {name: U.S. Fish & Wildlife Service (FWS), type: central-gov}
+  fBc8EJBxQRMcHlei: {name: National Park Service (NPS), type: central-gov}
+  cJ9YHowT8TU7DUyn: {name: U.S. Environmental Protection Agency (EPA), type: central-gov, account: U.S. EPA}
+  xOi1kZaI0eWDREZv: {name: U.S. Department of Transportation, type: central-gov}
+  ssFJjBXIUyZDrSYZ: {name: Federal Aviation Administration (FAA), type: central-gov}
+  WSiUmUhlFx4CtMBB: {name: NASA, type: central-gov, account: NASA ArcGIS Online}
+  SXbDpmb7xQkk44JV: {name: USDA Natural Resources Conservation Service (NRCS), type: central-gov}
+  VTyQ9soqVukalItT: {name: U.S. Department of Housing and Urban Development (HUD), type: central-gov}
+  G5Ma95RzqJRPKsWL: {name: Bureau of Ocean Energy Management (BOEM), type: central-gov}
+  ZvidGQkLaDJxRSJ2: {name: Centers for Disease Control and Prevention (CDC), type: central-gov}
+  Ua5sjt3LWTPigjyD: {name: National Center for Education Statistics (NCES), type: central-gov}
+  n902V8mYALGk0qHD: {name: National Cancer Institute, type: central-gov}
+  # state
+  HQ0xoN0EzDPBOEci: {name: Hawaiʻi Statewide GIS Program, type: regional-gov}
+  DZHaqZm9cxOD4CWM: {name: New York State Department of Environmental Conservation, type: regional-gov}
+  ITtWh5MaoQucXt9D: {name: Oklahoma Department of Environmental Quality, type: regional-gov}
+  r537NjmK7zG2SbB9: {name: California Department of Housing and Community Development, type: regional-gov, account: CAHCD}
+  netd7RBEFAa05HUC: {name: "Delta Stewardship Council, a California State Agency", type: regional-gov}
+  qXZbWTdPDbTjl7Dy: {name: New Mexico Office of the State Engineer, type: regional-gov}
+  83GPubpIPhmSrWRQ: {name: Wisconsin Office of Outdoor Recreation, type: regional-gov}
+  ghsX9CKghMvyYjBU: {name: Commonwealth of Kentucky (KyGovMaps), type: regional-gov}
+  njFNhDsUCentVYJW: {name: State of Maryland (ArcGIS Online for Maryland), type: regional-gov}
+  uUvqNMGPm7axC2dD: {name: State of Oregon (Oregon ArcGIS Online), type: regional-gov}

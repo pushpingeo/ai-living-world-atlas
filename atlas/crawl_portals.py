@@ -188,7 +188,35 @@ AGOL_TYPES = ["Feature Service", "Map Service", "Image Service", "Vector Tile Se
 PAID = ("requires subscription", "requires credits", "subscriber", "premium")
 
 
-async def harvest_arcgis_online(c: Client, query: str, portal: str, max_records: int = 60_000) -> tuple[list[PortalRecord], dict]:
+AGOL_WAITS = (30, 90, 240)  # seconds to stand back after ArcGIS Online refuses a search, before asking again
+
+
+async def agol_search(c: Client, url: str, sleep=asyncio.sleep) -> tuple[dict, str]:
+    """One page of an ArcGIS Online search: (the page, "" or what went wrong). ArcGIS Online says no with HTTP 200 and an
+    "error" in the body. Read as a page with no results, that turns a refusal into "this organisation has nothing": on 2 Jan
+    2027, 188 of 457 organisations came back empty that way, USGS and the EPA among them, and the run called itself complete."""
+    err = ""
+    for wait in (*AGOL_WAITS, None):
+        r = await c.get(url, retries=2)
+        if not r.ok:
+            err = r.error or f"HTTP {r.status}"
+        else:
+            try:
+                j = r.json()
+            except Exception:
+                j, err = None, "not json"
+            if isinstance(j, dict):
+                if "error" not in j and "results" in j:
+                    return j, ""
+                e = j.get("error")
+                err = f"refused: {e.get('code', '')} {e.get('message', '')}"[:120].strip() if isinstance(e, dict) else "no results list in the answer"
+        if wait is None:
+            break
+        await sleep(wait)
+    return {}, err or "no answer"
+
+
+async def harvest_arcgis_online(c: Client, query: str, portal: str, max_records: int = 60_000, sleep=asyncio.sleep) -> tuple[list[PortalRecord], dict]:
     """Public ArcGIS Online items for a query (e.g. a Living Atlas group), split by item type to get past
     the 10,000-results-per-query cap. Items that need a subscription or credits are skipped."""
     from urllib.parse import quote
@@ -199,15 +227,11 @@ async def harvest_arcgis_online(c: Client, query: str, portal: str, max_records:
         start = 1
         while start > 0 and start <= 10_000 and st["scanned"] < max_records:
             q = quote(f'({query}) type:"{typ}" access:public')
-            r = await c.get(f"https://www.arcgis.com/sharing/rest/search?q={q}&num=100&start={start}&sortField=modified&f=json", retries=2)
-            if not r.ok:
-                st["error"] = r.error or f"HTTP {r.status}"
-                break
-            try:
-                j = r.json()
-            except Exception:
-                st["error"] = "not json"
-                break
+            j, err = await agol_search(c, f"https://www.arcgis.com/sharing/rest/search?q={q}&num=100&start={start}&sortField=modified&f=json", sleep)
+            if err:  # stop here: asking for the next six types would only be refused six more times
+                st.update(error=err, records=len(out))
+                return out, st
+            st["total"] = st.get("total", 0) + (j.get("total", 0) if start == 1 else 0)
             for it in j.get("results") or []:
                 st["scanned"] += 1
                 if it.get("type") != typ or not it.get("url"):

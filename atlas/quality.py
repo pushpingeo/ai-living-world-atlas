@@ -57,6 +57,25 @@ JUNK_TITLE = [
 ]
 
 
+# An organisation's own ArcGIS Online account holds everything its people ever shared, not only what it chose to publish.
+# ArcGIS writes a description for every analysis result, and Survey123 makes a layer for every form and its answers; both pass
+# the description rule without anyone having written a word. Applied only to services found that way (atlas/discover.py), so no
+# dataset already in the atlas changes. Written from the 100 read by hand on 2 Jan 2027.
+MACHINE_TEXT = re.compile(r"generated from (running|the) |outlines the workflow used to optimi[sz]e|hosted feature layer published from arcgis pro|"
+                          r"^(feature layer|output|results?) (generated|created) (from|by) ", re.I)
+FORM_TITLE = re.compile(r"_(results|form|stakeholder|fieldworker)$|^survey123[_ ]|^service_[0-9a-f]{16,}", re.I)
+OWN_ACCOUNT = "agol:orgid:"
+
+
+def machine_made(row: dict) -> str | None:
+    if not str(row.get("discovered_via") or "").startswith(OWN_ACCOUNT):
+        return None
+    if any(FORM_TITLE.search(str(row.get(k) or "").strip()) for k in ("portal_title", "service_title", "title")):
+        return "survey-form"
+    text = max((str(row.get(k) or "") for k in ("abstract", "portal_abstract", "service_abstract")), key=len)
+    return "analysis-output" if MACHINE_TEXT.search(text[:400]) else None
+
+
 @lru_cache
 def theme_vocab():
     p = Path(__file__).resolve().parent.parent / "vocab" / "themes.yaml"
@@ -190,6 +209,9 @@ def score(row: dict) -> dict:
     flags = [] if curated else [name for rx, name in JUNK_TITLE if rx.search(title)]
     if re.match(r"^(topp|sf|tiger|nurc|cite|it\.geosolutions):", str(row.get("layer_name") or ""), re.I) and "demo-data" not in flags:
         flags.append("demo-data")
+    made = machine_made(row)
+    if made:
+        flags.append(made)
     total = authority + metadata + liveness + licence
     passes = total >= 60 and not flags and chk != "fail" and m_abs >= 8 and not codelike(title)
     return authority_pass({

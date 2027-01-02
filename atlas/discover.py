@@ -31,6 +31,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import pandas as pd
+import pyarrow.parquet as pq
+import yaml
 
 from .crawl_portals import harvest_arcgis_online, service_targets
 from .net import Client
@@ -159,7 +161,7 @@ async def ask(orgs: dict, minutes: float) -> tuple[dict, list, dict]:
     out, failed = {}, []
     loop = asyncio.get_running_loop()
     until = loop.time() + minutes * 60
-    gate = asyncio.Semaphore(4)
+    gate = asyncio.Semaphore(2)  # four at once had ArcGIS Online refusing us after about 4,300 requests (2 Jan)
 
     async with Client(total=8, per_host=2, timeout=40) as c:
         async def one(org):
@@ -171,18 +173,33 @@ async def ask(orgs: dict, minutes: float) -> tuple[dict, list, dict]:
                 # an error part-way means some of its items are missing: say so, don't count it as complete
                 if st["error"]:
                     failed.append((org, st["error"][:80]))
+                elif not st["scanned"]:
+                    failed.append((org, "answered, with nothing at all"))  # the atlas holds something of its, so that's odd
+                elif st["scanned"] < min(st["total"], 10_000) * 0.98:
+                    failed.append((org, f"{st['scanned']} of {st['total']} items read"))
+                await asyncio.sleep(0.5)
                 out[org] = recs
         await asyncio.gather(*[one(o) for o in sorted(orgs)])
         return out, failed, dict(c.stats)
 
 
+def batch_orgs(path: str) -> dict[str, dict]:
+    """A batch's organisations, chosen by hand (vocab/batches/*.yaml), in the shape introduce() gives."""
+    doc = yaml.safe_load(Path(path).read_text())
+    return {o: {"publisher": v["name"], "publisher_type": v["type"], "country": v.get("country", doc["country"]), "named_by": "itself", "datasets": 0}
+            for o, v in doc["organisations"].items()}
+
+
 def cmd_list(a):
     today, out = a.today or date.today().isoformat(), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    orgs = organisations(a.datasets)
-    if a.only:
-        orgs = {o: orgs[o] for o in sorted(orgs)[: a.only]}
-    orgs, left_out, differ = introduce(orgs, asyncio.run(who_are(orgs)))
+    if a.batch:
+        orgs, left_out, differ = batch_orgs(a.batch), [], []
+    else:
+        orgs = organisations(a.datasets)
+        if a.only:
+            orgs = {o: orgs[o] for o in sorted(orgs)[: a.only]}
+        orgs, left_out, differ = introduce(orgs, asyncio.run(who_are(orgs)))
     crawled = set()
     for p in a.crawled:
         w = pd.read_parquet(p)  # a wave of files or records has crawled no services, and no such column
@@ -192,7 +209,9 @@ def cmd_list(a):
     seen = pd.read_parquet(a.seen) if a.seen and Path(a.seen).exists() and Path(a.seen).stat().st_size else pd.DataFrame(columns=SEEN)
     records, failed, http = asyncio.run(ask(orgs, a.minutes))
     rows, todo, left = sort_items(records, published_services(a.datasets), crawled, seen, today)
-    pick = sample(todo, rows, a.sample_new, a.sample_old, today)
+    if a.batch and failed:  # a batch is frozen once made: one with a body half read would stay that way
+        raise SystemExit(f"::error::{len(failed)} organisations not read in full: {failed[:5]}")
+    pick = sorted(todo) if a.batch else sample(todo, rows, a.sample_new, a.sample_old, today)
     recs, ctx = [], {}
     for k in pick:
         org, rec = todo[k]
@@ -212,7 +231,7 @@ def why_not(r) -> str:
     """The first thing that kept a layer under the bar (atlas/quality.py score)."""
     flags = list(r["q_flags"]) if r["q_flags"] is not None else []
     if flags:
-        return "junk title: " + str(flags[0])
+        return {"analysis-output": "an analysis result nobody described", "survey-form": "a survey form or its answers"}.get(str(flags[0]), "junk title: " + str(flags[0]))
     if r["check_status"] == "fail":
         return "no data came back"
     if (r["q_abstract_len"] or 0) < 50:
@@ -265,7 +284,11 @@ def cmd_report(a):
     seen = outcome(seen, L["sampled"], layers, services, L["today"])
     seen.to_parquet(out / "seen.parquet", compression="zstd")
     s = seen[seen["service"].isin(L["sampled"]) & (seen["looked"] == L["today"])]
+    short = len(L["incomplete"]) / max(1, L["organisations"])
+    if short > 0.02:  # published all the same, with this at the top; the workflow then fails on the file
+        (out / "ALERTS").write_text(f"{len(L['incomplete'])} of {L['organisations']} organisations weren't read in full: these counts are too low\n")
     o = ["# What the atlas hasn't got: dry run " + L["today"], "",
+         *([f"**INCOMPLETE: {len(L['incomplete'])} of {L['organisations']} organisations weren't read in full, so every count below is too low.**", ""] if short > 0.02 else []),
          "Nothing here is published. ArcGIS Online organisations already in the atlas only; self-hosted and OGC servers aren't looked at.", "",
          f"- Organisations asked: {L['answered']} of {L['organisations']}; incomplete answers: {len(L['incomplete'])}"
          + (" (" + "; ".join(f"{x}: {e}" for x, e in L["incomplete"][:5]) + ")" if L["incomplete"] else ""),
@@ -324,6 +347,48 @@ def cmd_report(a):
     print((out / "REPORT.md").read_text())
 
 
+def compare(before: pd.DataFrame, after: pd.DataFrame) -> dict:
+    """What publishing a batch would do to the datasets already published. Every list should be empty."""
+    b, a_ = before.set_index("dataset_id"), after.set_index("dataset_id")
+    both = b.index.intersection(a_.index)
+    same = lambda c: [i for i, x, y in zip(both, b.loc[both, c].astype(str), a_.loc[both, c].astype(str)) if x != y] if c in b and c in a_ else []
+    return {"before": len(b), "after": len(a_), "added": len(a_.index.difference(b.index)), "ids gone": sorted(b.index.difference(a_.index)),
+            "keys changed": same("dataset_key"), "endpoints changed": same("endpoints"), "publisher changed": same("publisher"), "title changed": same("title")}
+
+
+def cmd_compare(a):
+    out = Path(a.out)
+    c = ["dataset_id", "endpoints", "publisher", "title"]
+    read = lambda p: pd.read_parquet(p, columns=c + (["dataset_key"] if "dataset_key" in pq.read_schema(p).names else []))
+    b, n = read(a.before), read(a.after)
+    r = compare(b, n)
+    layers = pd.concat([pd.read_parquet(p) for p in sorted(Path(a.crawl).glob("layers*.parquet"))], ignore_index=True)
+    services = pd.read_parquet(Path(a.crawl) / "services.parquet")
+    new = n[~n["dataset_id"].isin(set(b["dataset_id"]))]
+    o = [f"# Batch {a.name}: what it would do", "", "Not published until its name is in runs/published.txt.", "",
+         f"- Services asked for {len(services):,}; answered {int(services['ok'].sum()):,}; layers {len(layers):,}, good enough {int(layers['q_pass'].sum()):,}",
+         f"- Datasets: {r['before']:,} now, {r['after']:,} with the batch ({r['added']:,} added)", "",
+         "| Datasets already published | |", "|---|---|"]
+    o += [f"| {k} | {len(v):,}{' (' + ', '.join(v[:5]) + ')' if v else ''} |" for k, v in r.items() if isinstance(v, list)]
+    t = lambda s: " ".join(re.sub(r"[_\W]+", " ", str(s or "")).split()).casefold()
+    old = set(zip(b["publisher"].map(t), b["title"].map(t))) | {("", x) for x in b["title"].map(t)}
+    o += ["", f"- Added datasets with the same title as one already published: {sum(('', t(x)) in old for x in new['title']):,}",
+          f"- Added datasets sharing a title with another added one: {int(new['title'].map(t).duplicated(keep=False).sum()):,}", "",
+          "| Publisher | Added |", "|---|---|"]
+    o += [f"| {k} | {v:,} |" for k, v in new["publisher"].value_counts().head(30).items()]
+    bad = layers[~layers["q_pass"].astype(bool)]
+    o += ["", "Why layers were turned away:", ""] + [f"- {k}: {v:,}" for k, v in Counter(why_not(x) for x in bad.to_dict("records")).most_common(12)]
+    (out / "BATCH.md").write_text("\n".join(o) + "\n")
+    hand = new.sample(min(100, len(new)), random_state=a.seed)
+    lp = layers[layers["q_pass"].astype(bool)].drop_duplicates("dataset_id").set_index("dataset_id")
+    for c_ in ("layer_url", "abstract", "portal_abstract", "licence_text", "portal_licence", "geometry_type", "q_total"):
+        hand[c_] = [str(lp[c_].get(i) or "")[:400] for i in hand["dataset_id"]]
+    hand.drop(columns=["endpoints"]).to_csv(out / "to-read.csv", index=False)
+    print((out / "BATCH.md").read_text())
+    if any(isinstance(v, list) and v for v in r.values()):
+        (out / "MOVED").write_text(json.dumps({k: v[:200] for k, v in r.items() if isinstance(v, list) and v}, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -337,12 +402,20 @@ def main():
     l.add_argument("--sample-old", type=int, default=600)
     l.add_argument("--today", default="")
     l.add_argument("--only", type=int, default=0, help="testing: this many organisations")
+    l.add_argument("--batch", default="", help="vocab/batches/<name>.yaml: everything never seen in these organisations, not a sample")
+    m = sub.add_parser("compare")
+    m.add_argument("--name", required=True)
+    m.add_argument("--before", required=True)
+    m.add_argument("--after", required=True)
+    m.add_argument("--crawl", required=True)
+    m.add_argument("--out", required=True)
+    m.add_argument("--seed", type=int, default=2)
     r = sub.add_parser("report")
     r.add_argument("--crawl", required=True, help="atlas.spike's output for the sample")
     r.add_argument("--history", default="")
     r.add_argument("--out", required=True)
     a = ap.parse_args()
-    (cmd_list if a.cmd == "list" else cmd_report)(a)
+    {"list": cmd_list, "report": cmd_report, "compare": cmd_compare}[a.cmd](a)
 
 
 if __name__ == "__main__":
