@@ -25,6 +25,12 @@ asktobler.com (v1, v2…, cut by hand) and main on beta.asktobler.com. The relea
 the fallback (decisions.md, 15 Dec evening). `get_dataset` and `fetch_features` answer exactly as before. Hosted file
 URLs (`.../data/f/...` on Pages) are unchanged; moving them will come with its own note here.
 
+**2 Jan 2027: datasets about private people are tagged `sensitive`** (Rob's yes, 20:25). A few dozen published datasets look like
+records about private people. None is an id Tobler binds. For those only: `find_datasets` leaves them out; `get_dataset` and
+`lookup_layer` add `sensitive: true` (`get_dataset` also `sensitive_note`); `fetch_features` refuses, because it would pass the
+records through our Worker. There is no filter for the tag and searches don't say how many were left out, on purpose. Every other
+dataset answers as before, without the field. If a Tobler run kept one of these ids, its re-read says "Not fetched": treat as "not checked".
+
 **21 Dec 2026: who calls what, after Tobler's v3** (Tobler's note of 21 Dec, entry under "Requests and changes").
 asktobler.com serves v3; v1 and v2 pages are no longer served. Tobler's pages call only `find_datasets` and
 `get_dataset`. Its scripts call `lookup_layer` and `fetch_features` directly. Nothing of Tobler's calls `vocabulary`.

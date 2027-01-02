@@ -56,6 +56,8 @@ def wrap(vals) -> str:
 
 
 # Incremental loads write into the live tables, which a full load has always created first.
+SENSITIVE_TABLE = "CREATE TABLE IF NOT EXISTS sensitive (id TEXT PRIMARY KEY) WITHOUT ROWID;\n"
+SWAP += SENSITIVE_TABLE  # the Worker reads it on every search, so a database never goes without it
 CREATE_IF_MISSING = "CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);\n"
 
 
@@ -390,6 +392,14 @@ def main():
                                 inserts((fts_vals[k] for k in changed_ids if k in fts_vals), table="ds_fts", cols=FTS_COLS),
                                 inserts(cell_vals(changed_ids), "INSERT OR IGNORE", table="ds_cell", rows=500))
         mode, changed, removed = "incremental", len(changed_ids), len(removed_ids)
+    # datasets about private people (atlas/sensitive.py): a small table of its own, written whole each time, so the tag needs
+    # no reload of the big one. The Worker leaves these out of search and won't fetch from them.
+    from . import sensitive
+
+    private = sorted(sensitive.dataset_ids(ds) & set(rows))
+    lines = itertools.chain(lines, [SENSITIVE_TABLE, "DELETE FROM sensitive;"],
+                            inserts((f"({q(k)})" for k in private), table="sensitive"))
+    print(f"sensitive: {len(private)} datasets")
     id_note = ""
     if args.identity and Path(args.identity).exists():
         reg = pd.read_parquet(args.identity)

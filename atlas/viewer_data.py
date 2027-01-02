@@ -88,6 +88,9 @@ def main():
             table[v] = len(table)
         return table[v]
 
+    from . import sensitive
+
+    hidden = sensitive.dataset_ids(ds)  # kept in the detail files (get_dataset reads those), left out of what the viewer searches
     rows = []
     shards = defaultdict(dict)
     for r in ds.to_dict("records"):
@@ -100,7 +103,7 @@ def main():
         co = lst(tg["concepts"]) if tg is not None else []
         eps = json.loads(r["endpoints"]) if r.get("endpoints") else []
         cors_any = any(e.get("cors") for e in eps)
-        rows.append([
+        (rows if r["dataset_id"] not in hidden else []).append([
             r["dataset_id"], r["title"], r["publisher"], code(ptypes, r["publisher_type"]), code(roles, r["role"]),
             [round(float(x), 4) for x in bbox],
             1 if r["q_pass"] else 0, int(r["q_total"]),

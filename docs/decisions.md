@@ -2989,3 +2989,19 @@ full and Tobler's as concept, country and count only; the snapshot under CC BY 4
   Read from field names and titles, never records. It errs towards refusing: some harmless layers go (congressional districts, which carry members' names).
   Layers already published aren't touched by the rule; that is Rob's call.
 - **Junk:** about 8 in a fresh 100 (Claude's reading, one pass), inside the 10% target but not clearly: the range is roughly 4% to 15%.
+
+## 2027-01-02, night: datasets about private people are tagged, not dropped
+
+Rob's call (20:23): we point at other people's services and don't host this, so tag them, tell the owners, and write about it.
+
+- **Tagged means:** out of search and the viewer, opened by id with a warning, and never fetched. `fetch_features` relays records through our Worker,
+  so without the refusal "we only point to it" wasn't true.
+- **No filter, no count, not in any published file.** A public "sensitive" flag would be a list of the worst layers. The repo is public too, so the list is
+  hashed endpoints (`vocab/sensitive.txt`, `atlas/sensitive.py`). That avoids a ready-made list; it isn't secrecy, and the raw crawl branches still
+  name these layers. *Alternative:* a private list on R2, which this chat has no key to write.
+- **Field names alone mislead.** They flagged 372 datasets. Counting filled-in values (counts only, never rows) left 81: 39 with contact details, 18 about health,
+  crime or voting, 24 that couldn't be checked and are tagged to be careful. One publisher's 67 "customer" layers are empty. "IS NOT NULL" counts empty text as
+  filled, which had made them look full.
+- **Not covered:** layers with personal records under field names the rule doesn't know, and anything that isn't ArcGIS. Parcel owners, graves, elected officials and business
+  directories were left untagged.
+- **Cost of a mistake:** a publish stops if the list is missing or empty, rather than quietly putting them back in search.

@@ -563,7 +563,7 @@ async function matchesFor(env, rows, svcUrls) {
   const ds = new Map();
   if (ids.length) {
     // SELECT *: naming the standing columns would be an SQL error on a table loaded without them
-    const res = await env.DB.prepare(`SELECT * FROM datasets WHERE id IN (${ids.map(() => "?").join(",")})`)
+    const res = await env.DB.prepare(`SELECT *, id IN (SELECT id FROM sensitive) AS sens FROM datasets WHERE id IN (${ids.map(() => "?").join(",")})`)
       .bind(...ids).all();
     for (const d of res.results) ds.set(d.id, d);
   }
@@ -581,7 +581,7 @@ async function matchesFor(env, rows, svcUrls) {
         first_seen_basis: d.fs_basis || r.first_seen_basis || null,
         health: r.failing_since ? `failing since ${r.failing_since}` : "ok",
         last_checked: svcUrls.get(r.skey)?.last_checked || null,
-        standing: standingFields(d),
+        standing: standingFields(d), ...(d.sens ? { sensitive: true } : {}),
       };
     });
 }
@@ -858,6 +858,7 @@ async function findDatasets(env, a) {
   const filters = (P) => {
     const where = [`${P}xmin <= ?`, `${P}xmax >= ?`, `${P}ymin <= ?`, `${P}ymax >= ?`];
     const params = [v[2], v[0], v[3], v[1]];
+    where.push(`${P}id NOT IN (SELECT id FROM sensitive)`); // records about private people: opened by id only (atlas/sensitive.py)
     if (!a.include_low_quality) where.push(`${P}pass = 1`);
     if (a.browser_ready) where.push(`${P}cors = 1`);
     if (a.role) { where.push(`${P}role = ?`); params.push(a.role); }
@@ -991,13 +992,20 @@ async function findDatasets(env, a) {
   };
 }
 
+// Datasets that look like records about private people (atlas/sensitive.py, 2 Jan 2027). Search leaves them out, get_dataset
+// says so, and fetch_features refuses: it would pass the records through this Worker.
+const SENSITIVE_NOTE = "This looks like records about private people (names with contact details, health, or similar), judged from its field names. " +
+  "The atlas doesn't list it in search or fetch from it. Its publisher left it public; that doesn't make it fair to use.";
+const isSensitive = async (env, id) => !!(await env.DB.prepare("SELECT id FROM sensitive WHERE id = ?").bind(id).first());
+
 async function getDataset(env, a) {
   const row = await env.DB.prepare("SELECT * FROM datasets WHERE id = ?").bind(a.id).first();
   if (!row) throw new Error(`No dataset with id ${a.id}`);
-  const d = (await details(env, a.id)) || {}, st = standingFields(row);
+  const d = (await details(env, a.id)) || {}, st = standingFields(row), sensitive = await isSensitive(env, a.id);
   return {
     id: row.id, dataset_key: row.dkey || row.id, first_seen: row.first_seen || null, first_seen_basis: row.fs_basis || null,
     title: row.title, publisher: row.publisher, publisher_type: row.ptype, role: row.role,
+    ...(sensitive ? { sensitive: true, sensitive_note: SENSITIVE_NOTE } : {}),
     description: d.abstract || "", licence: d.licence || row.licence || "not stated", open_licence: !!row.open_licence,
     ...(d.licence_note ? { licence_note: d.licence_note } : {}),
     ...(d.attribution ? { attribution: d.attribution } : {}), ...(d.terms ? { terms: d.terms } : {}),
@@ -1030,6 +1038,7 @@ const sqlText = (s) => String(s).replace(/'/g, "''").toUpperCase().slice(0, 80);
 async function fetchFeatures(env, a) {
   const d = await details(env, a.id);
   if (!d) throw new Error(`No dataset with id ${a.id}`);
+  if (await isSensitive(env, a.id)) throw new Error(`Not fetched. ${SENSITIVE_NOTE}`);
   const v = queryArea(a, 2);
   const limit = Math.min(a.limit || 100, 500);
   const eps = (d.endpoints || []).filter((e) => (e.capabilities || []).includes("query") && FEATURE_PREF.includes(e.protocol))
