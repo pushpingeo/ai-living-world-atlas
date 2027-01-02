@@ -65,8 +65,30 @@ MACHINE_TEXT = re.compile(r"generated from (running|the) |outlines the workflow 
                           r"^(feature layer|output|results?) (generated|created) (from|by) |"
                           r"\b(test layer|exported layer exported on|view only layer|public data collection layer)\b", re.I)
 JUST_A_NUMBER = re.compile(r"^[\W_]*\d+([.,]\d+)?[\W_]*(ft|feet|m|metres?|meters?|cm|in|inch(es)?|km|mi|yr|year|%)?[\W_]*$", re.I)  # "29ft"
-FORM_TITLE = re.compile(r"_(results|form|stakeholder|fieldworker)$|^survey123[_ ]|^service_[0-9a-f]{16,}", re.I)
+FORM_TITLE = re.compile(r"_(results|form|stakeholder|fieldworker)$|^survey$|^survey123[_ ]|^service_[0-9a-f]{16,}", re.I)
 OWN_ACCOUNT = "agol:orgid:"
+
+
+# Field names that say a layer holds private people: damage reports with home phones, tenants facing eviction, leaseholders.
+# An agency left it public; that's no reason for the atlas to help anyone find it. Read from field names, never from records.
+_NAME = (re.compile(r"^(first_?name|f_?name)$", re.I), re.compile(r"^(last_?name|l_?name|surname)$", re.I))
+_WHOLE_NAME = re.compile(r"^(full_?name|your_?name|name_of_(person|resident|owner))$", re.I)
+_REACH = re.compile(r"^((your|home|contact|submitter)_?)?e_?mail(_?address)?$|^(home|cell|mobile)_?(tele)?phone$", re.I)
+_PRIVATE = re.compile(r"^(home_?(tele)?phone|tenant_?(name|address)|resident_?name|your_?name|submitter_?(e_?mail|(first_?|last_?)?name)|"
+                      r"date_?of_?birth|birth_?date|dob|ssn|social_?security.*|patient_?(name|id))$", re.I)
+_PEOPLE_TEXT = re.compile(r"\b(foster (youth|child(ren)?)|enrollees?|geocoding result)\b", re.I)
+
+
+def about_people(row: dict) -> bool:
+    """True when a layer from an organisation's own account looks like records about private people."""
+    if not str(row.get("discovered_via") or "").startswith(OWN_ACCOUNT):
+        return False
+    fields = row.get("fields")
+    names = [str(f).split("|")[0].strip() for f in (fields if fields is not None else [])]
+    has = lambda rx: any(rx.match(n) for n in names)
+    if has(_PRIVATE) or (has(_NAME[0]) and has(_NAME[1])) or (has(_WHOLE_NAME) and has(_REACH)):
+        return True
+    return any(_PEOPLE_TEXT.search(str(row.get(k) or "")[:400]) for k in ("title", "portal_title", "service_title", "abstract", "portal_abstract"))
 
 
 def machine_made(row: dict) -> str | None:
@@ -216,6 +238,8 @@ def score(row: dict) -> dict:
     made = machine_made(row)
     if made:
         flags.append(made)
+    if about_people(row):
+        flags.insert(0, "about-people")
     total = authority + metadata + liveness + licence
     passes = total >= 60 and not flags and chk != "fail" and m_abs >= 8 and not codelike(title)
     return authority_pass({

@@ -135,3 +135,20 @@ def test_a_title_that_is_only_a_number():
     assert machine_made({**row, "title": "29ft"}) == "only-a-number" and machine_made({**row, "title": "x", "portal_title": "54 ft"}) == "only-a-number"
     for ok in ("80 meter isobath", "2020 Census Tracts", "HUC 8", "Marianna20ft"):
         assert machine_made({**row, "title": ok}) is None
+
+
+def test_layers_about_private_people_are_turned_away():
+    from atlas.quality import about_people
+    own = {"discovered_via": "agol:orgid:A", "title": "Layer"}
+    f = lambda *names: {**own, "fields": [f"{n}|{n}|String" for n in names]}
+    for bad in (("FIRSTNAME", "LASTNAME", "HOMEPHONE"), ("tenant_address",), ("LAST_NAME", "FIRST_NAME"), ("Fullname", "Email"), ("submitter_email",)):
+        assert about_people(f(*bad)), bad
+    for ok in (("FULLNAME", "MTFCC"), ("FNAME", "TYPE"), ("LNAME", "SIGN1"), ("Applicant", "County"), ("NAME", "TELEPHONE", "EMAIL"), ("TenantZipCode",)):
+        assert not about_people(f(*ok)), ok
+    assert about_people({**own, "abstract": "Count of Foster Youth Ages 14-17"})
+    assert not about_people({**f("FIRSTNAME", "LASTNAME"), "discovered_via": "ckan:x"})  # layers already published aren't touched here
+
+
+def test_two_blanks_are_not_a_change():
+    x = pd.DataFrame({"dataset_id": ["a", "b"], "dataset_key": ["k", None], "endpoints": "", "publisher": "p", "title": "t"})
+    assert d.compare(x, x)["keys changed"] == []

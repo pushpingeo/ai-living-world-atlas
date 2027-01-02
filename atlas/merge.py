@@ -14,6 +14,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+from .quality import score
 from .spike import write_outputs
 
 
@@ -119,6 +120,7 @@ def main():
     ap.add_argument("--concat", action="store_true", help="stream shards together without regrouping (very large waves)")
     ap.add_argument("--previous", action="append", default=[], help="the wave's last layers.parquet: curated endpoints that passed there and fail "
                     "their check now are carried (atlas.spike.carry_curated)")
+    ap.add_argument("--rescore", action="store_true", help="apply today's quality rules to the saved crawl (a batch not published yet)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -149,6 +151,12 @@ def main():
         if (d / "run.log").exists():
             logs.append(f"--- {d.name}\n" + (d / "run.log").read_text())
     rows = pd.concat(frames, ignore_index=True).drop_duplicates("uid").to_dict("records") if frames else []
+    if args.rescore:
+        was = sum(bool(r["q_pass"]) for r in rows)
+        for r in rows:
+            r.update(score(r))
+        logs.append(f"rescored: {was:,} layers passed when crawled, {sum(bool(r['q_pass']) for r in rows):,} by today's rules")
+        print(logs[-1])
     write_outputs(out, rows, svc, roots, portals, http, logs,
                   SimpleNamespace(countries=[args.name.upper()], seeds=[]), minutes * 60, previous=set().union(*map(previous_passing, args.previous)) if args.previous else None)
     print((out / "REPORT.md").read_text()[:1500])

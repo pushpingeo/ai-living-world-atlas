@@ -9,9 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       name: { description: "the batch: vocab/batches/<name>.yaml", required: true }
+      reuse: { description: "run id of an earlier crawl of this batch: put it together again under today's rules, crawling nothing", default: "" }
       minutes: { description: "for each part's crawl", default: "180" }
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: discover  # shares ArcGIS Online's patience with the dry run
   cancel-in-progress: false
@@ -21,6 +23,7 @@ env:
   GH_TOKEN: ${{ github.token }}
 jobs:
   list:
+    if: inputs.reuse == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -84,6 +87,7 @@ jobs:
         with: { name: "part-${{ matrix.part }}", path: out, retention-days: 14, overwrite: true }
   finish:
     needs: crawl
+    if: ${{ !cancelled() && (needs.crawl.result == 'success' || inputs.reuse != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -92,11 +96,13 @@ jobs:
         with: { python-version: '3.12', cache: pip }
       - run: pip install -q -r requirements.txt
       - uses: actions/download-artifact@v4
-        with: { pattern: "part-*", path: parts }
+        with: { pattern: "part-*", path: parts, run-id: "${{ inputs.reuse || github.run_id }}", github-token: "${{ github.token }}" }
+      - name: Refuse a batch that is already published
+        run: if grep -qx "spike-$NAME" runs/published.txt; then echo "::error::spike-$NAME is published"; exit 1; fi
       - name: Put the parts together
         run: |
           [ "$(ls -d parts/part-* | wc -l)" = 6 ] || { echo "::error::parts missing"; exit 1; }
-          python -m atlas.merge --name "$NAME" --out out parts/part-*
+          python -m atlas.merge --name "$NAME" --rescore --out out parts/part-*
           cp -r out /tmp/whole
           python -m atlas.parts split out
       - name: Keep the crawl (results/spike-<name>)

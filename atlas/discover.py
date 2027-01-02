@@ -263,7 +263,7 @@ def why_not(r) -> str:
     """The first thing that kept a layer under the bar (atlas/quality.py score)."""
     flags = list(r["q_flags"]) if r["q_flags"] is not None else []
     if flags:
-        return {"analysis-output": "an analysis result nobody described", "survey-form": "a survey form or its answers",
+        return {"about-people": "looks like records about private people", "analysis-output": "an analysis result nobody described", "survey-form": "a survey form or its answers",
                 "only-a-number": "title is only a number"}.get(str(flags[0]), "junk title: " + str(flags[0]))
     if r["check_status"] == "fail":
         return "no data came back"
@@ -384,7 +384,7 @@ def compare(before: pd.DataFrame, after: pd.DataFrame) -> dict:
     """What publishing a batch would do to the datasets already published. Every list should be empty."""
     b, a_ = before.set_index("dataset_id"), after.set_index("dataset_id")
     both = b.index.intersection(a_.index)
-    same = lambda c: [i for i, x, y in zip(both, b.loc[both, c].astype(str), a_.loc[both, c].astype(str)) if x != y] if c in b and c in a_ else []
+    same = lambda c: [i for i, x, y in zip(both, b.loc[both, c].fillna("").astype(str), a_.loc[both, c].fillna("").astype(str)) if x != y] if c in b and c in a_ else []
     return {"before": len(b), "after": len(a_), "added": len(a_.index.difference(b.index)), "ids gone": sorted(b.index.difference(a_.index)),
             "keys changed": same("dataset_key"), "endpoints changed": same("endpoints"), "publisher changed": same("publisher"), "title changed": same("title")}
 
